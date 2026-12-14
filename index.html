@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>Leon Lee 李金恒 · leonlee.life 新主页方案（报纸版）</title>
+<meta name="description" content="Leon Lee 李金恒 — Biobusiness &amp; BioEntrepreneurship。南洋理工大学 NTU 生物商业硕士，专注生物科技公司尽职调查、rNPV 估值与技术转移；约 100 个项目陈列，著有《Meta Thinking》等两本英文著作。">
+<title>Leon Lee 李金恒 · Biobusiness &amp; BioEntrepreneurship</title>
 <style>
 *{box-sizing:border-box;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 :root{
@@ -113,7 +114,9 @@ button{cursor:pointer;color:inherit;background:none;border:none;font-family:"Tim
 .rail-head span{font-size:12px;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
 .rail-item{display:grid;grid-template-columns:86px minmax(0,1fr);gap:13px;padding:13px 0;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:background .25s}
 .rail-item:hover{background:var(--paper2)}
-.rail-item .thumb{position:relative;overflow:clip;border:1px solid var(--rule);aspect-ratio:4/3.4}
+.rail-item .thumb{position:relative;overflow:clip;border:1px solid var(--rule);aspect-ratio:4/3}
+a.rail-item{text-decoration:none}
+a.rail-item:hover h4{color:var(--red)}
 .rail-item .thumb svg{position:absolute;inset:0;width:100%;height:100%}
 .rail-item h4{margin:5px 0 3px;font-size:16px;line-height:1.4}
 .rail-item p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -174,7 +177,8 @@ button{cursor:pointer;color:inherit;background:none;border:none;font-family:"Tim
 @media(max-width:640px){.cat-btn{font-size:15px;padding:10px 10px}}
 .feat-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border-bottom:3px double var(--rule);padding:24px 0}
 @media(max-width:900px){.feat-grid{grid-template-columns:minmax(0,1fr)}}
-.feat-main{padding-right:28px;border-right:1px solid var(--hair);text-align:left;width:100%}
+.feat-main{display:block;padding:0;padding-right:28px;border-right:1px solid var(--hair);text-align:left;width:100%;text-decoration:none}
+a.feat-main:hover h3{color:var(--red)}
 @media(max-width:900px){.feat-main{border-right:none;padding-right:0;padding-bottom:20px}}
 .cover{position:relative;overflow:clip;display:block;border:1px solid var(--rule)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -250,8 +254,10 @@ button{cursor:pointer;color:inherit;background:none;border:none;font-family:"Tim
 .story-row figcaption{font-size:11.5px}
 @media(max-width:900px){.story-list{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.story-row{grid-template-columns:118px minmax(0,1fr);gap:14px}.story-row h3{font-size:16.5px}.story-row .story-text{font-size:13.5px}}
-.wall-note{margin-top:32px;border:1px solid var(--hair);background:var(--paper2);padding:15px 20px;font-size:14.5px;color:var(--muted)}
-.wall-note b{color:var(--ink)}
+a.story{text-decoration:none}
+a.story:hover h3{color:var(--red)}
+.story .read-more{display:inline-block;margin-top:13px;color:var(--red);font-weight:700;font-size:15px;border-bottom:2px solid var(--red);padding-bottom:2px;transition:letter-spacing .25s}
+a.story:hover .read-more{letter-spacing:.06em}
 .fade-in{animation:fadeIn .5s ease both}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
@@ -312,9 +318,13 @@ footer.site-foot svg{width:44px;height:44px;color:var(--red);margin:0 auto 6px;d
 footer.site-foot .foot-name{font-size:26px;color:var(--red);font-weight:700}
 footer.site-foot .foot-name span{color:var(--ink);font-size:.62em;letter-spacing:.3em;margin-left:10px}
 footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width:760px}
-.next-step{margin:22px auto 0;max-width:920px;border:1px solid var(--rule);background:var(--paper2);padding:20px 26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;text-align:left}
-.next-step b{font-size:18px}
-.next-step p{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:620px}
+a.bcol{display:block;text-decoration:none;transition:background .25s}
+a.bcol:hover{background:var(--paper2)}
+a.bcol:hover h4{color:var(--red)}
+.bcol-go{display:inline-block;margin-top:9px;color:var(--red);font-weight:700;font-size:13.5px}
+footer.site-foot .foot-links{margin:16px 0 22px;font-size:15px}
+footer.site-foot .foot-links a{text-decoration:none;padding:4px 2px}
+footer.site-foot .foot-links a:hover{color:var(--red)}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 26px;border-radius:999px;font-size:15.5px;text-decoration:none;transition:background .25s,transform .25s;white-space:nowrap}
 .btn:hover{background:var(--red);transform:translateY(-2px)}
 #tooltip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--paper);font-size:14.5px;line-height:1.6;padding:11px 16px;max-width:320px;box-shadow:0 14px 32px rgba(28,23,16,.35);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
@@ -355,7 +365,7 @@ footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width
 <div class="sheet">
 
  <div class="topbar">
-  <span class="date">新加坡 · <b>2026 年 12 月 14 日 星期一</b> · 第 1 卷 · 总第 100 期（项目数）</span>
+  <span class="date" id="todayLine">新加坡 · <b>2026 年 12 月 14 日 星期一</b> · 第 1 卷 · 总第 100 期（项目数）</span>
   <span class="acts"><a class="top-btn outline" href="#books">我的书籍</a><a class="top-btn solid" href="#contact">联系方式</a></span>
  </div>
 
@@ -539,7 +549,6 @@ footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width
   <div class="cat-bar" id="catBar" role="group" aria-label="项目分类"></div>
   <div class="feat-grid" id="featured"></div>
   <div id="wall"></div>
-  <p class="wall-note"><b>编者按：</b>本版每个项目都配了按主题绘制的展示图与一段说明——制药公司看品牌墙，ADC 看抗体与管线，估值看曲线，尽职调查看放大镜。正式上线时，展示图逐张换成项目自己的截图或插图，版式与文字不变。</p>
  </section>
 
  <!-- ============ 书与联系 ============ -->
@@ -593,7 +602,7 @@ footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width
   </div>
 
   <div class="bottom-cols">
-   <div class="bcol"><span class="lab">案例研究</span><h4>全球 20 大制药公司对比</h4><p>品牌墙、头对头比较、专利悬崖时间线，全英文版已上线。</p></div>
+   <a class="bcol" href="global-pharma-companies.html"><span class="lab">案例研究</span><h4>全球 20 大制药公司对比</h4><p>品牌墙、头对头比较、专利悬崖时间线，全英文版已上线。</p><span class="bcol-go">打开专题页 →</span></a>
    <div class="bcol"><span class="lab">尽职调查</span><h4>16 家公司，逐家核查</h4><p>BioNTech、Life Biosciences、Kite Pharma 等，数字只用核实过的。</p></div>
    <div class="bcol"><span class="lab">数据工具</span><h4>ADC 管线追踪器</h4><p>200 条临床试验结构化记录，靶点、适应症、阶段逐条核对。</p></div>
    <div class="bcol"><span class="lab">估值模型</span><h4>rNPV 风险调整估值</h4><p>以 BNT327 为例，把成功率与分成算进现值，可调参数试算。</p></div>
@@ -603,12 +612,10 @@ footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width
  <footer class="site-foot">
   <svg aria-hidden="true"><use href="#motif-lion"/></svg>
   <div class="foot-name">The Leon Lee<span>李金恒</span></div>
-  <p>leonlee.life · Biobusiness &amp; BioEntrepreneurship · Singapore<br>
-  本期为新主页方案样机：头版自我介绍，项目版约 100 个作品的报纸图片墙（分类陈列、视觉优先），末版书与联系方式。</p>
-  <div class="next-step">
-   <div><b>下一步</b><p>你确认这个报纸版式后，我就按这一期重建全站：每个项目换上自己的封面图，完整清单填入项目版，旧链接全部保留，再切换 leonlee.life 上线。</p></div>
-   <a class="btn" href="#front">回到头版 ↑</a>
-  </div>
+  <p>Biobusiness &amp; BioEntrepreneurship · Singapore<br>
+  © <span id="footYear">2026</span> Leon Lee 李金恒 · leonlee.life</p>
+  <p class="foot-links"><a href="#front">头版</a> · <a href="#projects">项目展示</a> · <a href="#books">我的书籍</a> · <a href="#contact">联系方式</a></p>
+  <a class="btn" href="#front">回到头版 ↑</a>
  </footer>
 </div>
 <div id="tooltip" role="tooltip"></div>
@@ -626,8 +633,8 @@ var CATS=[
  {name:"创业与研究",en:"Ventures & Research",color:"#7a4a21",desc:"亲手做过的事：跨境贸易公司、实验室研究与独立开发。"}
 ];
 var P=[];
-function add(t,c,y,d){P.push({t:t,c:c,y:y,d:d});}
-add("全球 20 大制药公司：优势、劣势与对比分析","案例研究",2026,"按 2025 年营收排名的全英文对比：品牌墙、头对头比较、专利悬崖时间线。");
+function add(t,c,y,d,url){P.push({t:t,c:c,y:y,d:d,url:url||null});}
+add("全球 20 大制药公司：优势、劣势与对比分析","案例研究",2026,"按 2025 年营收排名的全英文对比：品牌墙、头对头比较、专利悬崖时间线。","global-pharma-companies.html");
 add("立普妥专利悬崖","案例研究",2026,"史上最畅销药物失去专利后，辉瑞收入如何断崖、又如何爬回来。");
 add("Biodesign：从临床需求出发","案例研究",2026,"斯坦福 Biodesign 方法论拆解：先找真需求，再谈技术方案。");
 add("Novo Nordisk 案例研究","案例研究",2025,"GLP-1 龙头的产能、定价与竞争格局分析。");
@@ -752,18 +759,18 @@ function coverSVG(p,idx,big){
   +'<defs><linearGradient id="cg'+idx+(big?"b":"")+'" x1="0" y1="0" x2="1" y2="1">'
   +'<stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="'+g2+'"/></linearGradient></defs>'
   +'<rect width="400" height="240" fill="url(#cg'+idx+(big?"b":"")+')"/>'+rings+motif
-  +'<text x="30" y="88" font-size="'+(big?62:54)+'" font-weight="700" fill="#fdf6e3" opacity=".96" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(mono)+'</text>'
-  +'<text x="32" y="120" font-size="14" letter-spacing="3.5" fill="#e8c98a" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(cat.en.toUpperCase())+'</text>'
-  +'<text x="366" y="228" font-size="16" fill="#fdf6e3" opacity=".75" text-anchor="end" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">No.'+num+'</text>'
+  +'<text x="52" y="88" font-size="'+(big?62:54)+'" font-weight="700" fill="#fdf6e3" opacity=".96" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(mono)+'</text>'
+  +'<text x="54" y="120" font-size="14" letter-spacing="3.5" fill="#e8c98a" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(cat.en.toUpperCase())+'</text>'
+  +'<text x="348" y="228" font-size="16" fill="#fdf6e3" opacity=".75" text-anchor="end" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">No.'+num+'</text>'
   +'</svg>';
 }
 
 /* right rail: latest projects */
 var railIdx=[0,7,26,33,11];
 document.getElementById("rail").innerHTML=railIdx.map(function(pi){
- var p=P[pi];
- return '<button class="rail-item" data-tip="'+esc(p.d)+'"><span class="thumb">'+coverSVG(p,pi,false)+'</span>'
-  +'<span><span class="lab">'+esc(p.c)+'</span><h4>'+esc(p.t)+'</h4><p>'+esc(p.d)+'</p></span></button>';
+ var p=P[pi],tag=p.url?"a":"button",href=p.url?' href="'+esc(p.url)+'"':"";
+ return '<'+tag+' class="rail-item"'+href+' data-tip="'+esc(p.d)+'"><span class="thumb">'+coverSVG(p,pi,false)+'</span>'
+  +'<span><span class="lab">'+esc(p.c)+'</span><h4>'+esc(p.t)+'</h4><p>'+esc(p.d)+'</p></span></'+tag+'>';
 }).join("");
 
 /* featured: headline + side stories */
@@ -773,10 +780,11 @@ var featSide=[P.findIndex(function(p){return p.t==="ADC 管线追踪器";}),
               P.findIndex(function(p){return p.t==="Life Biosciences 尽职调查报告";})];
 var fp=P[featMain];
 document.getElementById("featured").innerHTML=
- '<button class="feat-main fade-in" data-tip="'+esc(fp.d)+'"><span class="badge">本版头条 · HEADLINE</span>'
+ '<a class="feat-main fade-in" href="'+esc(fp.url)+'" data-tip="'+esc(fp.d)+'"><span class="badge">本版头条 · HEADLINE</span>'
  +'<span class="cover">'+coverSVG(fp,featMain,true)+'</span>'
  +'<span class="lab" style="margin-top:16px">'+esc(fp.c)+" · "+fp.y+'</span>'
- +'<h3>'+esc(fp.t)+'</h3><p>'+esc(fp.d)+' 品牌墙一眼认全 20 家，优势劣势逐家对照，专利悬崖时间线看清谁先掉队。</p></button>'
+ +'<h3>'+esc(fp.t)+'</h3><p>'+esc(fp.d)+' 品牌墙一眼认全 20 家，优势劣势逐家对照，专利悬崖时间线看清谁先掉队。</p>'
+ +'<span class="read-more" style="display:inline-block;margin-top:13px;color:var(--red);font-weight:700;font-size:15.5px;border-bottom:2px solid var(--red);padding-bottom:2px">打开专题页 →</span></a>'
  +'<div class="feat-side-wrap">'+featSide.map(function(pi){
    var p=P[pi];
    return '<button class="feat-side fade-in" data-tip="'+esc(p.d)+'"><span class="cover">'+coverSVG(p,pi,false)+'</span>'
@@ -830,12 +838,16 @@ function figCap(p){
  return m[p.c]||"项目展示图";
 }
 function storyHTML(x,cls){
- var p=x.p;
- return '<article class="story '+cls+'" tabindex="0" data-tip="'+esc(p.d)+'">'
+ var p=x.p,tag=p.url?"a":"article";
+ var open=p.url?'<a class="story '+cls+'" href="'+esc(p.url)+'" data-tip="'+esc(p.d)+'">'
+               :'<article class="story '+cls+'" tabindex="0" data-tip="'+esc(p.d)+'">';
+ return open
   +'<figure><span class="cover">'+coverSVG(p,x.i,cls==="story-lead")+'</span>'
   +'<figcaption><b>图</b> · '+esc(figCap(p))+'</figcaption></figure>'
   +'<div><div class="meta-line"><span class="lab">'+esc(p.c)+'</span><span class="yr">'+p.y+' 年</span><span class="no">No.'+(x.i+1<10?"0":"")+(x.i+1)+'</span></div>'
-  +'<h3>'+esc(p.t)+'</h3><p class="story-text">'+esc(storyText(p,x.i))+'</p></div></article>';
+  +'<h3>'+esc(p.t)+'</h3><p class="story-text">'+esc(storyText(p,x.i))+'</p>'
+  +(p.url?'<span class="read-more">打开专题页 →</span>':"")
+  +'</div></'+tag+'>';
 }
 function renderWall(){
  var shown=0,html="";
@@ -887,6 +899,11 @@ bindTips(document);
 /* ticker loop */
 var track=document.getElementById("tickerTrack");
 track.innerHTML+=track.innerHTML;
+
+/* today's date line + footer year */
+var now=new Date(),wk=["日","一","二","三","四","五","六"][now.getDay()];
+document.getElementById("todayLine").innerHTML="新加坡 · <b>"+now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日 星期"+wk+"</b> · 第 1 卷 · 总第 100 期（项目数）";
+document.getElementById("footYear").textContent=now.getFullYear();
 
 /* counters + reveal */
 function animateCount(el){
