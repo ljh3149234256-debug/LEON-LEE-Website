@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Leon Lee 李金恒 · leonlee.life 新主页方案（报纸版）</title>
+<style>
+*{box-sizing:border-box;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+:root{
+ --desk:#e7dcc3;--paper:#f8f2e2;--paper2:#fdfaf0;--ink:#1c1710;--muted:#6f6450;
+ --red:#a51f16;--red2:#c22e20;--hair:#d8cbae;--rule:#1c1710;
+ --navy:#173d5e;--teal:#0f6a58;--gold:#96712a;--plum:#5c3a5e;--slate:#3d5a66;--rust:#b44a1f;
+}
+html{overflow-x:clip}
+body{margin:0;color:var(--ink);line-height:1.6;overflow-x:clip;
+ background:
+  radial-gradient(1200px 500px at 50% -120px,rgba(255,255,255,.55),transparent 60%),
+  repeating-linear-gradient(93deg,rgba(120,90,50,.05) 0 2px,transparent 2px 90px),
+  linear-gradient(180deg,#efe4c9,#e2d3ae 55%,#d9c69c);
+ padding:26px 14px calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet{max-width:1260px;margin:0 auto;background:var(--paper);border:1px solid #cbbd97;border-radius:10px;
+ box-shadow:0 30px 70px rgba(74,54,20,.35),0 4px 14px rgba(74,54,20,.25);padding:0 clamp(16px,3.4vw,44px) 8px;position:relative}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;opacity:.5;
+ background:repeating-linear-gradient(0deg,rgba(140,110,60,.025) 0 1px,transparent 1px 4px)}
+a{color:inherit}
+button{cursor:pointer;color:inherit;background:none;border:none;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+.reveal{transform:translateY(22px);opacity:.25;transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+.reveal.in{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none;opacity:1;transition:none}html{scroll-behavior:auto}.spin-slow{animation:none!important}}
+.lab{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700;display:flex;align-items:center;gap:7px}
+.lab::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.lab.dark{color:var(--ink)}.lab.dark::before{background:var(--ink)}
+
+/* ===== top bar + masthead ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+ padding:12px 2px 10px;border-bottom:1px solid var(--hair);font-size:13.5px;color:var(--muted);
+ position:sticky;top:0;z-index:70;background:var(--paper)}
+.top-btn{display:inline-block;text-decoration:none;font-size:16px;padding:9px 24px;border-radius:999px;transition:background .25s,color .25s,transform .25s;white-space:nowrap}
+.top-btn.outline{border:1.5px solid var(--ink);color:var(--ink);background:var(--paper2)}
+.top-btn.outline:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.top-btn.solid{background:var(--red);color:#fdf6e3;border:1.5px solid var(--red)}
+.top-btn.solid:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-1px)}
+#front,#projects,#books,#contact{scroll-margin-top:84px}
+.topbar .date b{color:var(--ink)}
+.topbar .acts{display:flex;align-items:center;gap:16px}
+.topbar .acts a{text-decoration:none}
+.topbar .acts a:hover{color:var(--red)}
+.btn-red{background:var(--red);color:#fdf6e3;text-decoration:none;padding:7px 20px;border-radius:999px;font-size:14.5px;transition:background .25s,transform .25s}
+.btn-red:hover{background:var(--ink);transform:translateY(-1px)}
+.masthead{text-align:center;padding:14px 0 4px;position:relative}
+.masthead .over{font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.masthead h1{margin:0;color:var(--red);font-weight:700;line-height:.98;
+ font-size:clamp(42px,7.6vw,84px);letter-spacing:.005em;
+ text-shadow:2px 2px 0 rgba(165,31,22,.14)}
+.masthead h1 .the{font-size:.34em;vertical-align:.85em;letter-spacing:.06em;margin-right:.12em}
+.masthead h1 .cn{color:var(--ink);font-size:.40em;letter-spacing:.30em;vertical-align:.30em;margin-left:.22em;text-shadow:none}
+.masthead .motto{margin:10px 0 0;font-size:clamp(12.5px,1.8vw,15px);letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+.masthead .motto i{font-style:normal;color:var(--red)}
+.mast-rule{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);height:5px;margin-top:16px}
+.navrow{display:flex;justify-content:center;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.navrow a,.navrow button{text-decoration:none;font-size:16.5px;padding:11px 17px;transition:color .2s;white-space:nowrap}
+.navrow a:hover,.navrow button:hover{color:var(--red)}
+.navrow .sep{align-self:center;width:1px;height:16px;background:var(--hair)}
+@media(max-width:640px){#front,#projects,#books,#contact{scroll-margin-top:138px}.navrow{display:none}.topbar{justify-content:center;text-align:center}.topbar .date{flex-basis:100%}.top-btn{font-size:15.5px;padding:9px 22px}}
+.banner{margin:16px 0 0;border:1px solid var(--hair);background:var(--paper2);display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);padding:10px 14px;flex-wrap:wrap;text-align:center}
+.banner .b-small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.banner .b-big{font-size:clamp(21px,3.6vw,34px);font-style:italic;line-height:1.1}
+.banner .b-big b{color:var(--red);font-style:normal}
+.banner svg{width:38px;height:38px;color:var(--red);flex:0 0 auto}
+.ticker{border-bottom:1px solid var(--rule);display:flex;align-items:stretch;margin-top:16px;overflow:clip}
+.ticker .t-lab{background:var(--ink);color:var(--paper);font-size:12px;letter-spacing:.26em;padding:7px 16px;display:flex;align-items:center;flex:0 0 auto}
+.ticker-view{overflow:clip;flex:1;min-width:0}
+.ticker-track{display:flex;width:max-content;white-space:nowrap;animation:tick 48s linear infinite}
+.ticker-track span{padding:7px 24px;font-size:14.5px;border-right:1px solid var(--hair)}
+.ticker-track b{color:var(--red)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none}}
+
+/* ===== front page grid ===== */
+.front{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3.4fr);gap:0;padding:22px 0 6px}
+@media(max-width:980px){.front{grid-template-columns:minmax(0,1fr)}}
+.col-l{padding-right:24px;border-right:1px solid var(--hair)}
+.col-c{padding:0 26px}
+.col-r{padding-left:24px;border-left:1px solid var(--hair)}
+@media(max-width:980px){.col-l,.col-r{border:none;padding:18px 0 0}.col-c{padding:0;order:-1}}
+.mini{padding:13px 0;border-bottom:1px solid var(--hair)}
+.mini:first-child{padding-top:2px}
+.mini:last-child{border-bottom:none}
+.mini h4{margin:7px 0 5px;font-size:18.5px;line-height:1.38}
+.mini p{margin:0;color:var(--muted);font-size:14px;line-height:1.58}
+.mini .when{color:var(--teal);font-weight:700;font-size:13.5px;letter-spacing:.06em}
+.mini .thumb{border:1px solid var(--rule);margin-bottom:10px;position:relative;overflow:clip;aspect-ratio:16/8.5}
+.mini .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.headline .lab{justify-content:center}
+.headline h2{font-size:clamp(34px,5.2vw,58px);line-height:1.16;text-align:center;margin:14px 0 12px;font-weight:700}
+.headline .deck{text-align:center;font-style:italic;color:var(--muted);font-size:clamp(16px,2.1vw,19.5px);max-width:640px;margin:0 auto;line-height:1.6}
+.hero-fig{margin:20px 0 0;border:1px solid var(--rule);background:var(--paper2);padding:10px 10px 8px;box-shadow:6px 6px 0 rgba(28,23,16,.14)}
+.hero-fig .plate{position:relative;overflow:clip;aspect-ratio:16/9.2}
+.hero-fig .plate svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-fig figcaption{font-size:13px;color:var(--muted);padding:9px 2px 2px;line-height:1.55}
+.hero-fig figcaption b{color:var(--ink)}
+.bullets{list-style:none;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+@media(max-width:560px){.bullets{grid-template-columns:minmax(0,1fr)}}
+.bullets li{font-size:15px;padding-left:20px;position:relative;line-height:1.55}
+.bullets li::before{content:"▸";position:absolute;left:0;color:var(--red);font-weight:700}
+.bullets b{color:var(--red)}
+.byline{text-align:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:18px 0 4px}
+.byline b{color:var(--ink)}
+.rail-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:4px}
+.rail-head h3{margin:0;font-size:19px}
+.rail-head span{font-size:12px;letter-spacing:.2em;color:var(--red);text-transform:uppercase}
+.rail-item{display:grid;grid-template-columns:86px minmax(0,1fr);gap:13px;padding:13px 0;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:background .25s}
+.rail-item:hover{background:var(--paper2)}
+.rail-item .thumb{position:relative;overflow:clip;border:1px solid var(--rule);aspect-ratio:4/3.4}
+.rail-item .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.rail-item h4{margin:5px 0 3px;font-size:16px;line-height:1.4}
+.rail-item p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rail-item .lab{font-size:10.5px}
+
+/* intro columns + stats */
+.intro{border-top:3px double var(--rule);margin-top:20px;padding-top:22px;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:36px}
+@media(max-width:900px){.intro{grid-template-columns:minmax(0,1fr)}}
+.columns{column-count:2;column-gap:34px;column-rule:1px solid var(--hair);font-size:16.4px;text-align:justify}
+@media(max-width:600px){.columns{column-count:1}}
+.columns p{margin:0 0 15px}
+.columns p:first-child::first-letter{font-size:3.3em;float:left;line-height:.82;padding:5px 12px 0 0;font-weight:700;color:var(--red)}
+.columns .dl{font-variant:small-caps;font-weight:700;letter-spacing:.05em}
+.pullquote{break-inside:avoid;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);padding:16px 6px;margin:4px 0 16px;text-align:center;font-size:20px;line-height:1.5;font-style:italic}
+.pullquote cite{display:block;font-size:13px;font-style:normal;color:var(--muted);margin-top:9px}
+.stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:var(--paper2)}
+.stats div{padding:16px 18px 12px;border-bottom:1px solid var(--hair)}
+.stats div:nth-child(odd){border-right:1px solid var(--hair)}
+.stats div:nth-last-child(-n+2){border-bottom:none}
+.stats b{font-size:38px;line-height:1;display:block;color:var(--ink)}
+.stats b i{font-style:normal;color:var(--red);font-size:.55em}
+.stats span{font-size:13px;color:var(--muted)}
+.expertise{margin-top:18px;border-top:2px solid var(--rule);padding-top:14px}
+.expertise .lab{margin-bottom:11px}
+.expertise .tag{display:inline-block;border:1px solid var(--rule);border-radius:999px;padding:5px 16px;margin:0 6px 9px 0;font-size:14.5px;transition:background .25s,color .25s,transform .25s;background:var(--paper2)}
+.expertise .tag:hover{background:var(--red);border-color:var(--red);color:#fdf6e3;transform:translateY(-2px)}
+.pipeline{margin-top:26px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0 6px}
+.pipeline h3{margin:0;text-align:center;font-size:23px}
+.pipeline .pz-sub{text-align:center;color:var(--muted);font-size:14.5px;margin:5px 0 16px}
+.pipe-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:820px){.pipe-grid{grid-template-columns:minmax(0,1fr)}}
+.pipe{padding:13px 16px;border-left:1px solid var(--hair);border-top:4px solid var(--navy);transition:background .3s}
+.pipe:nth-child(2){border-top-color:var(--teal)}.pipe:nth-child(3){border-top-color:var(--gold)}
+.pipe:nth-child(4){border-top-color:var(--red)}.pipe:nth-child(5){border-top-color:var(--plum)}
+.pipe:first-child{border-left:none}
+@media(max-width:820px){.pipe{border-left:none;border-bottom:1px solid var(--hair)}}
+.pipe:hover{background:var(--paper2)}
+.pipe .no{font-size:11.5px;letter-spacing:.24em;color:var(--red)}
+.pipe b{display:block;font-size:16.5px;margin:3px 0}
+.pipe p{margin:0;font-size:13.2px;color:var(--muted);line-height:1.55}
+
+/* ===== section heads ===== */
+.sec-head{margin-top:52px;border-top:4px solid var(--rule);padding-top:14px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(30px,4.6vw,46px);line-height:1.1}
+.sec-head h2 .red{color:var(--red)}
+.sec-head .en{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.sec-head .folio{margin-left:auto;font-size:13.5px;color:var(--muted);letter-spacing:.1em;white-space:nowrap}
+.sec-note{border-bottom:1px solid var(--rule);padding:11px 0 13px;color:var(--muted);font-size:15.5px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.sec-note b{color:var(--ink)}
+
+/* ===== projects ===== */
+.cat-bar{display:flex;flex-wrap:wrap;justify-content:center;border-bottom:1px solid var(--hair);margin-top:4px}
+.cat-btn{padding:12px 18px;font-size:16.5px;min-height:48px;position:relative;transition:color .2s}
+.cat-btn i{font-style:normal;font-size:.78em;color:var(--red);margin-left:5px;vertical-align:.35em}
+.cat-btn:hover{color:var(--red)}
+.cat-btn.active{color:var(--red);font-weight:700}
+.cat-btn.active::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;background:var(--red)}
+@media(max-width:640px){.cat-btn{font-size:15px;padding:10px 10px}}
+.feat-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border-bottom:3px double var(--rule);padding:24px 0}
+@media(max-width:900px){.feat-grid{grid-template-columns:minmax(0,1fr)}}
+.feat-main{padding-right:28px;border-right:1px solid var(--hair);text-align:left;width:100%}
+@media(max-width:900px){.feat-main{border-right:none;padding-right:0;padding-bottom:20px}}
+.cover{position:relative;overflow:clip;display:block;border:1px solid var(--rule)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat-main:hover .cover svg,.card:hover .cover svg,.feat-side:hover .cover svg{transform:scale(1.06)}
+.feat-main .cover{aspect-ratio:16/8.6;box-shadow:7px 7px 0 rgba(165,31,22,.18)}
+.feat-main h3{font-size:clamp(26px,3.6vw,38px);line-height:1.28;margin:16px 0 9px}
+.feat-main p{color:var(--muted);font-size:16px;margin:0;max-width:620px}
+.badge{display:inline-block;background:var(--red);color:#fdf6e3;font-size:12px;letter-spacing:.22em;padding:4px 14px;margin-bottom:12px;transform:rotate(-1.2deg)}
+.feat-side-wrap{padding-left:28px;display:flex;flex-direction:column}
+@media(max-width:900px){.feat-side-wrap{padding-left:0}}
+.feat-side{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:16px 0;border-bottom:1px solid var(--hair);text-align:left;width:100%}
+.feat-side:first-child{padding-top:2px}
+.feat-side:last-child{border-bottom:none}
+.feat-side .cover{aspect-ratio:4/3.1}
+.feat-side h3{margin:7px 0 6px;font-size:20px;line-height:1.38}
+.feat-side p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+@media(max-width:480px){.feat-side{grid-template-columns:112px minmax(0,1fr);gap:14px}}
+.cat-section{margin-top:38px}
+.cat-head{display:flex;align-items:baseline;gap:16px;border-top:2px solid var(--rule);border-bottom:1px solid var(--hair);padding:11px 0 9px;flex-wrap:wrap}
+.cat-head h3{margin:0;font-size:clamp(23px,3.2vw,32px)}
+.cat-head .en{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.cat-head .count{margin-left:auto;color:var(--red);font-size:14.5px;white-space:nowrap}
+.cat-head .count b{font-size:23px}
+.cat-desc{color:var(--muted);font-size:15px;margin:9px 0 0;max-width:880px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px;margin-top:20px}
+@media(max-width:1020px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}
+.card{text-align:left;width:100%;padding:0}
+.card .cover{aspect-ratio:4/2.9;box-shadow:5px 5px 0 rgba(28,23,16,.14);transition:box-shadow .3s,transform .3s}
+.card:hover .cover{box-shadow:8px 9px 0 rgba(165,31,22,.32);transform:translateY(-3px)}
+.card .cap{padding:10px 1px 12px;border-bottom:1px solid var(--hair)}
+.card .cap .lab{font-size:10.5px}
+.card .cap .lab .yr{margin-left:auto;color:var(--muted);letter-spacing:.08em}
+.card .cap b{display:block;font-size:17px;line-height:1.42;margin:6px 0 4px}
+@media(max-width:700px){.card .cap b{font-size:15px}}
+.card .cap p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:700px){.card .cap p{display:none}}
+
+/* ===== project story flow: display image + paragraph per project ===== */
+.story{text-align:left}
+.story .cover{box-shadow:6px 6px 0 rgba(28,23,16,.16);transition:box-shadow .3s,transform .3s}
+.story:hover .cover{box-shadow:9px 10px 0 rgba(165,31,22,.30);transform:translateY(-3px)}
+.story figure{margin:0}
+.story figcaption{font-size:12.5px;color:var(--muted);font-style:italic;padding:8px 2px 0;line-height:1.5}
+.story figcaption b{color:var(--red);font-style:normal}
+.story h3{line-height:1.34;margin:10px 0 8px}
+.story .story-text{color:#3d3527;font-size:15.5px;line-height:1.72;margin:0}
+.story .meta-line{display:flex;align-items:center;gap:10px;margin-top:12px}
+.story .meta-line .lab{font-size:10.5px}
+.story .meta-line .yr{color:var(--muted);font-size:13px;letter-spacing:.06em}
+.story .meta-line .no{margin-left:auto;color:var(--red);font-size:13px;letter-spacing:.12em}
+.story-lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;padding:24px 0 26px;border-bottom:1px solid var(--hair);align-items:start}
+.story-lead .cover{aspect-ratio:16/9.4}
+.story-lead h3{font-size:clamp(26px,3.4vw,36px);margin-top:12px}
+.story-lead .story-text{font-size:16.5px}
+.story-lead .story-text::first-letter{font-size:2.6em;float:left;line-height:.85;padding:4px 10px 0 0;font-weight:700;color:var(--red)}
+@media(max-width:860px){.story-lead{grid-template-columns:minmax(0,1fr);gap:16px}}
+.story-grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.story-grid2 .cover{aspect-ratio:16/9}
+.story-grid2 h3{font-size:23px}
+@media(max-width:700px){.story-grid2{grid-template-columns:minmax(0,1fr)}}
+.story-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:26px 0;border-bottom:1px solid var(--hair)}
+.story-grid3 .cover{aspect-ratio:4/2.9}
+.story-grid3 h3{font-size:19.5px}
+.story-grid3 .story-text{font-size:14.5px}
+@media(max-width:900px){.story-grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.story-grid3{grid-template-columns:minmax(0,1fr)}}
+.story-list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;padding-top:6px}
+.story-row{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--hair);align-items:start}
+.story-row .cover{aspect-ratio:4/3.1}
+.story-row h3{font-size:18.5px;margin:6px 0 6px}
+.story-row .story-text{font-size:14.3px;line-height:1.66}
+.story-row figcaption{font-size:11.5px}
+@media(max-width:900px){.story-list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.story-row{grid-template-columns:118px minmax(0,1fr);gap:14px}.story-row h3{font-size:16.5px}.story-row .story-text{font-size:13.5px}}
+.wall-note{margin-top:32px;border:1px solid var(--hair);background:var(--paper2);padding:15px 20px;font-size:14.5px;color:var(--muted)}
+.wall-note b{color:var(--ink)}
+.fade-in{animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ===== magazine books block ===== */
+.mag{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;margin-top:26px;border:1px solid var(--rule);background:var(--paper2)}
+@media(max-width:900px){.mag{grid-template-columns:minmax(0,1fr)}}
+.mag-type{padding:34px 30px;border-right:1px solid var(--hair);display:flex;flex-direction:column;justify-content:center}
+@media(max-width:900px){.mag-type{border-right:none;border-bottom:1px solid var(--hair);padding:28px 24px}}
+.mag-type .lab{margin-bottom:14px}
+.mag-type .big{font-size:clamp(52px,7.4vw,92px);line-height:.98;font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+.mag-type .big .red{color:var(--red)}
+.mag-type .big .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.mag-type p{color:var(--muted);font-size:15.5px;margin:18px 0 0;max-width:440px}
+.mag-books{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.mag-books{grid-template-columns:minmax(0,1fr)}}
+.book{padding:30px 28px;border-right:1px solid var(--hair)}
+.book:last-child{border-right:none}
+@media(max-width:640px){.book{border-right:none;border-bottom:1px solid var(--hair)}.book:last-child{border-bottom:none}}
+.book-cover{aspect-ratio:2/2.7;max-width:210px;color:#fdf6e3;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;box-shadow:9px 11px 0 rgba(28,23,16,.2);transition:transform .35s;margin-bottom:20px}
+.book:hover .book-cover{transform:rotate(-2deg) translateY(-4px)}
+.book-cover::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:1px;background:rgba(253,246,227,.45)}
+.book-cover.c1{background:linear-gradient(160deg,#20242c 55%,var(--navy))}
+.book-cover.c2{background:linear-gradient(160deg,var(--red) 52%,#6d130d)}
+.book-cover small{font-size:10.5px;letter-spacing:.26em}
+.book-cover b{font-size:23px;line-height:1.35;text-transform:uppercase}
+.book-cover svg{width:44px;height:44px;color:#e8c98a}
+.book h3{font-size:22px;margin:8px 0 4px;line-height:1.32}
+.book .en{font-style:italic;color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.book p{color:var(--muted);font-size:15px;margin:0 0 11px}
+.book .meta{font-size:13.5px;color:var(--teal);line-height:1.85}
+.book .meta b{color:var(--red)}
+
+/* ===== classified / contact ===== */
+.classified{margin-top:28px;border:3px double var(--rule);background:var(--paper2);padding:32px 34px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:42px}
+@media(max-width:840px){.classified{grid-template-columns:minmax(0,1fr);padding:28px 22px;gap:26px}}
+.classified h3{font-size:clamp(28px,4.2vw,42px);margin:12px 0;line-height:1.22}
+.classified h3 .red{color:var(--red)}
+.classified p{color:var(--muted);margin:0 0 20px;font-size:16px;max-width:560px}
+.mail-actions{display:flex;gap:12px;flex-wrap:wrap}
+.mail-btn{display:inline-block;background:var(--red);color:#fdf6e3;padding:13px 26px;border-radius:999px;font-size:16.5px;text-decoration:none;word-break:break-all;transition:background .25s,transform .25s}
+.mail-btn:hover{background:var(--ink);transform:translateY(-2px)}
+.copy-btn{border:1.5px solid var(--rule);border-radius:999px;padding:0 24px;font-size:15.5px;min-height:50px;transition:background .25s,color .25s}
+.copy-btn:hover{background:var(--ink);color:var(--paper)}
+.copy-feedback{font-size:14.5px;color:var(--teal);min-height:24px;margin:12px 0 0}
+.coop{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.coop li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid var(--hair);font-size:15.5px}
+.coop li b{color:var(--red)}
+.bottom-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:30px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+@media(max-width:840px){.bottom-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bottom-cols{grid-template-columns:minmax(0,1fr)}}
+.bcol{padding:18px 20px 14px;border-right:1px solid var(--hair)}
+.bcol:last-child{border-right:none}
+@media(max-width:840px){.bcol{border-bottom:1px solid var(--hair)}}
+.bcol h4{margin:9px 0 6px;font-size:17px;line-height:1.4}
+.bcol p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.58}
+footer.site-foot{margin-top:44px;border-top:4px double var(--rule);padding:24px 0 34px;text-align:center}
+footer.site-foot svg{width:44px;height:44px;color:var(--red);margin:0 auto 6px;display:block}
+footer.site-foot .foot-name{font-size:26px;color:var(--red);font-weight:700}
+footer.site-foot .foot-name span{color:var(--ink);font-size:.62em;letter-spacing:.3em;margin-left:10px}
+footer.site-foot p{margin:8px auto 0;color:var(--muted);font-size:14px;max-width:760px}
+.next-step{margin:22px auto 0;max-width:920px;border:1px solid var(--rule);background:var(--paper2);padding:20px 26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;text-align:left}
+.next-step b{font-size:18px}
+.next-step p{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:620px}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);padding:11px 26px;border-radius:999px;font-size:15.5px;text-decoration:none;transition:background .25s,transform .25s;white-space:nowrap}
+.btn:hover{background:var(--red);transform:translateY(-2px)}
+#tooltip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--paper);font-size:14.5px;line-height:1.6;padding:11px 16px;max-width:320px;box-shadow:0 14px 32px rgba(28,23,16,.35);opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
+#tooltip.show{opacity:1;transform:none}
+@media(pointer:coarse){#tooltip{display:none}}
+.spin-slow{transform-origin:center;animation:spin 26s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="motif-lion" viewBox="0 0 200 200">
+ <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+  <path d="M100 44 L100 14"/><path d="M74 52 L58 26"/><path d="M126 52 L142 26"/>
+  <path d="M56 72 L30 56"/><path d="M144 72 L170 56"/><path d="M50 100 L20 100"/><path d="M150 100 L180 100"/>
+  <path d="M56 128 L30 144"/><path d="M144 128 L170 144"/><path d="M74 148 L58 174"/><path d="M126 148 L142 174"/><path d="M100 156 L100 186"/>
+  <circle cx="64" cy="62" r="11"/><circle cx="136" cy="62" r="11"/>
+  <path d="M68 64 Q100 48 132 64 Q144 100 129 130 Q115 154 100 154 Q85 154 71 130 Q56 100 68 64 Z"/>
+  <path d="M76 92 Q84 86 92 92"/><path d="M108 92 Q116 86 124 92"/>
+  <path d="M100 126 L100 135"/><path d="M100 135 Q91 143 83 137"/><path d="M100 135 Q109 143 117 137"/>
+  <path d="M60 116 L42 112"/><path d="M61 126 L44 128"/><path d="M140 116 L158 112"/><path d="M139 126 L156 128"/>
+ </g>
+ <circle cx="84" cy="100" r="3.6" fill="currentColor"/><circle cx="116" cy="100" r="3.6" fill="currentColor"/>
+ <path d="M91 114 L109 114 L100 126 Z" fill="currentColor"/>
+</symbol>
+<symbol id="motif-helix" viewBox="0 0 120 200">
+ <g fill="none" stroke-width="3.4" stroke-linecap="round">
+  <path d="M38 8 C 92 44, 28 76, 38 108 C 48 140, 92 162, 82 194" stroke="#0f6a58"/>
+  <path d="M82 8 C 28 44, 92 76, 82 108 C 72 140, 28 162, 38 194" stroke="#a51f16"/>
+  <g stroke="#1c1710" stroke-width="2" opacity=".35">
+   <line x1="48" y1="30" x2="72" y2="30"/><line x1="40" y1="64" x2="80" y2="64"/>
+   <line x1="48" y1="98" x2="72" y2="98"/><line x1="40" y1="132" x2="80" y2="132"/><line x1="48" y1="166" x2="72" y2="166"/>
+  </g>
+ </g>
+</symbol>
+</defs></svg>
+
+<div class="sheet">
+
+ <div class="topbar">
+  <span class="date">新加坡 · <b>2026 年 12 月 14 日 星期一</b> · 第 1 卷 · 总第 100 期（项目数）</span>
+  <span class="acts"><a class="top-btn outline" href="#books">我的书籍</a><a class="top-btn solid" href="#contact">联系方式</a></span>
+ </div>
+
+ <header class="masthead">
+  <p class="over">Singapore · Biobusiness Daily</p>
+  <h1><span class="the">The</span>Leon Lee<span class="cn">李金恒</span></h1>
+  <p class="motto">Biobusiness <i>·</i> BioEntrepreneurship <i>·</i> leonlee.life</p>
+  <div class="mast-rule"></div>
+ </header>
+
+ <nav class="navrow" aria-label="版面与分类导航">
+  <a href="#front">头版</a><span class="sep"></span>
+  <button data-navcat="案例研究">案例研究</button><span class="sep"></span>
+  <button data-navcat="尽职调查">尽职调查</button><span class="sep"></span>
+  <button data-navcat="数据工具">数据工具</button><span class="sep"></span>
+  <button data-navcat="估值模型">估值模型</button><span class="sep"></span>
+  <button data-navcat="教程">教程</button><span class="sep"></span>
+  <button data-navcat="文章">文章</button><span class="sep"></span>
+  <a href="#books">书与联系</a>
+ </nav>
+
+
+ <div class="ticker" aria-hidden="true">
+  <span class="t-lab">要闻</span>
+  <div class="ticker-view"><div class="ticker-track" id="tickerTrack">
+   <span><b>头条</b> 全球 20 大制药公司对比分析上线，品牌墙与专利悬崖时间线</span>
+   <span><b>数据</b> ADC 管线追踪器收录 200 条临床试验，逐条核对</span>
+   <span><b>尽调</b> 16 家生物科技公司尽职调查系列持续更新</span>
+   <span><b>估值</b> rNPV 模型以 BNT327 为例，可调参数试算</span>
+   <span><b>出版</b> 两本英文著作已登记 ISBN，新加坡国家图书馆存档</span>
+   <span><b>学业</b> NTU 生物商业硕士第二学期进行中</span>
+  </div></div>
+ </div>
+
+ <!-- ============ 头版 ============ -->
+ <section id="front" class="reveal">
+  <div class="front">
+   <div class="col-l">
+    <article class="mini">
+     <span class="lab">学业 · Education</span>
+     <h4>NTU 生物商业硕士，第二学期进行中</h4>
+     <p>生物制药研发、监管事务、高级合成生物学、转化与数字生物医学，四门课横跨实验室与市场。</p>
+    </article>
+    <article class="mini">
+     <span class="lab">研究 · Research</span>
+     <h4>16 家公司尽职调查，持续更新</h4>
+     <p>临床数据、现金跑道、管理层执行力逐项核实；查不到的，就写查不到。</p>
+    </article>
+    <article class="mini">
+     <span class="lab">产品 · Product</span>
+     <h4>LEON 健康评分进入设计阶段</h4>
+     <p>给 25–40 岁新加坡上班族的体能与恢复评分：20 分钟现场测试加 7 天睡眠数据。</p>
+    </article>
+    <article class="mini">
+     <span class="lab dark">履历简表 · Record</span>
+     <h4><span class="when">2026 — 至今</span><br>南洋理工大学 NTU</h4>
+     <p>生物商业与生物创业硕士，研究兴趣：技术转移、授权交易与生物医药估值。</p>
+     <h4 style="margin-top:14px"><span class="when">2025 — 2026</span><br>创办杭州哲路通电子商务</h4>
+     <p>中国文具跨境出口贸易，选品、供应链、获客、回款全流程亲手跑完。</p>
+     <h4 style="margin-top:14px"><span class="when">2021 — 2025</span><br>浙江理工大学 · 生物技术</h4>
+     <p>政府奖学金；AI 甲基化识别项目获全国一等奖。</p>
+    </article>
+   </div>
+
+   <div class="col-c headline">
+    <span class="lab">头版头条 · Biobusiness &amp; BioEntrepreneurship</span>
+    <h2>站在生物技术<br>与市场之间的人</h2>
+    <p class="deck">从纳米孔测序的实验室，到跨境贸易的供应链，再到南洋理工大学的生物商业课堂——Leon Lee 的工作，是把科学判断翻译成商业判断。</p>
+    <figure class="hero-fig">
+     <div class="plate">
+      <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+       <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0" stop-color="#f3e5c3"/><stop offset=".62" stop-color="#eed9ae"/><stop offset="1" stop-color="#e6c98f"/>
+        </linearGradient>
+       </defs>
+       <rect width="800" height="460" fill="url(#sky)"/>
+       <circle cx="618" cy="118" r="72" fill="#a51f16"/>
+       <circle cx="618" cy="118" r="92" fill="none" stroke="#a51f16" stroke-width="2" stroke-dasharray="4 8" opacity=".55"/>
+       <g stroke="#1c1710" stroke-width="1.4" opacity=".18">
+        <line x1="0" y1="70" x2="800" y2="70"/><line x1="0" y1="140" x2="800" y2="140"/><line x1="0" y1="210" x2="800" y2="210"/>
+       </g>
+       <!-- Singapore skyline -->
+       <g fill="#1c1710">
+        <rect x="36" y="300" width="46" height="160"/><rect x="92" y="262" width="34" height="198"/>
+        <rect x="136" y="318" width="56" height="142"/><rect x="512" y="286" width="40" height="174"/>
+        <rect x="562" y="330" width="60" height="130"/><rect x="700" y="300" width="44" height="160"/>
+        <rect x="752" y="344" width="40" height="116"/>
+        <path d="M648 460 L664 250 L680 460 Z"/><path d="M632 252 Q664 226 696 252 L688 264 Q664 248 640 264 Z"/>
+       </g>
+       <g fill="#f8f2e2" opacity=".85">
+        <rect x="48" y="318" width="8" height="10"/><rect x="66" y="318" width="8" height="10"/><rect x="48" y="342" width="8" height="10"/>
+        <rect x="102" y="282" width="8" height="10"/><rect x="102" y="306" width="8" height="10"/>
+        <rect x="524" y="306" width="8" height="10"/><rect x="578" y="350" width="8" height="10"/><rect x="712" y="320" width="8" height="10"/>
+       </g>
+       <!-- DNA helix center -->
+       <g fill="none" stroke-linecap="round">
+        <path d="M330 56 C 452 128, 308 196, 330 268 C 352 340, 452 378, 428 438" stroke="#0f6a58" stroke-width="9"/>
+        <path d="M428 56 C 306 128, 450 196, 428 268 C 406 340, 306 378, 330 438" stroke="#a51f16" stroke-width="9"/>
+        <g stroke="#1c1710" stroke-width="4" opacity=".5">
+         <line x1="352" y1="96" x2="406" y2="96"/><line x1="338" y1="162" x2="420" y2="162"/>
+         <line x1="352" y1="228" x2="406" y2="228"/><line x1="338" y1="294" x2="420" y2="294"/><line x1="352" y1="360" x2="406" y2="360"/>
+        </g>
+       </g>
+       <!-- lion medallion -->
+       <g transform="translate(118,58)">
+        <circle cx="80" cy="80" r="76" fill="#fdfaf0" stroke="#1c1710" stroke-width="2.5"/>
+        <circle cx="80" cy="80" r="66" fill="none" stroke="#a51f16" stroke-width="1.6" stroke-dasharray="3 6"/>
+        <use href="#motif-lion" x="18" y="18" width="124" height="124" color="#a51f16"/>
+       </g>
+       <!-- flask right -->
+       <g transform="translate(648,300)" fill="none" stroke="#1c1710" stroke-width="5" stroke-linejoin="round">
+        <path d="M38 0 L76 0"/><path d="M48 0 L48 44 L14 128 Q10 142 26 142 L88 142 Q104 142 100 128 L66 44 L66 0"/>
+       </g>
+       <path d="M30 392 Q57 380 84 392 Q104 400 118 392" transform="translate(648,0)" fill="none" stroke="#0f6a58" stroke-width="5"/>
+       <circle cx="700" cy="416" r="7" fill="#0f6a58"/><circle cx="726" cy="430" r="5" fill="#a51f16"/>
+       <rect x="0" y="452" width="800" height="8" fill="#1c1710"/>
+       <text x="40" y="446" font-size="19" letter-spacing="5" fill="#1c1710" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">SINGAPORE · NTU</text>
+       <text x="760" y="446" font-size="19" letter-spacing="3" fill="#a51f16" text-anchor="end" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">EST. 2026</text>
+      </svg>
+     </div>
+     <figcaption><b>图：狮子、双螺旋与新加坡。</b>狮子是品牌标记，双螺旋是专业，天际线是主场——生物技术 × 商业判断，在新加坡做。</figcaption>
+    </figure>
+    <ul class="bullets">
+     <li><b>98.5%</b> 纳米孔测序 + AI 甲基化识别准确率，全国一等奖</li>
+     <li><b>16 家</b> 生物科技公司尽职调查，只写核实过的数字</li>
+     <li><b>100±</b> 项目与作品，按类别陈列在 B 版图片墙</li>
+     <li><b>2 本书</b> 英文著作登记 ISBN，国家图书馆存档</li>
+    </ul>
+    <p class="byline">本报记者 · <b>Leon Lee 李金恒</b> 自述 &nbsp;|&nbsp; 新加坡报道</p>
+   </div>
+
+   <aside class="col-r">
+    <div class="rail-head"><h3>最新项目</h3><span>Latest</span></div>
+    <div id="rail"></div>
+   </aside>
+  </div>
+
+  <div class="intro">
+   <div class="columns">
+    <p><span class="dl">新加坡讯——</span>我是 Leon Lee 李金恒。本科在浙江理工大学读生物技术，做过纳米孔测序加 AI 的基因甲基化位点识别，准确率做到 98.5%，项目获全国一等奖；泰山黄精活性成分提取的研究，则拿到了企业融资与政府支持。实验室教会我的第一件事是：数据站不站得住，比结论好不好听重要。</p>
+    <p>毕业后我创办了杭州哲路通电子商务有限公司，做中国文具的跨境出口贸易。选品、供应链、获客、回款，每一环都亲手跑过。商业教会我的第二件事是：账要亲手算过，才算数。</p>
+    <div class="pullquote">「一家生物科技公司值多少钱，要看它的临床数据站不站得住、专利还剩几年、管理层把钱花在了哪里。」<cite>—— 做尽职调查时真正在用的判断标准</cite></div>
+    <p>现在我在南洋理工大学（NTU）读生物商业与生物创业硕士。我的日常工作在实验室与市场之间：给生物科技公司做尽职调查、给在研管线做风险调整估值、拆解授权交易条款、追踪 ADC 等赛道的临床进展。</p>
+    <p>这份「报纸」就是这些工作的陈列室：项目版是约 100 个项目的图片墙——一眼扫过去，封面本身就在说话；最后一版是两本书和联系方式。读完头版，请翻到项目版。</p>
+   </div>
+   <div>
+    <div class="stats">
+     <div><b><span data-count="100">100</span><i>±</i></b><span>项目与作品</span></div>
+     <div><b data-count="16">16</b><span>公司尽职调查</span></div>
+     <div><b data-count="2">2</b><span>已出版著作</span></div>
+     <div><b data-count="98" data-suffix=".5%">98.5%</b><span>甲基化识别准确率</span></div>
+    </div>
+    <div class="expertise">
+     <span class="lab dark">专长领域 · Expertise</span>
+     <span class="tag">生物医药估值 · rNPV</span><span class="tag">公司尽职调查</span><span class="tag">技术转移与授权交易</span><span class="tag">ADC 与细胞疗法</span><span class="tag">监管事务</span><span class="tag">合成生物学</span><span class="tag">跨境贸易</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="pipeline">
+   <h3>本报关注的价值链：从发现到交易</h3>
+   <p class="pz-sub">生物医药是一条管线（pipeline）。悬停每一段，看它对应项目版的哪些作品。</p>
+   <div class="pipe-grid">
+    <div class="pipe" data-tip="发现与临床前：ADC 管线追踪器结构化记录 200 条临床试验，靶点、适应症、阶段逐条核对。"><span class="no">01</span><b>发现与临床前</b><p>ADC 管线追踪<br>靶点与阶段核对</p></div>
+    <div class="pipe" data-tip="临床开发：16 家公司尽职调查，临床数据、现金跑道与管理层执行力逐项核实，未经证实的明确标注。"><span class="no">02</span><b>临床开发</b><p>16 家公司尽职调查<br>数据与跑道判断</p></div>
+    <div class="pipe" data-tip="注册与监管：NTU 监管事务课程（BS6502）与各国审批路径研究，判断一款药能不能上市、何时上市。"><span class="no">03</span><b>注册与监管</b><p>监管事务<br>审批路径分析</p></div>
+    <div class="pipe" data-tip="商业化与专利：立普妥专利悬崖、全球 20 大制药公司对比——专利到期后收入如何变化、谁来补位。"><span class="no">04</span><b>商业化与专利</b><p>专利悬崖 · Top 20 对比<br>市场与竞争格局</p></div>
+    <div class="pipe" data-tip="交易与估值：rNPV 风险调整估值模型与授权交易条款拆解，把临床成功率、峰值销售与分成算进现值。"><span class="no">05</span><b>交易与估值</b><p>rNPV 估值模型<br>授权条款拆解</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ============ 项目版 ============ -->
+ <section id="projects" class="reveal">
+  <div class="sec-head"><h2>项目<span class="red">展示</span></h2><span class="en">Projects · Picture Edition</span><span class="folio">约 100 个项目 · 图片版</span></div>
+  <div class="sec-note">
+   <span><b>本版说明：</b>往下滑就是全部项目——每一个项目一张展示图，配一小段文字，像报纸条目一样连续刊载；按类别分区，点分类签只看那一类。</span>
+   <span id="wallCount"></span>
+  </div>
+  <div class="cat-bar" id="catBar" role="group" aria-label="项目分类"></div>
+  <div class="feat-grid" id="featured"></div>
+  <div id="wall"></div>
+  <p class="wall-note"><b>编者按：</b>本版每个项目都配了按主题绘制的展示图与一段说明——制药公司看品牌墙，ADC 看抗体与管线，估值看曲线，尽职调查看放大镜。正式上线时，展示图逐张换成项目自己的截图或插图，版式与文字不变。</p>
+ </section>
+
+ <!-- ============ 书与联系 ============ -->
+ <section id="books" class="reveal">
+  <div class="sec-head"><h2>书与<span class="red">联系方式</span></h2><span class="en">Books &amp; Contact</span><span class="folio">著作 · 合作入口</span></div>
+  <div class="sec-note"><span><b>本版说明：</b>著作证明深度，联系方式承接机会。看完项目版想合作、想聊技术转移与估值、或想读这两本书，都从这里出发。</span></div>
+
+  <div class="mag">
+   <div class="mag-type">
+    <span class="lab">本季书单 · Books</span>
+    <div class="big">This<br><span class="outline">Season's</span><br><span class="red">Books</span></div>
+    <p>两本英文著作，均已在新加坡国家图书馆登记 ISBN。写作和做尽职调查用的是同一套标准：判断要有依据，查不到的就写查不到。</p>
+   </div>
+   <div class="mag-books">
+    <article class="book">
+     <div class="book-cover c1"><small>LEON LEE</small><b>Meta<br>Thinking</b><svg aria-hidden="true"><use href="#motif-lion"/></svg></div>
+     <span class="lab">著作之一 · Book One</span>
+     <h3>《Meta Thinking》</h3>
+     <p class="en">How to Form Your Own Judgments and Life Direction</p>
+     <p>元思考：如何形成自己的判断与人生方向。英文版 17 节，含案例、参考文献与术语表——把「想清楚」拆成可以练习的步骤。</p>
+     <p class="meta">英文版 · EPUB<br>ISBN <b>9789819485512</b></p>
+    </article>
+    <article class="book">
+     <div class="book-cover c2"><small>LEON LEE</small><b>How to<br>Understand<br>a Biotech<br>Company</b><svg aria-hidden="true"><use href="#motif-helix"/></svg></div>
+     <span class="lab">著作之二 · Book Two</span>
+     <h3>《如何看懂生物科技公司》</h3>
+     <p class="en">An Analytical Handbook for Readers Without a Scientific Background</p>
+     <p>写给没有科学背景的读者的分析手册：管线、临床数据、专利与财务，怎样一层层看懂一家生物科技公司值不值得信任。</p>
+     <p class="meta">英文版 · EPUB<br>ISBN <b>9789819486205</b></p>
+    </article>
+   </div>
+  </div>
+
+  <div class="classified" id="contact">
+   <div>
+    <span class="lab">分类广告 · 合作入口</span>
+    <h3>聊聊生物商业的<span class="red">下一步</span></h3>
+    <p>我在新加坡（NTU）学习与工作。无论是实习与职业机会、技术转移与授权交易的交流，还是对某个项目、某本书的想法，都欢迎直接写邮件给我。</p>
+    <div class="mail-actions">
+     <a class="mail-btn" href="mailto:leonlee.biobusiness@gmail.com">leonlee.biobusiness@gmail.com</a>
+     <button class="copy-btn" id="copyEmail">复制邮箱</button>
+    </div>
+    <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
+   </div>
+   <ul class="coop">
+    <li><b>01</b><span>实习与职业：2027 年 1–6 月专业实习，商务拓展 / 技术转移方向</span></li>
+    <li><b>02</b><span>研究交流：公司尽职调查、rNPV 估值、授权交易条款</span></li>
+    <li><b>03</b><span>写作与出版：《Meta Thinking》与生物科技公司分析手册</span></li>
+    <li><b>04</b><span>所在地：新加坡 · 南洋理工大学 NTU</span></li>
+   </ul>
+  </div>
+
+  <div class="bottom-cols">
+   <div class="bcol"><span class="lab">案例研究</span><h4>全球 20 大制药公司对比</h4><p>品牌墙、头对头比较、专利悬崖时间线，全英文版已上线。</p></div>
+   <div class="bcol"><span class="lab">尽职调查</span><h4>16 家公司，逐家核查</h4><p>BioNTech、Life Biosciences、Kite Pharma 等，数字只用核实过的。</p></div>
+   <div class="bcol"><span class="lab">数据工具</span><h4>ADC 管线追踪器</h4><p>200 条临床试验结构化记录，靶点、适应症、阶段逐条核对。</p></div>
+   <div class="bcol"><span class="lab">估值模型</span><h4>rNPV 风险调整估值</h4><p>以 BNT327 为例，把成功率与分成算进现值，可调参数试算。</p></div>
+  </div>
+ </section>
+
+ <footer class="site-foot">
+  <svg aria-hidden="true"><use href="#motif-lion"/></svg>
+  <div class="foot-name">The Leon Lee<span>李金恒</span></div>
+  <p>leonlee.life · Biobusiness &amp; BioEntrepreneurship · Singapore<br>
+  本期为新主页方案样机：头版自我介绍，项目版约 100 个作品的报纸图片墙（分类陈列、视觉优先），末版书与联系方式。</p>
+  <div class="next-step">
+   <div><b>下一步</b><p>你确认这个报纸版式后，我就按这一期重建全站：每个项目换上自己的封面图，完整清单填入项目版，旧链接全部保留，再切换 leonlee.life 上线。</p></div>
+   <a class="btn" href="#front">回到头版 ↑</a>
+  </div>
+ </footer>
+</div>
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+var CATS=[
+ {name:"案例研究",en:"Case Studies",color:"#173d5e",desc:"把一家公司或一个事件拆开看：战略、专利、竞争格局与转折点。"},
+ {name:"尽职调查",en:"Due Diligence",color:"#0f6a58",desc:"16 家生物科技公司逐家核查：临床数据、现金跑道、管理层执行力，未经证实的明确标注。"},
+ {name:"数据工具",en:"Data Tools",color:"#3d5a66",desc:"把散乱的行业信息做成可筛选、可追踪的结构化工具。"},
+ {name:"估值模型",en:"Valuation",color:"#96712a",desc:"rNPV、专利悬崖测算与授权条款拆解——把不确定性算进价格。"},
+ {name:"教程",en:"Tutorials",color:"#5c3a5e",desc:"估值系列与 NTU 课程精讲：概念、公式、案例，悬停看每一步的数字。"},
+ {name:"文章",en:"Articles",color:"#a51f16",desc:"生物商业观察与公司研究短评：短、快、带判断。"},
+ {name:"创业与研究",en:"Ventures & Research",color:"#7a4a21",desc:"亲手做过的事：跨境贸易公司、实验室研究与独立开发。"}
+];
+var P=[];
+function add(t,c,y,d){P.push({t:t,c:c,y:y,d:d});}
+add("全球 20 大制药公司：优势、劣势与对比分析","案例研究",2026,"按 2025 年营收排名的全英文对比：品牌墙、头对头比较、专利悬崖时间线。");
+add("立普妥专利悬崖","案例研究",2026,"史上最畅销药物失去专利后，辉瑞收入如何断崖、又如何爬回来。");
+add("Biodesign：从临床需求出发","案例研究",2026,"斯坦福 Biodesign 方法论拆解：先找真需求，再谈技术方案。");
+add("Novo Nordisk 案例研究","案例研究",2025,"GLP-1 龙头的产能、定价与竞争格局分析。");
+add("Relay Therapeutics 案例","案例研究",2025,"计算驱动药物发现的平台型公司，管线与现金跑道评估。");
+add("Oxford 商业化案例","案例研究",2025,"牛津大学技术转移与衍生公司生态的商业化路径。");
+add("PRPF31 基因疗法技术评估与交易分析","案例研究",2026,"AAV-PRPF31 从 Mass Eye and Ear 到 Biogen 再到 Lyora 的授权历程拆解。");
+add("EpiSante 新加坡市场与监管简报","案例研究",2026,"DNA 甲基化液体活检进入新加坡：HSA 注册路径、竞品与价格锚点。");
+add("全球生物制药标准","案例研究",2026,"主要市场生物制药监管与质量标准的横向对照。");
+add("CTO STEP 1","案例研究",2025,"技术领导者视角的早期项目评估练习。");
+[["BioNTech","BNT327 与 BMS 的交易条款拆解，只用 6-K 核实过的数字。"],
+ ["Life Biosciences","表观遗传重编程，唯一进入人体临床的一家，n=3 安全性数据审慎解读。"],
+ ["Kite Pharma","anito-cel 的成败决定估值，ASH 数据与 FDA 节点跟踪。"],
+ ["Fate Therapeutics","iPSC 细胞疗法的现金跑道与管线取舍。"],
+ ["Regeneron","Dupixent 之后，增长从哪里来。"],
+ ["Revolution Medicines","RAS 抑制剂管线与临床数据质量评估。"],
+ ["Alnylam","RNAi 平台的商业化兑现与专利布局。"],
+ ["Beam Therapeutics","碱基编辑的临床进展与制造挑战。"],
+ ["Dyne Therapeutics","肌肉疾病寡核苷酸递送平台评估。"],
+ ["Eikon Therapeutics","单分子成像驱动的发现平台与融资节奏。"],
+ ["Ideaya Biosciences","合成致死管线与合作分成结构。"],
+ ["Intellia Therapeutics","体内 CRISPR 的安全性与监管路径。"],
+ ["Kymera Therapeutics","蛋白降解平台的临床验证进度。"],
+ ["Pfizer","专利悬崖与并购补位战略复盘。"],
+ ["Takeda","管线重组与全球商业化效率。"],
+ ["Viking Therapeutics","代谢疾病管线与被并购预期定价。"]
+].forEach(function(x){add(x[0]+" 尽职调查报告","尽职调查",2026,x[1]);});
+add("ADC 管线追踪器","数据工具",2026,"抗体偶联药物在研管线结构化追踪，200 条临床试验逐条核对。");
+add("LEON 健康评分","数据工具",2026,"25–40 岁上班族的体能与恢复评分：20 分钟现场测试加 7 天睡眠数据，五维度 100 分。");
+add("Finance World","数据工具",2025,"金融市场数据可视化练习项目。");
+add("AI × Bio 前沿图谱","数据工具",2025,"AI 在药物发现与诊断中的应用版图梳理。");
+add("CRISPR 研究综述","数据工具",2025,"基因编辑技术路线与临床转化进展整理。");
+add("Open Protein Design 护城河分析","数据工具",2025,"开放蛋白质设计工具的竞争壁垒评估。");
+add("rNPV 风险调整估值模型","估值模型",2026,"以 BNT327 为例，把成功率、峰值销售与分成算进现值，可调参数试算。");
+add("授权交易条款拆解","估值模型",2026,"首付款、里程碑与销售分成的结构比较与谈判要点。");
+add("专利悬崖收入测算","估值模型",2026,"仿制药冲击下原研收入衰减曲线与补位测算。");
+for(var i=1;i<=16;i++)add("估值教程第 "+(i<10?"0"+i:i)+" 讲","教程",2026,"《估值：难点、解决方案及相关案例》系列：概念、公式与互动图表。");
+add("BS6512 Lecture 4 · 转化与数字生物医学","教程",2026,"课程精讲：CAR-T 定价、基因疗法与课件勘误逐条核对。");
+add("BS6512 Lecture 5 · 个性化医疗","教程",2026,"课程精讲：TIL 疗法、药物基因组学与多癌种早筛的证据边界。");
+add("BS6217 Lecture 4 · 生物元件到电路设计","教程",2026,"合成转录因子、细胞重编程与计算蛋白质设计。");
+add("BS6502 Lecture 2 · 生物商业监管事务","教程",2026,"监管路径与审批逻辑的课程整理。");
+add("BS6502 Lecture 3 · 生物商业监管事务","教程",2026,"注册策略与市场准入的课程整理。");
+add("全球五大生物医药风投","教程",2026,"头部生命科学基金的投资逻辑与代表性交易。");
+for(var c2=1;c2<=10;c2++)add("估值案例练习 "+(c2<10?"0"+c2:c2),"教程",2025,"用真实交易参数练习 rNPV 与 DCF 的敏感性分析。");
+for(var a=1;a<=8;a++)add("生物商业观察 No."+(a<10?"0"+a:a),"文章",2026,"博客文章：生物商业事件的短评与判断记录。");
+for(var b=1;b<=12;b++)add("公司研究短评 No."+(b<10?"0"+b:b),"文章",2026,"单家公司的快速研究笔记：管线、财务与一个关键判断。");
+for(var d2=1;d2<=9;d2++)add("读书与课程笔记 No."+(d2<10?"0"+d2:d2),"文章",2025,"生物商业与投资类书籍、课程的阅读笔记。");
+add("杭州哲路通跨境出口贸易","创业与研究",2025,"创办公司做中国文具出口：选品、供应链、获客与回款全流程。");
+add("AI 基因甲基化位点识别","创业与研究",2023,"纳米孔测序加 AI 模型，准确率 98.5%，获全国一等奖。");
+add("泰山黄精活性成分提取","创业与研究",2024,"活性成分提取用于农业，获企业融资与政府支持。");
+add("Neon Wing","创业与研究",2025,"独立开发的小游戏项目，设计与上线全流程。");
+/* P.length === 100 */
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");}
+function catOf(name){for(var i=0;i<CATS.length;i++)if(CATS[i].name===name)return CATS[i];return CATS[0];}
+function shade(hex,amt){
+ var n=parseInt(hex.slice(1),16),r=(n>>16)+amt,g=((n>>8)&255)+amt,b=(n&255)+amt;
+ r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+ return "#"+((r<<16)|(g<<8)|b).toString(16).padStart(6,"0");
+}
+function coverSVG(p,idx,big){
+ var cat=catOf(p.c),base=cat.color,seed=(idx*37+11)%100;
+ var g1=shade(base,seed%3===0?24:6),g2=shade(base,-36);
+ var mono=(p.t.match(/[A-Za-z]+/)||[""])[0].slice(0,2).toUpperCase()||p.t.slice(0,1);
+ var num=(idx+1<10?"0":"")+(idx+1),motif="",tt=p.t;
+ if(/全球 20|制药公司/.test(tt)){
+  var bricks="",names=["Pf","JNJ","Roche","MRK","AZ","NVO","LLY","GSK","SNY","BMY","AMGN","GILD"];
+  for(var bi=0;bi<12;bi++){var bx=196+(bi%4)*46,by=52+Math.floor(bi/4)*52;
+   bricks+='<rect x="'+bx+'" y="'+by+'" width="40" height="44" fill="#fdf6e3" opacity="'+(0.92-(bi%3)*0.14)+'"/>'
+    +'<text x="'+(bx+20)+'" y="'+(by+28)+'" font-size="12.5" font-weight="700" text-anchor="middle" fill="'+base+'" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+names[bi]+'</text>';}
+  motif=bricks;
+ }else if(/ADC/.test(tt)){
+  motif='<g fill="none" stroke="#fdf6e3" stroke-width="10" stroke-linecap="round"><path d="M292 196 L292 118"/><path d="M292 118 L238 62"/><path d="M292 118 L346 62"/></g>'
+   +'<g fill="#e8c98a"><circle cx="232" cy="54" r="13"/><circle cx="352" cy="54" r="13"/><circle cx="292" cy="206" r="11"/></g>'
+   +'<g stroke="#fdf6e3" stroke-width="3" opacity=".65"><line x1="196" y1="222" x2="388" y2="222"/></g>'
+   +'<g fill="#fdf6e3"><circle cx="216" cy="222" r="6"/><circle cx="262" cy="222" r="6"/><circle cx="308" cy="222" r="6"/><circle cx="354" cy="222" r="6" opacity=".45"/></g>';
+ }else if(/专利悬崖/.test(tt)){
+  motif='<path d="M200 78 L300 78 L322 186 L386 196" fill="none" stroke="#e8c98a" stroke-width="7" stroke-linejoin="round"/>'
+   +'<path d="M200 78 L300 78 L322 186 L386 196 L386 214 L200 214 Z" fill="#fdf6e3" opacity=".18"/>'
+   +'<g stroke="#fdf6e3" stroke-width="3" stroke-dasharray="6 7" opacity=".65"><line x1="306" y1="52" x2="306" y2="214"/></g>'
+   +'<circle cx="306" cy="80" r="8" fill="#fdf6e3"/>';
+ }else if(/健康评分/.test(tt)){
+  motif='<circle cx="292" cy="128" r="72" fill="none" stroke="#fdf6e3" stroke-width="7" opacity=".9"/>'
+   +'<path d="M292 128 L292 84 M292 128 L328 148" stroke="#e8c98a" stroke-width="8" stroke-linecap="round"/>'
+   +'<polyline points="228,128 258,128 272,100 288,152 300,128 356,128" fill="none" stroke="#fdf6e3" stroke-width="5" stroke-linejoin="round"/>';
+ }else if(/CRISPR|甲基化|基因|Life Biosciences|Intellia|Beam|合成生物/.test(tt)){
+  motif='<g fill="none" stroke-linecap="round"><path d="M258 36 C 330 84, 254 124, 258 168 C 261 198, 316 210, 326 226" stroke="#fdf6e3" stroke-width="8"/>'
+   +'<path d="M326 36 C 254 84, 330 124, 326 168 C 323 198, 268 210, 258 226" stroke="#e8c98a" stroke-width="8"/>'
+   +'<g stroke="#fdf6e3" stroke-width="3.4" opacity=".6"><line x1="274" y1="66" x2="310" y2="66"/><line x1="266" y1="102" x2="318" y2="102"/><line x1="274" y1="138" x2="310" y2="138"/><line x1="266" y1="174" x2="318" y2="174"/></g></g>';
+ }else if(p.c==="案例研究"){
+  var bars="";for(var k=0;k<5;k++){var h=44+((seed+k*29)%86);bars+='<rect x="'+(196+k*34)+'" y="'+(196-h)+'" width="22" height="'+h+'" fill="#fdf6e3" opacity="'+(0.28+k*0.13)+'"/>';}
+  motif=bars+'<line x1="188" y1="196" x2="372" y2="196" stroke="#e8c98a" stroke-width="3"/>';
+ }else if(p.c==="尽职调查"){
+  motif='<circle cx="292" cy="104" r="52" fill="none" stroke="#fdf6e3" stroke-width="7" opacity=".92"/>'
+   +'<line x1="330" y1="144" x2="372" y2="190" stroke="#e8c98a" stroke-width="11" stroke-linecap="round"/>'
+   +'<g stroke="#fdf6e3" stroke-width="4" opacity=".55"><line x1="262" y1="86" x2="322" y2="86"/><line x1="262" y1="104" x2="322" y2="104"/><line x1="262" y1="122" x2="300" y2="122"/></g>';
+ }else if(p.c==="数据工具"){
+  var pts=[[214,168],[256,120],[296,142],[336,76],[368,98]],pl=pts.map(function(q){return q.join(",");}).join(" ");
+  motif='<g stroke="#fdf6e3" stroke-width="1.6" opacity=".3"><line x1="200" y1="60" x2="200" y2="200"/><line x1="200" y1="200" x2="380" y2="200"/><line x1="200" y1="130" x2="380" y2="130"/></g>'
+   +'<polyline points="'+pl+'" fill="none" stroke="#e8c98a" stroke-width="5" stroke-linejoin="round"/>'
+   +pts.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="7" fill="#fdf6e3"/>';}).join("");
+ }else if(p.c==="估值模型"){
+  motif='<path d="M206 188 C 258 188, 276 74, 372 62" fill="none" stroke="#e8c98a" stroke-width="6" stroke-linecap="round"/>'
+   +'<path d="M206 188 C 258 188, 276 74, 372 62 L372 200 L206 200 Z" fill="#fdf6e3" opacity=".16"/>'
+   +'<g stroke="#fdf6e3" stroke-width="3" stroke-dasharray="6 7" opacity=".6"><line x1="300" y1="200" x2="300" y2="96"/><line x1="206" y1="96" x2="300" y2="96"/></g>'
+   +'<circle cx="300" cy="96" r="8" fill="#fdf6e3"/>';
+ }else if(p.c==="教程"){
+  motif='<path d="M292 74 C 262 58, 228 58, 206 70 L206 188 C 228 176, 262 176, 292 192 C 322 176, 356 176, 378 188 L378 70 C 356 58, 322 58, 292 74 Z" fill="#fdf6e3" opacity=".94"/>'
+   +'<line x1="292" y1="74" x2="292" y2="192" stroke="'+base+'" stroke-width="3"/>'
+   +'<g stroke="'+base+'" stroke-width="3.4" opacity=".55"><line x1="222" y1="92" x2="276" y2="92"/><line x1="222" y1="112" x2="276" y2="112"/><line x1="222" y1="132" x2="262" y2="132"/><line x1="308" y1="92" x2="362" y2="92"/><line x1="308" y1="112" x2="362" y2="112"/><line x1="308" y1="132" x2="348" y2="132"/></g>';
+ }else if(p.c==="文章"){
+  var lines="";for(var r2=0;r2<6;r2++){lines+='<rect x="216" y="'+(66+r2*22)+'" width="'+(150-((seed+r2*23)%56))+'" height="7" fill="#fdf6e3" opacity="'+(0.85-r2*0.1)+'"/>';}
+  motif='<rect x="200" y="46" width="182" height="162" fill="none" stroke="#fdf6e3" stroke-width="3" opacity=".7"/>'+lines;
+ }else{
+  motif='<g fill="none" stroke="#fdf6e3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">'
+   +'<path d="M272 44 L314 44"/><path d="M282 44 L282 96 L240 188 Q236 202 252 202 L334 202 Q350 202 346 188 L304 96 L304 44"/></g>'
+   +'<path d="M258 150 Q282 138 306 150 Q324 159 336 150" fill="none" stroke="#e8c98a" stroke-width="5"/>'
+   +'<circle cx="284" cy="172" r="7" fill="#e8c98a"/><circle cx="308" cy="184" r="5" fill="#fdf6e3"/><circle cx="270" cy="188" r="4.5" fill="#fdf6e3" opacity=".8"/>';
+ }
+ var rings="";
+ for(var q2=0;q2<3;q2++)rings+='<circle cx="'+(52+((seed+q2*31)%70))+'" cy="'+(196-((seed+q2*17)%60))+'" r="'+(26+q2*22)+'" fill="none" stroke="#fdf6e3" stroke-width="1.4" opacity=".16"/>';
+ return '<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+  +'<defs><linearGradient id="cg'+idx+(big?"b":"")+'" x1="0" y1="0" x2="1" y2="1">'
+  +'<stop offset="0" stop-color="'+g1+'"/><stop offset="1" stop-color="'+g2+'"/></linearGradient></defs>'
+  +'<rect width="400" height="240" fill="url(#cg'+idx+(big?"b":"")+')"/>'+rings+motif
+  +'<text x="30" y="88" font-size="'+(big?62:54)+'" font-weight="700" fill="#fdf6e3" opacity=".96" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(mono)+'</text>'
+  +'<text x="32" y="120" font-size="14" letter-spacing="3.5" fill="#e8c98a" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">'+esc(cat.en.toUpperCase())+'</text>'
+  +'<text x="366" y="228" font-size="16" fill="#fdf6e3" opacity=".75" text-anchor="end" font-family="Times New Roman,Times,STKaiti,华文楷体,KaiTi,serif">No.'+num+'</text>'
+  +'</svg>';
+}
+
+/* right rail: latest projects */
+var railIdx=[0,7,26,33,11];
+document.getElementById("rail").innerHTML=railIdx.map(function(pi){
+ var p=P[pi];
+ return '<button class="rail-item" data-tip="'+esc(p.d)+'"><span class="thumb">'+coverSVG(p,pi,false)+'</span>'
+  +'<span><span class="lab">'+esc(p.c)+'</span><h4>'+esc(p.t)+'</h4><p>'+esc(p.d)+'</p></span></button>';
+}).join("");
+
+/* featured: headline + side stories */
+var featMain=0;
+var featSide=[P.findIndex(function(p){return p.t==="ADC 管线追踪器";}),
+              P.findIndex(function(p){return p.t==="rNPV 风险调整估值模型";}),
+              P.findIndex(function(p){return p.t==="Life Biosciences 尽职调查报告";})];
+var fp=P[featMain];
+document.getElementById("featured").innerHTML=
+ '<button class="feat-main fade-in" data-tip="'+esc(fp.d)+'"><span class="badge">本版头条 · HEADLINE</span>'
+ +'<span class="cover">'+coverSVG(fp,featMain,true)+'</span>'
+ +'<span class="lab" style="margin-top:16px">'+esc(fp.c)+" · "+fp.y+'</span>'
+ +'<h3>'+esc(fp.t)+'</h3><p>'+esc(fp.d)+' 品牌墙一眼认全 20 家，优势劣势逐家对照，专利悬崖时间线看清谁先掉队。</p></button>'
+ +'<div class="feat-side-wrap">'+featSide.map(function(pi){
+   var p=P[pi];
+   return '<button class="feat-side fade-in" data-tip="'+esc(p.d)+'"><span class="cover">'+coverSVG(p,pi,false)+'</span>'
+    +'<span><span class="lab">'+esc(p.c)+" · "+p.y+'</span><h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p></span></button>';
+  }).join("")+'</div>';
+
+/* category bar + wall */
+var state={cat:"全部"};
+var catBar=document.getElementById("catBar"),wall=document.getElementById("wall"),wallCount=document.getElementById("wallCount");
+function countOf(name){return name==="全部"?P.length:P.filter(function(p){return p.c===name;}).length;}
+function renderBar(){
+ var names=["全部"].concat(CATS.map(function(c){return c.name;}));
+ catBar.innerHTML=names.map(function(n){
+  return '<button class="cat-btn'+(state.cat===n?" active":"")+'" data-cat="'+esc(n)+'">'+esc(n)+"<i>"+countOf(n)+"</i></button>";
+ }).join("");
+ Array.prototype.forEach.call(catBar.querySelectorAll(".cat-btn"),function(btn){
+  btn.addEventListener("click",function(){state.cat=btn.getAttribute("data-cat");renderBar();renderWall();});
+ });
+}
+var DETAIL={
+ "案例研究":["这一篇按「发生了什么、为什么重要、接下来看什么」的顺序展开，判断都落到可核查的数字与时间点上。",
+  "拆解时把战略、专利与竞争格局放在同一张图里看，转折点在哪里，一眼能定位。",
+  "不止复述新闻：每一节都回答「这对公司的价值意味着什么」。"],
+ "尽职调查":["报告逐项核对临床数据、现金跑道与管理层执行力；未经证实的信息明确标注，不用猜测填空。",
+  "结论先行，证据在后：先说值不值得跟进，再把管线、财务与风险逐条摊开。",
+  "数字只用核实过的来源，查不到的就写查不到——这是这一系列的硬规矩。"],
+ "数据工具":["做成可筛选、可追踪的结构化工具，方便一眼看清格局，也方便下一次更新时直接续上。",
+  "原始数据与清洗后的数据分开呈现，口径透明，结论经得起复核。",
+  "视觉优先：先用图形传达格局，再用文字补口径与细节。"],
+ "估值模型":["把成功率、时间与分成的不确定性写进模型，参数可调，结论随假设透明变化。",
+  "每个假设都标明出处与敏感性，改一个参数，估值如何动，立刻能看到。",
+  "不给「一个数字」的假精确：给区间、给情景、给判断依据。"],
+ "教程":["概念、公式与真实案例放在同一页，图表可悬停查看每一步的数字，方便复习与复盘。",
+  "按课堂与教材的顺序重排，难点处加注勘误与证据边界，不照抄课件。",
+  "读完能自己动手算一遍，而不是只记住结论。"],
+ "文章":["短篇观察：先给判断，再给依据，一分钟读完能带走一个明确观点。",
+  "记录当时的判断与理由，日后回看，对错都算数。",
+  "只写自己核查过的事，引用与数字都留出处。"],
+ "创业与研究":["亲手跑完的项目：从想法、执行到复盘，过程与结果都留作记录。",
+  "实验室与市场各教会一件事：数据要站得住，账要亲手算过。",
+  "这一段经历是后来做生物商业判断的底子。"]
+};
+function storyText(p,idx){var arr=DETAIL[p.c]||DETAIL["文章"];return p.d+" "+arr[idx%arr.length];}
+function figCap(p){
+ if(/全球 20|制药公司/.test(p.t))return "20 家制药公司的品牌墙，一眼认全格局";
+ if(/ADC/.test(p.t))return "抗体偶联药物：抗体带药，管线分阶段推进";
+ if(/专利悬崖/.test(p.t))return "专利到期那一年，收入曲线陡然下坠";
+ if(/健康评分/.test(p.t))return "体能、睡眠与恢复，合成一个可追踪的分数";
+ if(/CRISPR|甲基化|基因/.test(p.t))return "双螺旋：这一项目的科学原点";
+ var m={"案例研究":"案例拆解图","尽职调查":"逐项核查，放大镜下看证据","数据工具":"数据先行，图形说话","估值模型":"不确定性写进曲线里","教程":"概念、公式与案例同页","文章":"短评一篇，判断先行","创业与研究":"亲手做过的事，留作记录"};
+ return m[p.c]||"项目展示图";
+}
+function storyHTML(x,cls){
+ var p=x.p;
+ return '<article class="story '+cls+'" tabindex="0" data-tip="'+esc(p.d)+'">'
+  +'<figure><span class="cover">'+coverSVG(p,x.i,cls==="story-lead")+'</span>'
+  +'<figcaption><b>图</b> · '+esc(figCap(p))+'</figcaption></figure>'
+  +'<div><div class="meta-line"><span class="lab">'+esc(p.c)+'</span><span class="yr">'+p.y+' 年</span><span class="no">No.'+(x.i+1<10?"0":"")+(x.i+1)+'</span></div>'
+  +'<h3>'+esc(p.t)+'</h3><p class="story-text">'+esc(storyText(p,x.i))+'</p></div></article>';
+}
+function renderWall(){
+ var shown=0,html="";
+ CATS.forEach(function(cat){
+  if(state.cat!=="全部"&&state.cat!==cat.name)return;
+  var items=P.map(function(p,i){return {p:p,i:i};}).filter(function(x){return x.p.c===cat.name;});
+  shown+=items.length;
+  html+='<div class="cat-section fade-in"><div class="cat-head"><span class="lab">'+esc(cat.en)+'</span><h3>'+esc(cat.name)+'</h3>'
+   +'<span class="count"><b>'+items.length+'</b> 个项目</span></div>'
+   +'<p class="cat-desc">'+esc(cat.desc)+' 以下每个项目一张展示图、配一小段文字，连续往下滑即可读完本类。</p>';
+  if(items.length)html+=storyHTML(items[0],"story-lead");
+  if(items.length>1)html+='<div class="story-grid2">'+items.slice(1,3).map(function(x){return storyHTML(x,"");}).join("")+'</div>';
+  if(items.length>3)html+='<div class="story-grid3">'+items.slice(3,6).map(function(x){return storyHTML(x,"");}).join("")+'</div>';
+  if(items.length>6)html+='<div class="story-list">'+items.slice(6).map(function(x){return storyHTML(x,"story-row");}).join("")+'</div>';
+  html+='</div>';
+ });
+ wall.innerHTML=html;
+ wallCount.innerHTML="本版共 <b>"+P.length+"</b> 个项目 · 当前刊载 <b>"+shown+"</b> 个";
+ bindTips(wall);
+}
+renderBar();renderWall();
+
+/* top nav category jumps */
+Array.prototype.forEach.call(document.querySelectorAll("[data-navcat]"),function(btn){
+ btn.addEventListener("click",function(){
+  state.cat=btn.getAttribute("data-navcat");renderBar();renderWall();
+  document.getElementById("projects").scrollIntoView({behavior:"smooth"});
+ });
+});
+
+/* tooltip follows mouse */
+var tip=document.getElementById("tooltip");
+function bindTips(root){
+ Array.prototype.forEach.call(root.querySelectorAll("[data-tip]"),function(el){
+  if(el._tipBound)return;el._tipBound=true;
+  el.addEventListener("mouseenter",function(){tip.textContent=el.getAttribute("data-tip");tip.classList.add("show");});
+  el.addEventListener("mousemove",function(e){
+   var x=Math.min(e.clientX+16,window.innerWidth-336),y=Math.min(e.clientY+18,window.innerHeight-120);
+   tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,y)+"px";
+  });
+  el.addEventListener("mouseleave",function(){tip.classList.remove("show");});
+  el.addEventListener("focus",function(){tip.textContent=el.getAttribute("data-tip");tip.classList.add("show");
+   var r=el.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(r.left,window.innerWidth-336))+"px";tip.style.top=(r.bottom+8)+"px";});
+  el.addEventListener("blur",function(){tip.classList.remove("show");});
+ });
+}
+bindTips(document);
+
+/* ticker loop */
+var track=document.getElementById("tickerTrack");
+track.innerHTML+=track.innerHTML;
+
+/* counters + reveal */
+function animateCount(el){
+ var target=parseFloat(el.getAttribute("data-count")),suffix=el.getAttribute("data-suffix")||"",start=null;
+ function step(ts){if(!start)start=ts;var k=Math.min(1,(ts-start)/1300);
+  el.textContent=Math.round(target*(1-Math.pow(1-k,3)))+(k===1?suffix:"");
+  if(k<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(entries){
+ entries.forEach(function(en){
+  if(en.isIntersecting){
+   en.target.classList.add("in");
+   Array.prototype.forEach.call(en.target.querySelectorAll("[data-count]"),function(el){
+    if(!el._done){el._done=true;animateCount(el);}
+   });
+   io.unobserve(en.target);
+  }
+ });
+},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+Array.prototype.forEach.call(document.querySelectorAll(".reveal"),function(el){io.observe(el);});
+
+/* copy email */
+var copyBtn=document.getElementById("copyEmail"),fb=document.getElementById("copyFeedback");
+copyBtn.addEventListener("click",function(){
+ var email="leonlee.biobusiness@gmail.com";
+ function done(){fb.textContent="已复制："+email+" —— 粘贴到你的邮件里即可。";}
+ function fallback(){
+  var ta=document.createElement("textarea");ta.value=email;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");done();}catch(e){fb.textContent="复制失败，请长按邮箱地址手动复制。";}
+  document.body.removeChild(ta);
+ }
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(done,fallback);}
+ else fallback();
+});
+})();
+</script>
+</body>
+</html>
