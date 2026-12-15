@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>市场法估值教程 — 《市场法估值》（原书第2版）</title>
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface2:#eef2f7; --ink:#17233b; --muted:#5a6a82;
+  --line:#d3dce8; --navy:#1f3864; --navy2:#2f5597; --accent:#c47a12; --accent-bg:#fdf3e0;
+  --good:#1a7a4a; --good-bg:#e6f4ec; --bad:#b42318; --bad-bg:#fdecea; --teal:#0e6b6e; --teal-bg:#e6f3f3;
+  --shadow:0 1px 3px rgba(23,35,59,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1622; --surface:#182234; --surface2:#1e2c44; --ink:#e8edf5; --muted:#a7b4c8;
+  --line:#33445f; --navy:#8fb0e8; --navy2:#a9c2ee; --accent:#e8a94e; --accent-bg:#3a2d12;
+  --good:#6fd598; --good-bg:#123524; --bad:#ff9d94; --bad-bg:#3d1712; --teal:#6fd3d6; --teal-bg:#123636; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:17px;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,select,input{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;min-height:36px}
+h1,h2,h3,h4,p,li,td,th,span,div,a,figcaption,label,output{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 56px}
+a{color:var(--navy2);word-break:break-all}
+header.hero{padding:38px 0 8px}
+.kicker{font-size:14px;letter-spacing:.14em;color:var(--accent);margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.subtitle{font-size:19px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 6px}
+.meta-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.meta-card b{display:block;font-size:13px;color:var(--muted);letter-spacing:.06em;font-weight:normal}
+.meta-card span{font-size:17px}
+.note{background:var(--accent-bg);border-radius:10px;padding:14px 16px;margin:16px 0;font-size:15.5px}
+.note b{color:var(--accent)}
+nav.contents{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:22px 0 10px;box-shadow:var(--shadow)}
+nav.contents h2{margin:0 0 12px;font-size:22px;color:var(--navy)}
+nav.contents ol{margin:0;padding-left:26px}
+nav.contents li{margin:9px 0;line-height:1.55}
+nav.contents a{text-decoration:none;color:var(--ink);font-size:17.5px}
+nav.contents a:hover{text-decoration:underline;color:var(--navy2)}
+nav.contents .desc{display:block;font-size:14.5px;color:var(--muted)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px 24px;margin:20px 0;box-shadow:var(--shadow)}
+section h2{font-size:26px;line-height:1.35;margin:0 0 6px;color:var(--navy)}
+section h2 .no{color:var(--accent);margin-right:8px}
+section h3{font-size:20px;margin:22px 0 6px;color:var(--navy2)}
+section p{margin:8px 0}
+.lede{font-size:18px;color:var(--muted);margin:0 0 12px}
+figure{margin:16px 0;text-align:center}
+figure svg{max-width:100%;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.5}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-size:15.5px;line-height:1.55}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere}
+th{background:var(--surface2);text-align:left;font-weight:bold}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.callout{background:var(--teal-bg);border-radius:10px;padding:14px 16px;margin:14px 0}
+.callout b{color:var(--teal)}
+.warn{background:var(--bad-bg);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn b{color:var(--bad)}
+.good{background:var(--good-bg);border-radius:10px;padding:14px 16px;margin:14px 0}
+.good b{color:var(--good)}
+.formula{background:var(--surface2);border-radius:10px;padding:14px 16px;margin:12px 0;text-align:center;font-size:18px;line-height:1.6;overflow-wrap:anywhere}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:5px 0}
+.calc{background:var(--surface2);border-radius:12px;padding:18px;margin:16px 0}
+.calc h3{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr} section{padding:20px 16px} td.num,th.num{font-size:13.5px;padding-left:4px;padding-right:6px}}
+.field label{display:block;font-size:14.5px;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:17px}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:17px}
+.result .big{font-size:24px;color:var(--navy)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btnrow button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15.5px;cursor:pointer;min-height:36px}
+.btnrow button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){.btnrow button[aria-pressed="true"]{color:#0f1622}}
+.bar-row{display:grid;grid-template-columns:86px 1fr 64px;gap:8px;align-items:center;margin:6px 0;font-size:15px}
+.bar-track{background:var(--surface);border:1px solid var(--line);border-radius:6px;height:20px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy2);transition:width .3s}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--surface)}
+summary{cursor:pointer;font-size:17px;min-height:36px}
+.gloss dt{font-weight:bold;color:var(--navy);margin-top:12px}
+.gloss dd{margin:2px 0 0 0;color:var(--ink)}
+footer{color:var(--muted);font-size:14.5px;padding:10px 0 0;line-height:1.6}
+.small{font-size:14.5px;color:var(--muted)}
+.tag{display:inline-block;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:13.5px;margin:2px 2px}
+/* ===== Vivid redo ===== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 4px}
+@media(max-width:640px){.hero-stats{grid-template-columns:1fr 1fr}}
+.hstat{background:var(--navy);color:#fff;border-radius:14px;padding:16px 12px;text-align:center;overflow:hidden}
+.hstat:nth-child(2){background:var(--teal)} .hstat:nth-child(3){background:var(--accent)} .hstat:nth-child(4){background:var(--navy2)}
+.hstat b{display:block;font-size:34px;line-height:1;font-weight:700;letter-spacing:.02em}
+.hstat span{font-size:13.5px;opacity:.92}
+.hero-strip{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;margin:16px 0}
+@media(max-width:640px){.hero-strip{grid-template-columns:1fr}}
+.hero-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--surface)}
+.hero-card h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.mini-bars{display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:8px}
+.mini-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.mini-bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--navy2);height:8px;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.mini-bar:nth-child(2) i{background:var(--teal)} .mini-bar:nth-child(3) i{background:var(--accent)} .mini-bar:nth-child(4) i{background:#7a9cc6} .mini-bar:nth-child(5) i{background:#b42318}
+.player{background:linear-gradient(180deg,var(--surface) 0%,var(--surface2) 100%);border:2px solid var(--navy2);border-radius:16px;padding:20px;margin:22px 0;box-shadow:var(--shadow)}
+.player h2{margin:0 0 4px;font-size:24px;color:var(--navy)}
+.player-stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:210px;margin:14px 0}
+.player-visual{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+@media(max-width:560px){.player-visual{grid-template-columns:1fr;text-align:center}}
+.player-num{width:96px;height:96px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto}
+.player-visual h3{margin:0 0 6px;font-size:21px;color:var(--navy)}
+.player-visual p{margin:0;color:var(--muted);font-size:16px}
+.progress{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);width:20%;transition:width .5s ease}
+.dots{display:flex;gap:8px;justify-content:center;margin:12px 0 4px;flex-wrap:wrap}
+.dots button{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy2);background:var(--surface);cursor:pointer;font-size:15px}
+.dots button[aria-current="true"]{background:var(--navy);color:#fff}
+.play-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.play-controls button{border-radius:999px;padding:10px 18px;border:1px solid var(--line);background:var(--navy);color:#fff;cursor:pointer;font-size:16px;min-height:44px}
+.play-controls button.secondary{background:var(--surface);color:var(--ink)}
+.fig-anim svg rect,.fig-anim svg polygon{transition:opacity .5s}
+section figure{overflow:hidden}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.kpi-row{grid-template-columns:1fr}}
+.kpi{border-radius:12px;padding:14px;text-align:center;background:var(--teal-bg)}
+.kpi b{display:block;font-size:26px;color:var(--teal)} .kpi span{font-size:14px;color:var(--muted)}
+.timeline{display:flex;gap:0;margin:16px 0;overflow:hidden;border-radius:10px}
+.timeline div{flex:1;padding:10px 6px;text-align:center;color:#fff;font-size:13.5px;line-height:1.4}
+.app-visual{display:flex;gap:12px;align-items:center;background:var(--surface2);border-radius:12px;padding:14px 16px;margin:12px 0}
+.app-visual .ico{font-size:32px;line-height:1}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1!important;transform:none!important}.mini-bar i,.progress i{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+<p class="kicker">推荐选读教材 · 中级 · 第 9 / 16 本</p>
+<h1>市场法估值教程</h1>
+<p class="subtitle">《市场法估值》（原书第 2 版）详细教程：不预测一家公司的未来，而是去市场上问——<b>别人为类似的公司实际付了多少钱</b>。本页把普拉特（Shannon P. Pratt）这本市场法专著拆成一条可执行的工作链：定义乘数 → 找可比 → 调报表 → 编估值表 → 选乘数并调整 → 处理溢价与折扣 → 与其他方法调和。</p>
+<div class="meta-grid">
+  <div class="meta-card"><b>原书作者</b><span>香农·P·普拉特<br>Shannon P. Pratt</span></div>
+  <div class="meta-card"><b>英文原著</b><span>The Market Approach to Valuing Businesses, 2nd ed., Wiley, 2005</span></div>
+  <div class="meta-card"><b>中文版</b><span>机械工业出版社<br>2017 年 3 月 · 平装</span></div>
+  <div class="meta-card"><b>ISBN（中文版）</b><span>9787111560517</span></div>
+  <div class="meta-card"><b>全书结构</b><span>5 部分 · 19 章<br>附录 A–E</span></div>
+  <div class="meta-card"><b>难度定位</b><span>中级<br>估值三大方法中专攻市场法一本</span></div>
+</div>
+<div class="note"><b>核实说明：</b>书目信息（作者、原书第 2 版、机械工业出版社 2017 年 3 月、ISBN 9787111560517）与全书目录（引言 + 5 部分 19 章 + 附录 A–E，含第 13 章 Wildcat Subs 三明治店案例、第 14 章 Colossal 软件公司案例）已对照中文版书目页与英文原著目录核实，来源见附录 B。本页正文是依据该目录与市场法通行方法论撰写的<b>原创讲解</b>，不是原书原文摘录；文中演示数字均为教学示例，不是书中案例的原始数据。</div>
+<div class="hero-stats" aria-label="全书速览数字">
+<div class="hstat"><b data-count="19">0</b><span>章 · 完整工作链</span></div>
+<div class="hstat"><b data-count="5">0</b><span>部分 · 从定义到法庭</span></div>
+<div class="hstat"><b data-count="2">0</b><span>条主线 · 上市线 + 交易线</span></div>
+<div class="hstat"><b data-count="4">0</b><span>层价值 · 不能混用</span></div>
+</div>
+<div class="hero-strip">
+<div class="hero-card reveal"><h3>📊 一眼看懂：5 家可比公司的乘数长什么样？</h3><div class="mini-bars" id="miniBars"><div class="mini-bar"><i data-h="52"></i><span>A · 7.2×</span></div><div class="mini-bar"><i data-h="62"></i><span>B · 8.5×</span></div><div class="mini-bar"><i data-h="66"></i><span>C · 9.0×</span></div><div class="mini-bar"><i data-h="76"></i><span>D · 10.4×</span></div><div class="mini-bar"><i data-h="100"></i><span>E · 13.8× ⚠</span></div></div><p class="small" style="margin:6px 0 0">滚动到这里时柱子会长起来。E 明显高出一截——第 07 节会教你先查它为什么离群，而不是直接求平均。</p></div>
+<div class="hero-card reveal reveal-d1"><h3>🧭 这本书只回答一个问题</h3><p style="margin:0;font-size:18px;line-height:1.7">“<b>别人为类似的公司，实际付了多少钱？</b>”<br><span style="color:var(--muted);font-size:16px">不预测十年现金流，不为折现率吵架。先定层级 → 筛真可比 → 对称调报表 → 编表看离散 → 按位置选乘数 → 走完价值层级的桥。下面先用可播放演示走一遍全程，再逐节深挖。</span></p></div>
+</div>
+</header>
+
+<nav class="contents" aria-label="目录">
+<h2>目录</h2>
+<ol>
+<li><a href="#s1">这本书在讲什么：市场法的立场与边界</a><span class="desc">替代原则、实证证据，以及为什么税务法庭偏爱做对了的市场法</span></li>
+<li><a href="#s2">全书地图：5 部分 19 章怎么读</a><span class="desc">按原书真实目录导读，标出精读章与查阅章</span></li>
+<li><a href="#s3">乘数体系：分子分母必须配对</a><span class="desc">权益乘数与 MVIC 乘数、P/E 与 EV/EBITDA、乘数与资本化率的换算</span></li>
+<li><a href="#s4">两条主线：可比上市公司法 vs 可比交易法</a><span class="desc">Guideline Public Company 与 Guideline Transaction 的证据性质差异，另加三种辅助方法</span></li>
+<li><a href="#s5">找可比：筛选漏斗与数据源</a><span class="desc">可比性标准、数量与时间窗、EDGAR 与交易数据库各管哪一段</span></li>
+<li><a href="#s6">报表调整与可比财务分析</a><span class="desc">正常化调整五类、比率分析四维——乘数可信度在这里决定</span></li>
+<li><a href="#s7">编表、选乘数与调整：从一堆乘数到一个结论</a><span class="desc">集中趋势、调和平均数、离散度、增长与规模调整；含交互计算器</span></li>
+<li><a href="#s8">价值层级：控制权溢价、少数折扣与流动性折扣</a><span class="desc">同一家公司四种价格，顺序不能乱；含折扣叠加计算器</span></li>
+<li><a href="#s9">案例、调和与常见错误</a><span class="desc">原书两个样本案例的读法、三法调和、17 章错误清单与法庭视角</span></li>
+<li><a href="#appA">附录 A · 术语表</a><span class="desc">市场法核心术语中英对照</span></li>
+<li><a href="#appB">附录 B · 来源与延伸阅读</a><span class="desc">书目核实来源与数据资源入口</span></li>
+</ol>
+</nav>
+
+<div class="player" id="player" aria-label="可播放演示：市场法五步走">
+<h2>▶ 可播放演示 · 市场法五步走一遍</h2>
+<p class="lede" style="margin:0">点「播放」自动步进，或点圆点 / 上一步 · 下一步手动走。看完这 5 步，你就有了全书的骨架。</p>
+<div class="player-stage"><div class="player-visual"><div class="player-num" id="pNum">1</div><div><h3 id="pTitle">第 1 步 · 先定价值层级</h3><p id="pText">先问：要估的是控制权还是少数股权？可流通还是不可流通？层级定错，后面乘数选得再准，结论也落在错的楼层。对应第 08 节四层价值图。</p><p id="pEx" style="margin-top:10px;font-weight:bold;color:var(--navy)">示例：目标 = 非上市公司的 30% 少数股权 → 终点是第 ③ 层</p></div></div></div>
+<div class="progress" aria-hidden="true"><i id="pBar"></i></div>
+<div class="dots" id="pDots"></div>
+<div class="play-controls"><button type="button" id="pPlay">▶ 播放演示</button><button type="button" class="secondary" id="pPrev">← 上一步</button><button type="button" class="secondary" id="pNext">下一步 →</button></div>
+</div>
+
+<!-- ============ S1 ============ -->
+<section id="s1">
+<h2><span class="no">01</span>这本书在讲什么：市场法的立场与边界</h2>
+<p class="lede">收益法问“它未来能赚多少”，资产法问“它拥有什么”，市场法问第三个问题：“市场上的人刚刚为差不多的东西付了多少？”</p>
+<figure>
+<svg viewBox="0 0 720 210" role="img" aria-label="三大估值方法对比示意图">
+<rect x="10" y="20" width="220" height="150" rx="10" fill="#eef2f7" stroke="#2f5597" stroke-width="1.5"/>
+<text x="120" y="52" text-anchor="middle" font-size="19" fill="#1f3864">收益法</text>
+<text x="120" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">未来现金流折现</text>
+<text x="120" y="106" text-anchor="middle" font-size="14" fill="#5a6a82">证据：预测 + 折现率</text>
+<text x="120" y="130" text-anchor="middle" font-size="14" fill="#5a6a82">弱点：假设驱动</text>
+<rect x="250" y="20" width="220" height="150" rx="10" fill="#fdf3e0" stroke="#c47a12" stroke-width="2.5"/>
+<text x="360" y="52" text-anchor="middle" font-size="19" fill="#c47a12">市场法 ★ 本书</text>
+<text x="360" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">可比公司 / 可比交易的价格</text>
+<text x="360" y="106" text-anchor="middle" font-size="14" fill="#5a6a82">证据：真实成交与市价</text>
+<text x="360" y="130" text-anchor="middle" font-size="14" fill="#5a6a82">弱点：找不到真可比就失效</text>
+<rect x="490" y="20" width="220" height="150" rx="10" fill="#eef2f7" stroke="#2f5597" stroke-width="1.5"/>
+<text x="600" y="52" text-anchor="middle" font-size="19" fill="#1f3864">资产法</text>
+<text x="600" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">资产减负债（调整后净资产）</text>
+<text x="600" y="106" text-anchor="middle" font-size="14" fill="#5a6a82">证据：资产评估值</text>
+<text x="600" y="130" text-anchor="middle" font-size="14" fill="#5a6a82">弱点：忽略盈利与商誉</text>
+<text x="360" y="198" text-anchor="middle" font-size="14" fill="#5a6a82">三法不是三选一：原书第 15 章专门讲如何把三者调和成一个结论</text>
+</svg>
+<figcaption>图 1 · 三大方法的证据来源不同。市场法的说服力来自“这是市场实际付过的价”，前提是可比性与数据质量过关。</figcaption>
+</figure>
+<div class="kpi-row reveal"><div class="kpi"><b data-count="1">0</b><span>个核心公式：价值 = 指标 × 乘数</span></div><div class="kpi"><b><span data-count="3">0</span> 件事</b><span>决定成败：真可比 · 同口径 · 有据选乘数</span></div><div class="kpi"><b data-count="19">0</b><span>章中只有少数在讲计算，其余讲纪律</span></div></div>
+<p><b>理论根基是替代原则（principle of substitution）</b>：理性的买方不会为一项资产支付超过“取得同等效用替代品”的价格。当市场上存在足够多真正可比的公司或交易时，它们的成交价就是目标公司价值最直接的证据——不需要预测十年现金流，也不需要为折现率吵架。这正是原书引言强调的：市场法因其实证性与客观性受到推崇，执行得当时，是美国国税局（IRS）与美国税务法院最倾向采用的模型。</p>
+<p>但请注意限定词——<b>“执行得当”</b>。市场法的全部难度不在公式（公式只有乘除），而在三件事：① 找到的可比对象是否真的可比；② 双方报表是否调整到同一口径；③ 从一堆离散的乘数里选出结论乘数时，判断是否有据可查。本书 19 章里，真正讲“计算”的只有少数几章，其余全在讲这三件事的纪律。</p>
+<div class="callout"><b>先分清两个价值口径：</b>可比上市公司法用的是上市公司的<b>少数股权、可流通</b>价格；可比交易法用的是整家公司被收购的<b>控制权</b>价格。两者不在同一个“价值层级”上，直接混用是初学者最常见的错误——第 8 节会把四层价值画清楚。</div>
+<h3>什么时候市场法最有用，什么时候要警惕</h3>
+<table>
+<tr><th style="width:50%">适用（证据强）</th><th>警惕（证据弱）</th></tr>
+<tr><td>行业内上市公司多、并购活跃（如餐饮连锁、软件、医疗服务）</td><td>独一无二的公司：专利孤品、单一客户依赖、创始人即全部价值</td></tr>
+<tr><td>目标公司盈利为正且相对稳定，乘数分母有意义</td><td>亏损或盈利剧烈波动：P/E 失效，只能退到收入乘数且解释力骤降</td></tr>
+<tr><td>估值目的涉及交易、税务、诉讼，需要“市场证据”背书</td><td>市场处于极端情绪期：泡沫顶部或恐慌底部的乘数会把错误定价复制过来</td></tr>
+<tr><td>中小企业：有 Pratt's Stats、BIZCOMPS 等成交数据库支撑</td><td>数据只有中介报价、要价（asking price）而非成交价</td></tr>
+</table>
+</section>
+
+<!-- ============ S2 ============ -->
+<section id="s2">
+<h2><span class="no">02</span>全书地图：5 部分 19 章怎么读</h2>
+<p class="lede">原书不是按“理论—方法—案例”的教科书顺序，而是按一份真实估值委托的工作顺序编排。先看地图，再决定精读顺序。</p>
+<figure>
+<svg viewBox="0 0 720 240" role="img" aria-label="全书五部分结构图">
+<rect x="8" y="30" width="132" height="120" rx="8" fill="#1f3864"/><text x="74" y="70" text-anchor="middle" font-size="16" fill="#fff">第一部分</text><text x="74" y="96" text-anchor="middle" font-size="13" fill="#dbe4f2">定义乘数</text><text x="74" y="116" text-anchor="middle" font-size="13" fill="#dbe4f2">第 1–4 章</text>
+<rect x="152" y="30" width="132" height="120" rx="8" fill="#2f5597"/><text x="218" y="70" text-anchor="middle" font-size="16" fill="#fff">第二部分</text><text x="218" y="96" text-anchor="middle" font-size="13" fill="#dbe4f2">找数据 · 调报表</text><text x="218" y="116" text-anchor="middle" font-size="13" fill="#dbe4f2">第 5–8 章</text>
+<rect x="296" y="30" width="132" height="120" rx="8" fill="#0e6b6e"/><text x="362" y="70" text-anchor="middle" font-size="16" fill="#fff">第三部分</text><text x="362" y="96" text-anchor="middle" font-size="13" fill="#e2f0f0">编表 · 选乘数</text><text x="362" y="116" text-anchor="middle" font-size="13" fill="#e2f0f0">溢价折扣 · 第 9–12 章</text>
+<rect x="440" y="30" width="132" height="120" rx="8" fill="#c47a12"/><text x="506" y="70" text-anchor="middle" font-size="16" fill="#fff">第四部分</text><text x="506" y="96" text-anchor="middle" font-size="13" fill="#fdf3e0">两个样本案例</text><text x="506" y="116" text-anchor="middle" font-size="13" fill="#fdf3e0">第 13–14 章</text>
+<rect x="584" y="30" width="128" height="120" rx="8" fill="#5a6a82"/><text x="648" y="70" text-anchor="middle" font-size="16" fill="#fff">第五部分</text><text x="648" y="96" text-anchor="middle" font-size="13" fill="#eef2f7">调和 · 规模</text><text x="648" y="116" text-anchor="middle" font-size="13" fill="#eef2f7">错误 · 法庭</text><text x="648" y="136" text-anchor="middle" font-size="13" fill="#eef2f7">第 15–19 章</text>
+<text x="360" y="185" text-anchor="middle" font-size="14" fill="#5a6a82">附录 A 参考文献 · B 数据来源 · C 国际估值术语表 · D 流动性折价定量模型（QMDM）· E Pratt's Stats 数据贡献者</text>
+<text x="360" y="212" text-anchor="middle" font-size="14" fill="#5a6a82">引言先行：市场法理论与相关性、法庭为何要求合理的市场数据</text>
+</svg>
+<figcaption>图 2 · 全书结构（据中文版目录核实）。工作顺序即阅读顺序：先定义、再取数、再成表、再看案例、最后学调和与避错。</figcaption>
+</figure>
+<table>
+<tr><th style="width:26%">部分 / 章</th><th style="width:44%">讲什么</th><th style="width:30%">读法建议</th></tr>
+<tr><td>引言 + 第 1 章</td><td>市场法理论、相关性；乘数的定义（权益 vs 投资资本）、期间选择、乘数与资本化率的联系</td><td><b>精读。</b>本教程第 3 节对应这里</td></tr>
+<tr><td>第 2–4 章</td><td>可比上市公司法、可比先例交易法的基本程序；过往交易、收购要约、经验法则、买卖协议等其他方法</td><td><b>精读第 2、3 章</b>，第 4 章通读</td></tr>
+<tr><td>第 5–6 章</td><td>上市公司数据搜集（EDGAR 等）与并购交易数据搜集（大 / 中 / 小交易分开讲，含 BIZCOMPS）</td><td>查阅型：做项目时按规模翻对应节</td></tr>
+<tr><td>第 7–8 章</td><td>财务报表调整；可比财务分析（比率类型与来源）</td><td><b>精读。</b>决定乘数质量的两章</td></tr>
+<tr><td>第 9–10 章</td><td>编制市场估值表；乘数的挑选、加权与调整（集中趋势、调和平均数、数学加权示例）</td><td><b>精读。</b>本教程第 7 节对应这里</td></tr>
+<tr><td>第 11–12 章</td><td>控制权溢价与少数权益折扣；缺乏市场流动性折扣（DLOM）的定义、实证研究与影响因素</td><td><b>精读。</b>本教程第 8 节对应这里</td></tr>
+<tr><td>第 13–14 章</td><td>案例：小规模服务公司 Wildcat Subs（三明治连锁）；中型服务公司 Colossal 软件开发商</td><td>精读第 13 章全流程，第 14 章看差异</td></tr>
+<tr><td>第 15–17 章</td><td>与收益法、资产法调和；规模效应实证；市场法常见错误清单</td><td><b>精读第 17 章</b>当作自查表</td></tr>
+<tr><td>第 18–19 章</td><td>美国并购为何长期多付（傲慢假说等）；市场法在税务法庭、离婚、破产、征用中的运用</td><td>通读：理解“市场证据”的说服力边界</td></tr>
+</table>
+<p class="small">注：中文版目录中第 14 章标题在部分书目页被截断为“中等规模服务型公司的样本案例——软件开发”，案例公司为 Colossal 软件公司；第 13 章案例为 Wildcat Subs。两章的内部小节（估值任务、经济前景、财务分析、市场数据选取、乘数应用、结论复核）已核实。</p>
+</section>
+
+<!-- ============ S3 ============ -->
+<section id="s3">
+<h2><span class="no">03</span>乘数体系：分子分母必须配对</h2>
+<p class="lede">市场法只有一个公式：价值 = 财务指标 × 乘数。全部学问在于——乘数的分子是谁的钱、分母是谁的利润，两者必须属于同一批出资人。</p>
+<figure>
+<svg viewBox="0 0 720 230" role="img" aria-label="权益乘数与投资资本乘数配对示意图">
+<rect x="20" y="25" width="320" height="80" rx="8" fill="#e6f3f3" stroke="#0e6b6e"/>
+<text x="180" y="55" text-anchor="middle" font-size="17" fill="#0e6b6e">权益乘数（分子 = 股权市值）</text>
+<text x="180" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">P/E · P/S · P/B · 市值 / 净利润</text>
+<rect x="380" y="25" width="320" height="80" rx="8" fill="#fdf3e0" stroke="#c47a12"/>
+<text x="540" y="55" text-anchor="middle" font-size="17" fill="#c47a12">投资资本乘数（分子 = MVIC / EV）</text>
+<text x="540" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">EV/EBITDA · EV/EBIT · EV/Sales</text>
+<rect x="20" y="130" width="680" height="70" rx="8" fill="#eef2f7" stroke="#2f5597"/>
+<text x="360" y="158" text-anchor="middle" font-size="15" fill="#1f3864">配对原则：净利润已扣利息 → 只能配股权价值；EBITDA 未扣利息、未分债权股权 → 必须配企业价值</text>
+<text x="360" y="182" text-anchor="middle" font-size="14" fill="#5a6a82">算出 EV 后还要减净债务、加非经营性资产，才回到股权价值</text>
+</svg>
+<figcaption>图 3 · 原书第 1 章的核心区分：普通股权益乘数 vs 投资资本（MVIC, Market Value of Invested Capital）乘数。配错对，结论可以差出整整一笔债务。</figcaption>
+</figure>
+<h3>常用乘数一览（教学整理）</h3>
+<table>
+<tr><th style="width:20%">乘数</th><th style="width:27%">分子 / 分母</th><th class="num" style="width:19%">健康区间感*</th><th>适用与陷阱</th></tr>
+<tr><td>P/E 市盈率</td><td>股权市值 / 净利润</td><td class="num">10–25×</td><td>最直观；受资本结构与税率影响大，亏损时失效</td></tr>
+<tr><td>EV/EBITDA</td><td>企业价值 / 息税折旧摊销前利润</td><td class="num">6–14×</td><td>跨国、跨税制可比性最好；忽略资本开支与营运资金</td></tr>
+<tr><td>EV/EBIT</td><td>企业价值 / 息税前利润</td><td class="num">8–18×</td><td>扣了折旧，比 EBITDA 更保守；折旧政策差异会污染</td></tr>
+<tr><td>EV/Sales</td><td>企业价值 / 营业收入</td><td class="num">0.5–4×</td><td>亏损公司也能用；完全不看利润率，必须配利润率一起看</td></tr>
+<tr><td>P/S 市销率</td><td>股权市值 / 营业收入</td><td class="num">0.4–3×</td><td>同上，且混入资本结构差异</td></tr>
+<tr><td>P/B 市净率</td><td>股权市值 / 账面净资产</td><td class="num">1–3×</td><td>适合金融、重资产；轻资产公司的账面值几乎无信息</td></tr>
+<tr><td>股息率倒数等</td><td>股权市值 / 股息、经营现金流</td><td class="num">—</td><td>成熟分红型公司补充用；原书亦列现金流类乘数</td></tr>
+</table>
+<p class="small">*“区间感”只是欧美中小市值公司常见的粗略量级，用于发现离谱值，不是原书给定的标准，更不是任何行业的定价规则——具体行业必须用当期真实可比数据重算。</p>
+<h3>乘数与资本化率：一枚硬币的两面</h3>
+<p>原书第 1 章专门点出两者的联系。若收益稳定增长，资本化乘数 ≈ 1 / (k − g)，其中 k 为资本化率（要求回报率）、g 为永续增长率：</p>
+<div class="formula">乘数 = 1 ÷ (k − g)　｜　k = 18%、g = 3% → 乘数 ≈ 6.7×　｜　k = 15%、g = 5% → 乘数 = 10×</div>
+<p>这条换算有两个实务用途：① <b>合理性交叉检验</b>——可比公司给出的乘数隐含了什么 k 和 g？若隐含增长率远超行业长期增速，说明市场在为成长付过高的价；② <b>调整的桥梁</b>——目标公司增长率与可比组不同时，第 7 节的增长调整本质上就是在改这个分母。</p>
+<div class="warn"><b>期间错配：</b>分子是“时点”价格（估值基准日的市值），分母是“期间”流量（最近十二个月 LTM、最近财年、或预测期）。用牛市顶部的股价去除以衰退期的利润，乘数会虚高。原书第 1 章要求明确财务变量的衡量时期（历史、LTM、预测），并让可比组与目标公司保持同一口径。</div>
+</section>
+
+<!-- ============ S4 ============ -->
+<section id="s4">
+<h2><span class="no">04</span>两条主线：可比上市公司法 vs 可比交易法</h2>
+<p class="lede">同叫“市场法”，证据却来自两个不同的市场：一个是每天交易的股票市场，一个是整家公司易手的并购市场。</p>
+<figure>
+<svg viewBox="0 0 720 200" role="img" aria-label="两种方法流程对比图">
+<text x="180" y="28" text-anchor="middle" font-size="17" fill="#0e6b6e">可比上市公司法（第 2 章）</text>
+<rect x="30" y="42" width="300" height="34" rx="6" fill="#e6f3f3"/><text x="180" y="64" text-anchor="middle" font-size="14">筛上市公司 → 取股价与报表</text>
+<rect x="30" y="84" width="300" height="34" rx="6" fill="#e6f3f3"/><text x="180" y="106" text-anchor="middle" font-size="14">算乘数（少数股权、可流通层级）</text>
+<rect x="30" y="126" width="300" height="34" rx="6" fill="#e6f3f3"/><text x="180" y="148" text-anchor="middle" font-size="14">套目标公司 → 必要时加控制权溢价</text>
+<text x="540" y="28" text-anchor="middle" font-size="17" fill="#c47a12">可比交易法（第 3 章）</text>
+<rect x="390" y="42" width="300" height="34" rx="6" fill="#fdf3e0"/><text x="540" y="64" text-anchor="middle" font-size="14">筛已完成并购 → 取成交价与条款</text>
+<rect x="390" y="84" width="300" height="34" rx="6" fill="#fdf3e0"/><text x="540" y="106" text-anchor="middle" font-size="14">算乘数（控制权层级，含协同溢价）</text>
+<rect x="390" y="126" width="300" height="34" rx="6" fill="#fdf3e0"/><text x="540" y="148" text-anchor="middle" font-size="14">套目标公司 → 扣流动性折扣等</text>
+<text x="360" y="188" text-anchor="middle" font-size="14" fill="#5a6a82">同一目标公司，两条线给出的“原点”不同——差的就是控制权与流动性，见第 8 节</text>
+</svg>
+<figcaption>图 4 · Guideline Public Company Method 与 Guideline Transaction (Merged and Acquired Company) Method 的流程与层级差异。</figcaption>
+</figure>
+<table>
+<tr><th style="width:20%">维度</th><th style="width:40%">可比上市公司法</th><th>可比交易法（先例交易法）</th></tr>
+<tr><td>价格来源</td><td>二级市场股价 × 股数，数据公开、每日更新</td><td>已完成收购的成交价，靠交易数据库与披露文件，更新慢</td></tr>
+<tr><td>价值层级</td><td>少数股权 + 可流通</td><td>通常为控制权（买方多取得控股权），且常含协同效应</td></tr>
+<tr><td>可比性</td><td>行业代码好筛，但上市公司普遍比目标公司大得多</td><td>被收购方规模更接近中小企业，但条款（对价形式、分期、竞业）差异大</td></tr>
+<tr><td>数据质量</td><td>报表经审计、口径统一（SEC 申报）</td><td>小交易常只有中介汇总数据，利润口径（如 SDE 与 EBITDA 之别）须核实</td></tr>
+<tr><td>时间窗</td><td>估值基准日附近的股价即可</td><td>原书第 3 章专节讨论“过去多久的交易仍相关”——市场环境变了，老交易要降权或剔除</td></tr>
+<tr><td>典型修正</td><td>结论层级若需控制权价值 → 加控制权溢价</td><td>估少数股权时 → 扣少数折扣；非上市公司再考虑 DLOM</td></tr>
+</table>
+<h3>其他市场方法（第 4 章）：能用，但证据等级低</h3>
+<ul>
+<li><b>过往交易法</b>：目标公司自身股票/股权过去的真实交易——最“对口”的证据，但要审查是否公平交易、是否时过境迁。</li>
+<li><b>收购要约</b>：收到过的真实报价有参考价值；未接受的要约可能只是试探价，权重低。</li>
+<li><b>经验法则（rules of thumb）</b>：如“年收入 × 某倍数”的行业口诀——只能作 sanity check（合理性检验），原书第 17 章把“依赖经验法则”列为常见错误。</li>
+<li><b>买卖协议（buy-sell agreements）</b>：股东协议里的定价公式是合同约定价，不等于公允价值，除非公式本身锚定市场。</li>
+</ul>
+<div class="calc">
+<h3>交互 · 两条线给同一家公司定价（教学示例）</h3>
+<p class="small">目标公司（示例）：营业收入 5,000 万元，EBITDA 800 万元，净利润 420 万元，净债务 600 万元。拖动/修改乘数，看两条线如何从不同层级出发、又在哪里交汇。金额单位：万元。</p>
+<div class="grid2">
+<div class="field"><label for="iEbitdaM">上市公司组 EV/EBITDA 中位数（×）</label><input id="iEbitdaM" type="number" step="0.1" value="9.0"></div>
+<div class="field"><label for="iTxM">交易组 EV/EBITDA 中位数（×，控制权层级）</label><input id="iTxM" type="number" step="0.1" value="11.0"></div>
+<div class="field"><label for="iCtrl">控制权溢价（%）— 上市线往上调</label><input id="iCtrl" type="number" step="1" value="25"></div>
+<div class="field"><label for="iDlom">流动性折扣 DLOM（%）— 非上市股权往下扣</label><input id="iDlom" type="number" step="1" value="20"></div>
+</div>
+<div class="result" id="rDual" aria-live="polite"></div>
+<p class="small">读法：上市线先得到“可流通少数股权”口径的企业价值，再加控制权溢价得到控制权口径；交易线直接是控制权口径。最后对非上市少数股权还要扣 DLOM。两条线结论接近，才说明乘数与调整互相印证。</p>
+</div>
+</section>
+
+<!-- ============ S5 ============ -->
+<section id="s5">
+<h2><span class="no">05</span>找可比：筛选漏斗与数据源</h2>
+<p class="lede">可比公司名单是市场法的地基。原书的立场很硬：宁可用 5 家真可比，也不要用 20 家“同行业代码”的凑数者。</p>
+<figure>
+<svg viewBox="0 0 720 250" role="img" aria-label="可比公司筛选漏斗图">
+<polygon points="60,20 660,20 560,80 160,80" fill="#2f5597"/><text x="360" y="58" text-anchor="middle" font-size="15" fill="#fff">第一筛 · 行业与产品：主营业务、客户、商业模式相同或相近（示例：120 家）</text>
+<polygon points="160,88 560,88 480,148 240,148" fill="#0e6b6e"/><text x="360" y="126" text-anchor="middle" font-size="15" fill="#fff">第二筛 · 规模与财务特征：收入量级、利润率、增长率（示例：28 家）</text>
+<polygon points="240,156 480,156 420,216 300,216" fill="#c47a12"/><text x="360" y="194" text-anchor="middle" font-size="15" fill="#fff">第三筛 · 数据质量：报表可得、无重大异常（示例：7 家入组）</text>
+</svg>
+<figcaption>图 5 · 筛选漏斗（家数为教学示例）。每一层剔除都要留痕：法庭与复核者会问“为什么剔除这家”，答不上来就是漏洞（原书第 17 章错误一：可比公司选择不当）。</figcaption>
+</figure>
+<h3>可比性判据（第 2、8 章综合）</h3>
+<ul>
+<li><b>业务相似</b>：产品/服务、客户结构、收入模式（一次性 vs 订阅）、产业链位置。</li>
+<li><b>规模相近</b>：收入、市值最好在同一数量级；规模差 10 倍以上，乘数通常系统性不同（第 16 章规模效应）。</li>
+<li><b>财务特征相近</b>：利润率、增长率、资本强度、杠杆——乘数本质是这些变量的函数。</li>
+<li><b>市场与地域相近</b>：同一监管与需求环境；跨国可比要解释税制与会计准则差异。</li>
+<li><b>风险相近</b>：客户集中度、周期性、技术迭代速度。</li>
+</ul>
+<h3>数据源分工（第 5、6 章 + 附录 B）</h3>
+<table>
+<tr><th style="width:26%">数据</th><th style="width:34%">原书所列主要来源</th><th>使用要点</th></tr>
+<tr><td>上市公司财务与股价</td><td>SEC EDGAR（10-K/10-Q 原文）、交易所与行情终端</td><td>用申报原文，不用新闻稿摘要；股价取估值基准日附近口径并注明</td></tr>
+<tr><td>大型并购交易</td><td>并购数据库、上市公司收购公告与申报文件</td><td>核对对价构成：现金、股票、或有对价（earn-out）要分开</td></tr>
+<tr><td>中型市场与小额交易</td><td>Pratt's Stats、BIZCOMPS 等成交数据库（原书附录 E 列其数据贡献者）</td><td>小交易利润口径常为卖方 discretionary earnings，须与 EBITDA 区分</td></tr>
+<tr><td>行业与经济背景</td><td>行业协会、统计机构、行业研究（如 RMA 比率数据）</td><td>用于第 8 章可比比率分析与经济前景部分，不是乘数本身</td></tr>
+</table>
+<div class="callout"><b>数量与时间：</b>没有法定家数。实务中上市公司组常见 5–10 家；交易组受可得性限制可更少，但每剔除一笔都要有理由。时间上，股价用基准日时点值，交易则越近越好——跨越周期拐点的老交易，其乘数反映的是另一个市场。</div>
+</section>
+
+<!-- ============ S6 ============ -->
+<section id="s6">
+<h2><span class="no">06</span>报表调整与可比财务分析</h2>
+<p class="lede">乘数 = 价格 ÷ 报表数字。报表数字不可比，乘数就是假的。第 7 章的调整与第 8 章的比率分析，是把“会计利润”改造成“可比口径经济利润”的工序。</p>
+<figure>
+<svg viewBox="0 0 720 190" role="img" aria-label="报表正常化调整流程图">
+<rect x="10" y="55" width="150" height="70" rx="8" fill="#fdecea" stroke="#b42318"/><text x="85" y="85" text-anchor="middle" font-size="15" fill="#b42318">报表利润</text><text x="85" y="108" text-anchor="middle" font-size="13" fill="#5a6a82">含噪音的原始数</text>
+<text x="172" y="98" font-size="20" fill="#5a6a82">→</text>
+<rect x="195" y="55" width="150" height="70" rx="8" fill="#fdf3e0" stroke="#c47a12"/><text x="270" y="85" text-anchor="middle" font-size="15" fill="#c47a12">剔除非经常项</text><text x="270" y="108" text-anchor="middle" font-size="13" fill="#5a6a82">诉讼、重组、资产处置</text>
+<text x="357" y="98" font-size="20" fill="#5a6a82">→</text>
+<rect x="380" y="55" width="150" height="70" rx="8" fill="#e6f3f3" stroke="#0e6b6e"/><text x="455" y="85" text-anchor="middle" font-size="15" fill="#0e6b6e">正常化内部项</text><text x="455" y="108" text-anchor="middle" font-size="13" fill="#5a6a82">股东薪酬、关联租金</text>
+<text x="542" y="98" font-size="20" fill="#5a6a82">→</text>
+<rect x="565" y="55" width="145" height="70" rx="8" fill="#e6f4ec" stroke="#1a7a4a"/><text x="637" y="85" text-anchor="middle" font-size="15" fill="#1a7a4a">可比口径利润</text><text x="637" y="108" text-anchor="middle" font-size="13" fill="#5a6a82">进乘数分母</text>
+<text x="360" y="165" text-anchor="middle" font-size="14" fill="#5a6a82">非经营性 / 溢余资产不进分母，单独估值后加回；可比组与目标公司必须做对称调整</text>
+</svg>
+<figcaption>图 6 · 财务报表调整（第 7 章）的主线。对称性是关键：只调目标公司、不调可比组，等于人为制造差异。</figcaption>
+</figure>
+<h3>调整五类（第 7 章）</h3>
+<table>
+<tr><th style="width:24%">类别</th><th style="width:38%">典型项目</th><th>处理</th></tr>
+<tr><td>非经营性 / 溢余资产</td><td>闲置土地、超额现金、对外投资组合</td><td>从经营利润与资产中剥离，单独估值后加回价值结论</td></tr>
+<tr><td>非经常性项目</td><td>一次性诉讼、自然灾害损失、重组费用、大额资产处置损益</td><td>从分母利润中剔除（并说明为何“非经常”）</td></tr>
+<tr><td>可比性调整</td><td>会计政策差异：存货计价、折旧年限、租赁处理、收入确认</td><td>尽量重述到统一口径；无法重述的，在选乘数时降权</td></tr>
+<tr><td>“内部人”异常</td><td>所有者超额薪酬、私人费用入账、关联方非市场租金</td><td>按市场公允水平正常化——中小企业估值最常见、金额影响最大的一类</td></tr>
+<tr><td>税制实体差异</td><td>S 类公司、合伙等穿透实体不缴企业所得税</td><td>原书专节讨论：与 C 类公司可比时要做税务等值化处理，否则 P/E 系统性失真</td></tr>
+</table>
+<h3>可比财务分析四维（第 8 章）</h3>
+<p>调整之后，把目标公司与可比组放进同一张比率表，回答“它在组里处于什么位置”——这决定了它该拿中位数乘数，还是该往高端/低端偏移：</p>
+<ul>
+<li><b>增长</b>：收入与利润的历史增速、稳定性；</li>
+<li><b>盈利</b>：毛利率、EBITDA 率、净利率、ROE/ROIC；</li>
+<li><b>风险</b>：杠杆（负债/EBITDA）、利息覆盖、经营波动性；</li>
+<li><b>效率与流动性</b>：周转率、流动比率、现金转换周期。</li>
+</ul>
+<div class="good"><b>位置决定乘数：</b>若目标公司增长率与利润率都高于可比组中位，理应取高于中位的乘数（或对中位乘数做正向调整）；反之亦然。第 10 章的“调整”不是拍脑袋加减，而是把这张比率表的位置差异翻译成乘数差异。</div>
+</section>
+
+<!-- ============ S7 ============ -->
+<section id="s7">
+<h2><span class="no">07</span>编表、选乘数与调整：从一堆乘数到一个结论</h2>
+<p class="lede">第 9 章编表、第 10 章选乘数：一张好估值表要同时呈现每个乘数的中位、均值、调和平均与离散度——因为“选哪个”本身就是结论的一部分。</p>
+<div class="calc">
+<h3>交互 · 可比组乘数表（教学示例数据，可改）</h3>
+<p class="small">下表为虚构教学示例：5 家可比上市公司的 EV/EBITDA。切换集中趋势口径，观察结论乘数如何变化；离散越大，单一乘数越不可靠。目标公司 EBITDA 固定为 800 万元，净债务 600 万元。</p>
+<div id="compBars"></div>
+<div class="btnrow" role="group" aria-label="集中趋势口径">
+<button type="button" data-stat="median" aria-pressed="true">中位数</button>
+<button type="button" data-stat="mean" aria-pressed="false">算术平均</button>
+<button type="button" data-stat="harmonic" aria-pressed="false">调和平均数</button>
+<button type="button" data-stat="trimmed" aria-pressed="false">截尾平均（去最高最低）</button>
+</div>
+<div class="field" style="max-width:320px"><label for="iAdj">基本面调整（%）：目标公司相对可比组的增长/规模/风险差异，−30 ~ +30</label><input id="iAdj" type="number" step="1" value="0" min="-30" max="30"></div>
+<div class="result" id="rComp" aria-live="polite"></div>
+<p class="small">为什么原书第 10 章特别提调和平均数？乘数是比率，对比率取算术平均会系统性高估（低分母样本被放大）；调和平均对极端高乘数不敏感，常更接近“用总价买下整组”的隐含倍数。变异系数（标准差/均值）超过约 0.3–0.4 时，应先回头查可比性，而不是急着平均。</p>
+</div>
+<h3>选乘数的判断顺序（第 10 章）</h3>
+<ol>
+<li><b>先看离散度</b>：某个乘数（如 EV/EBITDA）离散小、另一个（如 P/E）离散大，优先用前者——离散小说明该口径下市场定价一致。</li>
+<li><b>再看分母质量</b>：目标公司某年利润含大额异常，即使已调整，该口径乘数也降权。</li>
+<li><b>再看位置</b>：用第 6 节比率表定位目标公司在组内的相对位置，决定取中位还是分位偏移，或做百分比调整。</li>
+<li><b>多乘数交叉</b>：EV/EBITDA、EV/Sales、P/E 各算一个结论区间；区间重叠处可信度最高；不重叠要解释原因（常见元凶：资本结构差异、利润率差异）。</li>
+<li><b>加权要有据</b>：原书给出数学加权的示例，但强调权重来自数据质量与相关性判断，不是为了把结论“凑”到想要的数字。</li>
+</ol>
+<h3>两类定量调整</h3>
+<table>
+<tr><th style="width:22%">调整</th><th style="width:38%">逻辑</th><th>做法要点</th></tr>
+<tr><td>增长调整</td><td>乘数 ≈ 1/(k−g)：增长率高的公司理应享有更高乘数</td><td>用 PEG 式思路或回归：以可比组“乘数对增长率”关系推目标公司应得乘数，避免双重计算已反映在利润里的增长</td></tr>
+<tr><td>规模调整</td><td>小公司风险更高、乘数系统性更低（第 16 章实证）</td><td>可比组比目标大很多时，直接套中位乘数会高估；用规模分层乘数或回归调整，并披露依据</td></tr>
+</table>
+<div class="warn"><b>禁止“调整叠罗汉”：</b>增长调一次、规模调一次、再拍一个“综合风险 −10%”，三层主观调整叠加后，结论已不再是市场证据，而是评估师的意见披上了市场的外衣。每一项调整都要能指着数据说出来源。</div>
+</section>
+
+<!-- ============ S8 ============ -->
+<section id="s8">
+<h2><span class="no">08</span>价值层级：控制权溢价、少数折扣与流动性折扣</h2>
+<p class="lede">同一家公司可以有四个都“正确”的价格，取决于你站在哪一层。市场法最容易出错的地方，就是拿着 A 层的乘数、报出 B 层的结论。</p>
+<figure>
+<svg viewBox="0 0 720 260" role="img" aria-label="价值层级图">
+<rect x="60" y="15" width="600" height="48" rx="8" fill="#1f3864"/><text x="360" y="45" text-anchor="middle" font-size="16" fill="#fff">① 控制权价值（可流通）— 可比交易法原点 · 能改战略、定薪酬、决定出售</text>
+<text x="360" y="82" text-anchor="middle" font-size="14" fill="#5a6a82">↓ 扣少数股权折扣 DLOC（与控制权溢价互为倒数关系）</text>
+<rect x="60" y="92" width="600" height="48" rx="8" fill="#2f5597"/><text x="360" y="122" text-anchor="middle" font-size="16" fill="#fff">② 少数股权价值（可流通）— 可比上市公司法原点 · 每日可买卖的小额股份</text>
+<text x="360" y="159" text-anchor="middle" font-size="14" fill="#5a6a82">↓ 扣缺乏市场流动性折扣 DLOM（没有现成市场、卖出要时间和成本）</text>
+<rect x="60" y="169" width="600" height="48" rx="8" fill="#0e6b6e"/><text x="360" y="199" text-anchor="middle" font-size="16" fill="#fff">③ 少数股权价值（不可流通）— 非上市公司小股东的典型处境</text>
+<text x="360" y="240" text-anchor="middle" font-size="14" fill="#5a6a82">控制权股权若不可流通，同样有 DLOM，只是幅度通常小于少数股权（第 12 章）</text>
+</svg>
+<figcaption>图 7 · 价值层级（levels of value）。先确认委托要的是哪一层，再决定从哪条线出发、加什么、扣什么。</figcaption>
+</figure>
+<h3>三个概念不要混（第 11、12 章）</h3>
+<table>
+<tr><th style="width:20%">概念</th><th style="width:40%">定义</th><th>量化证据（原书所据）</th></tr>
+<tr><td>控制权溢价</td><td>为取得控制权而在少数股权价格之上多付的比例</td><td>并购交易数据库的溢价研究（收购价 vs 宣布前股价）</td></tr>
+<tr><td>少数股权折扣</td><td>缺乏控制权的折减；与溢价数学关联：少数折扣 = 1 − 1/(1+溢价)</td><td>由溢价数据反推，如溢价 25% ↔ 少数折扣 20%</td></tr>
+<tr><td>DLOM 流动性折扣</td><td>股权没有现成交易市场、不能快速低成本变现的折减</td><td>受限股研究、IPO 前交易研究；附录 D 的 QMDM 定量模型</td></tr>
+</table>
+<div class="formula">溢价 25% ⇔ 少数折扣 = 1 − 1 ÷ 1.25 = 20%　｜　两者描述同一价差，方向相反，禁止在同一结论里既加溢价又重复扣折扣</div>
+<h3>影响 DLOM 幅度的因素（第 12 章）</h3>
+<ul>
+<li>公司分红/分派能力与历史（能持续分钱的股权更好卖）；</li>
+<li>潜在买家池大小、股权转让限制（优先购买权、协议锁定）；</li>
+<li>预期持有期与上市/出售前景；公司规模与信息透明度；</li>
+<li>所持比例大小与对治理的实际影响力。</li>
+</ul>
+<div class="calc">
+<h3>交互 · 层级转换计算器</h3>
+<p class="small">从“可流通少数股权口径”的股权价值出发，一路转换到目标层级。教学示例，单位：万元。</p>
+<div class="grid2">
+<div class="field"><label for="iBase">基准股权价值（可流通 · 少数口径）</label><input id="iBase" type="number" step="10" value="6600"></div>
+<div class="field"><label for="iPrem">控制权溢价（%）</label><input id="iPrem" type="number" step="1" value="25"></div>
+<div class="field"><label for="iDlom2">DLOM（%）</label><input id="iDlom2" type="number" step="1" value="20"></div>
+<div class="field"><label for="iPct">所估股权比例（%）</label><input id="iPct" type="number" step="1" value="30"></div>
+</div>
+<div class="result" id="rLevel" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ============ S9 ============ -->
+<section id="s9">
+<h2><span class="no">09</span>案例、调和与常见错误</h2>
+<p class="lede">原书第四部分用两个完整案例把前面十二章串起来；第五部分回答最后一个问题：市场法结论与收益法打架时，听谁的？</p>
+<figure>
+<svg viewBox="0 0 720 170" role="img" aria-label="案例工作流图">
+<rect x="8" y="40" width="128" height="64" rx="8" fill="#eef2f7" stroke="#2f5597"/><text x="72" y="68" text-anchor="middle" font-size="14">估值任务界定</text><text x="72" y="90" text-anchor="middle" font-size="12" fill="#5a6a82">目的 · 层级 · 基准日</text>
+<rect x="152" y="40" width="128" height="64" rx="8" fill="#eef2f7" stroke="#2f5597"/><text x="216" y="68" text-anchor="middle" font-size="14">经济与财务分析</text><text x="216" y="90" text-anchor="middle" font-size="12" fill="#5a6a82">前景 · 报表调整</text>
+<rect x="296" y="40" width="128" height="64" rx="8" fill="#eef2f7" stroke="#2f5597"/><text x="360" y="68" text-anchor="middle" font-size="14">市场数据鉴定</text><text x="360" y="90" text-anchor="middle" font-size="12" fill="#5a6a82">筛选 · 剔除留痕</text>
+<rect x="440" y="40" width="128" height="64" rx="8" fill="#eef2f7" stroke="#2f5597"/><text x="504" y="68" text-anchor="middle" font-size="14">乘数识别与应用</text><text x="504" y="90" text-anchor="middle" font-size="12" fill="#5a6a82">编表 · 选乘数</text>
+<rect x="584" y="40" width="128" height="64" rx="8" fill="#fdf3e0" stroke="#c47a12"/><text x="648" y="68" text-anchor="middle" font-size="14">结论与复核</text><text x="648" y="90" text-anchor="middle" font-size="12" fill="#5a6a82">层级调整 · 交叉检验</text>
+<text x="360" y="140" text-anchor="middle" font-size="14" fill="#5a6a82">第 13 章 Wildcat Subs 与第 14 章 Colossal 软件公司共用这条链——读案例时对照每一环用了前面哪一章</text>
+</svg>
+<figcaption>图 8 · 两个样本案例的共同骨架（据两章小节核实整理）。小案例（三明治连锁）数据更“脏”、调整更多；中型软件案例则更接近上市公司组的可比逻辑。</figcaption>
+</figure>
+<h3>三法调和（第 15 章）</h3>
+<p>调和（reconciliation）不是把三个结论算平均。原书的检查顺序是：① 是否估错了对象（价值类型与层级定义是否一致）；② 各方法的数据是否充分可靠；③ 复查计算错误与假设；④ 用乘数 ↔ 资本化率换算检验市场法与收益法是否在讲同一个增长故事。当调和失败（结论差距无法解释）时，正确动作是回头查数据与口径，而不是加大权重“压平”差异；报告中的权重无论显性还是隐性，都要经得起追问。</p>
+<h3>第 17 章常见错误清单（当自查表用）</h3>
+<table>
+<tr><th style="width:44%">错误</th><th>自查问句</th></tr>
+<tr><td>可比公司选择不当</td><td>每家入组/剔除，我能写出一句理由吗？</td></tr>
+<tr><td>滥用平均数/中位数乘数</td><td>我看过离散度吗？极端值处理有依据吗？</td></tr>
+<tr><td>未做或乱做报表调整</td><td>调整对称吗？每项调整有证据吗？</td></tr>
+<tr><td>乘数与财务数据不匹配</td><td>分子分母配对吗？期间一致吗（LTM 对 LTM）？</td></tr>
+<tr><td>未考虑超额/不足现金与非经营资产</td><td>EV 到股权价值的桥，我走完了吗？</td></tr>
+<tr><td>未调整交易条款与结构差异</td><td>对价是现金还是股票？有分期与或有对价吗？</td></tr>
+<tr><td>依赖经验法则、“资产加……”拍数</td><td>这条数字能追溯到真实成交吗？</td></tr>
+<tr><td>溢价/折扣用错层级</td><td>我的原点在哪一层？加减方向对吗？有没有重复计算？</td></tr>
+<tr><td>未做实地考察与管理层访谈</td><td>报表之外，我验证过这家公司真实存在且如报表所言吗？</td></tr>
+</table>
+<h3>规模与并购的两个冷知识（第 16、18 章）</h3>
+<ul>
+<li><b>规模效应是真的</b>：无论市场法还是收益法数据，小公司乘数系统性低于大公司、要求回报更高。用大公司乘数估小公司，是方向确定的错误。</li>
+<li><b>买方长期多付</b>：原书第 18 章复盘美国并购的惨淡记录——傲慢（hubris）、“亲吻青蛙”式的乐观预期使收购方系统性多付。这提醒我们：可比交易乘数里可能含有买方的过度乐观，用它估“公允价值”时要意识到这一偏。</li>
+<li><b>法庭看证据链</b>（第 19 章）：税务、离婚、破产、征用案件中，市场法被采信的前提是数据来源可靠、筛选过程可复核——这也是本书反复强调留痕的原因。</li>
+</ul>
+<div class="callout"><b>一页带走：</b>市场法 = ① 定层级 → ② 筛真可比 → ③ 对称调报表 → ④ 编表看离散 → ⑤ 按位置选乘数 → ⑥ 走完 EV→股权的桥 → ⑦ 按层级加溢价/扣折扣 → ⑧ 与收益法互检。每一步都留痕，结论才站得住。</div>
+</section>
+
+<!-- ============ APP A ============ -->
+<section id="appA">
+<h2>附录 A · 术语表</h2>
+<div class="app-visual reveal"><span class="ico" aria-hidden="true">📖</span><div><b>怎么用这张表：</b>正文里遇到英文缩写先回这里对一眼。最易混的三组——MVIC↔股权价值、溢价↔少数折扣、DLOM↔DLOC——定义里已互相点名，读的时候对照着看。</div></div>
+<dl class="gloss">
+<dt>市场法 Market Approach</dt><dd>以可比公司市价或可比交易成交价为证据推断目标公司价值的方法族，理论基础为替代原则。</dd>
+<dt>可比上市公司法 Guideline Public Company Method</dt><dd>用上市公司乘数估值，得到少数股权、可流通层级的指示价值。</dd>
+<dt>可比交易法 Guideline Transaction Method</dt><dd>用已完成并购交易的乘数估值，得到通常为控制权层级的指示价值；又称先例交易法。</dd>
+<dt>乘数 Multiple</dt><dd>价格（或企业价值）与某财务指标之比，如 P/E、EV/EBITDA。</dd>
+<dt>MVIC 投资资本市值</dt><dd>Market Value of Invested Capital，股权市值 + 付息债务等，即企业价值口径。</dd>
+<dt>EV 企业价值</dt><dd>Enterprise Value，与 MVIC 同口径：股权价值 + 净债务 + 少数股东权益等。</dd>
+<dt>LTM / TTM</dt><dd>最近十二个月（Last Twelve Months）财务数据，乘数分母的常用期间口径。</dd>
+<dt>正常化调整 Normalizing Adjustments</dt><dd>剔除非经常、非经营、内部人异常项目，使报表反映持续经营经济利润的调整。</dd>
+<dt>SDE 卖方自由支配收益</dt><dd>Seller's Discretionary Earnings，小企业交易常用口径，含所有者薪酬等，不可与 EBITDA 混用。</dd>
+<dt>调和平均数 Harmonic Mean</dt><dd>n ÷ Σ(1/xᵢ)，对高乘数极端值不敏感，第 10 章推荐的集中趋势指标之一。</dd>
+<dt>变异系数 Coefficient of Variation</dt><dd>标准差 ÷ 均值，衡量乘数离散度；过大说明可比组一致性差。</dd>
+<dt>控制权溢价 Control Premium</dt><dd>收购控制权时在少数股权价格之上支付的额外比例。</dd>
+<dt>少数股权折扣 DLOC</dt><dd>Discount for Lack of Control，缺乏控制权的折减，与控制权溢价互为倒数换算。</dd>
+<dt>DLOM</dt><dd>Discount for Lack of Marketability，缺乏市场流动性折扣；证据来自受限股与 IPO 前交易研究。</dd>
+<dt>QMDM</dt><dd>Quantitative Marketability Discount Model，附录 D 的流动性折价定量模型，以预期持有期与要求回报建模。</dd>
+<dt>价值层级 Levels of Value</dt><dd>控制权/少数 × 可流通/不可流通构成的层级框架，不同层级价格不可直接混用。</dd>
+<dt>价值调和 Reconciliation</dt><dd>对不同方法结论的差异进行解释、检验并形成最终结论的过程，不是简单平均。</dd>
+<dt>经验法则 Rule of Thumb</dt><dd>行业口诀式定价倍数，仅可作合理性检验，不能替代可比数据分析。</dd>
+</dl>
+</section>
+
+<!-- ============ APP B ============ -->
+<section id="appB">
+<h2>附录 B · 来源与延伸阅读</h2>
+<div class="app-visual reveal"><span class="ico" aria-hidden="true">🔗</span><div><b>核实路径：</b>中文版目录 → 英文原著目录 → 出版社书目，三方对齐后才写进本页。下方每个链接都对应一处已核实的书目信息。</div></div>
+<div class="timeline" aria-hidden="true"><div style="background:#1f3864">中文版目录<br>19 章核实</div><div style="background:#2f5597">英文原著<br>Wiley 2005</div><div style="background:#0e6b6e">案例名核实<br>Wildcat · Colossal</div><div style="background:#c47a12">本页讲解<br>原创 · 示例标注</div></div>
+<h3>本书书目核实来源</h3>
+<ul>
+<li>中文版书目与完整目录（作者、机械工业出版社 2017 年 3 月、ISBN 9787111560517、19 章目录）：<a href="https://pdf.onlinetoolsland.com/26980874.pdf" target="_blank" rel="noopener">《市场法估值》书目页（onlinetoolsland 转载）</a></li>
+<li>英文原著书目（The Market Approach to Valuing Businesses, 2nd ed., Wiley）：<a href="https://www.google.com.sg/books/edition/The_Market_Approach_to_Valuing_Businesse/mHuDEQAAQBAJ?hl=en&sa=X&ved=2ahUKEwiriuyCnK-XAxWHSTABHSqhDSAQiqUDegQIDRAO" target="_blank" rel="noopener">Google Books 条目</a>；<a href="http://www.kinokuniya.co.jp/f/dsg-02-9780471696544" target="_blank" rel="noopener">纪伊国屋书店条目（ISBN 9780471696544）</a></li>
+<li>英文原著完整目录（五部分与附录 A–E）：<a href="https://www.ebay.es/p/1683523?iid=116546462817" target="_blank" rel="noopener">eBay 商品页所载目录</a></li>
+</ul>
+<h3>延伸</h3>
+<ul>
+<li>普拉特的另一代表作《Valuing a Business》（企业估值通论）第 8 章专论市场法，可与本书互参；其乘数选择、增长与规模调整的处理与本书一脉相承。</li>
+<li>数据资源：上市公司申报原文查 SEC EDGAR；交易数据库与比率数据见原书附录 B 的系统清单。</li>
+</ul>
+<p class="small">本页为教学讲解：所有公司名（Wildcat Subs、Colossal）为原书案例名；其余数字示例均为本页虚构的教学数据，不构成对任何公司的估值意见或投资建议。</p>
+</section>
+
+<footer>
+<p>《市场法估值教程》 · 对应《市场法估值》（原书第 2 版），[美] 香农·P·普拉特 著，机械工业出版社 2017 年版 · 推荐选读教材（中级）第 9 本，共 16 本。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+"use strict";
+function fmt(n){ if(!isFinite(n)) return "—"; return Math.round(n).toLocaleString("zh-CN"); }
+function pct(n){ return (Math.round(n*10)/10).toLocaleString("zh-CN"); }
+
+/* ---- S4 dual method ---- */
+var dualIds=["iEbitdaM","iTxM","iCtrl","iDlom"];
+function calcDual(){
+  var ebitda=800, netDebt=600;
+  var m1=parseFloat(document.getElementById("iEbitdaM").value)||0;
+  var m2=parseFloat(document.getElementById("iTxM").value)||0;
+  var ctrl=(parseFloat(document.getElementById("iCtrl").value)||0)/100;
+  var dlom=(parseFloat(document.getElementById("iDlom").value)||0)/100;
+  var evPub=ebitda*m1, eqPub=evPub-netDebt;
+  var eqPubCtrl=eqPub*(1+ctrl);
+  var evTx=ebitda*m2, eqTx=evTx-netDebt;
+  var eqMinorIlliq=eqPub*(1-dlom);
+  document.getElementById("rDual").innerHTML=
+    "上市线：EV = 800 × "+m1+" = <b>"+fmt(evPub)+"</b> 万元 → 股权价值（可流通·少数）= "+fmt(evPub)+" − 600 = <b>"+fmt(eqPub)+"</b> 万元；<br>"+
+    "上市线 + 控制权溢价 "+pct(ctrl*100)+"% → 控制权口径股权价值 ≈ <span class='big'>"+fmt(eqPubCtrl)+"</span> 万元；<br>"+
+    "交易线：EV = 800 × "+m2+" = <b>"+fmt(evTx)+"</b> 万元 → 控制权口径股权价值 ≈ <span class='big'>"+fmt(eqTx)+"</span> 万元；<br>"+
+    "若所估为非上市少数股权：在上市线少数口径上扣 DLOM "+pct(dlom*100)+"% → ≈ <b>"+fmt(eqMinorIlliq)+"</b> 万元。<br>"+
+    "<span class='small'>两条线在控制权口径下相差 "+fmt(Math.abs(eqPubCtrl-eqTx))+" 万元（相对交易线 "+pct(Math.abs(eqPubCtrl-eqTx)/Math.max(eqTx,1)*100)+"%）：差距大时，先查乘数口径与溢价假设，而不是取平均。</span>";
+}
+dualIds.forEach(function(id){ document.getElementById(id).addEventListener("input",calcDual); });
+calcDual();
+
+/* ---- S7 comps table ---- */
+var comps=[{name:"可比 A",m:7.2},{name:"可比 B",m:8.5},{name:"可比 C",m:9.0},{name:"可比 D",m:10.4},{name:"可比 E",m:13.8}];
+var stat="median";
+function statVal(){
+  var a=comps.map(function(c){return c.m;}).slice().sort(function(x,y){return x-y;});
+  var n=a.length, sum=a.reduce(function(s,v){return s+v;},0);
+  if(stat==="median") return a[Math.floor(n/2)];
+  if(stat==="mean") return sum/n;
+  if(stat==="harmonic") return n/a.reduce(function(s,v){return s+1/v;},0);
+  if(stat==="trimmed"){ var t=a.slice(1,n-1); return t.reduce(function(s,v){return s+v;},0)/t.length; }
+  return a[Math.floor(n/2)];
+}
+function renderComps(){
+  var max=15, html="";
+  comps.forEach(function(c){
+    html+="<div class='bar-row'><span>"+c.name+"</span><div class='bar-track'><div class='bar-fill' style='width:"+Math.round(c.m/max*100)+"%'></div></div><span class='bar-val'>"+c.m.toFixed(1)+"×</span></div>";
+  });
+  document.getElementById("compBars").innerHTML=html;
+  var base=statVal();
+  var adj=(parseFloat(document.getElementById("iAdj").value)||0)/100;
+  var chosen=base*(1+adj);
+  var ev=chosen*800, eq=ev-600;
+  var mean=comps.reduce(function(s,c){return s+c.m;},0)/comps.length;
+  var sd=Math.sqrt(comps.reduce(function(s,c){return s+(c.m-mean)*(c.m-mean);},0)/comps.length);
+  var cv=sd/mean;
+  var labels={median:"中位数",mean:"算术平均",harmonic:"调和平均数",trimmed:"截尾平均"};
+  document.getElementById("rComp").innerHTML=
+    "所选口径（"+labels[stat]+"）基准乘数 = <b>"+base.toFixed(2)+"×</b>；基本面调整 "+pct(adj*100)+"% 后结论乘数 = <b>"+chosen.toFixed(2)+"×</b>。<br>"+
+    "指示企业价值 EV = "+chosen.toFixed(2)+" × 800 = <span class='big'>"+fmt(ev)+"</span> 万元；股权价值 = "+fmt(ev)+" − 净债务 600 = <span class='big'>"+fmt(eq)+"</span> 万元（可流通·少数口径，未做层级调整）。<br>"+
+    "<span class='small'>本组离散度：均值 "+mean.toFixed(2)+"×，标准差 "+sd.toFixed(2)+"，变异系数 "+cv.toFixed(2)+(cv>0.35?" —— 离散偏大，应先复核可比 E（13.8×）的入组理由。":" —— 离散尚可。")+"</span>";
+}
+document.querySelectorAll("[data-stat]").forEach(function(b){
+  b.addEventListener("click",function(){
+    stat=b.getAttribute("data-stat");
+    document.querySelectorAll("[data-stat]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+    renderComps();
+  });
+});
+document.getElementById("iAdj").addEventListener("input",renderComps);
+renderComps();
+
+/* ---- S8 level calculator ---- */
+["iBase","iPrem","iDlom2","iPct"].forEach(function(id){ document.getElementById(id).addEventListener("input",calcLevel); });
+function calcLevel(){
+  var base=parseFloat(document.getElementById("iBase").value)||0;
+  var prem=(parseFloat(document.getElementById("iPrem").value)||0)/100;
+  var dlom=(parseFloat(document.getElementById("iDlom2").value)||0)/100;
+  var p=(parseFloat(document.getElementById("iPct").value)||0)/100;
+  var ctrlWhole=base*(1+prem);
+  var minorDiscount=1-1/(1+prem);
+  var stakeMinorLiq=base*p;
+  var stakeMinorIlliq=stakeMinorLiq*(1-dlom);
+  var stakeCtrlIlliq=ctrlWhole*p*(1-dlom*0.6);
+  document.getElementById("rLevel").innerHTML=
+    "整家公司：可流通·少数口径 <b>"+fmt(base)+"</b> 万元 → 加控制权溢价 "+pct(prem*100)+"% → 控制权口径 <span class='big'>"+fmt(ctrlWhole)+"</span> 万元（等价少数折扣 = "+pct(minorDiscount*100)+"%）。<br>"+
+    "所估 "+pct(p*100)+"% 股权：若为可流通少数股权 ≈ <b>"+fmt(stakeMinorLiq)+"</b> 万元；若不可流通，再扣 DLOM "+pct(dlom*100)+"% → <span class='big'>"+fmt(stakeMinorIlliq)+"</span> 万元。<br>"+
+    "<span class='small'>对照：若该比例构成控制权且不可流通，按控制权口径并取较小的流动性折扣（此处示意为 DLOM 的 60%）≈ "+fmt(stakeCtrlIlliq)+" 万元。同一份股权，层级不同，价格不同——报告必须写明结论落在哪一层。</span>";
+}
+calcLevel();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* reveal: sections + .reveal */
+var targets=document.querySelectorAll(".reveal");
+function showAll(){ targets.forEach(function(el){ el.classList.add("visible"); }); document.querySelectorAll("[data-count]").forEach(function(el){ el.textContent=el.getAttribute("data-count"); }); document.querySelectorAll("#miniBars i").forEach(function(b){ b.style.height=b.getAttribute("data-h")+"px"; }); }
+if(reduce||!("IntersectionObserver" in window)){ showAll(); }
+else{
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target);
+    e.target.querySelectorAll("[data-count]").forEach(runCount);
+    if(e.target.querySelector("#miniBars")||e.target.id==="miniBars") animateMini();
+  }}); },{threshold:.12});
+  targets.forEach(function(el){ io.observe(el); });
+  document.querySelectorAll(".hero-stats [data-count]").forEach(function(el){ /* hero counts run on load */ });
+  setTimeout(function(){ document.querySelectorAll(".hero-stats [data-count]").forEach(runCount); animateMini(); },250);
+  setTimeout(function(){ document.querySelectorAll("[data-count]").forEach(runCount); },1600);
+}
+var counted=new WeakSet();
+function runCount(el){ if(counted.has(el))return; counted.add(el); var end=parseFloat(el.getAttribute("data-count")); if(isNaN(end))return; if(reduce){el.textContent=end;return;} var t0=null; function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/900,1); el.textContent=Math.round(end*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(step); } requestAnimationFrame(step); }
+function animateMini(){ document.querySelectorAll("#miniBars i").forEach(function(b,i){ setTimeout(function(){ b.style.height=b.getAttribute("data-h")+"px"; }, i*130); }); }
+/* animate comp bars on scroll into view */
+var compObs=null;
+if(!reduce&&"IntersectionObserver" in window){ var cb=document.getElementById("compBars"); if(cb){ var fills=cb.querySelectorAll(".bar-fill"); fills.forEach(function(f){ var w=f.style.width; f.setAttribute("data-w",w); f.style.width="0%"; }); compObs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ fills.forEach(function(f,i){ setTimeout(function(){ f.style.width=f.getAttribute("data-w"); },i*140); }); compObs.disconnect(); }}); },{threshold:.25}); compObs.observe(cb); } }
+/* ===== Step player ===== */
+var steps=[
+{n:1,t:"第 1 步 · 先定价值层级",x:"先问：要估的是控制权还是少数股权？可流通还是不可流通？层级定错，后面乘数选得再准，结论也落在错的楼层。对应第 08 节四层价值图。",e:"示例：目标 = 非上市公司的 30% 少数股权 → 终点是第 ③ 层"},
+{n:2,t:"第 2 步 · 筛出真可比",x:"用筛选漏斗：行业与产品 → 规模与财务特征 → 数据质量。宁可 5 家真可比，不要 20 家同代码凑数；每一次剔除都要留一句理由。对应第 05 节。",e:"示例：120 家 → 28 家 → 最后 7 家入组"},
+{n:3,t:"第 3 步 · 把报表调到同一口径",x:"剔除非经常项、正常化股东薪酬与关联租金、剥离非经营资产——而且可比组和目标公司必须做对称调整。分母不可比，乘数就是假的。对应第 06 节。",e:"示例：报表利润 500 万 → 调整后可比口径 420 万"},
+{n:4,t:"第 4 步 · 编表、看离散、选乘数",x:"把每家乘数排成表，同时看中位数、调和平均和变异系数。离散太大先回头查可比性；再用比率表定位目标公司在组里的位置，决定取中位还是偏移。对应第 07 节，可亲手试下面的计算器。",e:"示例：中位数 9.0×，但 E 家 13.8× 离群 → 先查 E，再定论"},
+{n:5,t:"第 5 步 · 走完层级的桥，得出结论",x:"EV 先减净债务回到股权价值，再按层级加控制权溢价或扣少数折扣与 DLOM，最后与收益法互相检验。同一家公司四个价格都可能对——报告必须写明结论落在哪一层。对应第 08、09 节。",e:"示例：EV 7,200 万 − 净债务 600 万 → 再扣 DLOM → 落到第 ③ 层结论"}
+];
+var idx=0,timer=null,playing=false;
+var pNum=document.getElementById("pNum"),pTitle=document.getElementById("pTitle"),pText=document.getElementById("pText"),pEx=document.getElementById("pEx"),pBar=document.getElementById("pBar"),pDots=document.getElementById("pDots"),pPlay=document.getElementById("pPlay");
+if(pDots){ steps.forEach(function(s,i){ var b=document.createElement("button"); b.type="button"; b.textContent=s.n; b.setAttribute("aria-label","跳到第 "+s.n+" 步"); b.addEventListener("click",function(){ stop(); go(i); }); pDots.appendChild(b); }); }
+function go(i){ idx=(i+steps.length)%steps.length; var s=steps[idx]; if(pNum)pNum.textContent=s.n; if(pTitle)pTitle.textContent=s.t; if(pText)pText.textContent=s.x; if(pEx)pEx.textContent=s.e; if(pBar)pBar.style.width=((idx+1)/steps.length*100)+"%"; if(pDots){ Array.prototype.forEach.call(pDots.children,function(b,j){ b.setAttribute("aria-current", j===idx?"true":"false"); }); } }
+function stop(){ playing=false; if(timer){clearInterval(timer);timer=null;} if(pPlay)pPlay.textContent="▶ 播放演示"; }
+if(pPlay){ pPlay.addEventListener("click",function(){ if(playing){stop();return;} playing=true; pPlay.textContent="⏸ 暂停"; timer=setInterval(function(){ if(idx>=steps.length-1){ stop(); return; } go(idx+1); },2600); }); document.getElementById("pPrev").addEventListener("click",function(){stop();go(idx-1);}); document.getElementById("pNext").addEventListener("click",function(){stop();go(idx+1);}); }
+go(0);
+})();
+</script>
+</body>
+</html>

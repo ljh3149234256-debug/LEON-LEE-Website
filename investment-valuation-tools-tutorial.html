@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>《投资估价》详细教程 — 达摩达兰 Investment Valuation（第三版）</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#fffdf8; --surface2:#efe9dd; --ink:#1c2430; --muted:#5c6572;
+  --navy:#1f3864; --navy2:#2f5597; --gold:#c9a227; --gold-soft:#f3e9c8;
+  --line:#ddd3bf; --accent:#b3541e; --good:#2e6b34; --bad:#a52a2a;
+  --shadow:0 2px 14px rgba(31,56,100,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14171d; --surface:#1d2129; --surface2:#262b35; --ink:#ece7db; --muted:#a9b0bc;
+  --navy:#9db8e8; --navy2:#b9cdf2; --gold:#d9b64a; --gold-soft:#3a341e; --line:#3a4150;
+  --accent:#e08a4c; --good:#7fc488; --bad:#e88; --shadow:0 2px 14px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+  line-height:1.85;font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font-family:inherit;min-height:44px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 64px}
+h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;color:var(--navy);line-height:1.35}
+h2{font-size:1.65rem;margin:0 0 6px;border-bottom:3px solid var(--gold);padding-bottom:8px}
+h3{font-size:1.22rem;margin:26px 0 6px;color:var(--navy2)}
+p{margin:10px 0}
+section{margin-top:52px}
+.small{font-size:.88rem;color:var(--muted)}
+.kicker{letter-spacing:.14em;font-size:.82rem;color:var(--accent);margin:0}
+header.hero{padding:38px 0 8px}
+header.hero h1{font-size:2.15rem;margin:8px 0 6px}
+.subtitle{font-size:1.08rem;color:var(--muted);margin:4px 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.88rem;box-shadow:var(--shadow)}
+.badge b{color:var(--navy)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:22px 0 6px;box-shadow:var(--shadow)}
+nav.toc h2{font-size:1.15rem;border:none;padding:0;margin:0 0 8px}
+nav.toc ol{margin:6px 0;padding-left:24px}
+nav.toc li{margin:5px 0}
+nav.toc a{color:var(--navy2);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:16px 0;box-shadow:var(--shadow)}
+.warn{border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+.key{border-left:5px solid var(--navy);background:var(--surface2);border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-size:.95rem;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;text-align:left}
+th{background:var(--navy);color:#fff;font-weight:700}
+@media (prefers-color-scheme: dark){ th{color:#14171d;background:var(--gold)} }
+td.num,th.num{text-align:right}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:10px;text-align:center}
+.formula{background:var(--surface2);border-radius:10px;padding:14px 18px;margin:14px 0;font-size:1.05rem;text-align:center;overflow-x:auto}
+.calc{background:var(--surface);border:2px solid var(--navy);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.calc h3{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}
+@media (max-width:640px){ .grid{grid-template-columns:1fr} }
+.field label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:2px}
+.field input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:1rem}
+.field input[type=range]{padding:0;accent-color:var(--navy2)}
+.out{background:var(--surface2);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:1.02rem}
+.out b{color:var(--navy);font-size:1.15rem}
+.btn{background:var(--navy);color:#fff;border:none;border-radius:9px;padding:10px 22px;font-size:1rem;cursor:pointer;margin-top:14px;min-width:44px}
+@media (prefers-color-scheme: dark){ .btn{color:#14171d;background:var(--gold)} }
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+@media (prefers-color-scheme: dark){ .btn.ghost{color:var(--gold);border-color:var(--gold)} }
+.steps{list-style:none;padding:0;margin:14px 0}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px 12px 52px;margin:9px 0;position:relative;box-shadow:var(--shadow)}
+.steps li::before{content:attr(data-n);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1c2430;text-align:center;line-height:26px;font-weight:700}
+dl.glossary{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+@media (max-width:640px){ dl.glossary{grid-template-columns:1fr} }
+dl.glossary div{border-bottom:1px dashed var(--line);padding:9px 0}
+dl.glossary dt{font-weight:700;color:var(--navy)}
+dl.glossary dd{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+a{color:var(--navy2)}
+footer{margin-top:60px;border-top:2px solid var(--gold);padding-top:16px;font-size:.88rem;color:var(--muted)}
+/* ===== vivid layer ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.rv-l.in{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.rv-r.in{opacity:1;transform:none}
+.statband{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media (max-width:640px){ .statband{grid-template-columns:repeat(2,1fr)} }
+.stat{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:10px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat .n{font-size:1.9rem;font-weight:700;color:var(--navy);line-height:1.15}
+.stat .t{font-size:.85rem;color:var(--muted)}
+.abar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}
+.abar .lb{flex:0 0 32%;word-break:break-word}
+.abar .tr{flex:1;background:var(--surface2);border-radius:6px;height:22px;overflow:hidden}
+.abar .fl{height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
+.abar .vl{flex:0 0 18%;text-align:right;color:var(--muted)}
+.flowdash{stroke-dasharray:7 6;animation:dashmove 1.6s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-26}}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.floaty{animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.player{background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:var(--shadow)}
+.pbar-wrap{display:flex;align-items:flex-end;gap:6px;height:150px;margin:14px 0 4px;border-bottom:2px solid var(--line);padding:0 2px}
+.pbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.pbar .col{width:78%;border-radius:6px 6px 0 0;background:var(--navy2);height:4px;transition:height .8s cubic-bezier(.2,.8,.3,1),background .4s}
+.pbar.disc .col{background:var(--gold)}
+.pbar .cap{font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center;line-height:1.3}
+.pbar .amt{font-size:.78rem;font-weight:700;color:var(--navy);min-height:1.2em}
+.pstage{font-size:1.05rem;min-height:3.4em;background:var(--surface2);border-radius:10px;padding:12px 16px;margin-top:12px}
+.pstage b{color:var(--navy)}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pdots{display:flex;gap:6px;margin-left:auto}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.pdot.on{background:var(--gold)}
+.heat td{text-align:center;font-weight:700}
+.tvbar{height:30px;border-radius:8px;overflow:hidden;display:flex;margin:10px 0}
+.tvbar .a{background:var(--navy2);transition:width .5s ease}
+.tvbar .b{background:var(--gold);transition:width .5s ease}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--navy2);color:var(--navy2);background:transparent;border-radius:999px;padding:6px 16px;cursor:pointer;font-size:.95rem;min-height:44px}
+.chip.on{background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){ .chip.on{color:#14171d;background:var(--gold);border-color:var(--gold)} }
+.sec-illo{margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .rv,.rv-l,.rv-r{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">推荐选读教材 · 中级 · 第 8 / 16 本</p>
+  <h1>《投资估价：评估任何资产价值的工具和技术》详细教程</h1>
+  <p class="subtitle">Investment Valuation: Tools and Techniques for Determining the Value of Any Asset（第三版）— Aswath Damodaran 著</p>
+  <div class="badges">
+    <span class="badge">作者 <b>Aswath Damodaran（阿斯沃斯·达摩达兰）</b></span>
+    <span class="badge">译者 <b>林谦、安卫</b></span>
+    <span class="badge">出版社 <b>清华大学出版社</b></span>
+    <span class="badge">版次 <b>第三版（中译本 2014 年）</b></span>
+    <span class="badge">全书 <b>34 章 · 上下两册</b></span>
+  </div>
+  <figure class="rv in">
+    <svg viewBox="0 0 720 190" role="img" aria-label="现金流之河：未来现金流经折现汇成今天的价值">
+      <path d="M20 60 C 160 30, 300 95, 430 62 S 640 40, 700 66" fill="none" stroke="#2f5597" stroke-width="3" class="flowdash"/>
+      <path d="M20 105 C 170 80, 310 135, 440 100 S 640 82, 700 104" fill="none" stroke="#c9a227" stroke-width="3" class="flowdash"/>
+      <path d="M20 148 C 180 125, 320 168, 450 138 S 640 122, 700 142" fill="none" stroke="#b3541e" stroke-width="3" class="flowdash"/>
+      <g class="floaty"><circle cx="120" cy="52" r="17" fill="#1f3864"/><text x="120" y="58" text-anchor="middle" fill="#fff" font-size="13">CF₁</text></g>
+      <g class="floaty" style="animation-delay:.5s"><circle cx="300" cy="80" r="17" fill="#2f5597"/><text x="300" y="86" text-anchor="middle" fill="#fff" font-size="13">CF₂</text></g>
+      <g class="floaty" style="animation-delay:1s"><circle cx="470" cy="58" r="17" fill="#c9a227"/><text x="470" y="64" text-anchor="middle" fill="#1c2430" font-size="13">CF₃</text></g>
+      <g class="floaty" style="animation-delay:1.5s"><circle cx="620" cy="52" r="17" fill="#b3541e"/><text x="620" y="58" text-anchor="middle" fill="#fff" font-size="12">CF…∞</text></g>
+      <circle cx="360" cy="160" r="15" fill="#1f3864" class="pulse"/>
+      <text x="360" y="166" text-anchor="middle" fill="#f3e9c8" font-size="12">V₀</text>
+      <text x="360" y="24" text-anchor="middle" font-size="14" fill="#5c6572">三条河 = 三种现金流口径：股息 · FCFE · FCFF，全部折回今天汇成价值 V₀</text>
+    </svg>
+    <figcaption>全书一句话：价值不是价格，而是未来现金流按风险折回今天的现值之和。</figcaption>
+  </figure>
+  <div class="statband">
+    <div class="stat rv"><div class="n"><span class="cnt" data-to="34">0</span></div><div class="t">全书章节</div></div>
+    <div class="stat rv"><div class="n"><span class="cnt" data-to="6">0</span></div><div class="t">大部分结构</div></div>
+    <div class="stat rv"><div class="n"><span class="cnt" data-to="3">0</span></div><div class="t">估值方法族</div></div>
+    <div class="stat rv"><div class="n"><span class="cnt" data-to="5">0</span></div><div class="t">本页动手工具</div></div>
+  </div>
+  <p>这本书是整个估值书单的「中枢」：前面几本讲私募与建模入门，讲的其实都是它的局部；这本把估值的所有主要方法——贴现现金流（DCF）、相对估值、相机索取权（期权）估值——放进同一个框架，并逐类资产、逐类公司地讲透。本教程按原书的真实章节结构展开，用原创讲解、一个可播放的 DCF 演示和五个可动手算的工具，带你把这本近千页的书读成一套能用的工作方法。</p>
+  <div class="warn"><b>核实说明：</b>书目信息经多源核对——英文原版为 Wiley 2012 年第三版（ISBN 978-1-118-13073-5 平装本），清华大学出版社中译本 2014 年 7 月出版，上册 ISBN 9787302361046、上册 430 页，含第 1–17 章；下册含第 18–34 章。作者为纽约大学 Leonard N. Stern 商学院金融学教授。本页章节名均按原书目录核对；个别下册分册信息（如单册页数）未能从出版社官网直接核到，正文中已标注「据书目站数据」，不作定论。</div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#player">先玩一遍：可播放的 DCF 演示（五步）</a></li>
+    <li><a href="#s1">这本书在书单中的位置：为什么它是中枢</a></li>
+    <li><a href="#s2">全书地图：34 章的六大部分</a></li>
+    <li><a href="#s3">估值哲学：价格 ≠ 价值，三大方法一张图</a></li>
+    <li><a href="#s4">先修地基：财报、风险与期权定价（第 3–6 章）</a></li>
+    <li><a href="#s5">输入端之一：无风险利率、风险溢价与资本成本（第 7–8 章）＋ WACC 计算器</a></li>
+    <li><a href="#s6">输入端之二：从盈利到现金流、增长与终值（第 9–12 章）＋ 终值占比演示</a></li>
+    <li><a href="#s7">DCF 家族：DDM、FCFE、FCFF 与 APV（第 13–16 章）＋ DCF 计算器与敏感性热力表</a></li>
+    <li><a href="#s8">相对估值：乘数的四个基本步骤（第 17–20 章）＋ 乘数对照器</a></li>
+    <li><a href="#s9">难估的公司：金融、负盈利、初创、非上市与困境（第 21–24、30 章）</a></li>
+    <li><a href="#s10">实物期权与概率方法（第 5、28、29、33 章）＋ 期权计算器</a></li>
+    <li><a href="#s11">价值提升与收尾：EVA、CFROI 与模型选择（第 25–27、31、32、34 章）</a></li>
+    <li><a href="#s12">一套可直接执行的估值工作流</a></li>
+    <li><a href="#s13">术语表（中英对照）</a></li>
+    <li><a href="#s14">来源与延伸阅读</a></li>
+  </ol>
+</nav>
+
+<section id="player">
+  <h2>先玩一遍：一次 DCF 是怎么算出来的</h2>
+  <p>先别读理论。按「播放」，看一家示例公司五年的自由现金流如何一步步变成今天的企业价值——这正是第 12、15 章的完整流程。示例参数：首年 FCFF 10 亿元、高增长 12%、WACC 9%、永续增长 3%。</p>
+  <div class="player rv">
+    <div class="pbar-wrap" id="pbars" aria-hidden="true"></div>
+    <div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)"><span>第 1 年</span><span>第 2 年</span><span>第 3 年</span><span>第 4 年</span><span>第 5 年</span><span>终值</span></div>
+    <div class="pstage" id="pstage"><b>第 0 步 · 准备：</b>柱子还都躺着。点「播放」或「下一步」，现金流会逐年长出来。</div>
+    <div class="pctl">
+      <button class="btn" id="pPlay" style="margin-top:0">▶ 播放</button>
+      <button class="btn ghost" id="pStep" style="margin-top:0">下一步 →</button>
+      <button class="btn ghost" id="pReset" style="margin-top:0">重来</button>
+      <div class="pdots" id="pdots"></div>
+    </div>
+    <div class="out" id="pTotal">企业价值：<b>—</b>（演示走完第五步后出现）</div>
+  </div>
+  <p class="small">看完演示再往下读：每一步在书里都有一整章——增长在第 11 章、折现率在第 7–8 章、终值在第 12 章、汇总在第 15–16 章。</p>
+</section>
+
+<section id="s1">
+  <h2>一、这本书在书单中的位置：为什么它是中枢</h2>
+  <p>Damodaran 的出发点写在下册内容简介里：<b>对任何资产都可以作出估价，虽然有时不尽精确</b>。股票、债券、期权、期货、房地产、专利、商标、特许经营权——方法不同，但底层问题只有一个：这项资产未来能产生多少现金流、这些现金流有多不确定、应该用什么报酬率把它们折回今天。</p>
+  <p>它与书单里其他书的分工是：初级的《公司估值：私募股权、风险投资和创始人必备快速入门指南》教你「交易里怎么谈价」，《财务建模》教你「表怎么搭」；而这本回答更底层的问题——<b>模型里的每个数字凭什么</b>：β 从哪来、股权风险溢价取多少、增长率能不能超过经济增速、终值占了总价值的百分之几才算危险。读完它，再回头用其他书的模板，你才知道模板里哪些格子是判断、哪些是事实。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 210" role="img" aria-label="本书在书单中的位置示意">
+      <rect x="270" y="70" width="180" height="70" rx="10" fill="#1f3864" class="pulse"/>
+      <text x="360" y="100" text-anchor="middle" fill="#fff" font-size="17">《投资估价》</text>
+      <text x="360" y="124" text-anchor="middle" fill="#f3e9c8" font-size="13">方法论中枢 · 34 章</text>
+      <rect x="20" y="80" width="170" height="50" rx="10" fill="#efe9dd" stroke="#c9a227"/>
+      <text x="105" y="102" text-anchor="middle" font-size="14" fill="#1c2430">初级：交易与建模入门</text>
+      <text x="105" y="120" text-anchor="middle" font-size="12" fill="#5c6572">给它提供应用场景</text>
+      <rect x="530" y="80" width="170" height="50" rx="10" fill="#efe9dd" stroke="#c9a227"/>
+      <text x="615" y="102" text-anchor="middle" font-size="14" fill="#1c2430">高级：《财务模型》</text>
+      <text x="615" y="120" text-anchor="middle" font-size="12" fill="#5c6572">把它的判断落成模型</text>
+      <line x1="190" y1="105" x2="268" y2="105" stroke="#c9a227" stroke-width="2" class="flowdash"/>
+      <line x1="452" y1="105" x2="528" y2="105" stroke="#c9a227" stroke-width="2" class="flowdash"/>
+      <text x="360" y="30" text-anchor="middle" font-size="14" fill="#5c6572">输入 → 模型 → 特殊情形 → 价值提升</text>
+      <text x="360" y="180" text-anchor="middle" font-size="13" fill="#b3541e">中级定位：不是因为它浅，而是因为它是其余进阶书的共同前提</text>
+    </svg>
+    <figcaption>图 1：本教程对这本书的定位——书单中唯一一本系统覆盖全部估值方法的「中枢」教材。</figcaption>
+  </figure>
+  <div class="key rv"><b>关键数字先记住：</b>全书 <span class="cnt" data-to="34" style="font-weight:700;color:var(--navy)">0</span> 章；英文原版正文至第 925 页为总结章，参考文献始于 939 页、索引始于 954 页（据原版目录）；第三版新增了第 33 章概率方法（情景分析、决策树、蒙特卡洛模拟），并吸收了金融危机后的估值教训与新兴市场内容。</div>
+</section>
+
+<section id="s2">
+  <h2>二、全书地图：34 章的六大部分</h2>
+  <p>不要从第一页顺读到最后一页——先看结构。原书 34 章可以归成六个部分：先讲哲学与方法总览，再花五章打地基，然后是输入估算、DCF 模型、相对估值，最后是特殊情形与价值提升。上册（第 1–17 章）= 地基 + 输入 + DCF + 相对估值原理；下册（第 18–34 章）= 各类乘数 + 特殊公司 + 期权应用 + 概率方法 + 总结。</p>
+  <table>
+    <tr><th style="width:22%">部分</th><th style="width:20%">章节</th><th>解决的问题</th></tr>
+    <tr><td>Ⅰ 哲学与总览</td><td>第 1–2 章</td><td>估价导论；各种估价方法（DCF / 相对 / 相机索取权）</td></tr>
+    <tr><td>Ⅱ 地基</td><td>第 3–6 章</td><td>理解财务报表；风险的基本问题；期权定价理论和模型；市场有效性</td></tr>
+    <tr><td>Ⅲ 输入估算</td><td>第 7–12 章</td><td>无风险利率和风险溢价；风险参数和融资成本；盈利衡量；从盈利到现金流；增长估算；终值</td></tr>
+    <tr><td>Ⅳ DCF 模型</td><td>第 13–16 章</td><td>股息贴现模型；FCFE 模型；公司估价（资本成本法与 APV）；每股价值</td></tr>
+    <tr><td>Ⅴ 相对估值</td><td>第 17–20 章</td><td>基本原则；盈利乘数；账面价值乘数；销售额与行业特定乘数</td></tr>
+    <tr><td>Ⅵ 特殊情形与提升</td><td>第 21–34 章</td><td>金融服务公司；负盈利；初创；非上市；并购；房地产；其他资产；延迟/扩张/放弃期权；困境股权；价值提升（DCF 框架、EVA/CFROI）；概率方法；概览和总结</td></tr>
+  </table>
+  <div class="card rv">
+    <p style="margin-top:0"><b>各部分章数（滚动到这里时条形会长出来）：</b></p>
+    <div class="abar"><span class="lb">Ⅰ 哲学与总览</span><span class="tr"><span class="fl" data-w="12" style="background:#2f5597"></span></span><span class="vl">第 1–2 章</span></div>
+    <div class="abar"><span class="lb">Ⅱ 地基</span><span class="tr"><span class="fl" data-w="24" style="background:#2f5597"></span></span><span class="vl">第 3–6 章</span></div>
+    <div class="abar"><span class="lb">Ⅲ 输入估算</span><span class="tr"><span class="fl" data-w="35" style="background:#c9a227"></span></span><span class="vl">第 7–12 章</span></div>
+    <div class="abar"><span class="lb">Ⅳ DCF 模型</span><span class="tr"><span class="fl" data-w="24" style="background:#2f5597"></span></span><span class="vl">第 13–16 章</span></div>
+    <div class="abar"><span class="lb">Ⅴ 相对估值</span><span class="tr"><span class="fl" data-w="24" style="background:#2f5597"></span></span><span class="vl">第 17–20 章</span></div>
+    <div class="abar"><span class="lb">Ⅵ 特殊情形与提升</span><span class="tr"><span class="fl" data-w="82" style="background:#b3541e"></span></span><span class="vl">第 21–34 章</span></div>
+    <p class="small" style="margin-bottom:0">图 2：篇幅权重——一半以上不在「模型本身」，而在输入与特殊情形。这正是本书与速成估值书的区别；输入估算（Ⅲ）是全书最「贵」的部分。</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>三、估值哲学：价格 ≠ 价值，三大方法一张图</h2>
+  <p>第 1 章立了三条规矩。第一，<b>估值不是客观真理</b>：任何估值都带着分析师的偏见进入模型，诚实的方法是把假设摆明，而不是假装中立。第二，<b>估值不是越复杂越好</b>：信息、精度与回报之间存在权衡，最好的估值是「尽可能简单、但不更简单」。第三，<b>市场可能错，但不能假设它总错</b>：DCF 给出的「内在价值」与市场价格的差，只有在你能说清市场错在哪里、以及它何时会纠正时，才是投资依据。</p>
+  <p>第 2 章给出全书的分类骨架，三种方法对应三种「价值从哪来」的世界观——点下面的按钮切换，看每种方法的假设与难点：</p>
+  <div class="card rv">
+    <div class="chiprow" role="group" aria-label="切换估值方法">
+      <button class="chip on" data-m="0">贴现现金流 DCF</button>
+      <button class="chip" data-m="1">相对估值</button>
+      <button class="chip" data-m="2">相机索取权（期权）</button>
+    </div>
+    <div id="methodBox"></div>
+  </div>
+  <figure class="rv">
+    <svg viewBox="0 0 720 240" role="img" aria-label="三大估值方法对比图">
+      <rect x="15" y="40" width="220" height="150" rx="10" fill="#1f3864"/>
+      <text x="125" y="72" text-anchor="middle" fill="#fff" font-size="16">贴现现金流 DCF</text>
+      <text x="125" y="100" text-anchor="middle" fill="#f3e9c8" font-size="13">价值 = 未来现金流的现值</text>
+      <text x="125" y="126" text-anchor="middle" fill="#fff" font-size="12">假设：市场错误终会纠正</text>
+      <text x="125" y="148" text-anchor="middle" fill="#fff" font-size="12">难点：输入全靠自己估</text>
+      <text x="125" y="170" text-anchor="middle" fill="#fff" font-size="12">第 13–16 章</text>
+      <rect x="250" y="40" width="220" height="150" rx="10" fill="#2f5597"/>
+      <text x="360" y="72" text-anchor="middle" fill="#fff" font-size="16">相对估值</text>
+      <text x="360" y="100" text-anchor="middle" fill="#f3e9c8" font-size="13">价值 = 可比资产的市场定价</text>
+      <text x="360" y="126" text-anchor="middle" fill="#fff" font-size="12">假设：同类资产平均而言定价合理</text>
+      <text x="360" y="148" text-anchor="middle" fill="#fff" font-size="12">难点：可比性与全行业高估</text>
+      <text x="360" y="170" text-anchor="middle" fill="#fff" font-size="12">第 17–20 章</text>
+      <rect x="485" y="40" width="220" height="150" rx="10" fill="#b3541e"/>
+      <text x="595" y="72" text-anchor="middle" fill="#fff" font-size="16">相机索取权（期权）</text>
+      <text x="595" y="100" text-anchor="middle" fill="#f3e9c8" font-size="13">价值 = 标的价值 + 灵活性价值</text>
+      <text x="595" y="126" text-anchor="middle" fill="#fff" font-size="12">假设：收益不对称、下行有限</text>
+      <text x="595" y="148" text-anchor="middle" fill="#fff" font-size="12">难点：波动率与行权条件</text>
+      <text x="595" y="170" text-anchor="middle" fill="#fff" font-size="12">第 5、28–30 章</text>
+      <text x="360" y="222" text-anchor="middle" font-size="13" fill="#5c6572">三种方法不是对手：同一家公司应至少用两种交叉验证，差异本身就是信息。</text>
+    </svg>
+    <figcaption>图 3：第 2 章的方法总览——全书后续 32 章都是这三格的展开。</figcaption>
+  </figure>
+  <div class="warn rv"><b>最常见的误用：</b>把 DCF 当「精确计算器」。Damodaran 反复强调，DCF 的输出精度不可能超过输入精度；当一家公司现金流为负、增长不可测时，硬套 DCF 得到的小数点后两位的「价值」，不如诚实地改用期权或概率方法（第 22、23、33 章）。</div>
+</section>
+
+<section id="s4">
+  <h2>四、先修地基：财报、风险与期权定价（第 3–6 章）</h2>
+  <p><b>第 3 章 理解财务报表</b>不是会计复习，而是估值视角的报表重读：资产按什么计量（历史成本还是现值）、融资结构怎么量（债务的账面值 vs 市场值）、盈利能力用什么口径（ROE、ROIC）、风险藏在哪（固定费用覆盖倍数等）。核心动作是把「会计报表」翻译成「财务报表」——这一步在第 9 章会变成具体的调整清单。</p>
+  <p><b>第 4 章 风险的基本问题</b>区分了两种风险观：会计与实务里「风险 = 波动/损失」，而资产定价模型里「风险 = 与市场组合相关的那部分波动」。CAPM 的 β、套利定价理论（APT）的多因子、代理模型（如市值与市净率）依次登场，并给出比较分析：没有哪个模型永远对，选哪个取决于边际投资者是否分散化——这直接决定了第 8 章 β 怎么估。</p>
+  <p><b>第 5 章 期权定价</b>先讲金融期权（二项式与 Black–Scholes），为下册的实物期权（第 28–30 章）铺路；<b>第 6 章 市场有效性</b>则提醒你：如果市场在某种意义上有效，估值的工作就不是「找便宜货」，而是理解价格里已经隐含了什么预期——这也是反推隐含增长率（第 11 章）的思想来源。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 150" role="img" aria-label="地基四章与后续章节的依赖关系">
+      <rect x="10" y="55" width="130" height="44" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="75" y="82" text-anchor="middle" font-size="14">第3章 财报</text>
+      <rect x="160" y="55" width="130" height="44" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="225" y="82" text-anchor="middle" font-size="14">第4章 风险</text>
+      <rect x="310" y="55" width="130" height="44" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="375" y="82" text-anchor="middle" font-size="14">第5章 期权</text>
+      <rect x="460" y="55" width="130" height="44" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="525" y="82" text-anchor="middle" font-size="14">第6章 有效性</text>
+      <path d="M75 99 L75 118" stroke="#c9a227" stroke-width="2" class="flowdash"/><path d="M225 99 L225 118" stroke="#c9a227" stroke-width="2" class="flowdash"/><path d="M375 99 L375 118" stroke="#c9a227" stroke-width="2" class="flowdash"/><path d="M525 99 L525 118" stroke="#c9a227" stroke-width="2" class="flowdash"/>
+      <text x="75" y="134" text-anchor="middle" font-size="12" fill="#5c6572">→ 第 9–10 章调整</text>
+      <text x="225" y="134" text-anchor="middle" font-size="12" fill="#5c6572">→ 第 7–8 章 β 与溢价</text>
+      <text x="375" y="134" text-anchor="middle" font-size="12" fill="#5c6572">→ 第 28–30 章实物期权</text>
+      <text x="525" y="134" text-anchor="middle" font-size="12" fill="#5c6572">→ 第 11 章隐含增长</text>
+      <text x="655" y="76" text-anchor="middle" font-size="12" fill="#b3541e">跳过地基，</text>
+      <text x="655" y="94" text-anchor="middle" font-size="12" fill="#b3541e">后面全是背公式</text>
+    </svg>
+    <figcaption>图 4：地基四章不是「背景阅读」，每一章都对应后面一组具体估算动作。</figcaption>
+  </figure>
+</section>
+
+<section id="s5">
+  <h2>五、输入端之一：无风险利率、风险溢价与资本成本（第 7–8 章）</h2>
+  <p>第 7 章立了两条硬规矩。<b>无风险利率</b>必须是真正无违约、无再投资风险的利率：实践中用长期国债收益率，且币种与期限要与现金流匹配——给一家中国公司做美元估值和人民币估值，无风险利率不能混用；当一国国债本身有违约风险时，要先扣掉违约息差。<b>股权风险溢价（ERP）</b>有三条估算路线：历史溢价、隐含溢价（从当前指数价格反推）、调查溢价；Damodaran 明确偏好隐含溢价，因为它与当前市场定价一致。债券一侧则用违约息差（评级或 CDS）把风险加回债务成本。</p>
+  <p>第 8 章把输入装配成折现率：股权成本用 CAPM 或多因子模型，β 给出三种估法——历史回归 β、基本面 β（由业务类型、经营杠杆、财务杠杆决定）、会计 β；再由股权成本与税后债务成本按市场价值权重合成 WACC。书中特别讨论了 β 的调整（向 1 回归）、无上市历史公司的「自下而上 β」（用可比公司无杠杆 β 平均，再按目标杠杆重新加杠杆）。</p>
+  <div class="formula">股权成本 K<sub>e</sub> = R<sub>f</sub> + β × ERP　·　WACC = K<sub>e</sub> × E/(D+E) + K<sub>d</sub>(1−税率) × D/(D+E)</div>
+  <figure class="rv">
+    <svg viewBox="0 0 720 160" role="img" aria-label="自下而上贝塔示意">
+      <rect x="30" y="50" width="170" height="56" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="115" y="74" text-anchor="middle" font-size="13">可比公司 β</text><text x="115" y="94" text-anchor="middle" font-size="12" fill="#5c6572">逐家卸掉其财务杠杆</text>
+      <rect x="275" y="50" width="170" height="56" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="360" y="74" text-anchor="middle" font-size="13">行业无杠杆 β</text><text x="360" y="94" text-anchor="middle" font-size="12" fill="#5c6572">取平均（业务风险）</text>
+      <rect x="520" y="50" width="170" height="56" rx="8" fill="#1f3864"/><text x="605" y="74" text-anchor="middle" font-size="13" fill="#fff">目标公司 β</text><text x="605" y="94" text-anchor="middle" font-size="12" fill="#f3e9c8">按自己的 D/E 重新加杠杆</text>
+      <line x1="202" y1="78" x2="272" y2="78" stroke="#c9a227" stroke-width="2" class="flowdash"/><line x1="447" y1="78" x2="517" y2="78" stroke="#c9a227" stroke-width="2" class="flowdash"/>
+      <text x="360" y="140" text-anchor="middle" font-size="13" fill="#5c6572">公式：β_无杠杆 = β_有杠杆 / (1 + (1−税率)·D/E)；换杠杆时反向运算</text>
+    </svg>
+    <figcaption>图 5：自下而上 β——非上市公司与业务结构特殊公司的标准解法（第 8 章）。</figcaption>
+  </figure>
+
+  <div class="calc rv" id="waccCalc">
+    <h3>动手算 ①：WACC 计算器（第 7–8 章）— 输入即算</h3>
+    <div class="grid">
+      <div class="field"><label>无风险利率 Rf（%）</label><input type="number" id="w-rf" value="4" step="0.1"></div>
+      <div class="field"><label>β（自下而上或回归）</label><input type="number" id="w-beta" value="1.1" step="0.05"></div>
+      <div class="field"><label>股权风险溢价 ERP（%）</label><input type="number" id="w-erp" value="5" step="0.25"></div>
+      <div class="field"><label>税前债务成本 Kd（%）</label><input type="number" id="w-kd" value="5.5" step="0.1"></div>
+      <div class="field"><label>边际税率（%）</label><input type="number" id="w-tax" value="25" step="1"></div>
+      <div class="field"><label>债务权重 D/(D+E)（%，市场价值）</label><input type="number" id="w-dw" value="30" step="1"></div>
+    </div>
+    <div class="abar" style="margin-top:16px"><span class="lb">股权权重</span><span class="tr"><span class="fl" id="w-barE" style="background:#1f3864"></span></span><span class="vl" id="w-barEv">70%</span></div>
+    <div class="abar"><span class="lb">债务权重</span><span class="tr"><span class="fl" id="w-barD" style="background:#c9a227"></span></span><span class="vl" id="w-barDv">30%</span></div>
+    <div class="out" id="w-out">正在计算…</div>
+  </div>
+  <p class="small">自检要点：权重必须用市场价值而非账面值；税率用边际税率；Rf 与 ERP 的币种、市场必须与被估现金流一致。这三处是第 8 章点名的常见错误。</p>
+</section>
+
+<section id="s6">
+  <h2>六、输入端之二：从盈利到现金流、增长与终值（第 9–12 章）</h2>
+  <p><b>第 9 章 盈利的衡量</b>给出调整清单：把研发支出资本化（对科技与医药公司尤其关键——费用化的研发会同时低估盈利与投入资本）、把经营租赁还原为债务与资产、剔除一次性损益、处理并购会计造成的商誉与摊销。原则是：盈利要反映「持续经营的真实赚钱能力」，投入资本要反映「为赚钱已经投下去的全部钱」。</p>
+  <p><b>第 10 章 从盈利到现金流</b>完成关键一跳：现金流 = 税后经营利润 − 净资本支出 − 营运资本增加。其中再投资不能只算报表上的资本开支——资本化后的研发、收购支出同样是再投资。漏掉这一项，是成长股 DCF 系统性高估的最常见原因。</p>
+  <p><b>第 11 章 增长的估算</b>比较三条路线：历史增长（对周期与均值回归毫无抵抗力）、分析师预测（系统性乐观）、基本面增长（增长 = 再投资率 × 投入资本回报率 ROIC；股权口径为留存比率 × ROE）。Damodaran 的立场：长期预测只能用基本面公式自我约束——你假设的高增长，必须同时假设公司投得下那么多钱、且投出那么高的回报。</p>
+  <div class="formula">基本面增长 g = 再投资率 × ROIC　·　FCFF = EBIT(1−税率) − 再投资</div>
+  <div class="card rv">
+    <p style="margin-top:0"><b>动手试：再投资率 × ROIC = 能撑起的增长。</b>拖动两个滑块，看「可持续增长率」实时变化——想假设更高的 g，就必须同时假设更高的再投资（更少的当期现金流）或更高的 ROIC。</p>
+    <div class="field"><label>再投资率（%）：<span id="ri-v">40</span>%</label><input type="range" id="ri-r" min="0" max="100" value="40" step="1"></div>
+    <div class="field" style="margin-top:10px"><label>投入资本回报率 ROIC（%）：<span id="roic-v">15</span>%</label><input type="range" id="roic-r" min="0" max="40" value="15" step="0.5"></div>
+    <div class="out" id="g-out">正在计算…</div>
+  </div>
+  <p><b>第 12 章 终值</b>是全书最重要的一章之一。终值有两条路：清算价值与持续经营价值；后者用永续增长模型时，永续增长率不得超过经济名义增长率，且进入永续期后 ROIC、再投资率必须与「稳定状态」自洽（高增长不能永续、高 ROIC 也不能永续）。经验法则是检查<b>终值占总价值的比例</b>：超过约 75–80% 就要回头质疑显性期假设是否太短或太保守。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 190" role="img" aria-label="终值占比示意">
+      <rect x="60" y="60" width="180" height="52" rx="8" fill="#2f5597"/><text x="150" y="82" text-anchor="middle" fill="#fff" font-size="14">显性预测期现值</text><text x="150" y="102" text-anchor="middle" fill="#f3e9c8" font-size="12">逐年 FCFF 折现</text>
+      <rect x="240" y="60" width="420" height="52" rx="8" fill="#c9a227"/><text x="450" y="82" text-anchor="middle" font-size="14" fill="#1c2430">终值现值（常占 60%–80%）</text><text x="450" y="102" text-anchor="middle" font-size="12" fill="#1c2430">TV = FCFF_{n+1} / (WACC − g) 再折现</text>
+      <text x="360" y="150" text-anchor="middle" font-size="13" fill="#b3541e">终值占比越高，估值越是「对永续假设的下注」而不是「对预测的计算」</text>
+      <text x="360" y="30" text-anchor="middle" font-size="13" fill="#5c6572">一家典型成长公司的价值构成（示意比例，非书中案例数据）</text>
+    </svg>
+    <figcaption>图 6：终值主导是 DCF 的常态，因此第 12 章要求对 g、ROIC 与再投资率做三方自洽检查。</figcaption>
+  </figure>
+  <div class="card rv">
+    <p style="margin-top:0"><b>动手看：永续增长率 g 如何吞掉价值构成。</b>沿用演示参数（FCFF 首年 10 亿、高增长 12%×5 年、WACC 9%），拖动 g：</p>
+    <div class="field"><label>永续增长率 g（%）：<span id="tv-gv">3.0</span>%</label><input type="range" id="tv-g" min="0" max="7" value="3" step="0.25"></div>
+    <div class="tvbar"><div class="a" id="tv-a" style="width:30%"></div><div class="b" id="tv-b" style="width:70%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:.88rem"><span>■ 显性期现值 <span id="tv-av">—</span></span><span>■ 终值现值 <span id="tv-bv">—</span></span></div>
+    <div class="out" id="tv-out">正在计算…</div>
+  </div>
+</section>
+
+<section id="s7">
+  <h2>七、DCF 家族：DDM、FCFE、FCFF 与 APV（第 13–16 章）</h2>
+  <p>四个模型是同一台机器的四个挡位，区别只在「折什么现金流、用什幺折现率、得到什么价值」：</p>
+  <table>
+    <tr><th style="width:16%">模型</th><th style="width:27%">现金流</th><th style="width:20%">折现率</th><th>直接得到</th></tr>
+    <tr><td>DDM 股息贴现（第 13 章）</td><td>股息（含 Gordon 增长、两阶段、H 模型、三阶段）</td><td>股权成本 Ke</td><td>每股股权价值</td></tr>
+    <tr><td>FCFE（第 14 章）</td><td>股权自由现金流 = 净利润 − 净投资 − 营运资本 + 净借入</td><td>股权成本 Ke</td><td>股权总价值</td></tr>
+    <tr><td>FCFF / 资本成本法（第 15 章）</td><td>公司自由现金流</td><td>WACC</td><td>公司（经营资产）价值，再减债务、加现金得股权价值</td></tr>
+    <tr><td>APV 调整现值（第 15 章）</td><td>先按无杠杆股权成本折 FCFF 得无杠杆价值，再加债务税盾现值、减预期破产成本</td><td>分段处理</td><td>杠杆将大幅变动时（如 LBO）更合适的公司价值</td></tr>
+  </table>
+  <p>第 13 章对 DDM 的检验结论很实用：DDM 只适合股息政策稳定、且股息与 FCFE 长期接近的公司（典型如受监管的公用事业与成熟银行）；对长期不分红或股息远低于 FCFE 的公司，DDM 会系统性低估。第 16 章收尾「最后一公里」：非经营性资产（超额现金、交叉持股）要单独加回，债务按市场价值扣，管理层与员工期权是股权价值的索取权要扣减，普通股与特殊表决权股票的每股价值可以不同。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 170" role="img" aria-label="现金流与折现率必须匹配">
+      <rect x="40" y="30" width="280" height="46" rx="8" fill="#1f3864"/><text x="180" y="59" text-anchor="middle" fill="#fff" font-size="14">FCFE ── 用 Ke 折 ──→ 股权价值</text>
+      <rect x="40" y="95" width="280" height="46" rx="8" fill="#1f3864"/><text x="180" y="124" text-anchor="middle" fill="#fff" font-size="14">FCFF ── 用 WACC 折 ──→ 公司价值</text>
+      <rect x="400" y="30" width="280" height="46" rx="8" fill="#a52a2a"/><text x="540" y="59" text-anchor="middle" fill="#fff" font-size="14">✗ FCFF 用 Ke 折：折现率过高 → 低估</text>
+      <rect x="400" y="95" width="280" height="46" rx="8" fill="#a52a2a"/><text x="540" y="124" text-anchor="middle" fill="#fff" font-size="14">✗ FCFE 用 WACC 折：折现率过低 → 高估</text>
+      <text x="360" y="162" text-anchor="middle" font-size="12" fill="#5c6572">第一纪律：现金流口径与折现率口径必须一致（币种、通胀、税前税后同理）</text>
+    </svg>
+    <figcaption>图 7：口径错配是新手 DCF 最常见的致命伤，比参数误差更严重。</figcaption>
+  </figure>
+
+  <div class="calc rv" id="dcfCalc">
+    <h3>动手算 ②：两阶段 FCFF 企业价值计算器（第 12、15 章）— 输入即算</h3>
+    <div class="grid">
+      <div class="field"><label>第 1 年 FCFF（亿元）</label><input type="number" id="d-fcff" value="10" step="0.5"></div>
+      <div class="field"><label>高增长期增长率（%）</label><input type="number" id="d-g1" value="12" step="1"></div>
+      <div class="field"><label>高增长期年数</label><input type="number" id="d-n" value="5" step="1"></div>
+      <div class="field"><label>WACC（%）</label><input type="number" id="d-wacc" value="9" step="0.25"></div>
+      <div class="field"><label>永续增长率 g（%）</label><input type="number" id="d-g2" value="3" step="0.25"></div>
+      <div class="field"><label>净债务（亿元，有现金填负数）</label><input type="number" id="d-debt" value="20" step="1"></div>
+    </div>
+    <div class="pbar-wrap" id="dbars" aria-hidden="true" style="height:120px"></div>
+    <div class="out" id="d-out">正在计算…</div>
+    <h3 style="margin-top:22px">敏感性热力表：企业价值（亿元）随 WACC × 永续 g 变化</h3>
+    <p class="small">改上面的 WACC 或 g，整张表实时重算；金色格 = 当前取值。看右下角：WACC 低 1 个点、g 高 1 个点，价值可以多出近一倍——争议从来不在算术。</p>
+    <div id="heatWrap"></div>
+  </div>
+  <p class="small">试着把永续增长率从 3% 抬到 5%、或把 WACC 降 1 个百分点，看价值跳多少——这就是第 12 章说的「终值敏感性」。</p>
+</section>
+
+<section id="s8">
+  <h2>八、相对估值：乘数的四个基本步骤（第 17–20 章）</h2>
+  <p>第 17 章给相对估值立了规矩，任何乘数都要走完四步：<b>①定义一致</b>（分子分母口径统一：PE 的分子是股权价值、分母必须是股权口径盈利；EV/EBITDA 才是公司口径配公司口径）；<b>②看分布</b>（乘数在行业内的分布、极值与偏态，而不是只取一个平均数）；<b>③找决定因素</b>（每个乘数都能从 DDM/DCF 反推出它由什么驱动）；<b>④找对可比</b>（控制增长、风险、现金流差异后再比）。</p>
+  <div class="formula">由 Gordon 模型反推：合理 PE = 派息率 × (1+g) / (Ke − g)；合理 EV/EBITDA 由税率、再投资需求与 ROIC 决定</div>
+  <p>第 18–20 章逐类拆解：<b>盈利乘数</b>（PE、PEG、EV/EBITDA——PEG 用增长率修正 PE，但只在同风险同增长结构内可比）；<b>账面价值乘数</b>（PB、托宾 Q——PB 的驱动是 ROE 与 Ke 之差，ROE 低于 Ke 的公司理应破净）；<b>销售额与行业乘数</b>（PS、EV/Sales——驱动是净利率；以及每用户价值等行业特定乘数，其陷阱是分母口径可被公司自定义）。下册第 20 章书摘特别说明为何销售额乘数流行：盈利为负时 PE 失效、销售额难操纵且波动小——但代价是完全忽略盈利能力差异，必须用利润率修正。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 150" role="img" aria-label="乘数决定因素图">
+      <rect x="20" y="50" width="120" height="48" rx="8" fill="#1f3864"/><text x="80" y="80" text-anchor="middle" fill="#fff" font-size="15">PE 市盈率</text>
+      <text x="180" y="70" font-size="13">← 增长 g ↑ 则 PE ↑；Ke ↑ 则 PE ↓；派息率 ↑ 则 PE ↑</text>
+      <rect x="20" y="105" width="120" height="40" rx="8" fill="#2f5597"/><text x="80" y="130" text-anchor="middle" fill="#fff" font-size="15">PB 市净率</text>
+      <text x="180" y="125" font-size="13">← ROE − Ke 的利差决定溢价还是破净</text>
+      <text x="360" y="30" text-anchor="middle" font-size="13" fill="#b3541e">乘数不是「行情软件给的数」，而是被压缩的 DCF——先问它由什么驱动，再谈高低</text>
+    </svg>
+    <figcaption>图 8：第 17 章的核心思想——每个乘数背后都站着一组基本面变量。</figcaption>
+  </figure>
+
+  <div class="calc rv" id="multCalc">
+    <h3>动手算 ③：乘数对照器（第 17–18 章）— 输入即算</h3>
+    <p class="small">给目标公司与三家可比公司填 PE；对照器会算出可比 PE 中位数隐含的目标股价，并提示先检查增长与风险是否可比。</p>
+    <div class="grid">
+      <div class="field"><label>目标公司 EPS（元）</label><input type="number" id="m-eps" value="2.5" step="0.1"></div>
+      <div class="field"><label>目标公司当前股价（元）</label><input type="number" id="m-price" value="55" step="1"></div>
+      <div class="field"><label>可比 A 的 PE</label><input type="number" id="m-a" value="18" step="0.5"></div>
+      <div class="field"><label>可比 B 的 PE</label><input type="number" id="m-b" value="22" step="0.5"></div>
+      <div class="field"><label>可比 C 的 PE</label><input type="number" id="m-c" value="20" step="0.5"></div>
+      <div class="field"><label>目标公司预期增长率（%，与可比平均比较用）</label><input type="number" id="m-g" value="15" step="1"></div>
+    </div>
+    <div class="abar" style="margin-top:16px"><span class="lb">可比 A · PE 18</span><span class="tr"><span class="fl mbar" data-k="a" style="background:#2f5597"></span></span><span class="vl" data-v="a"></span></div>
+    <div class="abar"><span class="lb">可比 B · PE 22</span><span class="tr"><span class="fl mbar" data-k="b" style="background:#2f5597"></span></span><span class="vl" data-v="b"></span></div>
+    <div class="abar"><span class="lb">可比 C · PE 20</span><span class="tr"><span class="fl mbar" data-k="c" style="background:#2f5597"></span></span><span class="vl" data-v="c"></span></div>
+    <div class="abar"><span class="lb">目标公司 PE</span><span class="tr"><span class="fl mbar" data-k="t" style="background:#b3541e"></span></span><span class="vl" data-v="t"></span></div>
+    <div class="out" id="m-out">正在计算…</div>
+  </div>
+</section>
+
+<section id="s9">
+  <h2>九、难估的公司：金融、负盈利、初创、非上市与困境（第 21–24、30 章）</h2>
+  <p>下册近三分之一篇幅在回答一个问题：标准 DCF 在哪类公司身上会失效、怎么修。</p>
+  <table>
+    <tr><th style="width:20%">类型（章节）</th><th style="width:38%">为什么标准做法失效</th><th>书中的修法</th></tr>
+    <tr><td>金融服务公司（第 21 章）</td><td>债务是「原材料」而非融资，FCFF 与 WACC 无从定义；资本充足率约束增长</td><td>只估股权：DDM 或 FCFE；增长受监管资本约束；超额资本单独处理</td></tr>
+    <tr><td>负盈利 / 异常盈利（第 22 章）</td><td>负的基数让增长率与 PE 全部失灵</td><td>把盈利「正常化」：周期公司用跨周期平均、一次性亏损剔除、利润率向行业均值收敛的路径假设</td></tr>
+    <tr><td>初创与年轻公司（第 23 章）</td><td>无历史、负现金流、高失败率，终值占比极端</td><td>自上而下：市场规模 → 份额 → 目标利润率 → 再投资；再乘以存活概率；分轮次稀释处理 VC 视角</td></tr>
+    <tr><td>非上市公司（第 24 章）</td><td>无市场价估 β 与流动性；所有者薪酬与公司账混杂</td><td>自下而上 β；正常化所有者薪酬；加非流动性折价（并讨论其估算依据与滥用）</td></tr>
+    <tr><td>困境公司股权（第 30 章）</td><td>DCF 现金流路径大概率通向违约，直接折现等于假设它必然活下去</td><td>两条路：概率加权 DCF（存活情景 × 概率 + 违约情景），或把股权看作以公司价值为标的的看涨期权</td></tr>
+  </table>
+  <figure class="rv">
+    <svg viewBox="0 0 720 170" role="img" aria-label="初创公司自上而下估值路径">
+      <rect x="15" y="55" width="130" height="52" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="80" y="78" text-anchor="middle" font-size="13">总市场规模</text><text x="80" y="96" text-anchor="middle" font-size="12" fill="#5c6572">TAM</text>
+      <rect x="170" y="55" width="130" height="52" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="235" y="78" text-anchor="middle" font-size="13">目标份额</text><text x="235" y="96" text-anchor="middle" font-size="12" fill="#5c6572">→ 目标收入</text>
+      <rect x="325" y="55" width="130" height="52" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="390" y="78" text-anchor="middle" font-size="13">目标利润率</text><text x="390" y="96" text-anchor="middle" font-size="12" fill="#5c6572">向行业成熟水平收敛</text>
+      <rect x="480" y="55" width="110" height="52" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="535" y="78" text-anchor="middle" font-size="13">所需再投资</text><text x="535" y="96" text-anchor="middle" font-size="12" fill="#5c6572">销售/资本比</text>
+      <rect x="615" y="55" width="95" height="52" rx="8" fill="#1f3864"/><text x="662" y="78" text-anchor="middle" font-size="13" fill="#fff">× 存活概率</text><text x="662" y="96" text-anchor="middle" font-size="12" fill="#f3e9c8">再折现</text>
+      <line x1="145" y1="81" x2="168" y2="81" stroke="#c9a227" stroke-width="2" class="flowdash"/><line x1="300" y1="81" x2="323" y2="81" stroke="#c9a227" stroke-width="2" class="flowdash"/><line x1="455" y1="81" x2="478" y2="81" stroke="#c9a227" stroke-width="2" class="flowdash"/><line x1="590" y1="81" x2="613" y2="81" stroke="#c9a227" stroke-width="2" class="flowdash"/>
+      <text x="360" y="140" text-anchor="middle" font-size="13" fill="#5c6572">第 23 章路径：不从公司自己的历史出发（它没有历史），从市场的终局往回推</text>
+    </svg>
+    <figcaption>图 9：年轻公司估值的「自上而下」框架——每一步都是可争论、可核查的假设，而非一个拍脑袋的增长率。</figcaption>
+  </figure>
+  <div class="card rv">
+    <p style="margin-top:0"><b>动手试：存活概率对初创估值的杠杆。</b>假设一家初创「活下去并长成」的情景价值为 50 亿元，拖动存活概率，看期望价值如何被直接打折——这就是第 23 章坚持把概率显式写出来的原因。</p>
+    <div class="field"><label>存活概率（%）：<span id="sv-v">30</span>%</label><input type="range" id="sv-r" min="1" max="90" value="30" step="1"></div>
+    <div class="abar" style="margin-top:12px"><span class="lb">期望价值（亿元）</span><span class="tr"><span class="fl" id="sv-bar" style="background:#b3541e"></span></span><span class="vl" id="sv-val">15.0</span></div>
+    <p class="small" style="margin-bottom:0">期望价值 = 情景价值 50 亿 × 存活概率（失败情景按 0 计，未含残值）。VC 的分轮投资与里程碑条款，本质就是在逐轮更新这个概率。</p>
+  </div>
+  <p>对生物医药读者特别相关的是第 23 章与第 30 章的组合：一家临床期 biotech 就是「负盈利 + 高失败率 + 期权性」的三重叠加——管线资产的价值更接近实物期权与概率加权情景（这正是 rNPV 方法的理论出处），而不是一条平滑的 FCFF 曲线。</p>
+</section>
+
+<section id="s10">
+  <h2>十、实物期权与概率方法（第 5、28、29、33 章）</h2>
+  <p>当资产的价值主要来自「未来可以、但不必须做的事」，DCF 的静态路径会系统性低估。三章分别处理三种灵活性：<b>延迟期权</b>（第 28 章：专利、未开发储量、闲置土地——等待本身有价值，行权价是开发成本）；<b>扩张与放弃期权</b>（第 29 章：先小规模进入新市场买的是扩张期权，项目可中途放弃则下行被截断）；<b>困境股权期权</b>（第 30 章：股权 = 以公司价值为标的、行权价为债务面值的看涨期权，所以高杠杆困境公司的股票「归零或大涨」）。</p>
+  <p>第 33 章（第三版新增）把「不确定性」正面请进估值：<b>情景分析</b>（少数离散世界，各配概率）、<b>决策树</b>（序贯决策，如分期研发投入）、<b>蒙特卡洛模拟</b>（输入给分布、输出价值分布而非单点）。Damodaran 的提醒是：概率方法不消除判断，只是把判断从「一个数字」摊开成「一组数字 + 概率」，强迫你说清自己在赌什么。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 190" role="img" aria-label="决策树示意：分期投入">
+      <rect x="20" y="75" width="110" height="42" rx="8" fill="#1f3864"/><text x="75" y="101" text-anchor="middle" fill="#fff" font-size="13">一期投入</text>
+      <line x1="130" y1="85" x2="240" y2="50" stroke="#2e6b34" stroke-width="2" class="flowdash"/><line x1="130" y1="107" x2="240" y2="142" stroke="#a52a2a" stroke-width="2" class="flowdash"/>
+      <rect x="240" y="28" width="150" height="42" rx="8" fill="#e6f2e6" stroke="#2e6b34"/><text x="315" y="54" text-anchor="middle" font-size="13">成功（概率 p）→ 二期扩张</text>
+      <rect x="240" y="122" width="150" height="42" rx="8" fill="#f7e6e6" stroke="#a52a2a"/><text x="315" y="148" text-anchor="middle" font-size="13">失败（1−p）→ 放弃，止损</text>
+      <line x1="390" y1="49" x2="500" y2="49" stroke="#2e6b34" stroke-width="2" class="flowdash"/>
+      <rect x="500" y="28" width="180" height="42" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="590" y="54" text-anchor="middle" font-size="13">扩张价值（仅在成功时行权）</text>
+      <text x="360" y="188" text-anchor="middle" font-size="13" fill="#5c6572">期望价值 = p × 扩张价值 + (1−p) × 放弃残值 − 一期投入</text>
+    </svg>
+    <figcaption>图 10：决策树与实物期权的共同逻辑——分期决策把一次豪赌拆成多次小额下注。</figcaption>
+  </figure>
+
+  <div class="calc rv" id="optCalc">
+    <h3>动手算 ④：期权价值计算器（Black–Scholes 看涨期权，第 5 章）— 输入即算</h3>
+    <p class="small">用它给「困境股权」或「延迟期权」找感觉：标的价值 S、行权价 K（债务面值或开发成本）、期限 T、波动率 σ、无风险利率 r。拖动波动率滑块，看期权价值如何随不确定性上升。</p>
+    <div class="grid">
+      <div class="field"><label>标的价值 S（亿元）</label><input type="number" id="o-s" value="100" step="5"></div>
+      <div class="field"><label>行权价 K（亿元）</label><input type="number" id="o-k" value="80" step="5"></div>
+      <div class="field"><label>期限 T（年）</label><input type="number" id="o-t" value="3" step="0.5"></div>
+      <div class="field"><label>无风险利率 r（%）</label><input type="number" id="o-r" value="3" step="0.5"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>波动率 σ（%）：<span id="o-vv">35</span>%</label><input type="range" id="o-v" min="5" max="90" value="35" step="1"></div>
+    <div class="abar" style="margin-top:12px"><span class="lb">期权价值（亿元，满格=50）</span><span class="tr"><span class="fl" id="o-bar" style="background:#b3541e"></span></span><span class="vl" id="o-barv">—</span></div>
+    <div class="out" id="o-out">正在计算…</div>
+  </div>
+</section>
+
+<section id="s11">
+  <h2>十一、价值提升与收尾：EVA、CFROI 与模型选择（第 25–27、31、32、34 章）</h2>
+  <p>估值不只是给买卖定价，还能反过来指导经营。第 31 章把 DCF 拆成四个价值杠杆：现有资产的现金流、预期增长的价值、增长期长度、折现率——管理层能动的正是这四处。第 32 章讲两个「价值创造体检表」：<b>EVA</b>（税后经营利润 − 投入资本 × WACC，只有 EVA 为正才算真正创造价值）与 <b>CFROI</b>（现金流投入回报率，与 WACC 比较判断项目好坏）；并指出它们与 DCF 在一致假设下殊途同归，区别在呈现方式：EVA 更适合做年度绩效考核，DCF 更适合做整体定价。</p>
+  <div class="formula">EVA = EBIT(1−税率) − 投入资本 × WACC　·　ROIC &gt; WACC 才是增长有价值的前提：ROIC &lt; WACC 时，增长越快、毁灭价值越多</div>
+  <div class="card rv">
+    <p style="margin-top:0"><b>动手试：ROIC 与 WACC 的利差决定增长是创造还是毁灭价值。</b>拖动 ROIC，看 EVA 的正负翻转：</p>
+    <div class="field"><label>ROIC（%）：<span id="eva-v">12</span>%（投入资本 100 亿元、WACC 固定 9%）</label><input type="range" id="eva-r" min="0" max="25" value="12" step="0.5"></div>
+    <div class="abar" style="margin-top:12px"><span class="lb">EVA（亿元）</span><span class="tr"><span class="fl" id="eva-bar" style="background:#2e6b34"></span></span><span class="vl" id="eva-val">+3.0</span></div>
+    <div class="out" id="eva-out">正在计算…</div>
+  </div>
+  <p>第 25 章（并购）提醒：收购方支付的控制权溢价与协同效应必须分开估值，协同不是免费的——它要单独证明、单独定价，付给卖方的价格里若已包含全部协同，收购方股东一无所获。第 26、27 章把框架推广到房地产（现金流更可预测、但要处理空置与资本化率）与其他资产（特许权、专利、人力资本等非常规资产）。</p>
+  <p><b>第 34 章 概览和总结</b>是全书的「决策表」：按公司特征选模型——现金流正且稳定 → FCFF/DDM；杠杆剧变 → APV；可比丰富且定价可信 → 相对估值交叉验证；价值主要在灵活性 → 期权模型；不确定性呈多路径 → 概率方法。它也是整本书最好的复习入口：读完前面各部分后，用这一章自查「我手头这家公司，到底该打开哪一章」。</p>
+  <figure class="rv">
+    <svg viewBox="0 0 720 170" role="img" aria-label="按公司特征选模型">
+      <rect x="15" y="45" width="160" height="70" rx="9" fill="#efe9dd" stroke="#c9a227"/><text x="95" y="75" text-anchor="middle" font-size="13">现金流稳定为正</text><text x="95" y="97" text-anchor="middle" font-size="12" fill="#5c6572">成熟公司</text>
+      <rect x="195" y="45" width="160" height="70" rx="9" fill="#efe9dd" stroke="#c9a227"/><text x="275" y="75" text-anchor="middle" font-size="13">杠杆将大幅变动</text><text x="275" y="97" text-anchor="middle" font-size="12" fill="#5c6572">LBO / 重组</text>
+      <rect x="375" y="45" width="160" height="70" rx="9" fill="#efe9dd" stroke="#c9a227"/><text x="455" y="75" text-anchor="middle" font-size="13">价值在未来选择权</text><text x="455" y="97" text-anchor="middle" font-size="12" fill="#5c6572">专利 / 临床管线 / 资源</text>
+      <rect x="555" y="45" width="150" height="70" rx="9" fill="#efe9dd" stroke="#c9a227"/><text x="630" y="75" text-anchor="middle" font-size="13">多路径高不确定</text><text x="630" y="97" text-anchor="middle" font-size="12" fill="#5c6572">研发分期决策</text>
+      <text x="95" y="140" text-anchor="middle" font-size="13" fill="#1f3864">→ FCFF / DDM</text>
+      <text x="275" y="140" text-anchor="middle" font-size="13" fill="#1f3864">→ APV</text>
+      <text x="455" y="140" text-anchor="middle" font-size="13" fill="#1f3864">→ 实物期权</text>
+      <text x="630" y="140" text-anchor="middle" font-size="13" fill="#1f3864">→ 情景 / 决策树 / 模拟</text>
+    </svg>
+    <figcaption>图 11：第 34 章的选型逻辑（本教程概括）——先诊断公司，再选模型，顺序不能反。</figcaption>
+  </figure>
+</section>
+
+<section id="s12">
+  <h2>十二、一套可直接执行的估值工作流</h2>
+  <p>把全书压缩成一张执行清单。做任何一家公司时按序走，跳步就是在给自己埋雷（滚动时清单会逐条显现）：</p>
+  <ol class="steps">
+    <li data-n="1" class="rv"><b>先定口径：</b>估股权还是估公司？币种、时点、少数股权还是控制权？（第 1、16 章）</li>
+    <li data-n="2" class="rv"><b>重读报表并调整：</b>研发资本化、租赁还原、剔除一次性损益，得到真实盈利与投入资本。（第 3、9 章）</li>
+    <li data-n="3" class="rv"><b>定折现率：</b>Rf 与现金流同币种同期限；ERP 说明来源（历史/隐含）；β 优先自下而上；权重用市价。（第 7、8 章）</li>
+    <li data-n="4" class="rv"><b>盈利转现金流：</b>扣全再投资（含资本化研发与收购），得到 FCFF/FCFE。（第 10 章）</li>
+    <li data-n="5" class="rv"><b>增长自我约束：</b>显性期增长必须满足 g = 再投资率 × ROIC；说不通就下调。（第 11 章）</li>
+    <li data-n="6" class="rv"><b>终值三方自洽：</b>永续 g ≤ 经济名义增速；稳定期 ROIC 向 WACC 收敛；查终值占比。（第 12 章）</li>
+    <li data-n="7" class="rv"><b>走完最后一公里：</b>加非经营资产、减市值债务、扣期权索取权，再除以稀释后股数。（第 16 章）</li>
+    <li data-n="8" class="rv"><b>交叉验证：</b>用乘数四步法独立估一遍；差异超过约 20% 时，先查口径与可比性，再谈谁对谁错。（第 17 章）</li>
+    <li data-n="9" class="rv"><b>特殊情形分流：</b>负盈利、初创、金融、困境、非上市——命中任何一条，先翻第 21–24、30 章再动手。</li>
+    <li data-n="10" class="rv"><b>摊开不确定性：</b>至少给出悲观/基准/乐观三情景与关键假设表，让读者能自己重算。（第 33 章）</li>
+  </ol>
+  <div class="warn rv"><b>与你尽调工作的接口：</b>这套流程与「读 10-K 原文」是同一件事的两面——第 9 章的调整清单（研发资本化、一次性损益、租赁）恰好就是 10-K 附注里藏得最深的几项；而第 7 步的期权扣减，对应 10-K 里的股权激励披露。估值模型的每个输入，都应该能指回一份原始申报文件。</div>
+</section>
+
+<section id="s13">
+  <h2>十三、术语表（中英对照）</h2>
+  <dl class="glossary">
+    <div><dt>内在价值 Intrinsic Value</dt><dd>由资产未来现金流、增长与风险决定的价值，与市场价格相对。</dd></div>
+    <div><dt>贴现现金流估价 DCF Valuation</dt><dd>以与现金流风险匹配的折现率，把未来现金流折为现值的方法族。</dd></div>
+    <div><dt>相对估价 Relative Valuation</dt><dd>用可比资产的市场乘数给目标资产定价。</dd></div>
+    <div><dt>相机索取权估价 Contingent Claim Valuation</dt><dd>用期权定价模型估有不对称收益结构的资产。</dd></div>
+    <div><dt>无风险利率 Risk-free Rate</dt><dd>无违约、无再投资风险的利率，实践中取长期国债收益率并做币种/期限匹配。</dd></div>
+    <div><dt>股权风险溢价 Equity Risk Premium, ERP</dt><dd>投资者为承担股权风险在无风险利率之上要求的额外回报。</dd></div>
+    <div><dt>贝塔 Beta (β)</dt><dd>个股回报相对市场组合的敏感度，CAPM 中股权风险的度量。</dd></div>
+    <div><dt>自下而上贝塔 Bottom-up Beta</dt><dd>由可比公司无杠杆 β 平均、再按目标杠杆重构的 β 估法。</dd></div>
+    <div><dt>资本成本 WACC</dt><dd>股权成本与税后债务成本按市场价值权重合成的公司层面折现率。</dd></div>
+    <div><dt>公司自由现金流 FCFF</dt><dd>满足全部再投资后、可供所有资本提供者的现金流。</dd></div>
+    <div><dt>股权自由现金流 FCFE</dt><dd>偿还债务净额后、可供股东的现金流。</dd></div>
+    <div><dt>股息贴现模型 DDM</dt><dd>以股权成本折现未来股息的股权估值模型。</dd></div>
+    <div><dt>调整现值法 APV</dt><dd>无杠杆价值 + 融资副作用（税盾 − 破产成本）的估值法。</dd></div>
+    <div><dt>终值 Terminal Value</dt><dd>显性预测期之后全部现金流在预测期末的价值。</dd></div>
+    <div><dt>投入资本回报率 ROIC</dt><dd>税后经营利润 / 投入资本，衡量再投资质量的核心比率。</dd></div>
+    <div><dt>再投资率 Reinvestment Rate</dt><dd>税后经营利润中用于净资本支出与营运资本的比例。</dd></div>
+    <div><dt>乘数 Multiple</dt><dd>价值（股价或企业价值）与某个基本面变量之比，如 PE、EV/EBITDA、PB、PS。</dd></div>
+    <div><dt>实物期权 Real Option</dt><dd>实物投资中延迟、扩张、放弃等灵活性所含的期权价值。</dd></div>
+    <div><dt>经济增加值 EVA</dt><dd>税后经营利润减去投入资本的资本成本后的剩余收益。</dd></div>
+    <div><dt>现金流投入回报率 CFROI</dt><dd>以现金流口径计算的投入资本回报率，用于与 WACC 对照。</dd></div>
+    <div><dt>非流动性折价 Illiquidity Discount</dt><dd>非上市股权因无法即时变现而相对可比上市股权的价值折减。</dd></div>
+    <div><dt>隐含溢价 Implied ERP</dt><dd>由当前市场价格与预期现金流反推的股权风险溢价。</dd></div>
+  </dl>
+</section>
+
+<section id="s14">
+  <h2>十四、来源与延伸阅读</h2>
+  <p>本教程的讲解为原创；书目与目录事实来自以下来源（核对于 2026 年 12 月）：</p>
+  <table>
+    <tr><th style="width:34%">来源</th><th>核实内容</th></tr>
+    <tr><td><a href="https://book.tinynews.org/books/11517405" target="_blank" rel="noopener">中译本上册书目页（静思书屋）</a></td><td>上册 ISBN 9787302361046、清华大学出版社、2014-07-01、430 页、译者林谦/安卫、第 1–17 章中文目录</td></tr>
+    <tr><td><a href="https://book.tinynews.org/books/11517410" target="_blank" rel="noopener">中译本下册书目页（静思书屋）</a></td><td>下册含第 18–34 章、第 20 章书摘、译者序（第二版译本 2004 年）</td></tr>
+    <tr><td><a href="http://pages.stern.nyu.edu/~adamodar/New_Home_Page/Inv3ed.htm" target="_blank" rel="noopener">作者 NYU Stern 官方书页：Investment Valuation 3rd Edition</a></td><td>第三版官方配套页：逐章提纲、例证、电子表格与勘误入口</td></tr>
+    <tr><td><a href="https://www.pbookshop.com/investment-valuation-9781118130735.html" target="_blank" rel="noopener">英文原版书目页（Professional Bookshop）</a></td><td>Wiley 2012 第三版 34 章完整目录与页码（第 34 章始于 925 页）</td></tr>
+    <tr><td><a href="https://www01.hanmoto.com/bd/isbn/9781118130735" target="_blank" rel="noopener">版元ドットコム（原版 ISBN 记录）</a></td><td>原版 ISBN 9781118130735 与全目录交叉核对</td></tr>
+  </table>
+  <p class="small">延伸：作者在 NYU 的配套站提供逐章电子表格与数据集，适合配合本页工具做「先手算、再对表」的练习；作者其余著作（《估价的黑暗面》聚焦难估公司、《应用公司财务》偏案例）可作本册之后的进阶。</p>
+</section>
+
+<footer>
+  <p>《投资估价：评估任何资产价值的工具和技术》教程 · 推荐选读教材（中级）第 8/16 本 · 本页为原创讲解，章节名与书目信息按公开来源核对；演示与计算器为教学示例（参数为示意值），不构成投资建议。</p>
+</footer>
+</div>
+
+<script>
+var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fmt(n,d){return n.toLocaleString('zh-CN',{minimumFractionDigits:(d===undefined?2:d),maximumFractionDigits:(d===undefined?2:d)});}
+function $(id){return document.getElementById(id);}
+
+/* ---------- reveal + counters + bars ---------- */
+function animateCount(el){
+  var to=parseFloat(el.getAttribute('data-to')); if(RM){el.textContent=to;return;}
+  var t0=null;
+  function tick(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/1100,1); el.textContent=Math.round(to*(0.2+0.8*p)* (p<1?1:1) * (p>=1?1:(0.5+0.5*p)) ); if(p>=1){el.textContent=to;return;} requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+}
+var io=('IntersectionObserver' in window)? new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){
+    e.target.classList.add('in');
+    e.target.querySelectorAll('.cnt').forEach(animateCount);
+    if(e.target.classList.contains('cnt')) animateCount(e.target);
+    e.target.querySelectorAll('.fl[data-w]').forEach(function(f){ f.style.width=f.getAttribute('data-w')+'%'; });
+    io.unobserve(e.target);
+  }});
+},{threshold:0.18}) : null;
+document.querySelectorAll('.rv,.rv-l,.rv-r,.cnt').forEach(function(el){
+  if(io) io.observe(el); else { el.classList.add('in'); if(el.classList.contains('cnt')) el.textContent=el.getAttribute('data-to'); }
+});
+document.querySelectorAll('.fl[data-w]').forEach(function(f){ if(!io) f.style.width=f.getAttribute('data-w')+'%'; });
+
+/* ---------- method switcher ---------- */
+var METHODS=[
+ '<svg viewBox="0 0 700 90" style="width:100%;height:auto" role="img" aria-label="DCF 示意"><rect x="10" y="25" width="150" height="42" rx="8" fill="#1f3864"/><text x="85" y="52" text-anchor="middle" fill="#fff" font-size="14">未来现金流</text><line x1="162" y1="46" x2="300" y2="46" stroke="#c9a227" stroke-width="2" class="flowdash"/><rect x="302" y="25" width="150" height="42" rx="8" fill="#2f5597"/><text x="377" y="52" text-anchor="middle" fill="#fff" font-size="14">按风险折现</text><line x1="454" y1="46" x2="560" y2="46" stroke="#c9a227" stroke-width="2" class="flowdash"/><rect x="562" y="25" width="128" height="42" rx="8" fill="#c9a227"/><text x="626" y="52" text-anchor="middle" fill="#1c2430" font-size="14">内在价值</text></svg><p><b>贴现现金流 DCF：</b>价值 = 未来现金流的现值。假设市场错误终会纠正；难点是输入全靠自己估。第 13–16 章是它的主场，第 7–12 章全部在为它准备输入。</p>',
+ '<svg viewBox="0 0 700 90" style="width:100%;height:auto" role="img" aria-label="相对估值示意"><rect x="10" y="25" width="130" height="42" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="75" y="52" text-anchor="middle" font-size="14">可比 A</text><rect x="160" y="25" width="130" height="42" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="225" y="52" text-anchor="middle" font-size="14">可比 B</text><rect x="310" y="25" width="130" height="42" rx="8" fill="#efe9dd" stroke="#c9a227"/><text x="375" y="52" text-anchor="middle" font-size="14">可比 C</text><line x1="442" y1="46" x2="560" y2="46" stroke="#c9a227" stroke-width="2" class="flowdash"/><rect x="562" y="25" width="128" height="42" rx="8" fill="#2f5597"/><text x="626" y="52" text-anchor="middle" fill="#fff" font-size="14">目标定价</text></svg><p><b>相对估值：</b>价值 = 可比资产的市场定价。假设同类资产平均而言定价合理；难点是可比性，以及整个行业同时被高估时它会跟着错。第 17–20 章。</p>',
+ '<svg viewBox="0 0 700 90" style="width:100%;height:auto" role="img" aria-label="期权估值示意"><path d="M20 70 L300 70 L470 22 L680 22" fill="none" stroke="#b3541e" stroke-width="3"/><line x1="300" y1="14" x2="300" y2="78" stroke="#5c6572" stroke-dasharray="4 4"/><text x="300" y="90" text-anchor="middle" font-size="12" fill="#5c6572">行权价 K</text><text x="120" y="60" font-size="13" fill="#5c6572">下行有限（最多损失权利金）</text><text x="520" y="14" font-size="13" fill="#b3541e">上行不封顶</text></svg><p><b>相机索取权（期权）估值：</b>价值 = 标的价值 + 灵活性价值。收益不对称、下行有限；难点是波动率与行权条件。第 5 章打底，第 28–30 章用于专利、扩张与困境股权。</p>'
+];
+function showMethod(i){
+  $('methodBox').innerHTML=METHODS[i];
+  document.querySelectorAll('.chip[data-m]').forEach(function(c){ c.classList.toggle('on', +c.getAttribute('data-m')===i); });
+}
+document.querySelectorAll('.chip[data-m]').forEach(function(c){ c.addEventListener('click',function(){ showMethod(+c.getAttribute('data-m')); }); });
+showMethod(0);
+
+/* ---------- DCF player ---------- */
+var P={f0:10,g1:0.12,w:0.09,g2:0.03,n:5};
+var pCF=[],pPV=[],pTV,pPVTV,pEV;
+(function(){ var cf=P.f0; for(var i=1;i<=P.n;i++){ if(i>1)cf*=(1+P.g1); pCF.push(cf); pPV.push(cf/Math.pow(1+P.w,i)); }
+  var fN=cf*(1+P.g2); pTV=fN/(P.w-P.g2); pPVTV=pTV/Math.pow(1+P.w,P.n);
+  pEV=pPV.reduce(function(a,b){return a+b;},0)+pPVTV; })();
+var pMax=pTV;
+var pbars=$('pbars'), pCols=[];
+for(var i=0;i<6;i++){ var d=document.createElement('div'); d.className='pbar'; d.innerHTML='<div class="amt"></div><div class="col"></div><div class="cap"></div>'; pbars.appendChild(d); pCols.push(d); }
+var pdots=$('pdots'); for(var j=0;j<6;j++){ var s=document.createElement('span'); s.className='pdot'; pdots.appendChild(s); }
+var pStepIdx=0, pTimer=null;
+var PSTAGES=[
+ '<b>第 0 步 · 准备：</b>柱子还都躺着。点「播放」或「下一步」，现金流会逐年长出来。',
+ '<b>第 1 步 · 长出现金流（第 11 章）：</b>首年 FCFF 10 亿元，按 12% 连长五年——增长不是拍脑袋，它必须等于再投资率 × ROIC。',
+ '<b>第 2 步 · 逐年折现（第 7–8 章）：</b>未来的钱不等于今天的钱。每根柱子按 WACC 9% 折回今天，金色部分才是现值；越远的年份，折掉的越多。',
+ '<b>第 3 步 · 算终值（第 12 章）：</b>第五年之后公司不会消失。把永续期打包成终值 TV = FCFF₆ / (WACC − g)——注意这根柱子有多高。',
+ '<b>第 4 步 · 终值也要折现：</b>终值站在第五年末，还要再除以 (1+WACC)⁵ 才回到今天。即便如此，它通常仍占企业价值的大头。',
+ '<b>第 5 步 · 加总（第 15–16 章）：</b>显性期现值 + 终值现值 = 企业价值。再减净债务、加非经营资产、扣期权索取权，才轮到股东。'
+];
+function pRender(){
+  for(var i=0;i<5;i++){
+    var col=pCols[i].querySelector('.col'), amt=pCols[i].querySelector('.amt'), cap=pCols[i].querySelector('.cap');
+    if(pStepIdx>=1){ col.style.height=Math.max(pCF[i]/pMax*100,3)+'%'; amt.textContent=fmt(pCF[i],1); cap.textContent='FCFF'; pCols[i].classList.remove('disc'); }
+    if(pStepIdx>=2){ col.style.height=Math.max(pPV[i]/pMax*100,3)+'%'; amt.textContent=fmt(pPV[i],1); cap.textContent='现值'; pCols[i].classList.add('disc'); }
+    if(pStepIdx<1){ col.style.height='4px'; amt.textContent=''; cap.textContent=''; }
+  }
+  var tcol=pCols[5].querySelector('.col'), tamt=pCols[5].querySelector('.amt'), tcap=pCols[5].querySelector('.cap');
+  if(pStepIdx>=4){ tcol.style.height='62%'; tamt.textContent=fmt(pPVTV,1); tcap.textContent='终值现值'; pCols[5].classList.add('disc'); }
+  else if(pStepIdx>=3){ tcol.style.height='100%'; tamt.textContent=fmt(pTV,1); tcap.textContent='终值（第5年末）'; pCols[5].classList.remove('disc'); }
+  else { tcol.style.height='4px'; tamt.textContent=''; tcap.textContent=''; }
+  $('pstage').innerHTML=PSTAGES[pStepIdx];
+  pdots.querySelectorAll('.pdot').forEach(function(d,i){ d.classList.toggle('on', i<=pStepIdx); });
+  if(pStepIdx>=5){
+    var share=pPVTV/pEV*100;
+    $('pTotal').innerHTML='企业价值 = 显性期现值 '+fmt(pPV.reduce(function(a,b){return a+b;},0))+' 亿 + 终值现值 '+fmt(pPVTV)+' 亿 = <b>'+fmt(pEV)+' 亿元</b>；终值占比 <b>'+fmt(share,1)+'%</b>'+(share>75?' —— 超过约 75% 警戒线（第 12 章）。':'。');
+  } else { $('pTotal').innerHTML='企业价值：<b>—</b>（演示走完第五步后出现）'; }
+}
+function pStop(){ if(pTimer){ clearInterval(pTimer); pTimer=null; $('pPlay').textContent='▶ 播放'; } }
+$('pStep').addEventListener('click',function(){ pStop(); if(pStepIdx<5)pStepIdx++; pRender(); });
+$('pReset').addEventListener('click',function(){ pStop(); pStepIdx=0; pRender(); });
+$('pPlay').addEventListener('click',function(){
+  if(pTimer){ pStop(); return; }
+  if(pStepIdx>=5) pStepIdx=0;
+  $('pPlay').textContent='⏸ 暂停';
+  pTimer=setInterval(function(){ if(pStepIdx<5){ pStepIdx++; pRender(); } if(pStepIdx>=5) pStop(); }, RM?400:1500);
+  pRender();
+});
+pRender();
+
+/* ---------- WACC (instant) ---------- */
+function calcWACC(){
+  var rf=+$('w-rf').value||0, b=+$('w-beta').value||0, erp=+$('w-erp').value||0,
+      kd=+$('w-kd').value||0, tax=(+$('w-tax').value||0)/100, dw=Math.min(Math.max((+$('w-dw').value||0)/100,0),1);
+  var ke=rf+b*erp, kdAfter=kd*(1-tax), wacc=ke*(1-dw)+kdAfter*dw;
+  $('w-barE').style.width=((1-dw)*100)+'%'; $('w-barEv').textContent=fmt((1-dw)*100,0)+'%';
+  $('w-barD').style.width=(dw*100)+'%'; $('w-barDv').textContent=fmt(dw*100,0)+'%';
+  $('w-out').innerHTML='股权成本 Ke = '+fmt(rf)+' + '+fmt(b)+' × '+fmt(erp)+'% = <b>'+fmt(ke)+'%</b>；税后债务成本 = '+fmt(kdAfter)+'%；<br>WACC = '+fmt(ke)+'% × '+fmt((1-dw)*100,0)+'% + '+fmt(kdAfter)+'% × '+fmt(dw*100,0)+'% = <b>'+fmt(wacc)+'%</b>。这个 WACC 只能用于折现与它同币种、税后口径的 FCFF。';
+}
+['w-rf','w-beta','w-erp','w-kd','w-tax','w-dw'].forEach(function(id){ $(id).addEventListener('input',calcWACC); });
+calcWACC();
+
+/* ---------- growth identity (instant) ---------- */
+function calcG(){
+  var ri=+$('ri-r').value, roic=+$('roic-r').value;
+  $('ri-v').textContent=ri; $('roic-v').textContent=roic;
+  var g=ri*roic/100;
+  $('g-out').innerHTML='可持续增长率 g = 再投资率 '+ri+'% × ROIC '+fmt(roic,1)+'% = <b>'+fmt(g)+'%</b>。'+(g>6?'这个增速已高于多数成熟经济体的名义增速——只可能维持有限年数，不能放进永续期（第 11、12 章）。':'若把它放进永续期，还要再过一关：不得超过经济名义增长率（第 12 章）。');
+}
+$('ri-r').addEventListener('input',calcG); $('roic-r').addEventListener('input',calcG); calcG();
+
+/* ---------- terminal value share (instant) ---------- */
+function dcfParts(f0,g1,n,w,g2){
+  var pv=0, cf=f0;
+  for(var i=1;i<=n;i++){ if(i>1)cf*=(1+g1); pv+=cf/Math.pow(1+w,i); }
+  var tv=cf*(1+g2)/(w-g2), pvtv=tv/Math.pow(1+w,n);
+  return {pv:pv,pvtv:pvtv,ev:pv+pvtv,cfLast:cf};
+}
+function calcTV(){
+  var g=+$('tv-g').value; $('tv-gv').textContent=fmt(g,2);
+  var r=dcfParts(10,0.12,5,0.09,g/100), share=r.pvtv/r.ev*100;
+  $('tv-a').style.width=(100-share)+'%'; $('tv-b').style.width=share+'%';
+  $('tv-av').textContent=fmt(r.pv,1)+' 亿'; $('tv-bv').textContent=fmt(r.pvtv,1)+' 亿';
+  $('tv-out').innerHTML='g = '+fmt(g,2)+'% 时，企业价值 <b>'+fmt(r.ev)+' 亿元</b>，终值占比 <b>'+fmt(share,1)+'%</b>。'+(share>80?'已越过 80%——按第 12 章的经验法则，应回头质疑显性期是否太短或永续假设太乐观。':(share>75?'已进入 75–80% 的警戒区，务必做敏感性表。':'g 每抬高一点，终值占比与总价值一起膨胀——这就是 DCF 争议的震中。'));
+}
+$('tv-g').addEventListener('input',calcTV); calcTV();
+
+/* ---------- DCF calc + animated bars + heatmap (instant) ---------- */
+function calcDCF(){
+  var f=+$('d-fcff').value||0, g1=(+$('d-g1').value||0)/100, n=Math.max(Math.round(+$('d-n').value||0),1),
+      w=(+$('d-wacc').value||0)/100, g2=(+$('d-g2').value||0)/100, debt=+$('d-debt').value||0;
+  var out=$('d-out'), bars=$('dbars'); bars.innerHTML='';
+  if(w<=g2){ out.innerHTML='<b>无法计算：</b>永续增长率必须小于 WACC，否则终值发散——这正是第 12 章的第一条纪律。'; $('heatWrap').innerHTML=''; return; }
+  var pv=0, cf=f, rows='', series=[];
+  for(var i=1;i<=n;i++){ if(i>1) cf=cf*(1+g1); var p=cf/Math.pow(1+w,i); pv+=p; series.push(p); rows+='第'+i+'年 FCFF '+fmt(cf)+' 亿 → 现值 '+fmt(p)+' 亿<br>'; }
+  var fNext=cf*(1+g2), tv=fNext/(w-g2), pvTv=tv/Math.pow(1+w,n); series.push(pvTv);
+  var ev=pv+pvTv, eq=ev-debt, mx=Math.max.apply(null,series.concat([0.01]));
+  series.forEach(function(v,i){
+    var d=document.createElement('div'); d.className='pbar disc';
+    d.innerHTML='<div class="amt">'+fmt(v,1)+'</div><div class="col" style="height:'+Math.max(v/mx*100,3)+'%"></div><div class="cap">'+(i<n?('第'+(i+1)+'年现值'):'终值现值')+'</div>';
+    bars.appendChild(d);
+  });
+  out.innerHTML=rows+'终值（第'+n+'年末）= '+fmt(fNext)+' / ('+fmt(w*100)+'% − '+fmt(g2*100)+'%) = '+fmt(tv)+' 亿 → 现值 '+fmt(pvTv)+' 亿<br>企业价值 = <b>'+fmt(ev)+' 亿元</b>；股权价值 = 企业价值 − 净债务 = <b>'+fmt(eq)+' 亿元</b>。<br>终值占企业价值 <b>'+fmt(pvTv/ev*100,1)+'%</b>'+(pvTv/ev>0.75?'——超过约 75%，请回头检查显性期长度与永续假设（第 12 章）。':'——在常见区间内，仍建议对 g 与 WACC 做敏感性表。');
+  /* heatmap */
+  var wRows=[w-0.01,w-0.005,w,w+0.005,w+0.01], gCols=[g2-0.01,g2-0.005,g2,g2+0.005,g2+0.01];
+  var vals=[], mn=Infinity, mxx=-Infinity;
+  wRows.forEach(function(ww){ gCols.forEach(function(gg){ if(ww>gg){ var r=dcfParts(f,g1,n,ww,gg); vals.push(r.ev); if(r.ev<mn)mn=r.ev; if(r.ev>mxx)mxx=r.ev; } else vals.push(null); }); });
+  var h='<table class="heat"><tr><th>WACC \\ g</th>'+gCols.map(function(gg){return '<th class="num">'+fmt(gg*100,1)+'%</th>';}).join('')+'</tr>';
+  wRows.forEach(function(ww,ri2){ h+='<tr><th>'+fmt(ww*100,1)+'%</th>';
+    gCols.forEach(function(gg,ci){ var v=vals[ri2*5+ci];
+      if(v===null){ h+='<td>—</td>'; return; }
+      var t=(mxx>mn)?(v-mn)/(mxx-mn):0.5, cur=(Math.abs(ww-w)<1e-9 && Math.abs(gg-g2)<1e-9);
+      var bg= cur? 'background:var(--gold);color:#1c2430' : 'background:rgba(47,85,151,'+(0.08+t*0.55)+');color:'+(t>0.62?'#fff':'inherit');
+      h+='<td style="'+bg+'">'+fmt(v,0)+'</td>'; });
+    h+='</tr>'; });
+  h+='</table>';
+  $('heatWrap').innerHTML=h;
+}
+['d-fcff','d-g1','d-n','d-wacc','d-g2','d-debt'].forEach(function(id){ $(id).addEventListener('input',calcDCF); });
+calcDCF();
+
+/* ---------- multiples (instant) ---------- */
+function calcMult(){
+  var eps=+$('m-eps').value||0, price=+$('m-price').value||0,
+      arr=[+$('m-a').value||0,+$('m-b').value||0,+$('m-c').value||0].sort(function(x,y){return x-y;}),
+      g=+$('m-g').value||0;
+  var med=arr[1], own=eps?price/eps:0, implied=eps*med, peg=g?own/g:0;
+  var raw={a:+$('m-a').value||0,b:+$('m-b').value||0,c:+$('m-c').value||0,t:own};
+  var mx=Math.max(raw.a,raw.b,raw.c,raw.t,1);
+  document.querySelectorAll('.mbar').forEach(function(b){ var k=b.getAttribute('data-k'); b.style.width=(raw[k]/mx*100)+'%'; });
+  document.querySelectorAll('[data-v]').forEach(function(el){ var k=el.getAttribute('data-v'); el.textContent=fmt(raw[k],1)+' 倍'; });
+  $('m-out').innerHTML='目标公司当前 PE = '+fmt(price)+' / '+fmt(eps)+' = <b>'+fmt(own,1)+' 倍</b>；可比 PE 中位数 = '+fmt(med,1)+' 倍 → 乘数隐含股价 = '+fmt(eps)+' × '+fmt(med,1)+' = <b>'+fmt(implied)+' 元</b>，较现价 '+(implied>=price?'高':'低')+' '+fmt(Math.abs(implied/price-1)*100,1)+'% 。目标公司 PEG ≈ '+fmt(peg,2)+'。<br>按第 17 章四步法，这只是第 ① 步的结果：下结论前必须核对目标与可比的增长、风险（β/杠杆）与盈利质量是否可比——若目标增长显著更快，较高 PE 可能是合理的而非高估。';
+}
+['m-eps','m-price','m-a','m-b','m-c','m-g'].forEach(function(id){ $(id).addEventListener('input',calcMult); });
+calcMult();
+
+/* ---------- survival probability (instant) ---------- */
+function calcSV(){ var p=+$('sv-r').value; $('sv-v').textContent=p; var ev=50*p/100; $('sv-bar').style.width=(ev/50*100)+'%'; $('sv-val').textContent=fmt(ev,1); }
+$('sv-r').addEventListener('input',calcSV); calcSV();
+
+/* ---------- option (instant) ---------- */
+function ncdf(x){var t=1/(1+0.2316419*Math.abs(x));var d=0.3989423*Math.exp(-x*x/2);var p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p;}
+function calcOpt(){
+  var S=+$('o-s').value||0, K=+$('o-k').value||0, T=+$('o-t').value||0,
+      v=(+$('o-v').value||0)/100, r=(+$('o-r').value||0)/100;
+  $('o-vv').textContent=$('o-v').value;
+  if(S<=0||K<=0||T<=0||v<=0){ $('o-out').innerHTML='S、K、T、σ 都需要正数。'; return; }
+  var d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T)), d2=d1-v*Math.sqrt(T);
+  var call=S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2);
+  var intrinsic=Math.max(S-K*Math.exp(-r*T),0);
+  $('o-bar').style.width=Math.min(call/50*100,100)+'%'; $('o-barv').textContent=fmt(call,1);
+  $('o-out').innerHTML='看涨期权价值 = <b>'+fmt(call)+' 亿元</b>（其中时间价值约 '+fmt(Math.max(call-intrinsic,0))+' 亿）。对照第 30 章：若这是困境公司的股权，S 是公司价值、K 是债务面值——即使公司价值已低于债务面值，只要期限未到、波动率够大，股权仍有正价值，这就是困境股不归零的原因。把 σ 从 35% 抬到 60% 再看：不确定性在期权里是加分项，与 DCF 正相反。';
+}
+['o-s','o-k','o-t','o-r','o-v'].forEach(function(id){ $(id).addEventListener('input',calcOpt); });
+calcOpt();
+
+/* ---------- EVA (instant) ---------- */
+function calcEVA(){
+  var roic=+$('eva-r').value; $('eva-v').textContent=roic;
+  var eva=100*(roic-9)/100;
+  $('eva-bar').style.width=Math.min(Math.abs(eva)/16*100,100)+'%';
+  $('eva-bar').style.background= eva>=0? 'var(--good)':'var(--bad)';
+  $('eva-val').textContent=(eva>=0?'+':'')+fmt(eva,1);
+  $('eva-out').innerHTML='EVA = 投入资本 100 亿 × (ROIC '+fmt(roic,1)+'% − WACC 9%) = <b>'+(eva>=0?'+':'')+fmt(eva,1)+' 亿元</b>。'+(eva>=0?'公司在创造价值——此时增长越快、创造的价值越多。':'公司在毁灭价值——此时按第 31、32 章的逻辑，增长越快毁灭得越多，第一优先是修 ROIC 而不是扩规模。');
+}
+$('eva-r').addEventListener('input',calcEVA); calcEVA();
+</script>
+</body>
+</html>

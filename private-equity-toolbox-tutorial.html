@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>《私募股权投资工具箱》详细教程 — 从找项目到退出，一笔交易是怎么真正做成的</title>
+<style>
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --surface2:#eef1f5; --ink:#17202b; --muted:#5a6675;
+  --line:#d7dde5; --navy:#1f3864; --teal:#0f766e; --teal-soft:#e0f2ef; --gold:#b07d1e;
+  --red:#b42318; --red-soft:#fdecea; --green:#157347; --green-soft:#e6f4ec;
+  --shadow:0 1px 3px rgba(23,32,43,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#10151d; --surface:#171e29; --surface2:#1f2938; --ink:#e8edf3; --muted:#9fb0c3;
+  --line:#2c3a4d; --navy:#8fb0e8; --teal:#3ec6b8; --teal-soft:#123a36; --gold:#e0aa3e;
+  --red:#ff8a7a; --red-soft:#3d1f1a; --green:#5fce8f; --green-soft:#173325; --shadow:0 1px 3px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+  font-size:17px;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 64px}
+h1,h2,h3,h4,p,li,td,th,span,div,a,button,input,label,figcaption{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+header.hero{padding:38px 0 8px}
+.kicker{color:var(--teal);font-size:15px;letter-spacing:.14em;margin:0 0 8px}
+h1{font-size:32px;line-height:1.35;margin:0 0 10px;color:var(--ink)}
+.subtitle{font-size:19px;color:var(--muted);margin:0 0 18px;line-height:1.6}
+.bookmeta{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:18px}
+.bookmeta p{margin:4px 0;font-size:16px}
+.bookmeta .basis{font-size:14.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:27px;color:var(--navy);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+nav.toc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:20px 0 8px;box-shadow:var(--shadow)}
+nav.toc h2{font-size:20px;margin:0 0 10px}
+nav.toc ol{margin:0;padding-left:26px}
+nav.toc li{margin:7px 0}
+nav.toc a{color:var(--navy);text-decoration:none;font-size:17.5px}
+nav.toc a:hover{text-decoration:underline}
+nav.toc .d{display:block;color:var(--muted);font-size:15px;line-height:1.55}
+section{margin:44px 0 0}
+section>h2{font-size:26px;line-height:1.4;margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--teal)}
+section>h2 .no{color:var(--teal);margin-right:8px}
+h3{font-size:20.5px;margin:24px 0 6px;color:var(--navy)}
+h4{font-size:18px;margin:18px 0 4px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:24px}
+li{margin:5px 0}
+.lede{font-size:18.5px}
+.note{background:var(--teal-soft);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.warn{background:var(--red-soft);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+.good{background:var(--green-soft);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:16px}
+figure{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;background:var(--surface);font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;word-break:break-word}
+th{background:var(--surface2);text-align:left}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chapbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chapbar button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:15.5px;cursor:pointer;min-height:2.5rem}
+.chapbar button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){ .chapbar button[aria-pressed="true"]{color:#0e1420} }
+.calc label{display:block;font-size:15px;color:var(--muted);margin:10px 0 2px}
+.calc input{width:100%;padding:9px 10px;font-size:17px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.calc .out{background:var(--surface2);border-radius:10px;padding:12px 16px;margin-top:14px;font-size:17px}
+.calc .out b{color:var(--navy);font-size:20px}
+.wfbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.wfbar div{height:100%}
+.legend{font-size:14.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 5px 0 12px;vertical-align:-1px}
+.gloss dt{font-weight:bold;margin-top:12px;color:var(--navy)}
+.gloss dd{margin:2px 0 0 0;color:var(--ink)}
+.src{font-size:15.5px}
+.src li{margin:8px 0}
+a{color:var(--teal)}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:14.5px}
+/* === VIVID REDO (fail-safe: visible by default) === */
+.reveal{opacity:1;transform:none}
+.reveal.pre{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.pre.in{opacity:1;transform:none}
+.vivid-strip{margin:16px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.vivid-strip h4{margin:0 0 8px;font-size:16.5px}
+.vivid-strip .row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14.5px}
+.vivid-strip .row span:first-child{flex:0 0 118px}
+.vivid-strip .track{flex:1;background:var(--surface2);border-radius:99px;height:13px;overflow:hidden}
+.vivid-strip .fill{height:100%;border-radius:99px;transition:width 1s ease}
+.hero-visual{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);overflow:hidden}
+.jcurve-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.player{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.player button{border:1px solid var(--line);background:var(--navy);color:#fff;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:15.5px}
+.player button.secondary{background:var(--surface);color:var(--ink)}
+.player button[aria-pressed="true"]{outline:3px solid var(--teal)}
+.stepdots{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.stepdots span{width:34px;height:8px;border-radius:99px;background:var(--line);display:block}
+.stepdots span.on{background:var(--teal)}
+.stepcard{background:var(--surface2);border-radius:12px;padding:14px 16px;min-height:150px}
+.stepcard b{color:var(--navy);font-size:18px}
+.animated-bar-track{background:var(--surface2);border-radius:99px;height:14px;overflow:hidden;margin:6px 0 12px}
+.animated-bar-fill{height:100%;width:0%;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.funnel-anim polygon{transition:opacity .6s}
+.count{font-variant-numeric:tabular-nums}
+.pulse-dot{animation:pulse 1.6s infinite}
+@keyframes pulse{0%{r:7}50%{r:11}100%{r:7}}
+.float-badge{display:inline-block;background:var(--teal);color:#fff;padding:2px 10px;border-radius:999px;font-size:13.5px;margin-left:6px;vertical-align:2px}
+@media (max-width:640px){
+  h1{font-size:27px} .stats{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr}
+  body{font-size:16.5px} section>h2{font-size:23px}
+  .jcurve-wrap{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .animated-bar-fill{transition:none!important}
+  .pulse-dot{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">初级 · 第 5 本 / 共 16 本 · 私募股权系列教程</p>
+  <h1>《私募股权投资工具箱》详细教程<br>从找项目到退出：一笔私募股权交易是怎么真正做成的</h1>
+  <p class="subtitle">这本书不讲基金怎么募资，也不讲宏观行业史——它只讲一件事：<strong>一笔交易从出现在你桌面上，到最后卖掉赚钱，中间每一步具体怎么做</strong>。本教程按原书 13 章的真实结构，把找项目（sourcing）、筛选、看团队、看商业计划、估值、交易结构、尽职调查、法律文件、投后增值、退出这条完整链条拆开讲透，并配两个可直接上手的计算器：IRR / MOIC 与收益分配瀑布（waterfall）。</p>
+
+  <div class="bookmeta">
+    <p><strong>书名：</strong>《私募股权投资工具箱》</p>
+    <p><strong>出版社（课程表所列）：</strong>机械工业出版社 · 难度分级：初级</p>
+    <p><strong>英文原版：</strong><em>The Private Equity Toolkit: A Step-by-Step Guide to Getting Deals Done from Sourcing to Exit</em></p>
+    <p><strong>原版作者：</strong>Tamara Sakovska（塔玛拉·萨科夫斯卡）——20 余年金融与投资经验，曾任职于高盛（Goldman Sachs）、HarbourVest Partners、华平投资（Warburg Pincus）、Permira 与 Eton Park（据 Wiley 出版社作者简介）</p>
+    <p><strong>原版出版：</strong>John Wiley &amp; Sons，2022 年；精装 ISBN 9781119697107，电子书 ISBN 9781119697114；368 页</p>
+    <p class="basis"><strong>核实说明（请先读）：</strong>本页的章节结构、作者与原版书目信息，核实自 Wiley 出版社官方图书页与斯坦福大学图书馆书目记录（链接见附录 B）。中文版的译者、中文版 ISBN、定价与出版年，本次检索未在出版社公开页面核实到，故<strong>不臆测、不编造</strong>：中文版信息仅以课程表所列「机械工业出版社」为准；正文讲解以原版 13 章结构为骨架，内容为本教程的原创讲解，不摘抄原书原文。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>13</b><span>原版章节数</span></div>
+    <div class="stat"><b>5</b><span>交易大阶段（找—选—定—做—退）</span></div>
+    <div class="stat"><b>20+</b><span>作者从业年限（年）</span></div>
+    <div class="stat"><b>368</b><span>原版页数（页）</span></div>
+  </div>
+  <p class="legend">先记住三个贯穿全书的数字直觉：私募股权基金的钱主要不是靠「买得便宜」赚的，而是靠 <strong>EBITDA 增长 × 退出倍数 − 杠杆成本</strong> 三件事的合成；衡量一笔交易只用两个尺子——<strong>MOIC（本金翻了几倍）</strong>与 <strong>IRR（年化收益率）</strong>，本页第 08 节有计算器可直接练。</p>
+
+  <div class="hero-visual reveal" id="jcurveBox">
+    <h3 style="margin:2px 0 4px">▶ 可播放演示：一笔 PE 交易的 J 曲线与生命周期 <span class="float-badge">点播放看动画</span></h3>
+    <p style="margin:4px 0 10px;color:var(--muted);font-size:15.5px">私募股权先亏后赚不是口号——前期出资、费用与估值未兑现让净值先下探（J 的钩），投后增值与退出才把曲线拉起来。点「播放」或单步前进，看每一阶段钱在做什么。</p>
+    <div class="jcurve-wrap">
+      <div>
+        <svg viewBox="0 0 520 260" role="img" aria-label="J曲线动画图" style="width:100%;height:auto;background:var(--surface2);border-radius:12px">
+          <line x1="46" y1="30" x2="46" y2="220" stroke="#5a6675" stroke-width="1.5"/><line x1="46" y1="220" x2="500" y2="220" stroke="#5a6675" stroke-width="1.5"/>
+          <line x1="46" y1="140" x2="500" y2="140" stroke="#d7dde5" stroke-dasharray="5 5"/>
+          <text x="10" y="145" font-size="12" fill="#5a6675">0</text><text x="260" y="245" font-size="12" fill="#5a6675" text-anchor="middle">时间 →</text><text x="18" y="22" font-size="12" fill="#5a6675">净值</text>
+          <path id="jpath" d="M46,140 C110,145 140,205 200,198 C260,190 300,150 360,105 C410,68 460,45 500,38" fill="none" stroke="#0f766e" stroke-width="4" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+          <circle id="jdot" cx="46" cy="140" r="8" fill="#b07d1e" stroke="#fff" stroke-width="2" class="pulse-dot"/>
+          <g font-size="12" fill="#17202b" text-anchor="middle"><text x="110" y="235">出资期</text><text x="215" y="235">低谷</text><text x="330" y="235">增值期</text><text x="460" y="235">退出</text></g>
+        </svg>
+        <div class="stepdots" id="stepdots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+        <div class="player">
+          <button type="button" id="jPlay">▶ 播放演示</button>
+          <button type="button" id="jStep" class="secondary">单步 ›</button>
+          <button type="button" id="jReset" class="secondary">↺ 重置</button>
+          <span id="jStatus" style="font-size:14.5px;color:var(--muted)">第 1 / 5 步</span>
+        </div>
+      </div>
+      <div class="stepcard" id="jCard" aria-live="polite"></div>
+    </div>
+    <div style="margin-top:16px">
+      <p style="margin:0 0 2px;font-size:15px"><strong>漏斗有多残酷？</strong> 动画条：100 个线索 → 交割（示意比例，帮你建立量级感）</p>
+      <div style="font-size:14px;color:var(--muted)">进入视野 100</div><div class="animated-bar-track"><div class="animated-bar-fill watch-bar" data-w="100" style="background:#1f3864"></div></div>
+      <div style="font-size:14px;color:var(--muted)">首轮会议 38</div><div class="animated-bar-track"><div class="animated-bar-fill watch-bar" data-w="38" style="background:#0f766e"></div></div>
+      <div style="font-size:14px;color:var(--muted)">深度研判 12</div><div class="animated-bar-track"><div class="animated-bar-fill watch-bar" data-w="12" style="background:#b07d1e"></div></div>
+      <div style="font-size:14px;color:var(--muted)">最终交割 3</div><div class="animated-bar-track"><div class="animated-bar-fill watch-bar" data-w="3" style="background:#157347"></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">这本书在工具箱里的位置：只讲「做交易」，不讲「管基金」</a><span class="d">先分清这本书和同清单其他书的分工：它是一本交易执行手册（deal execution），募资、基金结构、LP 关系不在它的范围内。</span></li>
+    <li><a href="#s2">找项目（第 1–3 章）：主题式与机会式两条猎 deal 的路线</a><span class="d">专有交易（proprietary deal）为什么值钱；ICEBERG 路线图做主题式搜寻，DATABASE 路线图做机会式搜寻。</span></li>
+    <li><a href="#s3">筛选（第 4–5 章）：先学会杀掉错的交易，再谈选对</a><span class="d">九个一票否决项（deal breakers）、投资偏见从哪来、什么样的项目值得进入下一轮。</span></li>
+    <li><a href="#s4">看人看计划（第 6–7 章）：管理团队评估与商业计划拆解</a><span class="d">为什么 PE 买的其实是「一支能被激励的团队」；如何从商业计划里拆出价值创造驱动因素，做出自己的基准情形（base case）。</span></li>
+    <li><a href="#s5">估值与交易结构（第 8–9 章）：出价多少、用什么钱、怎么绑住管理层</a><span class="d">企业价值、头条价格与现金对价为什么是三个不同的数；杠杆用多少算过头；管理层激励计划（MIP）、对赌（earn-out）与卖方贷款票据。</span></li>
+    <li><a href="#s6">执行（第 10–11 章）：尽职调查与法律文件</a><span class="d">交易流程的时间线、尽调的几条线、SPA 等核心文件里真正要谈的是风险分配，而不是文字。</span></li>
+    <li><a href="#s7">投后与退出（第 12–13 章）：主动所有权与把利润变成现金</a><span class="d">价值创造计划（VCP）、董事会治理、100 天计划；常规退出与替代退出的取舍。</span></li>
+    <li><a href="#s8">计算实验室：IRR / MOIC 与收益分配瀑布</a><span class="d">两个交互计算器：一笔交易的回报尺子，以及基金赚钱后 GP 与 LP 怎么分钱（优先回报、追赶、附带权益）。</span></li>
+    <li><a href="#appA">附录 A：术语表</a><span class="d">全书高频术语的中英文对照与一句话解释，第一次出现处正文亦有说明。</span></li>
+    <li><a href="#appB">附录 B：一手来源链接</a><span class="d">Wiley 出版社官方图书页、图书馆书目记录等本页书目信息的核实出处。</span></li>
+  </ol>
+</nav>
+
+<!-- ================= 01 ================= -->
+<section id="s1">
+<h2><span class="no">01</span>这本书在工具箱里的位置：只讲「做交易」，不讲「管基金」</h2>
+<p class="lede">书名里的「工具箱」（Toolkit）是认真的：它不是理论著作，而是一本放在交易员桌边、遇到具体问题随时翻的<strong>执行手册</strong>。理解它的第一步，是看清它<strong>不讲什么</strong>。</p>
+<div class="vivid-strip"><h4>📍 本节动图 · 13 章如何压进 5 个阶段（滚动到此自动展开）</h4><div class="row"><span>找项目 3章</span><div class="track"><div class="fill watch-bar" data-w="23" style="background:#0f766e"></div></div><b>23%</b></div><div class="row"><span>筛选研判 4章</span><div class="track"><div class="fill watch-bar" data-w="31" style="background:#1f3864"></div></div><b>31%</b></div><div class="row"><span>定价结构 2章</span><div class="track"><div class="fill watch-bar" data-w="15" style="background:#b07d1e"></div></div><b>15%</b></div><div class="row"><span>执行 2章</span><div class="track"><div class="fill watch-bar" data-w="15" style="background:#7c3aed"></div></div><b>15%</b></div><div class="row"><span>持有退出 2章</span><div class="track"><div class="fill watch-bar" data-w="15" style="background:#157347"></div></div><b>15%</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">条长 = 章节占比。看懂这张图就看懂全书重心：近三分之一篇幅花在「选对」上。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 190" role="img" aria-label="私募股权交易五阶段流程图">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker></defs>
+  <g font-size="16" text-anchor="middle">
+    <rect x="5" y="55" width="150" height="70" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="80" y="85" fill="#17202b">找项目</text><text x="80" y="108" font-size="13" fill="#5a6675">第 1–3 章 · Sourcing</text>
+    <rect x="180" y="55" width="150" height="70" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="255" y="85" fill="#17202b">筛选与研判</text><text x="255" y="108" font-size="13" fill="#5a6675">第 4–7 章 · Selection</text>
+    <rect x="355" y="55" width="150" height="70" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="430" y="85" fill="#17202b">定价与结构</text><text x="430" y="108" font-size="13" fill="#5a6675">第 8–9 章 · Pricing</text>
+    <rect x="530" y="55" width="150" height="70" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="605" y="85" fill="#17202b">执行交割</text><text x="605" y="108" font-size="13" fill="#5a6675">第 10–11 章 · Execution</text>
+    <rect x="705" y="55" width="150" height="70" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="780" y="85" fill="#17202b">持有与退出</text><text x="780" y="108" font-size="13" fill="#5a6675">第 12–13 章 · Exit</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="2"><line x1="157" y1="90" x2="176" y2="90" marker-end="url(#ar)"/><line x1="332" y1="90" x2="351" y2="90" marker-end="url(#ar)"/><line x1="507" y1="90" x2="526" y2="90" marker-end="url(#ar)"/><line x1="682" y1="90" x2="701" y2="90" marker-end="url(#ar)"/></g>
+  <text x="430" y="30" text-anchor="middle" font-size="15" fill="#5a6675">一笔私募股权交易的完整生命周期 —— 本书 13 章正好覆盖全程</text>
+  <text x="430" y="165" text-anchor="middle" font-size="14" fill="#b42318">不在本书范围：基金募集与设立、LP 关系管理、基金层面的业绩报告（那是「管基金」，不是「做交易」）</text>
+</svg>
+<figcaption>图 1：本书的覆盖范围。它从「交易出现在桌面上」讲到「交易退出变现」，刻意不写基金募集与 LP 管理——这正是它与同为 Wiley 出版的《精通私募股权》（Mastering Private Equity，含基金管理整整一部分）的分工差异。在本课程清单里，它适合作为<strong>第一批实操读物</strong>：先建立交易全流程的地图，再去读估值、财务建模类专书。</figcaption>
+</figure>
+
+<h3>原书 13 章真实结构（点按查看每章要点）</h3>
+<p>以下章名据 Wiley 官方目录页与斯坦福图书馆书目记录核实；要点为本教程的概括，不是原书原文。</p>
+<div class="chapbar" id="chapbar" role="group" aria-label="章节选择"></div>
+<div class="card" id="chapdetail" aria-live="polite"></div>
+
+<h3>怎么读这本书（初级读者的路线）</h3>
+<ul>
+<li><strong>第一遍只读流程：</strong>按 1→13 章顺序读，先在脑子里装上「找—选—定—做—退」的地图，不要在估值公式上停留太久。</li>
+<li><strong>第二遍带着一笔假想交易读：</strong>挑一家你熟悉的未上市公司（比如你研究过的生物科技公司），每读一章就问：这一步落到这家公司身上，具体要做什么、要什么材料、会卡在哪里。</li>
+<li><strong>把它和清单里的书搭配：</strong>第 8 章估值读完，去读《投资估价》补 DCF 深度；第 7 章商业计划读完，去读《财务建模》把 base case 做成模型。本书给「在哪一步用什么」，专书给「那一步算到多细」。</li>
+</ul>
+<div class="note"><strong>一个定位提醒：</strong>本书的案例与制度背景以欧美市场为主（作者履历亦然），且内容「地域中立」（geography-neutral，作者有意为之）。涉及中国市场时，基金备案、合伙企业法、外资准入等规则要另查本土来源，不能直接套用书中默认的普通法交易习惯。</div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="s2">
+<h2><span class="no">02</span>找项目（第 1–3 章）：主题式与机会式两条猎 deal 的路线</h2>
+<p class="lede">新手以为投资是「钱找项目」，老手知道真相相反：<strong>好项目永远不够，找项目（deal sourcing / origination）才是 PE 最隐秘、也最决定业绩上限的功夫</strong>。原书用整整三章、近六分之一的篇幅讲这件事——这在同类书里很少见。</p>
+<div class="vivid-strip"><h4>🔭 本节动图 · 两条找项目路线对比</h4><svg viewBox="0 0 860 110" style="width:100%;height:auto" role="img" aria-label="主题式与机会式对比动画条"><rect x="10" y="18" width="500" height="28" rx="8" fill="#0f766e"/><text x="20" y="37" fill="#fff" font-size="14">主题式 ICEBERG：主动出击 · 竞争少 · 周期长</text><rect x="10" y="58" width="340" height="28" rx="8" fill="#1f3864"/><text x="20" y="77" fill="#fff" font-size="14">机会式 DATABASE：被动承接 · 拼速度与声誉</text></svg><p style="margin:4px 0 0;font-size:14px;color:var(--muted)">条越长，主动性越强。最好的基金两条都做：主题式造专有交易，机会式保底交易流。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 240" role="img" aria-label="交易漏斗示意图">
+  <g font-size="15" text-anchor="middle">
+    <polygon points="180,20 680,20 620,70 240,70" fill="#dbe7f5" stroke="#1f3864"/><text x="430" y="50" fill="#17202b">进入视野的项目线索（自荐、中介、网络、主题搜寻）</text>
+    <polygon points="240,78 620,78 565,128 295,128" fill="#bcd2ec" stroke="#1f3864"/><text x="430" y="108" fill="#17202b">初步接触与首轮会议</text>
+    <polygon points="295,136 565,136 515,186 345,186" fill="#93b5dd" stroke="#1f3864"/><text x="430" y="166" fill="#17202b">进入筛选（第 4–5 章）</text>
+    <polygon points="345,194 515,194 480,232 380,232" fill="#0f766e" stroke="#0f766e"/><text x="430" y="219" fill="#ffffff">最终交割：极少数</text>
+  </g>
+</svg>
+<figcaption>图 2：交易漏斗。一家活跃基金每年看的项目以百计，真正交割的只有个位数。所以 sourcing 的质量（漏斗入口的宽度与精准度）与筛选的纪律（第 3 节）共同决定业绩——入口全是烂项目，再好的估值模型也救不回来。</figcaption>
+</figure>
+
+<h3>两条路线：ICEBERG 与 DATABASE</h3>
+<p>原书给出两套自创框架（专有框架是本书的卖点之一）：</p>
+<table>
+<tr><th style="width:22%">路线</th><th style="width:39%">怎么做</th><th style="width:39%">适合什么</th></tr>
+<tr><td><strong>主题式搜寻</strong>（Thematic Sourcing，第 2 章，ICEBERG 路线图）</td><td>先自上而下选定投资主题（如「老龄化驱动的居家护理服务」），再拆解行业版图（industry mapping）、列出全部潜在标的、访谈行业专家，最后<strong>主动直接接触</strong>尚未挂牌出售的公司。</td><td>想买到「还没被拍卖」的公司。主动上门的买家面对的竞争者最少，最有机会拿到专有交易。</td></tr>
+<tr><td><strong>机会式搜寻</strong>（Opportunistic Sourcing，第 3 章，DATABASE 路线图）</td><td>经营好中介网络（投行、会计师、律师）、维护品牌声量让卖家「有事第一个想到你」、系统化管理线索数据库与跟进流程，并考虑是否设专职的业务拓展（BD）岗位。</td><td>承接市场自然流动的交易流（deal flow）。拼的是响应速度、可靠声誉与流程管理，而不是运气。</td></tr>
+</table>
+<h3>「专有交易」为什么值钱</h3>
+<p>通过公开拍卖（auction）买到的公司，价格被竞价推到卖方最满意的水平，买方很难留出安全边际；而<strong>专有交易</strong>（proprietary deal，指未经公开竞价、由买方独家发掘并谈判的交易）只有一个买家，价格与条款都可从容谈判。本书第 1 章的核心论点是：专有交易不是「运气好碰到的」，而是主题式搜寻的<strong>系统性产出</strong>——先人一步看到趋势（书中强调要识别「现在就能看到端倪的未来趋势」），在标的成为拍卖品之前就建立关系。</p>
+<div class="note"><strong>迁移到你的领域：</strong>这套逻辑对生物医药 BD 完全成立——最好的授权交易（licensing deal）标的往往不是挂出来竞价的资产，而是通过学术会议、管线数据库与 KOL 网络提前锁定的临床前/早期资产。ICEBERG 式「先主题、后版图、再名单」正是做 indication 领域扫描的标准动作。</div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section id="s3">
+<h2><span class="no">03</span>筛选（第 4–5 章）：先学会杀掉错的交易，再谈选对</h2>
+<p class="lede">原书第 4 章的标题直白得罕见：《先淘汰错的交易》（Eliminating the Wrong Deal），排在《识别对的交易》之前。顺序就是观点：<strong>杀掉一笔坏交易的价值，不低于做成一笔好交易</strong>——坏交易吞掉的不仅是本金，还有团队此后数年的时间。</p>
+<div class="vivid-strip"><h4>🚦 本节动图 · 两道门的淘汰率（示意）</h4><div class="row"><span>进门 100</span><div class="track"><div class="fill watch-bar" data-w="100" style="background:#5a6675"></div></div><b>100</b></div><div class="row"><span>过排雷门</span><div class="track"><div class="fill watch-bar" data-w="42" style="background:#b42318"></div></div><b>42</b></div><div class="row"><span>过择优门</span><div class="track"><div class="fill watch-bar" data-w="14" style="background:#157347"></div></div><b>14</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">先红后绿：先用否决项砍掉一半多，再用匹配度精挑——顺序反过来，坏项目会先占住团队的心智。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 210" role="img" aria-label="筛选两道门示意图">
+  <g font-size="15.5" text-anchor="middle">
+    <rect x="10" y="60" width="250" height="90" rx="10" fill="#fdecea" stroke="#b42318"/><text x="135" y="95" fill="#17202b">第一道门：排雷</text><text x="135" y="120" font-size="13.5" fill="#5a6675">九个 deal breakers，命中即停</text>
+    <rect x="305" y="60" width="250" height="90" rx="10" fill="#e6f4ec" stroke="#157347"/><text x="430" y="95" fill="#17202b">第二道门：择优</text><text x="430" y="120" font-size="13.5" fill="#5a6675">与基金策略、回报门槛匹配度</text>
+    <rect x="600" y="60" width="250" height="90" rx="10" fill="#e0f2ef" stroke="#0f766e"/><text x="725" y="95" fill="#17202b">进入深度研判</text><text x="725" y="120" font-size="13.5" fill="#5a6675">团队（第 6 章）+ 计划（第 7 章）</text>
+  </g>
+  <g stroke="#5a6675" stroke-width="2"><line x1="262" y1="105" x2="300" y2="105"/><line x1="557" y1="105" x2="595" y2="105"/></g>
+  <text x="430" y="35" text-anchor="middle" font-size="15" fill="#5a6675">筛选不是「挑出最好的」，而是「先排除不能碰的」——否定式筛选比肯定式挑选更可靠</text>
+  <text x="430" y="185" text-anchor="middle" font-size="14" fill="#b42318">最常见的失败：第一道门形同虚设，因为「这个项目我们已经花了很多时间」——沉没成本绑架筛选</text>
+</svg>
+<figcaption>图 3：两道门筛选法。第 4 章讲第一道门（排雷），第 5 章讲第二道门（择优）。原书特别用一节讲投资偏见（bias）：锚定、从众、确认偏误会让聪明人在第一道门前集体失明，对策是把否决项写成<strong>事前清单</strong>，而不是靠临场判断。</figcaption>
+</figure>
+
+<h3>九个一票否决项（deal breakers）的使用方法</h3>
+<p>原书第 4 章列出「推进任何交易之前必须核查的九个交易杀手」。本教程不复述其具体条目原文（请查原书），但其<strong>方法</strong>可以直接借用：把否决项做成一张在立项会上逐项打勾的清单，典型类别包括——诚信与合规污点、财务数据无法验证、客户/供应商致命集中、不可保或不可控的法律风险、关键人不可替代且无绑定安排、行业处于结构性衰退且标的无差异化、卖方动机可疑（如临近债务违约的甩卖）。<strong>命中任何一项，默认动作是停，而不是「再看看」</strong>；要推翻默认，必须由提出继续的人举证，而不是由提出停止的人举证。这个举证责任的倒置，是筛选纪律的核心机关。</p>
+<h3>第二道门：什么叫「对的交易」</h3>
+<p>第 5 章的标准不是「好公司」，而是「<strong>与本基金的投资授权（mandate）匹配的好公司</strong>」：行业、地域、单笔规模、控股/少数股权偏好、持有期与目标回报门槛，任何一项错位，再好的公司也不是你的交易。书中反复强调一个反直觉结论：<em>你职业生涯最好的一笔投资，可能是一笔你从未推进的交易</em>——躲开灾难的复利，和抓住机会的复利一样真实。</p>
+</section>
+
+<!-- ================= 04 ================= -->
+<section id="s4">
+<h2><span class="no">04</span>看人看计划（第 6–7 章）：管理团队评估与商业计划拆解</h2>
+<p class="lede">通过两道门之后，研判的重心从「项目」转向「人和计划」。原书第 6 章开宗明义：PE 的「秘方」不是财务工程，而是<strong>找到并激励一支卓越的管理团队</strong>——你买下的企业价值，最终是这支团队在未来 4–6 年里做出来的。</p>
+<div class="vivid-strip"><h4>👥 本节动图 · 卖方预测 → 你的 Base Case 是怎么打折的</h4><div class="row"><span>卖方预测</span><div class="track"><div class="fill watch-bar" data-w="100" style="background:#b42318"></div></div><b>100</b></div><div class="row"><span>拆驱动后</span><div class="track"><div class="fill watch-bar" data-w="82" style="background:#b07d1e"></div></div><b>82</b></div><div class="row"><span>Base Case</span><div class="track"><div class="fill watch-bar" data-w="70" style="background:#0f766e"></div></div><b>70</b></div><div class="row"><span>下行情形</span><div class="track"><div class="fill watch-bar" data-w="52" style="background:#1f3864"></div></div><b>52</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">示意指数（卖方=100）。估值只用 Base Case 算，下行情形只回答「亏不亏」。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 220" role="img" aria-label="商业计划拆解为价值驱动因素示意图">
+  <g font-size="15" text-anchor="middle">
+    <rect x="300" y="10" width="260" height="44" rx="9" fill="#1f3864"/><text x="430" y="38" fill="#ffffff">退出时 EBITDA（利润引擎的终点）</text>
+    <rect x="40" y="90" width="180" height="52" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="130" y="112" fill="#17202b">收入增长</text><text x="130" y="132" font-size="13" fill="#5a6675">量 × 价 × 新品/新市场</text>
+    <rect x="245" y="90" width="180" height="52" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="335" y="112" fill="#17202b">利润率扩张</text><text x="335" y="132" font-size="13" fill="#5a6675">成本、结构、产品组合</text>
+    <rect x="450" y="90" width="180" height="52" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="540" y="112" fill="#17202b">并购整合</text><text x="540" y="132" font-size="13" fill="#5a6675">buy-and-build 加法</text>
+    <rect x="655" y="90" width="180" height="52" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="745" y="112" fill="#17202b">现金转化</text><text x="745" y="132" font-size="13" fill="#5a6675">营运资本与资本开支纪律</text>
+    <rect x="180" y="170" width="500" height="40" rx="9" fill="#fdecea" stroke="#b42318"/><text x="430" y="195" fill="#17202b">每个驱动因素都要回答：证据是什么？谁负责？多久见效？</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="2"><line x1="360" y1="54" x2="160" y2="88"/><line x1="410" y1="54" x2="350" y2="88"/><line x1="460" y1="54" x2="530" y2="88"/><line x1="510" y1="54" x2="720" y2="88"/></g>
+</svg>
+<figcaption>图 4：拆解商业计划的方法。第 7 章的方法论顺序是<strong>先懂生意、后看数字</strong>：先搞清这家公司靠什么赚钱、护城河在哪，再把卖方给的预测拆成可验证的驱动因素，最后做出<strong>你自己的</strong>基准情形（base case）——用卖方的预测直接算回报，是新手最常见的错误。</figcaption>
+</figure>
+
+<h3>评估管理团队：看什么</h3>
+<ul>
+<li><strong>过往兑现记录</strong>：说过的目标兑现了几成？逆境年份的表现比顺境更说明问题。</li>
+<li><strong>激励相容性</strong>：团队的钱是否和你的钱绑在一起（跟投、管理层激励计划）？只领工资的管理层和押上身家的管理层，是两种生物。</li>
+<li><strong>可补强性</strong>：没有完美团队，关键看短板能否通过董事会与外部招聘补上——以及 CEO 是否接受被补强。</li>
+<li><strong>魅力陷阱</strong>：原书提醒，最好的 CEO 未必是舞台上最能讲的那位；尽调中要刻意用数据与背调（reference calls）对冲「会讲故事」的光环。</li>
+</ul>
+<h3>从商业计划到投资基准情形</h3>
+<p>卖方计划天然乐观（它要卖个好价钱）。第 7 章的做法是三层剥离：①把预测拆到驱动因素层面（图 4）；②逐项找外部证据（市场增速、竞品产能、客户访谈）；③把无法验证的乐观部分打折，形成 base case，并同时准备下行情形（downside case）回答一个问题：<em>如果只实现计划的七成，这笔交易还亏不亏？</em>得出的 base case EBITDA 与增长路径，直接喂给下一节的估值。</p>
+<div class="good"><strong>可迁移的尽调习惯：</strong>你在生物医药尽调里读 10-K、核对管线里程碑，本质就是同一件事——不接受新闻稿/卖方材料的叙事，把每个关键数字拆回一手证据，再形成自己的基准情形。</div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section id="s5">
+<h2><span class="no">05</span>估值与交易结构（第 8–9 章）：出价多少、用什么钱、怎么绑住管理层</h2>
+<p class="lede">第 8 章先纠正一个天天发生的混淆：<strong>企业价值（EV）、头条价格（headline price）、现金对价（cash consideration）是三个不同的数</strong>。新闻里说的「以 X 亿收购」，往往既不是卖方股东真正拿到手的钱，也不是买方真正付出的全部代价。</p>
+<div class="vivid-strip"><h4>💰 本节动图 · 三台回报发动机谁最猛？（用下方计算器验证）</h4><div class="row"><span>利润增长</span><div class="track"><div class="fill watch-bar" data-w="68" style="background:#157347"></div></div><b>主引擎</b></div><div class="row"><span>杠杆放大</span><div class="track"><div class="fill watch-bar" data-w="48" style="background:#1f3864"></div></div><b>放大器</b></div><div class="row"><span>倍数扩张</span><div class="track"><div class="fill watch-bar" data-w="28" style="background:#b42318"></div></div><b>最不可控</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">把下方计算器的退出倍数调低 2 倍，看 IRR 塌多少——你就懂为什么不能把回报押在倍数上。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 250" role="img" aria-label="企业价值到股权价值的桥图">
+  <g font-size="15">
+    <rect x="30" y="40" width="150" height="120" fill="#1f3864"/><text x="105" y="95" text-anchor="middle" fill="#fff">企业价值 EV</text><text x="105" y="118" text-anchor="middle" fill="#fff" font-size="13">EBITDA × 倍数</text>
+    <rect x="215" y="85" width="130" height="75" fill="#b42318"/><text x="280" y="118" text-anchor="middle" fill="#fff">减：净债务</text><text x="280" y="140" text-anchor="middle" fill="#fff" font-size="13">有息负债 − 现金</text>
+    <rect x="380" y="70" width="130" height="90" fill="#b07d1e"/><text x="445" y="110" text-anchor="middle" fill="#fff">加减：类债项</text><text x="445" y="132" text-anchor="middle" fill="#fff" font-size="13">养老金缺口等</text>
+    <rect x="545" y="55" width="130" height="105" fill="#b07d1e"/><text x="610" y="103" text-anchor="middle" fill="#fff">调整：营运资本</text><text x="610" y="125" text-anchor="middle" fill="#fff" font-size="13">交割时点对赌线</text>
+    <rect x="710" y="40" width="130" height="120" fill="#157347"/><text x="775" y="95" text-anchor="middle" fill="#fff">股权价值</text><text x="775" y="118" text-anchor="middle" fill="#fff" font-size="13">股东真正拿到</text>
+  </g>
+  <text x="430" y="200" text-anchor="middle" font-size="14.5" fill="#5a6675">EV 是「企业整体值多少」；股权价值才是「股东卖掉股份拿到多少」。两者之间的桥，就是谈判桌上最激烈的战场。</text>
+  <text x="430" y="228" text-anchor="middle" font-size="14.5" fill="#b42318">营运资本调整若没在签约前定死正常水平，交割日就会「发现」自己多付了钱。</text>
+</svg>
+<figcaption>图 5：EV→股权价值桥。估值章的实务要点不在 DCF 公式（那是《投资估价》的地盘），而在这座桥的每一块：净债务怎么定义、类债务项（debt-like items）算哪些、营运资本以哪个时点为准。倍数谈错 0.5 倍是显性损失；桥定义错了，是隐性损失。</figcaption>
+</figure>
+
+<h3>先算一笔账：入场倍数与回报的关系</h3>
+<div class="card calc" id="calc-entry">
+  <h4 style="margin-top:0">小练习（非测验，可自由试算）：一笔买断交易的回报骨架</h4>
+  <label for="in-ebitda">入场 EBITDA（百万元）</label>
+  <input id="in-ebitda" type="number" value="100" min="1" step="1">
+  <label for="in-mult">入场倍数 EV/EBITDA（倍）</label>
+  <input id="in-mult" type="number" value="10" min="1" step="0.5">
+  <label for="in-debt">收购债务占 EV 比例（%）——其余为基金股权出资</label>
+  <input id="in-debt" type="number" value="50" min="0" max="90" step="5">
+  <label for="in-growth">持有期 EBITDA 年增速（%）</label>
+  <input id="in-growth" type="number" value="8" min="-20" max="40" step="1">
+  <label for="in-years">持有期（年）</label>
+  <input id="in-years" type="number" value="5" min="1" max="10" step="1">
+  <label for="in-exitmult">退出倍数 EV/EBITDA（倍）</label>
+  <input id="in-exitmult" type="number" value="10" min="1" step="0.5">
+  <div class="out" id="out-entry" aria-live="polite"></div>
+  <p class="legend">简化假设：持有期债务不偿还、无分红、无后续并购；退出股权价值 = 退出 EV − 初始债务。此模型只用于建立直觉：回报来自三台发动机——利润增长、倍数变化、杠杆（去杠杆/债务放大）。把入场倍数从 10 改到 13，或把退出倍数从 10 改到 8，看回报如何塌陷。</p>
+</div>
+
+<h3>交易结构（第 9 章）：钱怎么摆，人怎么绑</h3>
+<table>
+<tr><th style="width:24%">工具</th><th style="width:38%">是什么</th><th style="width:38%">解决什么问题</th></tr>
+<tr><td>资本结构 / 杠杆</td><td>收购款中债务与股权的比例及债务层级（高级债、夹层等）。</td><td>杠杆放大股权回报，但利息与契约（covenants）压缩犯错空间；原书专节讨论「多少杠杆算过头」——答案取决于现金流稳定性，不是胆量。</td></tr>
+<tr><td>管理层激励计划（MIP）</td><td>让管理层以优惠条件持有新公司股权，退出时按业绩分档兑现。</td><td>「要什么行为，就奖励什么行为」（target A, reward A, achieve A）：激励的分档线必须与价值创造计划对齐，否则团队会优化错指标。</td></tr>
+<tr><td>对赌 / 赚取期权（earn-out）</td><td>部分对价在交割后按未来业绩达标情况再支付。</td><td>弥合买卖双方对未来预测的分歧：卖方说能做到，那就用做到后的钱付。风险是交割后双方对「怎么经营」产生冲突。</td></tr>
+<tr><td>托管（escrow）与卖方贷款票据（vendor loan note）</td><td>部分价款暂存第三方托管账户；或卖方接受买方分期付款的票据。</td><td>托管为交割后索赔留抵押；卖方票据让卖方与买方共担一段风险，也缓解买方融资压力。</td></tr>
+<tr><td>少数股权交易的退出权</td><td>跟售权（tag-along）、领售权（drag-along）、回购/上市承诺等。</td><td>原书的告诫一针见血：少数股权若没谈好退出权利，等于把钱锁进一间没有门的房间。</td></tr>
+</table>
+</section>
+
+<!-- ================= 06 ================= -->
+<section id="s6">
+<h2><span class="no">06</span>执行（第 10–11 章）：尽职调查与法律文件</h2>
+<p class="lede">签了意向书（term sheet / LOI），交易才进入最烧钱也最容易翻车的阶段。第 10 章讲交易流程与尽调，第 11 章讲法律文件——两章的共同主题是：<strong>执行阶段的任务不是「把流程走完」，而是持续验证第 4–7 章的投资假设，直到交割前一刻都可以喊停</strong>。</p>
+<div class="vivid-strip"><h4>🧭 本节动图 · 尽调四条线如何反哺价格</h4><div class="row"><span>财务尽调</span><div class="track"><div class="fill watch-bar" data-w="90" style="background:#0f766e"></div></div><b>改 EBITDA</b></div><div class="row"><span>商业尽调</span><div class="track"><div class="fill watch-bar" data-w="75" style="background:#1f3864"></div></div><b>验收入</b></div><div class="row"><span>法律尽调</span><div class="track"><div class="fill watch-bar" data-w="70" style="background:#b07d1e"></div></div><b>转条款</b></div><div class="row"><span>税务/运营</span><div class="track"><div class="fill watch-bar" data-w="55" style="background:#157347"></div></div><b>定结构</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">条长为影响力示意。尽调不是查资料，是把每个发现翻译成「改价、改条款、还是喊停」。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 170" role="img" aria-label="交易执行时间线">
+  <line x1="30" y1="80" x2="830" y2="80" stroke="#0f766e" stroke-width="3"/>
+  <g font-size="14.5" text-anchor="middle">
+    <circle cx="90" cy="80" r="9" fill="#0f766e"/><text x="90" y="55" fill="#17202b">意向书 / 排他期</text><text x="90" y="115" font-size="13" fill="#5a6675">价格与结构框架</text>
+    <circle cx="290" cy="80" r="9" fill="#0f766e"/><text x="290" y="55" fill="#17202b">尽职调查</text><text x="290" y="115" font-size="13" fill="#5a6675">财务·商业·法律·税务·运营</text>
+    <circle cx="490" cy="80" r="9" fill="#0f766e"/><text x="490" y="55" fill="#17202b">融资落实</text><text x="490" y="115" font-size="13" fill="#5a6675">债务承诺函到手</text>
+    <circle cx="650" cy="80" r="9" fill="#0f766e"/><text x="650" y="55" fill="#17202b">签约（Signing）</text><text x="650" y="115" font-size="13" fill="#5a6675">SPA 等文件签署</text>
+    <circle cx="790" cy="80" r="9" fill="#157347"/><text x="790" y="55" fill="#17202b">交割（Closing）</text><text x="790" y="115" font-size="13" fill="#5a6675">先决条件满足，钱货两讫</text>
+  </g>
+</svg>
+<figcaption>图 6：执行时间线。注意签约与交割是两个时点：中间隔着反垄断审批、融资交割等先决条件（conditions precedent）。这段时间里标的由谁控制、出了事谁承担，都要在文件里写清。</figcaption>
+</figure>
+
+<h3>尽职调查的几条线，各查什么</h3>
+<table>
+<tr><th style="width:20%">尽调线</th><th style="width:40%">核心问题</th><th style="width:40%">典型产出如何反哺交易</th></tr>
+<tr><td>财务尽调</td><td>EBITDA 是真的吗？收入质量、一次性损益、营运资本真实水平。</td><td>调整后的 EBITDA 直接改估值；营运资本发现直接改交割调整机制。</td></tr>
+<tr><td>商业尽调</td><td>市场还在长吗？客户为什么买单，会流失吗？</td><td>验证第 7 章 base case 的收入假设；证伪则重谈价格或退出。</td></tr>
+<tr><td>法律尽调</td><td>股权干净吗？重大合同有无变更控制权条款（change of control）？诉讼与合规风险多大？</td><td>风险转化为 SPA 中的陈述保证、赔偿与交割先决条件。</td></tr>
+<tr><td>税务 / 运营 / 技术等</td><td>历史税务敞口、系统与产能瓶颈、关键人依赖。</td><td>决定交易结构（股权收购 vs 资产收购）与投后 100 天计划的优先级。</td></tr>
+</table>
+<h3>法律文件谈的不是文字，是风险分配</h3>
+<p>核心文件是股权购买协议（SPA，少数股权时另有股东协议 SHA）。第 11 章的读法是把每个条款翻译成一句话：<em>「如果将来发现 X，损失由谁出？」</em>——陈述与保证（representations &amp; warranties）划定卖方对事实的担保范围；赔偿条款（indemnities）与责任上限决定担保值多少钱；先决条件决定什么情况下买方可以不交割；交割后调整机制决定价格最后如何多退少补。谈判的本质，是双方把尽调中发现的每一个不确定性，逐个标价并分配。</p>
+<div class="warn"><strong>执行阶段最贵的错误：</strong>排他期内沉没成本越滚越大，团队从「验证假设」滑向「维护交易」——发现问题时先想的是「怎么把文件写得能过会」，而不是「这还值不值得做」。原书把喊停的权利保留到交割前，正是对治这一点。</div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section id="s7">
+<h2><span class="no">07</span>投后与退出（第 12–13 章）：主动所有权与把利润变成现金</h2>
+<p class="lede">交割不是终点，是计时的开始。第 12 章的标题是「通过主动所有权创造价值」（Adding Value Through Active Ownership）：PE 与被动持股的根本区别，在于它<strong>下场经营</strong>——董事会席位、预算审批、高管任免、价值创造计划，全是工具。</p>
+<div class="vivid-strip"><h4>🚀 本节动图 · 退出四条路：出价 vs 确定性</h4><div class="row"><span>产业出售</span><div class="track"><div class="fill watch-bar" data-w="88" style="background:#157347"></div></div><b>价高·慢</b></div><div class="row"><span>IPO</span><div class="track"><div class="fill watch-bar" data-w="80" style="background:#1f3864"></div></div><b>价高·看窗口</b></div><div class="row"><span>二次买断</span><div class="track"><div class="fill watch-bar" data-w="62" style="background:#0f766e"></div></div><b>最确定</b></div><div class="row"><span>替代退出</span><div class="track"><div class="fill watch-bar" data-w="45" style="background:#b07d1e"></div></div><b>先回收</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">没有「最好」的退出，只有与当时市场、公司状态匹配的退出——且要在买入时就预想。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 200" role="img" aria-label="价值创造计划结构图">
+  <g font-size="15" text-anchor="middle">
+    <rect x="330" y="8" width="200" height="42" rx="9" fill="#1f3864"/><text x="430" y="35" fill="#fff">价值创造计划 VCP</text>
+    <rect x="20" y="80" width="190" height="56" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="115" y="103" fill="#17202b">治理先行</text><text x="115" y="124" font-size="13" fill="#5a6675">董事会、汇报节奏、KPI</text>
+    <rect x="230" y="80" width="190" height="56" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="325" y="103" fill="#17202b">100 天计划</text><text x="325" y="124" font-size="13" fill="#5a6675">先止血与速赢，再动大手术</text>
+    <rect x="440" y="80" width="190" height="56" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="535" y="103" fill="#17202b">增长议程</text><text x="535" y="124" font-size="13" fill="#5a6675">有机增长 + 并购整合</text>
+    <rect x="650" y="80" width="190" height="56" rx="9" fill="#e0f2ef" stroke="#0f766e"/><text x="745" y="103" fill="#17202b">退出预备</text><text x="745" y="124" font-size="13" fill="#5a6675">从买入第一天就为卖出做准备</text>
+    <rect x="180" y="158" width="500" height="36" rx="9" fill="#e6f4ec" stroke="#157347"/><text x="430" y="182" fill="#17202b">原则：雄心勃勃，但可实现（ambitious yet realistic）</text>
+  </g>
+  <g stroke="#0f766e" stroke-width="2"><line x1="380" y1="50" x2="130" y2="78"/><line x1="415" y1="50" x2="330" y2="78"/><line x1="450" y1="50" x2="530" y2="78"/><line x1="485" y1="50" x2="730" y2="78"/></g>
+</svg>
+<figcaption>图 7：价值创造计划（Value Creation Plan, VCP）的骨架。原书强调 VCP 不是投后才写的愿望清单：它的雏形在第 7 章拆商业计划时就已经形成，投后只是把「驱动因素」落成「负责人 + 时间表 + KPI」。一家买入时说不清靠什么增值的公司，投后大概率也增值不了。</figcaption>
+</figure>
+
+<h3>退出（第 13 章）：把账面利润变成现金的四条路</h3>
+<table>
+<tr><th style="width:20%">退出方式</th><th style="width:40%">怎么做</th><th style="width:40%">取舍</th></tr>
+<tr><td>出售给产业买家（trade sale）</td><td>把公司卖给同行业或上下游企业。</td><td>产业买家能付协同溢价，往往出价最高；但谈判周期与反垄断审查不可控。</td></tr>
+<tr><td>二次买断（secondary buyout）</td><td>卖给另一家 PE 基金。</td><td>流程最标准化、确定性高；但同行不会为「你已经摘过的果子」付高价。</td></tr>
+<tr><td>上市（IPO）</td><td>推动公司公开上市，基金分批减持。</td><td>可能获得最高估值与品牌收益；但锁定期长、退出分多年，且受市场窗口左右。</td></tr>
+<tr><td>替代退出</td><td>部分出售、股息资本重组（dividend recap，借新债先分红）、卖方保留少数股权再上车（rollover）等。</td><td>在完整退出条件不成熟时先回收部分本金、降低风险；代价是复杂性与利益对齐问题。</td></tr>
+</table>
+<p>退出章的收尾观点值得记住：<strong>退出不是持有期末尾才想的事</strong>。「谁会买、为什么买、到时候需要什么样的财务与治理记录」——这三个问题在买入定价时就应该有答案；买入时想不清楚退出方是谁的公司，往往最后只能打折卖给时间。</p>
+</section>
+
+<!-- ================= 08 ================= -->
+<section id="s8">
+<h2><span class="no">08</span>计算实验室：IRR / MOIC 与收益分配瀑布</h2>
+<p class="lede">全书没有一页离得开两个尺子和一张分配表。这一节把它们做成可动手试的计算器——数字均为教学示例，不是任何真实基金或交易的数据。</p>
+<div class="vivid-strip"><h4>📈 本节动图 · 同样 2.5×，持有越久 IRR 越低</h4><div class="row"><span>3 年 · 35.7%</span><div class="track"><div class="fill watch-bar" data-w="100" style="background:#157347"></div></div><b>2.5×</b></div><div class="row"><span>5 年 · 20.1%</span><div class="track"><div class="fill watch-bar" data-w="56" style="background:#0f766e"></div></div><b>2.5×</b></div><div class="row"><span>8 年 · 12.1%</span><div class="track"><div class="fill watch-bar" data-w="34" style="background:#b07d1e"></div></div><b>2.5×</b></div><div class="row"><span>10 年 · 9.6%</span><div class="track"><div class="fill watch-bar" data-w="27" style="background:#b42318"></div></div><b>2.5×</b></div><p style="margin:6px 0 0;font-size:14px;color:var(--muted)">在下方计算器 1 里把持有期从 5 改到 10，亲眼验证这张图。</p></div>
+
+<figure>
+<svg viewBox="0 0 860 150" role="img" aria-label="MOIC与IRR关系示意图">
+  <g font-size="15">
+    <rect x="30" y="30" width="380" height="90" rx="10" fill="#e0f2ef" stroke="#0f766e"/>
+    <text x="220" y="65" text-anchor="middle" fill="#17202b">MOIC = 退出所得 ÷ 投入本金</text>
+    <text x="220" y="92" text-anchor="middle" font-size="13.5" fill="#5a6675">只回答「翻了几倍」，不关心花了多少年</text>
+    <rect x="450" y="30" width="380" height="90" rx="10" fill="#e0f2ef" stroke="#0f766e"/>
+    <text x="640" y="65" text-anchor="middle" fill="#17202b">IRR = 使净现金流现值归零的年化利率</text>
+    <text x="640" y="92" text-anchor="middle" font-size="13.5" fill="#5a6675">回答「每年复合涨多快」，对时间极度敏感</text>
+  </g>
+</svg>
+<figcaption>图 8：两个尺子必须一起看：5 年 2.0 倍（MOIC）对应 IRR 约 14.9%；同样 2.0 倍若拖到 8 年，IRR 只剩约 9.1%。这就是基金拼命压缩持有期、偏爱「快进快出」项目的数学原因，也是 IRR 被批评「奖励短期行为」的根源。</figcaption>
+</figure>
+
+<div class="grid2">
+<div class="card calc">
+  <h4 style="margin-top:0">计算器 1：MOIC 与 IRR</h4>
+  <label for="c-in">投入本金（百万元）</label>
+  <input id="c-in" type="number" value="500" min="1" step="10">
+  <label for="c-out">退出所得（百万元）</label>
+  <input id="c-out" type="number" value="1250" min="0" step="10">
+  <label for="c-yrs">持有期（年）</label>
+  <input id="c-yrs" type="number" value="5" min="0.5" max="15" step="0.5">
+  <div class="out" id="out-irr" aria-live="polite"></div>
+  <p class="legend">假设：期初一次性投入、期末一次性收回，无中间现金流。真实基金的 IRR 要按每笔出资（capital call）与分配（distribution）的实际日期逐笔求解。</p>
+</div>
+
+<div class="card calc">
+  <h4 style="margin-top:0">计算器 2：收益分配瀑布（欧洲式）</h4>
+  <label for="w-cap">LP 投入本金（百万元）</label>
+  <input id="w-cap" type="number" value="1000" min="1" step="50">
+  <label for="w-profit">基金总利润（百万元，退出总所得 − 本金）</label>
+  <input id="w-profit" type="number" value="800" min="0" step="50">
+  <label for="w-pref">优先回报率 hurdle（%）</label>
+  <input id="w-pref" type="number" value="8" min="0" max="20" step="1">
+  <label for="w-carry">附带权益 carry（%）</label>
+  <input id="w-carry" type="number" value="20" min="0" max="40" step="1">
+  <div class="wfbar" id="wfbar" aria-hidden="true"></div>
+  <p class="legend"><i style="background:#1f3864"></i>返还本金<i style="background:#0f766e"></i>优先回报（归 LP）<i style="background:#b07d1e"></i>GP 追赶（catch-up）<i style="background:#157347"></i>超额分成（LP / GP 按比例）</p>
+  <div class="out" id="out-wf" aria-live="polite"></div>
+  <p class="legend">简化模型：单一时点、100% 追赶（catch-up 至 GP 拿满应得 carry 为止）、优先回报按「利润达到 hurdle 对应金额」近似（以本金 × hurdle 一期计，未做多年复利展开）。真实 LPA 的瀑布按每笔现金流日期计算，且分欧洲式（全基金层面）与美洲式（逐项目）两种，条款细节以基金合同为准。</p>
+</div>
+</div>
+
+<h3>读懂瀑布的顺序感</h3>
+<ol>
+<li><strong>先还本金</strong>：LP 的钱一分不少先回来，这之前 GP 一分利润都分不到。</li>
+<li><strong>再付优先回报（preferred return / hurdle）</strong>：利润先归 LP，直到 LP 拿到约定回报率（常见 8%）——这是 GP 赚钱的起跑线。</li>
+<li><strong>GP 追赶（catch-up）</strong>：越过 hurdle 后，利润先（或优先）分给 GP，直到 GP 拿到的金额达到「总利润 × carry 比例」，把分成比例「追」平。</li>
+<li><strong>超额分成</strong>：此后新增利润按 (100 − carry) : carry 在 LP 与 GP 之间分。试着在计算器里把利润从 800 降到 60：注意 GP 可能一分 carry 都拿不到——这正是 hurdle 保护 LP 的方式。</li>
+</ol>
+<div class="note"><strong>和本书的接点：</strong>瀑布属于「基金层面」的安排，严格说在本书范围之外；放在教程里是因为第 9 章的管理层激励计划（MIP）与它同构——都是「先保底、后分成、用分档线对齐行为」的设计。看懂一张，就看懂了另一张。</div>
+</section>
+
+<!-- ================= Appendix A ================= -->
+<section id="appA">
+<h2><span class="no">附录 A</span>术语表</h2>
+<dl class="gloss">
+<dt>Deal Sourcing / Origination（项目发掘）</dt><dd>系统性地寻找并接触潜在投资标的的工作，是本书前三章的主题。</dd>
+<dt>Proprietary Deal（专有交易）</dt><dd>未经公开竞价、由买方独家发掘并谈判的交易，竞争者少、定价空间大。</dd>
+<dt>Deal Breaker（一票否决项）</dt><dd>一旦命中即应停止推进交易的红线问题，如诚信污点、数据造假、不可控法律风险。</dd>
+<dt>Base Case（基准情形）</dt><dd>投资方基于自有核查、剔除卖方乐观假设后形成的预测，是估值与投决的依据。</dd>
+<dt>Enterprise Value, EV（企业价值）</dt><dd>企业整体价值，通常以 EBITDA × 可比倍数估算；不等于股东所得。</dd>
+<dt>Debt-like Items（类债务项）</dt><dd>经济实质接近债务的负债，如养老金缺口、递延对价，在 EV→股权价值桥中扣减。</dd>
+<dt>Working Capital Adjustment（营运资本调整）</dt><dd>交割时按实际营运资本与约定正常水平的差额调整价款的机制。</dd>
+<dt>MIP（管理层激励计划）</dt><dd>让管理层持股并按退出业绩分档兑现的激励安排。</dd>
+<dt>Earn-out（对赌 / 延付对价）</dt><dd>部分收购价款在交割后按业绩达标情况支付的安排。</dd>
+<dt>Vendor Loan Note（卖方贷款票据）</dt><dd>卖方接受买方分期付款票据作为部分对价，与买方共担风险。</dd>
+<dt>SPA / SHA（股权购买协议 / 股东协议）</dt><dd>交易的核心法律文件，分别规范买卖交割与少数股权持有期的权利安排。</dd>
+<dt>Tag-along / Drag-along（跟售权 / 领售权）</dt><dd>少数股东跟随出售、或被多数股东带领出售的权利安排，是少数股权退出保护的核心。</dd>
+<dt>Value Creation Plan, VCP（价值创造计划）</dt><dd>投后提升企业价值的行动计划：负责人、时间表、KPI 三要素缺一不可。</dd>
+<dt>MOIC（投入资本倍数）</dt><dd>退出所得 ÷ 投入本金，衡量「翻了几倍」，不计时间。</dd>
+<dt>IRR（内部收益率）</dt><dd>使全部现金流现值归零的年化利率，衡量「涨得多快」，对时间敏感。</dd>
+<dt>Preferred Return / Hurdle（优先回报 / 门槛回报）</dt><dd>基金利润先归 LP 直至达到的约定回报率，GP 参与分成的起跑线。</dd>
+<dt>Carried Interest / Carry（附带权益）</dt><dd>GP 在利润超过 hurdle 后分得的份额，业界常见比例为 20%。</dd>
+<dt>Catch-up（追赶条款）</dt><dd>越过 hurdle 后利润优先分给 GP、直至其分成比例追平 carry 约定的机制。</dd>
+<dt>Dividend Recap（股息资本重组）</dt><dd>被投企业借新债向股东分红，使基金提前回收部分本金的替代退出手法。</dd>
+<dt>Secondary Buyout（二次买断）</dt><dd>一家 PE 基金把被投企业卖给另一家 PE 基金的退出方式。</dd>
+</dl>
+</section>
+
+<!-- ================= Appendix B ================= -->
+<section id="appB">
+<h2><span class="no">附录 B</span>一手来源链接</h2>
+<ul class="src">
+<li>Wiley 出版社官方图书页（原版书目、完整目录、作者简介）：<a href="https://www.wiley.com/en-us/the-private-equity-toolkit-a-step-by-step-guide-to-getting-deals-done-from-sourcing-to-exit-p-9781119697114" target="_blank" rel="noopener">The Private Equity Toolkit — Wiley 官方页</a></li>
+<li>斯坦福大学图书馆书目记录（13 章目录与各章 Key Topics 的另一独立来源）：<a href="https://searchworks.stanford.edu/selections/14414892" target="_blank" rel="noopener">SearchWorks — The Private Equity Toolkit</a></li>
+<li>Wiley-VCH 图书页（目录与作者履历的交叉核对）：<a href="https://www.wiley-vch.de/en/areas-interest/finance-economics-law/finance-investments-13fi/institutional-corporate-finance-13fi1/the-private-equity-toolkit-978-1-119-69710-7" target="_blank" rel="noopener">Wiley-VCH — The Private Equity Toolkit</a></li>
+</ul>
+<p>说明：中文版（机械工业出版社）的译者、ISBN 与出版年，本次未能在出版社公开页面核实，本页不予臆测；如需引用中文版书目信息，请以手中纸书的版权页（CIP 页）为准。课程清单出处为用户提供的推荐选读教材表（初级第 5 本）。本教程为原创讲解，与原书无隶属关系；定价、版次等信息以出版社最新页面为准。本页不构成投资建议。</p>
+</section>
+
+<footer>
+<p>《私募股权投资工具箱》教程 · 私募股权系列（16 本）第 5 本 · 讲解以 Wiley 2022 年英文原版 13 章结构为骨架，中文版信息以课程表为准。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+"use strict";
+/* ---------- Chapter browser ---------- */
+var CH=[
+{n:"第 1 章 · First Thoughts on Deal Sourcing",t:"项目发掘初论",d:"为什么 sourcing 是 PE 最不透明、最被低估的环节；提升发掘能力的六个立即可做的动作；专有交易的真相；如何评估自家发掘能力；提前数年识别趋势的方法。",p:"1"},
+{n:"第 2 章 · Thematic Deal Sourcing",t:"主题式搜寻（ICEBERG 路线图）",d:"把主题式搜寻拆成可执行步骤：生成投资主题、绘制行业版图、找项目、见行业专家、直接接触标的公司、开好第一次会。",p:"17"},
+{n:"第 3 章 · Opportunistic Deal Sourcing",t:"机会式搜寻（DATABASE 路线图）",d:"没有运气成分的机会主义：聚焦、经营专业网络、用品牌管理让自己成为卖家的第一通话对象、管理交易流工作台、要不要设专职 BD。",p:"41"},
+{n:"第 4 章 · Deal Selection — Eliminating the Wrong Deal",t:"筛选（一）：淘汰错的交易",d:"杀掉交易与做成交易同等重要；投资偏见如何制造错误；推进任何交易前必须核查的九个一票否决项。",p:"63"},
+{n:"第 5 章 · Deal Selection — Identifying the Right Deal",t:"筛选（二）：识别对的交易",d:"在排雷之后择优：与基金投资授权的匹配、回报门槛与组合构建视角下的「对」。",p:"79"},
+{n:"第 6 章 · Assessing the Top Management Team",t:"评估高层管理团队",d:"为什么激励卓越的管理者是 PE 的秘方；最好的 CEO 为什么未必是最有魅力的那位；如何系统评估并补强团队。",p:"95"},
+{n:"第 7 章 · Analyzing the Business Plan",t:"拆解商业计划",d:"先懂生意、后看数字：识别价值创造驱动因素，把卖方预测改造成自己的投资基准情形（base case）。全书页数最长的一章（第 113–158 页）。",p:"113"},
+{n:"第 8 章 · Valuation",t:"估值",d:"企业价值、头条价格、现金对价为什么各不相同；EV 到股权价值的桥；为多数与少数股权定价的实务要点。",p:"159"},
+{n:"第 9 章 · Deal Structuring",t:"交易结构",d:"杠杆用多少算过头；管理层激励计划（要什么行为就奖励什么行为）；earn-out、托管、卖方票据；少数股权必须谈好的退出权利。",p:"185"},
+{n:"第 10 章 · Deal Execution: Transaction Process and Due Diligence",t:"执行（一）：交易流程与尽职调查",d:"从意向书到交割的流程管理；各条尽调线如何分工、如何把发现反馈到价格与文件。",p:"209"},
+{n:"第 11 章 · Deal Execution: Legal Documentation",t:"执行（二）：法律文件",d:"核心交易文件的谈判逻辑：陈述保证、赔偿、先决条件与价格调整机制——本质是风险分配。",p:"237"},
+{n:"第 12 章 · Adding Value Through Active Ownership",t:"通过主动所有权创造价值",d:"建立有效治理、落地雄心勃勃但可实现的价值创造计划（VCP），做下场经营的所有者而非被动股东。",p:"259"},
+{n:"第 13 章 · Exit Strategies and Deal Monetization",t:"退出策略与变现",d:"常规退出路径与替代退出安排的取舍；把账面利润变成真金白银的最后一公里。",p:"283"}
+];
+var bar=document.getElementById('chapbar'), det=document.getElementById('chapdetail');
+CH.forEach(function(c,i){
+  var b=document.createElement('button'); b.type='button'; b.textContent='第 '+(i+1)+' 章'; b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.addEventListener('click',function(){
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+    b.setAttribute('aria-pressed','true'); show(i);
+  });
+  bar.appendChild(b);
+});
+function show(i){ var c=CH[i];
+  det.innerHTML='<h4 style="margin-top:0">'+c.n+'</h4><p><strong>'+c.t+'</strong>（原版起始页：第 '+c.p+' 页）</p><p>'+c.d+'</p>';
+}
+show(0);
+
+/* ---------- Entry / exit skeleton calculator ---------- */
+function fmt(x){ return x.toLocaleString('zh-CN',{maximumFractionDigits:0}); }
+function calcEntry(){
+  var ebd=parseFloat(document.getElementById('in-ebitda').value)||0;
+  var mult=parseFloat(document.getElementById('in-mult').value)||0;
+  var dpct=parseFloat(document.getElementById('in-debt').value)||0;
+  var g=parseFloat(document.getElementById('in-growth').value)||0;
+  var yrs=parseFloat(document.getElementById('in-years').value)||0;
+  var xm=parseFloat(document.getElementById('in-exitmult').value)||0;
+  var out=document.getElementById('out-entry');
+  if(ebd<=0||mult<=0||yrs<=0){ out.textContent='请输入有效的正数。'; return; }
+  var ev=ebd*mult, debt=ev*dpct/100, eq=ev-debt;
+  var ebdX=ebd*Math.pow(1+g/100,yrs), evX=ebdX*xm, eqX=evX-debt;
+  var moic=eq>0?eqX/eq:0, irr=moic>0?Math.pow(moic,1/yrs)-1:0;
+  out.innerHTML='入场 EV <b>'+fmt(ev)+'</b> 百万（债务 '+fmt(debt)+' / 股权 '+fmt(eq)+'）→ 退出 EBITDA '+fmt(ebdX)+' 百万，退出 EV <b>'+fmt(evX)+'</b> 百万，退出股权 '+fmt(eqX)+' 百万<br>股权回报：MOIC <b>'+moic.toFixed(2)+'×</b> · IRR <b>'+(irr*100).toFixed(1)+'%</b>';
+}
+['in-ebitda','in-mult','in-debt','in-growth','in-years','in-exitmult'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',calcEntry);
+});
+calcEntry();
+
+/* ---------- MOIC / IRR calculator ---------- */
+function calcIRR(){
+  var inv=parseFloat(document.getElementById('c-in').value)||0;
+  var ret=parseFloat(document.getElementById('c-out').value)||0;
+  var yrs=parseFloat(document.getElementById('c-yrs').value)||0;
+  var out=document.getElementById('out-irr');
+  if(inv<=0||yrs<=0){ out.textContent='请输入有效的本金与持有期。'; return; }
+  var moic=ret/inv, irr=moic>0?Math.pow(moic,1/yrs)-1:-1;
+  out.innerHTML='MOIC <b>'+moic.toFixed(2)+'×</b> · IRR <b>'+(irr*100).toFixed(1)+'%</b><br>利润 '+fmt(ret-inv)+' 百万元';
+}
+['c-in','c-out','c-yrs'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcIRR); });
+calcIRR();
+
+/* ---------- Waterfall calculator (simplified European, 100% catch-up) ---------- */
+function calcWF(){
+  var cap=parseFloat(document.getElementById('w-cap').value)||0;
+  var profit=parseFloat(document.getElementById('w-profit').value)||0;
+  var pref=parseFloat(document.getElementById('w-pref').value)||0;
+  var carry=parseFloat(document.getElementById('w-carry').value)||0;
+  var out=document.getElementById('out-wf'), barEl=document.getElementById('wfbar');
+  if(cap<=0){ out.textContent='请输入有效的本金。'; barEl.innerHTML=''; return; }
+  var hurdleAmt=cap*pref/100;
+  var prefPaid=Math.min(profit,hurdleAmt);
+  var rem=profit-prefPaid;
+  var catchNeed= carry<100 ? (prefPaid*carry/(100-carry)) : 0; /* GP catch-up until GP = carry% of profit-so-far basis */
+  var catchPaid=Math.min(rem, Math.max(catchNeed,0));
+  rem-=catchPaid;
+  var gpExcess=rem*carry/100, lpExcess=rem-gpExcess;
+  var gpTotal=catchPaid+gpExcess, lpProfit=prefPaid+lpExcess;
+  var total=cap+profit;
+  function seg(v,color){ return v>0?'<div style="width:'+(v/total*100).toFixed(2)+'%;background:'+color+'"></div>':''; }
+  barEl.innerHTML=seg(cap,'#1f3864')+seg(prefPaid,'#0f766e')+seg(catchPaid,'#b07d1e')+seg(lpExcess+gpExcess,'#157347');
+  out.innerHTML='LP 合计拿回 <b>'+fmt(cap+lpProfit)+'</b> 百万（本金 '+fmt(cap)+' + 利润 '+fmt(lpProfit)+'）<br>GP 附带权益合计 <b>'+fmt(gpTotal)+'</b> 百万（追赶 '+fmt(catchPaid)+' + 超额分成 '+fmt(gpExcess)+'）<br>优先回报目标 '+fmt(hurdleAmt)+' 百万，已付 '+fmt(prefPaid)+' 百万'+(profit<hurdleAmt?'——利润未过 hurdle，GP carry 为 0，这正是门槛的保护作用。':'');
+}
+['w-cap','w-profit','w-pref','w-carry'].forEach(function(id){ document.getElementById(id).addEventListener('input',calcWF); });
+calcWF();
+
+/* === VIVID: reveal + count-up + bars === */
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('section, figure, .card, .hero-visual, .vivid-strip').forEach(function(el){ el.classList.add('reveal'); });
+/* fail-safe reveal: only hide below-fold elements, reveal in-view immediately, safety timer reveals all */
+function revealEl(el){ el.classList.add('in'); el.querySelectorAll('.watch-bar').forEach(function(b){ b.style.width=b.dataset.w+'%'; }); }
+if(!reduce && 'IntersectionObserver' in window){
+  var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ revealEl(e.target); io2.unobserve(e.target); } }); },{threshold:.05, rootMargin:'0px 0px 120px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ if(el.id==='jcurveBox' || el.classList.contains('hero-visual')){ revealEl(el); return; } var r=el.getBoundingClientRect(); if(r.top < window.innerHeight+120){ revealEl(el); el.querySelectorAll('.watch-bar').forEach(function(b){ setTimeout(function(){ b.style.width=b.dataset.w+'%'; },60); }); } else { el.classList.add('pre'); io2.observe(el); } });
+  setTimeout(function(){ document.querySelectorAll('.reveal.pre').forEach(function(el){ revealEl(el); }); },3500);
+  /* bars outside reveal containers */
+  document.querySelectorAll('.watch-bar').forEach(function(b){ if(!b.closest('.reveal')){ var o=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ b.style.width=b.dataset.w+'%'; o.disconnect(); } }); o.observe(b); } });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ revealEl(el); });
+  document.querySelectorAll('.watch-bar').forEach(function(b){ b.style.width=b.dataset.w+'%'; });
+}
+/* count-up stats */
+document.querySelectorAll('.stat b').forEach(function(el){
+  var target=parseFloat(el.textContent.replace(/[^0-9.]/g,'')); if(isNaN(target)) return;
+  var suffix=el.textContent.replace(/[0-9.]/g,''); var started=false;
+  function run(){ if(started) return; started=true; if(reduce){ el.textContent=target+suffix; return; } var t0=performance.now(); function tick(t){ var p=Math.min(1,(t-t0)/900); el.textContent=Math.round(target*(0.2+0.8*p))+ (p<1?'':suffix); if(p<1) requestAnimationFrame(tick); } requestAnimationFrame(tick); }
+  if('IntersectionObserver' in window){ var o2=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ run(); o2.disconnect(); } }); o2.observe(el); } else run();
+});
+/* animate waterfall bar widths */
+var wfObs; if('IntersectionObserver' in window && !reduce){ /* wfbar already renders; add transition via CSS injection */ var st=document.createElement('style'); st.textContent='#wfbar div{transition:width .8s ease}'; document.head.appendChild(st); }
+
+/* === J-Curve player === */
+var JSTEPS=[
+ {t:'1 · 找项目 Sourcing',d:'基金开始调用 LP 资金、接触大量项目。此时只有出资和费用，没有退出回报——净值在零线附近甚至微负。对应本书第 1–3 章：漏斗入口决定上限。',x:70,y:148,off:90},
+ {t:'2 · 筛选与买入 Selection & Entry',d:'杀掉坏交易、做尽调、用杠杆买入。管理费、交易费用与保守估值让曲线探到 J 的最低点。对应第 4–9 章：排雷、看人、定价与结构。',x:200,y:198,off:260},
+ {t:'3 · 投后增值 Value Creation',d:'100 天计划、治理、增长议程开始兑现，EBITDA 爬升，曲线掉头向上。对应第 12 章：主动所有权不是口号，是董事会+KPI+负责人。',x:330,y:125,off:400},
+ {t:'4 · 接近退出 Pre-Exit',d:'增长被市场看见，潜在买家出现。估值上行但还没变成现金——账面利润 ≠ 到手现金。退出路径在买入时就应有答案。',x:430,y:62,off:530},
+ {t:'5 · 退出与分配 Exit & Waterfall',d:'出售/上市/二次买断把利润变成现金，按瀑布分配：先还 LP 本金 → 优先回报 → GP 追赶 → 超额分成。对应第 13 章 + 第 08 节计算器。',x:495,y:40,off:620}
+];
+var jIdx=0, jTimer=null, jPath=document.getElementById('jpath'), jDot=document.getElementById('jdot'), jCard=document.getElementById('jCard'), jStatus=document.getElementById('jStatus'), dots=document.querySelectorAll('#stepdots span');
+function renderJ(){ var s=JSTEPS[jIdx]; if(jCard) jCard.innerHTML='<b>'+s.t+'</b><p style="margin:8px 0 0">'+s.d+'</p>'; if(jStatus) jStatus.textContent='第 '+(jIdx+1)+' / 5 步'; dots.forEach(function(d,i){ d.classList.toggle('on', i<=jIdx); }); if(jPath){ jPath.style.transition= reduce?'none':'stroke-dashoffset .7s ease'; jPath.style.strokeDashoffset= String(620-s.off); } if(jDot){ jDot.setAttribute('cx',s.x); jDot.setAttribute('cy',s.y); } }
+function stopJ(){ if(jTimer){ clearInterval(jTimer); jTimer=null; var b=document.getElementById('jPlay'); if(b) b.textContent='▶ 播放演示'; } }
+var playBtn=document.getElementById('jPlay'), stepBtn=document.getElementById('jStep'), resetBtn=document.getElementById('jReset');
+if(playBtn) playBtn.addEventListener('click',function(){ if(jTimer){ stopJ(); return; } playBtn.textContent='⏸ 暂停'; jTimer=setInterval(function(){ if(jIdx>=4){ stopJ(); return; } jIdx++; renderJ(); }, reduce?400:1400); });
+if(stepBtn) stepBtn.addEventListener('click',function(){ stopJ(); jIdx=(jIdx+1)%5; renderJ(); });
+if(resetBtn) resetBtn.addEventListener('click',function(){ stopJ(); jIdx=0; renderJ(); });
+renderJ();
+})();
+</script>
+</body>
+</html>

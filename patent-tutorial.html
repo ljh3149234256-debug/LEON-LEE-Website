@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>专利网页教程</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root{
+        --bg:#f2f1ec;
+        --paper:#fffdf8;
+        --paper2:#f7f4ec;
+        --ink:#1d2733;
+        --ink-soft:#48525f;
+        --line:#ddd6c6;
+        --seal:#a8322a;
+        --seal-soft:#f6e3df;
+        --navy:#1f4460;
+        --navy-soft:#e2ebf1;
+        --gold:#9a7420;
+        --gold-soft:#f3ead2;
+        --green:#2e6b46;
+        --green-soft:#e0eee4;
+        --shadow:0 1px 3px rgba(29,39,51,.10),0 8px 24px rgba(29,39,51,.06);
+        --radius:10px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#10141a;
+          --paper:#181e27;
+          --paper2:#1f2733;
+          --ink:#ece7db;
+          --ink-soft:#b3bcc7;
+          --line:#39424f;
+          --seal:#e0785f;
+          --seal-soft:#3a2723;
+          --navy:#8fc0dd;
+          --navy-soft:#22384a;
+          --gold:#d9b45f;
+          --gold-soft:#37301c;
+          --green:#7fc79a;
+          --green-soft:#21362a;
+          --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        *{ animation:none !important; transition:none !important; }
+      }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Times New Roman", Times, "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+        font-size:18px; line-height:1.85;
+      }
+      ::selection{ background:var(--seal); color:#fff; }
+
+      /* ---------- 页首 ---------- */
+      .masthead{
+        background:var(--navy); color:#f3efe4;
+        padding:44px 20px 36px;
+        border-bottom:6px double var(--gold);
+      }
+      @media (prefers-color-scheme: dark){ .masthead{ background:#152a3c; } }
+      .masthead-inner{ max-width:1180px; margin:0 auto; }
+      .masthead .kicker{
+        font-size:15px; letter-spacing:.35em; color:#d9b45f; margin:0 0 10px;
+      }
+      .masthead h1{
+        margin:0 0 12px; font-size:clamp(34px,6vw,54px); font-weight:700; line-height:1.25;
+        letter-spacing:.04em;
+      }
+      .masthead p.lede{ margin:0; max-width:46em; font-size:19px; color:#e6e0cf; }
+      .masthead .facts{
+        display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:22px;
+        font-size:16px; color:#cfd9de;
+      }
+      .masthead .facts b{ color:#fff; font-size:20px; }
+
+      /* ---------- 布局 ---------- */
+      .layout{
+        max-width:1180px; margin:0 auto; padding:0 20px 80px;
+        display:grid; grid-template-columns:248px minmax(0,1fr); gap:36px;
+        align-items:start;
+      }
+      /* ---------- 目录 ---------- */
+      .toc{
+        position:sticky; top:18px; margin-top:28px;
+        background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:16px 0 10px; max-height:calc(100vh - 40px); overflow:auto;
+      }
+      .toc h2{
+        font-size:15px; letter-spacing:.3em; color:var(--ink-soft);
+        margin:0 18px 10px; font-weight:700;
+      }
+      .toc ol{ list-style:none; margin:0; padding:0; counter-reset:toc; }
+      .toc li a{
+        display:flex; gap:10px; align-items:baseline;
+        padding:8px 18px; min-height:36px;
+        color:var(--ink); text-decoration:none; font-size:16.5px; line-height:1.5;
+        border-left:3px solid transparent;
+      }
+      .toc li a .no{
+        font-family:"Times New Roman",serif; color:var(--seal); font-weight:700; min-width:1.4em;
+      }
+      .toc li a:hover{ background:var(--paper2); }
+      .toc li a.active{ border-left-color:var(--seal); background:var(--seal-soft); font-weight:700; }
+      .toc-toggle{ display:none; }
+
+      main{ min-width:0; }
+      section.chapter{
+        background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:34px 38px 30px; margin-top:28px;
+        scroll-margin-top:16px;
+      }
+      section.chapter > h2{
+        margin:0 0 4px; font-size:30px; line-height:1.4; letter-spacing:.02em;
+      }
+      section.chapter > h2 .chno{
+        font-family:"Times New Roman",serif; color:var(--seal); margin-right:.35em;
+      }
+      .ch-sub{ color:var(--ink-soft); margin:0 0 20px; font-size:17px; }
+      h3{ font-size:22px; margin:28px 0 8px; line-height:1.5; }
+      h3:first-of-type{ margin-top:14px; }
+      p{ margin:10px 0; }
+      ul, ol{ margin:8px 0 12px; padding-left:1.5em; }
+      li{ margin:5px 0; }
+      b, strong{ color:var(--ink); }
+      .en{ font-family:"Times New Roman",serif; }
+      a{ color:var(--navy); }
+      a:hover{ color:var(--seal); }
+
+      .keybox{
+        border:1px solid var(--gold); background:var(--gold-soft);
+        border-radius:8px; padding:14px 18px; margin:18px 0;
+      }
+      .keybox .kb-title{ font-weight:700; color:var(--gold); letter-spacing:.15em; font-size:15px; margin-bottom:4px; }
+      .keybox p{ margin:4px 0; }
+      .notebox{
+        border:1px solid var(--line); background:var(--paper2);
+        border-radius:8px; padding:14px 18px; margin:18px 0;
+      }
+      .notebox .nb-title{ font-weight:700; letter-spacing:.15em; font-size:15px; color:var(--navy); margin-bottom:4px; }
+      .warnbox{
+        border:1px solid var(--seal); background:var(--seal-soft);
+        border-radius:8px; padding:14px 18px; margin:18px 0;
+      }
+      .warnbox .wb-title{ font-weight:700; color:var(--seal); letter-spacing:.15em; font-size:15px; margin-bottom:4px; }
+
+      /* ---------- 表格 ---------- */
+      .tblwrap{ margin:16px 0; }
+      table.tbl{
+        width:100%; border-collapse:collapse; font-size:16.5px; line-height:1.6;
+        table-layout:fixed;
+      }
+      table.tbl th, table.tbl td{
+        border:1px solid var(--line); padding:9px 12px; vertical-align:top; text-align:left;
+      }
+      table.tbl thead th{ background:var(--navy-soft); font-weight:700; }
+      table.tbl td.num, table.tbl th.num{ text-align:right; font-family:"Times New Roman",serif; }
+      table.tbl caption{ caption-side:top; text-align:left; font-weight:700; padding-bottom:6px; }
+
+      /* ---------- 流程 ---------- */
+      .flow{ display:flex; flex-wrap:wrap; gap:0; margin:20px 0; align-items:stretch; }
+      .flow .step{
+        flex:1 1 120px; background:var(--paper2); border:1px solid var(--line);
+        padding:12px 12px 10px; position:relative; text-align:center;
+      }
+      .flow .step:first-child{ border-radius:8px 0 0 8px; }
+      .flow .step:last-child{ border-radius:0 8px 8px 0; }
+      .flow .step + .step{ border-left:none; }
+      .flow .step .when{ font-family:"Times New Roman",serif; color:var(--seal); font-weight:700; font-size:15px; display:block; }
+      .flow .step .what{ font-weight:700; display:block; margin:2px 0; }
+      .flow .step .desc{ font-size:14.5px; color:var(--ink-soft); line-height:1.55; display:block; }
+      .flow .step::after{
+        content:"›"; position:absolute; right:-9px; top:50%; transform:translateY(-50%);
+        font-size:22px; color:var(--seal); z-index:2; font-weight:700;
+      }
+      .flow .step:last-child::after{ content:""; }
+
+      /* ---------- 权利要求解剖 ---------- */
+      .claimdoc{
+        border:1.5px solid var(--ink); border-radius:6px; padding:22px 24px; margin:16px 0;
+        background:var(--paper); position:relative;
+      }
+      .claimdoc::before{
+        content:"权利要求书（示例 · 虚构药物）"; position:absolute; top:-13px; left:18px;
+        background:var(--paper); padding:0 8px; font-size:14px; letter-spacing:.2em; color:var(--ink-soft);
+      }
+      .claim-text{ font-size:19px; line-height:2.1; margin:6px 0; }
+      .seg{ border-radius:4px; padding:1px 3px; cursor:pointer; transition:background .2s; border-bottom:2px dotted var(--ink-soft); }
+      .seg:hover{ background:var(--gold-soft); }
+      .seg.on[data-part="pre"]{ background:var(--navy-soft); border-bottom-color:var(--navy); }
+      .seg.on[data-part="trans"]{ background:var(--gold-soft); border-bottom-color:var(--gold); }
+      .seg.on[data-part="feat"]{ background:var(--green-soft); border-bottom-color:var(--green); }
+      .seg.on[data-part="ref"]{ background:var(--seal-soft); border-bottom-color:var(--seal); }
+      .segbtns{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px; }
+      .segbtns button{
+        font-family:inherit; font-size:16px; padding:6px 14px; cursor:pointer;
+        border:1px solid var(--line); border-radius:999px; background:var(--paper2); color:var(--ink);
+      }
+      .segbtns button[aria-pressed="true"]{ background:var(--navy); color:#fff; border-color:var(--navy); }
+      .explain{
+        border-left:4px solid var(--navy); background:var(--paper2);
+        padding:12px 18px; margin-top:12px; border-radius:0 8px 8px 0; min-height:96px;
+      }
+      .explain h4{ margin:0 0 4px; font-size:18px; }
+      .explain p{ margin:4px 0; }
+
+      /* ---------- 家族浏览器 ---------- */
+      .fam-grid{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 6px; }
+      .fam-node{
+        font-family:inherit; cursor:pointer; text-align:left;
+        border:1.5px solid var(--navy); border-radius:8px; background:var(--paper);
+        padding:10px 14px; min-width:150px; flex:1 1 150px; color:var(--ink);
+      }
+      .fam-node .cc{ font-family:"Times New Roman",serif; font-weight:700; font-size:20px; color:var(--navy); display:block; }
+      .fam-node .pn{ font-family:"Times New Roman",serif; font-size:15px; color:var(--ink-soft); display:block; }
+      .fam-node .tag{ font-size:13.5px; color:var(--seal); display:block; margin-top:2px; }
+      .fam-node[aria-pressed="true"]{ background:var(--navy); }
+      .fam-node[aria-pressed="true"] .cc, .fam-node[aria-pressed="true"] .pn{ color:#fff; }
+      .fam-node[aria-pressed="true"] .tag{ color:#f0c987; }
+      .fam-detail{
+        border:1px solid var(--line); border-radius:8px; background:var(--paper2);
+        padding:16px 20px; margin-top:10px; min-height:120px;
+      }
+      .fam-detail h4{ margin:0 0 6px; font-size:19px; font-family:"Times New Roman",serif; }
+      .fam-detail dl{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 20px; margin:8px 0; }
+      .fam-detail dt{ font-size:14px; color:var(--ink-soft); letter-spacing:.1em; }
+      .fam-detail dd{ margin:0; font-weight:700; font-family:"Times New Roman",serif; }
+
+      /* ---------- 计算器 ---------- */
+      .calc{
+        border:1px solid var(--line); border-radius:8px; background:var(--paper2);
+        padding:18px 20px; margin:18px 0;
+      }
+      .calc h4{ margin:0 0 10px; font-size:19px; }
+      .calc .row{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:end; }
+      .calc label{ display:block; font-size:15px; color:var(--ink-soft); }
+      .calc input[type="date"]{
+        font-family:"Times New Roman",serif; font-size:17px; padding:7px 10px;
+        border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink);
+        min-height:40px;
+      }
+      .calc button{
+        font-family:inherit; font-size:17px; padding:8px 22px; cursor:pointer;
+        background:var(--seal); color:#fff; border:none; border-radius:6px; min-height:40px;
+      }
+      .calc .out{ margin-top:14px; font-size:17.5px; }
+      .calc .out b{ font-family:"Times New Roman",serif; }
+      .calc .out .big{ font-size:21px; color:var(--seal); }
+
+      /* ---------- 悬崖图 ---------- */
+      .cliff{ margin:18px 0; }
+      .cliff .bar-row{ display:grid; grid-template-columns:118px 1fr 92px; gap:10px; align-items:center; margin:10px 0; }
+      .cliff .bar-name{ font-weight:700; font-size:16px; text-align:right; }
+      .cliff .bar-track{ background:var(--paper2); border:1px solid var(--line); border-radius:5px; height:30px; position:relative; overflow:hidden; }
+      .cliff .bar-fill{ height:100%; width:0; transition:width 1.1s ease; }
+      .cliff .bar-date{ font-family:"Times New Roman",serif; font-size:15.5px; color:var(--ink-soft); }
+      .cliff .axis{ display:flex; justify-content:space-between; font-family:"Times New Roman",serif; font-size:13.5px; color:var(--ink-soft); margin:2px 102px 0 128px; }
+
+      /* ---------- 自测 ---------- */
+      .quiz-item{ border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin:14px 0; background:var(--paper); }
+      .quiz-item .q{ font-weight:700; margin:0 0 10px; }
+      .quiz-item .opts{ display:grid; gap:8px; }
+      .quiz-item .opts button{
+        font-family:inherit; font-size:16.5px; text-align:left; cursor:pointer;
+        border:1px solid var(--line); border-radius:6px; background:var(--paper2);
+        padding:9px 14px; color:var(--ink); min-height:44px;
+      }
+      .quiz-item .opts button:hover{ border-color:var(--navy); }
+      .quiz-item .opts button.right{ background:var(--green-soft); border-color:var(--green); font-weight:700; }
+      .quiz-item .opts button.wrong{ background:var(--seal-soft); border-color:var(--seal); }
+      .quiz-item .opts button:disabled{ cursor:default; opacity:.92; }
+      .quiz-item .fb{ display:none; margin-top:10px; padding:10px 14px; border-radius:6px; background:var(--gold-soft); font-size:16px; }
+      .quiz-item .fb.show{ display:block; }
+      .quiz-score{ font-size:19px; font-weight:700; margin-top:16px; }
+
+      .glossary{ columns:2; column-gap:34px; }
+      .glossary div{ break-inside:avoid; margin-bottom:10px; }
+      .glossary dt{ font-weight:700; display:inline; }
+      .glossary dd{ display:inline; margin:0; color:var(--ink-soft); }
+      .sources{ font-size:15.5px; color:var(--ink-soft); }
+      footer{ max-width:1180px; margin:0 auto; padding:0 20px 50px; color:var(--ink-soft); font-size:15px; }
+
+      /* ---------- 移动端 ---------- */
+      @media (max-width:900px){
+        .layout{ grid-template-columns:1fr; gap:0; }
+        .toc{ position:static; margin-top:20px; max-height:none; }
+        .toc ol{ display:none; }
+        .toc.open ol{ display:block; }
+        .toc-toggle{
+          display:flex; width:100%; align-items:center; justify-content:space-between;
+          background:none; border:none; font-family:inherit; font-size:16px; font-weight:700;
+          padding:10px 18px; cursor:pointer; color:var(--ink); min-height:44px;
+        }
+        .toc h2{ display:none; }
+        section.chapter{ padding:24px 20px; }
+        .glossary{ columns:1; }
+        .cliff .bar-row{ grid-template-columns:86px 1fr 78px; }
+        .cliff .axis{ margin:2px 88px 0 96px; }
+        .flow .step{ flex:1 1 45%; border-left:1px solid var(--line) !important; border-radius:8px; margin-bottom:8px; }
+        .flow .step::after{ content:""; }
+        body{ font-size:17px; }
+      }
+      @media (max-width:640px){
+        table.tbl, table.tbl thead, table.tbl tbody, table.tbl tr, table.tbl th, table.tbl td{ display:block; width:100% !important; }
+        table.tbl thead{ display:none; }
+        table.tbl tr{ border:1px solid var(--line); margin-bottom:12px; border-radius:6px; overflow:hidden; }
+        table.tbl td{ border:none; border-bottom:1px solid var(--line); }
+        table.tbl td:last-child{ border-bottom:none; }
+        table.tbl td::before{
+          content:attr(data-h); display:block; font-size:13.5px; color:var(--ink-soft);
+          letter-spacing:.12em; margin-bottom:2px; font-weight:700;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <p class="kicker">专 利 教 程</p>
+        <h1>专利：从一张权利要求读懂一家药企的护城河</h1>
+        <p class="lede">这份教程从零讲起：专利是什么、专利文件怎么写、权利要求如何划定保护范围、专利家族如何跨国布局、专利期如何计算与延长，最后用再生元（<span class="en">Regeneron</span>）的 <span class="en">Dupixent</span> 真实专利家族完整拆解一遍。全篇案例与日期均取自公开专利记录与公司年报。</p>
+        <div class="facts">
+          <span><b>12</b> 章正文</span>
+          <span><b>3</b> 个互动工具</span>
+          <span><b>47</b> 个国家/地区（案例家族覆盖）</span>
+          <span><b>20</b> 年基本保护期</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" id="toc" aria-label="目录">
+        <button class="toc-toggle" id="tocToggle" aria-expanded="false">本页目录 <span aria-hidden="true">▾</span></button>
+        <h2>目 录</h2>
+        <ol>
+          <li><a href="#s1"><span class="no">1</span>专利到底是什么</a></li>
+          <li><a href="#s2"><span class="no">2</span>三种专利与保护客体</a></li>
+          <li><a href="#s3"><span class="no">3</span>授权三条件</a></li>
+          <li><a href="#s4"><span class="no">4</span>专利文件的结构</a></li>
+          <li><a href="#s5"><span class="no">5</span>权利要求怎么写</a></li>
+          <li><a href="#s6"><span class="no">6</span>专利家族</a></li>
+          <li><a href="#s7"><span class="no">7</span>从申请到授权再到失效</a></li>
+          <li><a href="#s8"><span class="no">8</span>专利期与延长</a></li>
+          <li><a href="#s9"><span class="no">9</span>案例：Dupixent 专利家族</a></li>
+          <li><a href="#s10"><span class="no">10</span>专利悬崖、FTO 与商业运用</a></li>
+          <li><a href="#s11"><span class="no">11</span>查专利的工具与读法</a></li>
+          <li><a href="#s12"><span class="no">12</span>自测题</a></li>
+          <li><a href="#s13"><span class="no">附</span>术语速查</a></li>
+        </ol>
+      </nav>
+
+      <main>
+        <!-- ================= 第 1 章 ================= -->
+        <section class="chapter" id="s1">
+          <h2><span class="chno">1</span>专利到底是什么</h2>
+          <p class="ch-sub">先把最根本的误解清掉：专利给你的不是「使用权」，而是「禁止别人的权利」。</p>
+
+          <h3>1.1 一句话定义</h3>
+          <p><b>专利（<span class="en">patent</span>）是国家授予发明人的一种排他权：</b>在法定期限内（发明专利一般 20 年）、在授权国家/地区内，专利权人可以<b>禁止他人</b>未经许可制造、使用、销售、许诺销售、进口其专利产品或使用其专利方法。作为交换，发明人必须把发明内容<b>完整公开</b>，让全社会在保护期结束后能自由使用。</p>
+          <div class="keybox">
+            <div class="kb-title">核心交易</div>
+            <p>专利制度本质是一笔交易：<b>公开换保护</b>。你把技术秘密写成任何人可查阅的专利文件，国家给你一段时间的垄断。藏着不公开（商业秘密路线）就没有期限，但一旦被反向工程或泄露，保护立即归零。</p>
+          </div>
+
+          <h3>1.2 三个最常见的误解</h3>
+          <ul>
+            <li><b>「有专利 = 我可以自由卖这个产品」——错。</b>专利是排他权（排除他人的权利），不是实施自由。你的产品可能同时落入别人的专利范围：你拿到了自己改进方案的专利，卖产品却侵犯了在先的基础专利。能不能卖，要单独做 <b>FTO</b>（自由实施）分析，见第 10 章。</li>
+            <li><b>「申请了专利 = 全世界受保护」——错。</b>专利有严格的<b>地域性</b>：在中国授权的专利只在中国有效。想在美国、欧洲、日本都受保护，就必须逐个国家/地区申请——这正是第 6 章「专利家族」存在的原因。</li>
+            <li><b>「专利 = 永久垄断」——错。</b>专利有<b>时间性</b>：发明专利自申请日起 20 年，期满进入公共领域，任何人可免费使用。药企最怕的「专利悬崖」就是这个日期。</li>
+          </ul>
+
+          <h3>1.3 专利、商标、著作权、商业秘密的区别</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr>
+                <th style="width:16%">类型</th><th style="width:30%">保护什么</th><th style="width:22%">期限</th><th style="width:32%">例子</th>
+              </tr></thead>
+              <tbody>
+                <tr><td data-h="类型"><b>专利</b></td><td data-h="保护什么">技术方案：产品、方法、用途</td><td data-h="期限">发明 20 年（自申请日）</td><td data-h="例子">抗 IL-4Rα 抗体的氨基酸序列</td></tr>
+                <tr><td data-h="类型"><b>商标</b></td><td data-h="保护什么">区分商品来源的标志</td><td data-h="期限">10 年，可无限续展</td><td data-h="例子">Dupixent® 这个商品名</td></tr>
+                <tr><td data-h="类型"><b>著作权</b></td><td data-h="保护什么">文字、图像等表达形式</td><td data-h="期限">作者终生 + 死后 50 年（中国）</td><td data-h="例子">药品说明书的文字与排版</td></tr>
+                <tr><td data-h="类型"><b>商业秘密</b></td><td data-h="保护什么">未公开的经营/技术信息</td><td data-h="期限">不公开则无限期</td><td data-h="例子">细胞培养工艺参数（部分药企选择不申请专利）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>注意一个细节：同一个药，<b>化合物本身靠专利、商品名靠商标、生产工艺细节可以靠商业秘密</b>，三种工具经常叠加使用。</p>
+
+          <h3>1.4 为什么药企对专利格外敏感</h3>
+          <p>一款创新药从靶点发现到上市平均耗时 10 年以上、投入以十亿美元计（临床开发各阶段成功率很低，从 I 期起算最终获批的整体概率约 7.9%）；而仿制药/生物类似药绕开研发成本，获批后能以很低的价格入场。专利期就是原研药收回投资、赚取利润的唯一窗口——窗口一关，销售额往往在一年内跌去大半。这就是为什么药企要把专利当成一门精细的「组合工程」来经营，而不是申请一两件了事。</p>
+        </section>
+
+        <!-- ================= 第 2 章 ================= -->
+        <section class="chapter" id="s2">
+          <h2><span class="chno">2</span>三种专利与保护客体</h2>
+          <p class="ch-sub">中国《专利法》把专利分成三类；先分清类别，再谈什么能申请、什么不能。</p>
+
+          <h3>2.1 中国的三种专利</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr>
+                <th style="width:15%">类别</th><th style="width:31%">保护对象</th><th style="width:15%" class="num">保护期</th><th style="width:39%">审查方式与医药例子</th>
+              </tr></thead>
+              <tbody>
+                <tr><td data-h="类别"><b>发明专利</b></td><td data-h="保护对象">产品、方法或其改进的新技术方案</td><td data-h="保护期" class="num">20 年</td><td data-h="审查方式与医药例子">实质审查（查新颖性、创造性）；新化合物、新制剂、新用途、新工艺——药企的核心资产几乎全是这一类</td></tr>
+                <tr><td data-h="类别"><b>实用新型</b></td><td data-h="保护对象">产品的形状、构造的实用新方案</td><td data-h="保护期" class="num">10 年</td><td data-h="审查方式与医药例子">只做初步审查，快但稳定性弱；如注射笔的结构、给药装置</td></tr>
+                <tr><td data-h="类别"><b>外观设计</b></td><td data-h="保护对象">产品外观的形状、图案、色彩组合</td><td data-h="保护期" class="num">15 年</td><td data-h="审查方式与医药例子">初步审查；如药盒包装、吸入器外形</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>保护期均<b>自申请日起算</b>，不是授权日。美国的分类不同：只有 <span class="en">utility patent</span>（实用专利，相当于发明）、<span class="en">design patent</span>（外观）和极少用的植物专利，没有「实用新型」这一档。</p>
+
+          <h3>2.2 什么能申请专利</h3>
+          <ul>
+            <li><b>产品</b>：新化合物（一个新分子）、组合物（两种成分的复方）、制剂（片剂、预充针里的稳定液体制剂）、装置（注射笔、吸入器）。</li>
+            <li><b>方法</b>：制备方法、合成路线、纯化工艺、检测方法。</li>
+            <li><b>用途</b>：已知物质的新医药用途——老药新用是药企延长生命周期的常用手段（见第 5 章瑞士型权利要求）。</li>
+          </ul>
+
+          <h3>2.3 什么不能申请（中国《专利法》第 25 条等）</h3>
+          <ul>
+            <li><b>科学发现</b>：发现一个新靶点、新通路本身不可专利；但针对它的药物、筛选方法可以。</li>
+            <li><b>智力活动的规则和方法</b>：纯算法、商业方法本身不可专利（与技术结合的方案另议）。</li>
+            <li><b>疾病的诊断和治疗方法</b>：中国明确排除——理由是医生应能自由选择诊疗方法。但<b>用于诊断/治疗的仪器、试剂、药物可以</b>申请。所以药企写的是「化合物 X 在制备治疗哮喘的药物中的用途」，而不是「用 X 治疗哮喘的方法」；而在美国，治疗方法本身可以申请。</li>
+            <li><b>动植物品种</b>（生产方法可以）、违反法律或公序良俗的发明。</li>
+          </ul>
+          <div class="notebox">
+            <div class="nb-title">面试加分点</div>
+            <p>「治疗方法可专利性」的中美差异，是跨国药企权利要求要分国改写的原因之一：同一家族的美国成员可以写治疗方法权利要求，中国成员必须改写成制药用途权利要求。看到家族成员之间权利要求不同，先想法律差异，不要以为写错了。</p>
+          </div>
+        </section>
+
+        <!-- ================= 第 3 章 ================= -->
+        <section class="chapter" id="s3">
+          <h2><span class="chno">3</span>授权三条件</h2>
+          <p class="ch-sub">一件发明要拿到专利，必须同时过三关：新颖性、创造性、实用性。缺一不可。</p>
+
+          <h3>3.1 新颖性（<span class="en">Novelty</span>）</h3>
+          <p>该发明不属于<b>现有技术</b>（申请日以前，国内外公众已知的技术），也没有同样的发明在先申请、在后公布（<b>抵触申请</b>）。判断是「一对一」比对：一篇现有技术文件把权利要求的全部技术特征都公开了，新颖性即被破坏。</p>
+          <div class="warnbox">
+            <div class="wb-title">最常见的自杀式错误</div>
+            <p><b>先发表论文/开学术会议报告，后申请专利</b>——自己的公开也算现有技术，会亲手毁掉新颖性。各国对「宽限期」的豁免很窄（中国只有展会、学术会议等特定情形且仅 6 个月，美国为发明人自身公开后 1 年），不能依赖。药企与高校合作时，第一条纪律就是：<b>先申请，后发表</b>。</p>
+          </div>
+
+          <h3>3.2 创造性（<span class="en">Inventive Step / Non-obviousness</span>）</h3>
+          <p>与现有技术相比，发明有<b>突出的实质性特点和显著的进步</b>。审查员的典型论证是：把两三篇现有技术拼起来，本领域技术人员「显而易见」就能得到你的方案。答辩的核心是证明组合并不显而易见，或方案产生了<b>预料不到的技术效果</b>（例如活性高出一个数量级、毒性大幅下降）——这也是为什么专利说明书里要放扎实的实验数据。</p>
+
+          <h3>3.3 实用性（<span class="en">Utility / Industrial Applicability</span>）</h3>
+          <p>能够制造或使用，并产生积极效果。永动机、无法重复的方案过不了这一关。对药物还有一层隐含要求：说明书要给出可信的药效证据，凭空声称「某化合物能治癌症」而无任何数据，会被以公开不充分/不支持驳回。</p>
+
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:16%">条件</th><th style="width:42%">一句话标准</th><th style="width:42%">最常见的死法</th></tr></thead>
+              <tbody>
+                <tr><td data-h="条件"><b>新颖性</b></td><td data-h="一句话标准">没被任何单篇现有技术完整公开过</td><td data-h="最常见的死法">自己先发了论文；竞品早一步公开了相同结构</td></tr>
+                <tr><td data-h="条件"><b>创造性</b></td><td data-h="一句话标准">不是把现有技术显而易见地拼一拼</td><td data-h="最常见的死法">同系列化合物只换了个常规取代基，效果无意外</td></tr>
+                <tr><td data-h="条件"><b>实用性</b></td><td data-h="一句话标准">能做出来、能用、有效果</td><td data-h="最常见的死法">只有构想没有实施例；药效声称无数据支撑</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>此外还有形式门槛：<b>单一性</b>（一件申请只含一个总的发明构思）、说明书<b>公开充分</b>（本领域技术人员照着能做出来）、权利要求<b>得到说明书支持</b>。这三条在第 5 章写权利要求时还会回来。</p>
+        </section>
+
+        <!-- ================= 第 4 章 ================= -->
+        <section class="chapter" id="s4">
+          <h2><span class="chno">4</span>专利文件的结构</h2>
+          <p class="ch-sub">一份专利文件由四部分组成。看专利时，90% 的时间应该花在权利要求书上。</p>
+
+          <h3>4.1 四个组成部分</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:17%">部分</th><th style="width:38%">写什么</th><th style="width:45%">法律地位与阅读提示</th></tr></thead>
+              <tbody>
+                <tr><td data-h="部分"><b>权利要求书</b></td><td data-h="写什么">用编号条款界定要求保护的技术方案</td><td data-h="法律地位与阅读提示"><b>唯一界定保护范围的依据</b>。侵权判断、有效性判断都盯着它。读专利先读它。</td></tr>
+                <tr><td data-h="部分"><b>说明书</b></td><td data-h="写什么">技术领域、背景技术、发明内容、具体实施方式（实施例）</td><td data-h="法律地位与阅读提示">用来解释权利要求；实施例是创造性答辩和「支持」的数据来源。药企专利的实施例就是实验记录的精选版。</td></tr>
+                <tr><td data-h="部分"><b>说明书附图</b></td><td data-h="写什么">结构图、流程图、实验数据图</td><td data-h="法律地位与阅读提示">帮助理解技术方案；药物专利常见 NMR/质谱图、药效曲线图。</td></tr>
+                <tr><td data-h="部分"><b>摘要</b></td><td data-h="写什么">发明名称 + 技术要点，约 300 字</td><td data-h="法律地位与阅读提示"><b>仅作技术信息，不用于解释保护范围</b>。检索时快速筛选靠它，但下结论不能靠它。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4.2 扉页信息：专利号怎么读</h3>
+          <p>每件专利的扉页（著录项目）包含申请号、申请日、优先权日、申请人、发明人、代理机构等。专利公开号/授权号的结构是：<b>国家代码 + 流水号 + 类型代码</b>。类型代码最关键：</p>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:24%">编号示例</th><th style="width:22%">类型代码含义</th><th style="width:54%">说明</th></tr></thead>
+              <tbody>
+                <tr><td data-h="编号示例"><span class="en">US 7,608,693 B2</span></td><td data-h="类型代码含义"><span class="en">B2</span> = 授权专利</td><td data-h="说明">Dupixent 核心化合物专利的美国授权号；<span class="en">B1/B2</span> 都是授权文本（B2 表示此前公布过申请文本）</td></tr>
+                <tr><td data-h="编号示例"><span class="en">EP 2356151 B1</span></td><td data-h="类型代码含义"><span class="en">B1</span> = 授权专利</td><td data-h="说明">同一家族的欧洲成员；<span class="en">A1/A2</span> 是申请公布文本，还没授权</td></tr>
+                <tr><td data-h="编号示例"><span class="en">WO 2010/053751 A1</span></td><td data-h="类型代码含义"><span class="en">WO</span> = PCT 国际公布</td><td data-h="说明">只是国际申请的公布，<b>不是授权</b>，不存在「世界专利」——它之后要进各国国家阶段分别审查</td></tr>
+                <tr><td data-h="编号示例"><span class="en">CN …… A / B</span></td><td data-h="类型代码含义"><span class="en">A</span> 公布 / <span class="en">B</span> 授权</td><td data-h="说明">中国发明专利：A 是申请公布文本，B 是授权公告文本</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="keybox">
+            <div class="kb-title">读专利的顺序</div>
+            <p>① 权利要求 1（范围有多大）→ ② 扉页（谁的、何时申请、何时到期）→ ③ 实施例（数据撑不撑得住）→ ④ 法律状态（还活着吗、交年费了吗）。摘要只用来决定「这件要不要细看」。</p>
+          </div>
+        </section>
+        <!-- ================= 第 5 章 ================= -->
+        <section class="chapter" id="s5">
+          <h2><span class="chno">5</span>权利要求怎么写</h2>
+          <p class="ch-sub">权利要求是专利的「地界碑」：写宽了容易被驳回/无效，写窄了等于把市场让给对手。这是专利书写里最核心的技艺。</p>
+
+          <h3>5.1 先动手拆一条：权利要求的解剖</h3>
+          <p>下面是一条虚构药物的独立权利要求。点上方按钮（或直接点文中带下划线的部分），逐段看每个部件的作用：</p>
+
+          <div class="segbtns" role="group" aria-label="权利要求部件">
+            <button type="button" data-seg="pre" aria-pressed="false">① 前序部分</button>
+            <button type="button" data-seg="trans" aria-pressed="false">② 过渡词</button>
+            <button type="button" data-seg="feat" aria-pressed="false">③ 特征部分</button>
+            <button type="button" data-seg="ref" aria-pressed="false">④ 从属权利要求与引用</button>
+          </div>
+
+          <div class="claimdoc">
+            <p class="claim-text">1. <span class="seg" data-part="pre">一种药物组合物</span><span class="seg" data-part="trans">，其特征在于，包括</span><span class="seg" data-part="feat">治疗有效量的化合物 X 或其药学上可接受的盐，以及药学上可接受的载体；所述化合物 X 具有式（I）所示结构</span>。</p>
+            <p class="claim-text">2. <span class="seg" data-part="ref">根据权利要求 1 所述的药物组合物，其特征在于，所述化合物 X 的含量为每单位剂量 10 mg 至 100 mg</span>。</p>
+            <p class="claim-text">3. <span class="seg" data-part="ref">根据权利要求 1 或 2 所述的药物组合物，其特征在于，所述载体为预充式注射器中的水性缓冲液</span>。</p>
+          </div>
+          <div class="explain" id="claimExplain">
+            <h4>点一个部件开始</h4>
+            <p>独立权利要求（第 1 条）划定最大的保护范围；从属权利要求（第 2、3 条）逐层缩小，是独立权利要求被驳回或被无效时的「退路」。</p>
+          </div>
+
+          <h3>5.2 独立权利要求 vs 从属权利要求</h3>
+          <ul>
+            <li><b>独立权利要求</b>：单独完整地界定一个技术方案，包含全部必要技术特征，范围最大。每件申请通常有若干条，分别指向化合物、组合物、制剂、用途、制备方法等不同主题——一个产品布一圈「篱笆」。</li>
+            <li><b>从属权利要求</b>：引用在前的权利要求并进一步限定（加特征或缩小范围）。它的范围<b>必然小于</b>被引用的权利要求。作用有二：审查时独立权利要求站不住，可以退守从属权利要求的窄范围求授权；诉讼时多一层防线。</li>
+            <li><b>引用基础（<span class="en">antecedent basis</span>）</b>：从属权利要求里再次提到某特征时要用「所述」回指（如「所述化合物 X」），且该特征必须先在被引用的权利要求中出现过。写「一种载体」又在下文写「所述载体」却没交代是哪个，会被指不清楚。</li>
+          </ul>
+
+          <h3>5.3 过渡词：一个词决定范围开还是关</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:22%">过渡词</th><th style="width:20%">类型</th><th style="width:58%">对范围的影响</th></tr></thead>
+              <tbody>
+                <tr><td data-h="过渡词"><b>包括 / 包含</b>（<span class="en">comprising</span>）</td><td data-h="类型">开放式</td><td data-h="对范围的影响">只列了必要成分，<b>不排除</b>额外成分。对手在你的配方里再加一种成分，仍落入范围。药物组合物最常用。</td></tr>
+                <tr><td data-h="过渡词"><b>由……组成</b>（<span class="en">consisting of</span>）</td><td data-h="类型">封闭式</td><td data-h="对范围的影响"><b>排除</b>任何未列明的成分（杂质除外）。对手多加一种有效成分即可绕开。范围窄，一般只在开放式得不到支持时用。</td></tr>
+                <tr><td data-h="过渡词"><b>基本由……组成</b>（<span class="en">consisting essentially of</span>）</td><td data-h="类型">半开放</td><td data-h="对范围的影响">允许加入不实质改变发明特性的成分。美国实践常用，中国较少见。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>5.4 医药专利的五种典型权利要求</h3>
+          <ol>
+            <li><b>化合物权利要求</b>：用通式（马库什结构，<span class="en">Markush</span>）或具体结构保护一类分子。范围最大、价值最高，是「第一层」保护。抗体则用序列（<span class="en">SEQ ID NO</span>）、CDR 组合或「与参比抗体结合相同表位」等功能性限定来写。</li>
+            <li><b>组合物/制剂权利要求</b>：有效成分 + 辅料、剂量、剂型、稳定性特征。原研药上市多年后，新制剂（高浓度、长效、预充针）专利是「第二层」。</li>
+            <li><b>用途权利要求</b>：中国写法为「化合物 X 在制备治疗 Y 疾病的药物中的用途」（瑞士型权利要求，<span class="en">Swiss-type claim</span>）；美国可直接写治疗方法。每扩一个新适应证，就多一件用途专利——这是「第三层」。</li>
+            <li><b>制备方法权利要求</b>：合成路线、发酵/纯化工艺。方法专利还能延伸保护「依该方法直接获得的产品」。</li>
+            <li><b>剂量方案权利要求</b>：特定给药剂量与频次（如 300 mg、每两周一次）。部分国家可授权，是生命周期管理的精细工具。</li>
+          </ol>
+
+          <h3>5.5 说明书：权利要求的「弹药库」</h3>
+          <p>权利要求写得宽，说明书就必须撑得住：<b>公开充分</b>（能实施）+<b>支持</b>（范围与贡献相称）。通式化合物若只做了 3 个实施例却声称覆盖上万个化合物，审查和无效阶段都会被攻击。因此说明书要铺开写：合成路线给通用方法、活性数据给梯度、剂型给多个处方。实务中常见的策略是<b>申请时尽量宽、审查中逐步收窄</b>——收窄靠的正是说明书里预先埋好的层层限定，这也是从属权利要求要写十几二十条的原因。</p>
+          <div class="notebox">
+            <div class="nb-title">撰写检查清单（自查用）</div>
+            <p>① 独立权利要求是否只含必要特征？② 过渡词开/关选对了吗？③ 每个「所述」都有引用基础吗？④ 从属权利要求是否形成梯度退路？⑤ 说明书实施例是否覆盖权利要求的范围两端？⑥ 有没有把商业秘密级的工艺参数不必要地写进来（写了就公开了）？</p>
+          </div>
+        </section>
+
+        <!-- ================= 第 6 章 ================= -->
+        <section class="chapter" id="s6">
+          <h2><span class="chno">6</span>专利家族</h2>
+          <p class="ch-sub">同一个发明在不同国家/地区的全部申请与专利，构成一个专利家族（<span class="en">patent family</span>）。这是理解跨国药企专利布局的钥匙。</p>
+
+          <h3>6.1 为什么会有家族：优先权制度</h3>
+          <p>专利有地域性，想在 40 个国家受保护就要申请 40 次。但《巴黎公约》给了发明人一个缓冲：<b>在第一个国家提交申请后 12 个月内</b>，再向其他成员国申请同一发明，可以<b>要求优先权</b>——后续申请视为在第一申请日（优先权日）提交，中间公开的技术、甚至竞争对手的在后申请，都不能用来打你的新颖性。</p>
+          <div class="keybox">
+            <div class="kb-title">一句话记住家族</div>
+            <p><b>共享同一个优先权日的同一发明的全部申请，就是一个家族。</b>家族成员国籍不同、命运不同：有的授权、有的驳回、有的因未交年费提前失效；权利要求也常因各国法律与审查尺度不同而各有宽窄。</p>
+          </div>
+
+          <h3>6.2 两条出海路径</h3>
+          <p><b>路径一：巴黎公约直接申请。</b>12 个月内逐国提交、逐国翻译、逐国审查。适合目标国家很少（2–3 个）的情况。</p>
+          <p><b>路径二：PCT 国际申请。</b>先提交一件国际申请，一次性「占住」全部 PCT 成员国的位置，把逐国决策推迟到优先权日起 <b>30/31 个月</b>（各国不同）进入国家阶段时再做。注意：PCT 只统一申请程序，<b>不授权</b>，授权仍由各国专利局分别决定。</p>
+          <div class="flow" aria-label="PCT 时间线">
+            <div class="step"><span class="when">第 0 月</span><span class="what">首次申请</span><span class="desc">在本国（如中国/美国）提交第一件申请，获得优先权日</span></div>
+            <div class="step"><span class="when">第 12 月</span><span class="what">提交 PCT</span><span class="desc">要求优先权，提交国际申请，一件申请覆盖全部成员国</span></div>
+            <div class="step"><span class="when">第 16 月</span><span class="what">国际检索</span><span class="desc">国际检索单位出具检索报告与书面意见，预判新颖性/创造性</span></div>
+            <div class="step"><span class="when">第 18 月</span><span class="what">国际公布</span><span class="desc">WO 文本公开——从这天起你的方案全世界可见</span></div>
+            <div class="step"><span class="when">第 30/31 月</span><span class="what">国家阶段</span><span class="desc">挑定国家逐一进入：交费、翻译、接受各国审查</span></div>
+            <div class="step"><span class="when">其后数年</span><span class="what">各国授权</span><span class="desc">各成员陆续授权/驳回，家族成型</span></div>
+          </div>
+          <p>PCT 的价值：用一件申请的钱，买下 30 个月的决策时间——这段时间里可以看临床数据、看市场、看竞品，再决定在哪些国家花大钱（翻译费、官费、代理费、年费都不便宜）。头部药企一个核心家族常覆盖 40–50 个国家/地区。</p>
+
+          <h3>6.3 家族的两种口径</h3>
+          <ul>
+            <li><b>简单同族（<span class="en">simple family</span>）</b>：优先权<b>完全相同</b>的申请集合，口径最严。</li>
+            <li><b>扩展同族（<span class="en">extended / INPADOC family</span>）</b>：只要<b>共享至少一个优先权</b>就算一家，包括通过继续申请、分案申请链条连起来的成员，口径最宽。Espacenet 默认显示的「<span class="en">Patent family</span>」就是 INPADOC 扩展同族。</li>
+          </ul>
+          <p>两种口径数字会差很多：查「这个家族有多大」时先确认口径，否则会把分案、继续申请重复计数或漏数。</p>
+
+          <h3>6.4 家族内部的「续命」工具</h3>
+          <ul>
+            <li><b>分案申请（<span class="en">divisional</span>）</b>：一件申请含多个发明被要求分开时，或主动把不同主题拆开申请；保留原申请日。</li>
+            <li><b>继续申请（<span class="en">continuation</span>，美国特有）</b>：母案未结案前，用同一说明书再提一件新申请，换一套权利要求——可以针对竞品产品「量身」调整范围。</li>
+            <li><b>部分继续申请（<span class="en">CIP</span>）</b>：在继续申请里加入新内容，新内容用新日期。</li>
+          </ul>
+          <p>所以老家族「阴魂不散」：母案授权十几年后，只要链条不断，仍可有新的分案/继续申请冒出来，权利要求还能微调。第 9 章的 Dupixent 家族到 2026 年仍在新增成员，就是这个机制。</p>
+
+          <h3>6.5 看家族时到底看什么</h3>
+          <ol>
+            <li><b>覆盖广度</b>：进了哪些国家？只进美欧日，还是连巴西、墨西哥、俄罗斯、南非都有？覆盖=愿意为这个市场花钱的信号。</li>
+            <li><b>法律状态</b>：各成员是授权有效、审查中、还是已失效/驳回？「有申请」≠「有权利」。</li>
+            <li><b>到期日分布</b>：各国基础到期日相同（同申请日链），但延长（PTE/SPC 等）各国单算，到期日会分叉。</li>
+            <li><b>权利要求差异</b>：同一发明在美国写治疗方法、在中国写制药用途，是法律差异不是错误（见 2.3）。</li>
+          </ol>
+        </section>
+
+        <!-- ================= 第 7 章 ================= -->
+        <section class="chapter" id="s7">
+          <h2><span class="chno">7</span>从申请到授权再到失效</h2>
+          <p class="ch-sub">一件中国发明专利的一生：申请、公布、实审、授权、维持、终止——中间每一步都可能死掉。</p>
+
+          <div class="flow" aria-label="中国发明专利流程">
+            <div class="step"><span class="when">申请日</span><span class="what">提交申请</span><span class="desc">交齐请求书、说明书、权利要求书、摘要；获得申请号与申请日</span></div>
+            <div class="step"><span class="when">其后</span><span class="what">初步审查</span><span class="desc">查形式与明显缺陷；通过后进入公布准备</span></div>
+            <div class="step"><span class="when">18 个月</span><span class="what">公布</span><span class="desc">申请文本公开（可请求提前公布）；自此方案进入现有技术池</span></div>
+            <div class="step"><span class="when">3 年内</span><span class="what">实质审查</span><span class="desc">申请人须在申请日起 3 年内提出实审请求，逾期视为撤回</span></div>
+            <div class="step"><span class="when">审查中</span><span class="what">审查意见与答复</span><span class="desc">审查员发 OA（审查意见通知书），申请人陈述/修改，多轮往返</span></div>
+            <div class="step"><span class="when">终局</span><span class="what">授权或驳回</span><span class="desc">授权后登记公告；驳回可请求复审，再不服可起诉</span></div>
+          </div>
+
+          <h3>7.1 审查意见（OA）答复：专利代理人的主战场</h3>
+          <p>审查员的典型武器是第 3 章的三条件：引对比文件说没创造性、说权利要求得不到说明书支持、说不清楚。答复手段：<b>争辩</b>（论证对比文件没有公开某特征、没有结合启示）、<b>修改</b>（把从属权利要求的特征并入独立权利要求收窄范围）、<b>补数据</b>（部分情形下可提交补充实验数据）。每收窄一次，范围就小一圈——授权文本通常比申请文本窄，这也是为什么读专利要读<b>授权文本（B 文本）</b>而不是申请公布文本（A 文本）。</p>
+
+          <h3>7.2 授权之后：年费与「养」专利</h3>
+          <p>授权不是终点：每年要缴<b>年费</b>维持有效，费用逐年递增（设计上就是逼你放弃没价值的专利）。药企一个产品几百件专利，年费是笔可观的固定开支，IP 部门要定期做组合修剪。漏缴年费有恢复期，逾期则专利权终止、进入公共领域。</p>
+
+          <h3>7.3 专利的四种死法</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:22%">死法</th><th style="width:40%">怎么发生的</th><th style="width:38%">医药场景</th></tr></thead>
+              <tbody>
+                <tr><td data-h="死法"><b>期满终止</b></td><td data-h="怎么发生的">20 年保护期届满</td><td data-h="医药场景">专利悬崖的「正点」；仿制药厂提前数年就开始备产</td></tr>
+                <tr><td data-h="死法"><b>未缴年费</b></td><td data-h="怎么发生的">权利人主动放弃或疏忽</td><td data-h="医药场景">非核心外围专利常被主动剪掉</td></tr>
+                <tr><td data-h="死法"><b>被宣告无效</b></td><td data-h="怎么发生的">任何人可向专利局（中国为国家知识产权局复审和无效审理部）提无效请求，以现有技术/公开不充分等理由攻击</td><td data-h="医药场景">仿制药挑战原研专利的最常用武器；美国对应程序有 IPR（双方复审）与法院诉讼</td></tr>
+                <tr><td data-h="死法"><b>被撤销/更正</b></td><td data-h="怎么发生的">授权后异议或程序瑕疵（欧洲授权后 9 个月内可提异议）</td><td data-h="医药场景">欧洲专利授权后常遭竞品异议，EPO 异议程序是重头戏</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>反过来，专利权人维权的主武器是<b>侵权诉讼</b>：向法院起诉，要求禁令 + 赔偿。中国另有药品专利链接制度（上市审批与专利纠纷衔接，仿制药申报时需作专利声明，原研可起诉并触发最长 9 个月的等待期）——这是做中国市场准入必须知道的机制。</p>
+        </section>
+
+        <!-- ================= 第 8 章 ================= -->
+        <section class="chapter" id="s8">
+          <h2><span class="chno">8</span>专利期与延长</h2>
+          <p class="ch-sub">「20 年」只是起点：药品的实际独占期被临床和审批吃掉一大块，各国又用不同制度补回来一部分。</p>
+
+          <h3>8.1 基本规则：自申请日起 20 年</h3>
+          <p>发明专利期限 = <b>申请日 + 20 年</b>。注意不是优先权日，也不是授权日。还有一个容易算错的例外：<b>继续申请（<span class="en">continuation</span>）的 20 年从链条中最早一件非临时申请的申请日起算，而不是这件继续申请自己的申请日。</b>例如 Dupixent 核心专利 US 7,608,693 本身是继续申请，它的申请日是 2008-10-29，但母案 US 11/906,517 申请于 2007-10-02，所以基础到期日是 2007-10-02 + 20 年 = <b>2027-10-02</b>，而不是用继续申请自己的申请日 2008-10-29 直接起算。问题在于：专利申请通常在药物发现早期就提交，等临床做完、获批上市，20 年可能只剩下 8–12 年。真正的「有效市场独占期」远短于 20 年，这是药物经济学里算产品生命周期收入时必须扣掉的一截。</p>
+
+          <h3>8.2 三种「补时间」制度</h3>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:15%">制度</th><th style="width:17%">在哪里</th><th style="width:34%">补什么</th><th style="width:34%">上限与要点</th></tr></thead>
+              <tbody>
+                <tr><td data-h="制度"><b>PTE</b> 专利期延长</td><td data-h="在哪里">美国</td><td data-h="补什么">补 FDA 审评与临床占用的时间</td><td data-h="上限与要点">最长延 5 年；且延长后总有效期距获批不超过 14 年；一个产品只能延一件专利</td></tr>
+                <tr><td data-h="制度"><b>SPC</b> 补充保护证书</td><td data-h="在哪里">欧洲</td><td data-h="补什么">补从申请到欧盟首次上市许可之间的耗时</td><td data-h="上限与要点">最长 5 年；上市后总保护不超过 15 年；儿科研究合规可再延 6 个月</td></tr>
+                <tr><td data-h="制度"><b>PTA</b> 专利期调整</td><td data-h="在哪里">美国</td><td data-h="补什么">补专利局审查拖延的时间</td><td data-h="上限与要点">按拖延天数逐日算，与 PTE 是两笔账，可叠加</td></tr>
+                <tr><td data-h="制度"><b>专利期限补偿</b></td><td data-h="在哪里">中国（2021 年新法）</td><td data-h="补什么">创新药因上市审评审批占用的时间</td><td data-h="上限与要点">补偿最长 5 年；新药批准上市后总有效专利权期限不超过 14 年；另有授权拖延补偿（授权日在申请日 4 年后且实审请求 3 年后）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>还有一种不是专利、却常一起算的保护：<b>数据/市场独占</b>（如美国生物药 12 年参照产品独占期、欧盟 8+2+1 数据保护）。仿制药/生物类似药真正能上市的时间，取「专利到期、独占期届满、诉讼/和解结果」中最晚的一个——做竞品分析时三个都要查。</p>
+
+          <h3>8.3 互动：专利期计算器（美国 PTE 简化版）</h3>
+          <div class="calc">
+            <h4>输入申请日与 FDA 获批日，估算到期日</h4>
+            <div class="row">
+              <div><label for="filingDate">专利申请日（计期起算日）</label><input type="date" id="filingDate" value="2007-10-02" /></div>
+              <div><label for="approvalDate">药品 FDA 获批日（可空）</label><input type="date" id="approvalDate" value="2017-03-28" /></div>
+              <button type="button" id="calcBtn">计算</button>
+            </div>
+            <div class="out" id="calcOut" aria-live="polite"></div>
+            <p style="font-size:14.5px;color:var(--ink-soft);margin:10px 0 0;">简化规则：基础到期 = 最早非临时申请日 + 20 年（继续申请按母案申请日起算，见 8.1）；PTE 后到期 = min（基础到期 + 5 年， 获批日 + 14 年），且不早于基础到期。默认填的正是 Dupixent 核心专利 US 7,608,693 的计期起算日——母案 US 11/906,517 的申请日 2007-10-02（US 7,608,693 本身作为继续申请的申请日是 2008-10-29，不能直接用它起算）。算算看：基础到期 2027-10-02，真实 PTE 为 1,273 天（约 3.5 年，2019-12-04 获准），PTE 后到期 2031-03-28，与第 9 章公布的一致。此处为教学估算，真实 PTE 要逐日核算临床与审评期。</p>
+          </div>
+
+          <h3>8.4 为什么到期日是门生意</h3>
+          <p>到期日决定：原研的收入曲线何时坠落（估值模型里峰值销售能维持几年）、仿制药厂何时递交申请（美国 ANDA/生物类似药 aBLA 提前数年布局）、资本市场何时开始给公司「悬崖折价」。分析师读 10-K 时会专门找「专利到期时间表」——第 9 章就有一张真实的。</p>
+        </section>
+        <!-- ================= 第 9 章 ================= -->
+        <section class="chapter" id="s9">
+          <h2><span class="chno">9</span>案例：Dupixent 的专利家族</h2>
+          <p class="ch-sub">把前八章全部用上：拆解再生元（<span class="en">Regeneron</span>）与赛诺菲的 <span class="en">Dupixent</span>（度普利尤单抗，<span class="en">dupilumab</span>）核心专利家族——数据来自 <span class="en">Google Patents</span> 家族记录（家族号 41600767）与再生元 2025 年 10-K。</p>
+
+          <h3>9.1 一分钟背景</h3>
+          <p>Dupixent 是一种全人源单克隆抗体，阻断 IL-4 受体 α 亚基（IL-4Rα），同时抑制 IL-4 与 IL-13 两条信号通路。2017 年以特应性皮炎首个适应证获 FDA 批准，此后一路扩展到哮喘、慢性鼻窦炎伴鼻息肉、嗜酸性食管炎、慢性阻塞性肺疾病等共 9 个适应证，2025 年全球销售额约 178 亿美元。它的专利保护不是一件专利，而是一个覆盖 <b>47 个国家/地区</b>的核心家族，加上外围的制剂与用途专利群。</p>
+
+          <h3>9.2 家族浏览器：点开看每个成员</h3>
+          <div class="fam-grid" id="famGrid" role="group" aria-label="Dupixent 家族成员"></div>
+          <div class="fam-detail" id="famDetail" aria-live="polite"></div>
+          <p style="font-size:15.5px;color:var(--ink-soft);">注意三件事：① 同一优先权（2006-10-02）长出的成员，申请日却不同——欧洲成员走 PCT，申请日记为 PCT 提交日 2009-10-27；② 基础到期日各国不同，因为 20 年从各自申请日起算、延长制度又各算各的；③ 家族到 2026 年仍在长新成员（欧洲三件分案、日本 2026 年 2 月仍有新分案提交），说明第 6.4 节的「续命工具」一直在用。Google Patents 上该家族还标注了「<span class="en">Family has litigation</span>」——打过专利诉讼。</p>
+
+          <h3>9.3 三层保护：悬崖不是一堵墙，是一道缓坡</h3>
+          <p>再生元 2025 年 10-K 列出 Dupixent 的 <b>25 件美国专利</b>，正好是教科书式的三层结构。下图横轴为年份，条带终点为该层最晚到期日：</p>
+          <div class="cliff" id="cliffChart">
+            <div class="bar-row"><div class="bar-name">化合物专利 ×2</div><div class="bar-track"><div class="bar-fill" data-w="46" style="background:var(--navy);"></div></div><div class="bar-date">2031 年</div></div>
+            <div class="bar-row"><div class="bar-name">制剂专利 ×5</div><div class="bar-track"><div class="bar-fill" data-w="52" style="background:var(--gold);"></div></div><div class="bar-date">2031–2032</div></div>
+            <div class="bar-row"><div class="bar-name">治疗方法专利 ×18</div><div class="bar-track"><div class="bar-fill" data-w="100" style="background:var(--seal);"></div></div><div class="bar-date">最晚 2043-02-03</div></div>
+            <div class="axis"><span>2026</span><span>2030</span><span>2035</span><span>2040</span><span>2043</span></div>
+          </div>
+          <ul>
+            <li><b>第一层 · 化合物（到 2031）</b>：保护抗体分子本身。这一层倒下，生物类似药在法律上才有可能入场——但还得过第二、三层。</li>
+            <li><b>第二层 · 制剂（2031–2032）</b>：保护预充针里的高浓度稳定液体制剂等。类似药可以换制剂绕开，但要重新证明稳定性与可比性，成本和时间都增加。</li>
+            <li><b>第三层 · 治疗方法（最晚 2043）</b>：按适应证逐个保护使用方法。化合物专利到期后，新适应证的方法专利仍能挡住对应适应证的类似药标签——这就是「一药多适应证」策略的专利面。</li>
+          </ul>
+          <div class="keybox">
+            <div class="kb-title">案例结论</div>
+            <p>Dupixent 的「专利悬崖」不是 2031 年某一天断崖，而是 <b>2031 → 2032 → 2043</b> 逐层下沉的曲线：每过一层，类似药好进一点、原研收入漏一点。做产品估值或竞品分析时，把「专利到期」写成单一日期，是最常见的错误。</p>
+          </div>
+
+          <h3>9.4 自己动手复现</h3>
+          <p>打开 <a href="https://patents.google.com/patent/US7608693B2/en" target="_blank" rel="noopener">Google Patents 上的 US 7,608,693</a> 与 <a href="https://patents.google.com/patent/EP2356151B1/en" target="_blank" rel="noopener">EP 2356151 B1</a>：看扉页的优先权链、页面下方的家族列表、以及「<span class="en">Legal events</span>」里的延长记录。在 <span class="en">Espacenet</span> 上的等价操作是：搜到专利号后点「<span class="en">Patent family</span>」看 INPADOC 家族视图，再点「<span class="en">Legal status</span>」核对各国法律状态。</p>
+        </section>
+
+        <!-- ================= 第 10 章 ================= -->
+        <section class="chapter" id="s10">
+          <h2><span class="chno">10</span>专利悬崖、FTO 与商业运用</h2>
+          <p class="ch-sub">专利不只是法律文件：它直接决定收入曲线、交易价格和能不能把产品卖出去。</p>
+
+          <h3>10.1 专利悬崖（<span class="en">Patent Cliff</span>）</h3>
+          <p>核心专利到期、仿制药/生物类似药涌入后，原研销售额在短期内大幅坠落的现象。小分子药最惨烈（仿制药便宜、替代快，常见一年跌去 80% 以上）；生物药因类似药开发难、互换性门槛高，坠落较缓但同样显著。应对手段就是第 9 章的三层布局，外加适应证扩展、新剂型（如从注射转口服）、儿科独占、以及和解协议（类似药厂商同意延迟入场时间）等。</p>
+
+          <h3>10.2 仿制药与生物类似药如何挑战专利</h3>
+          <p>坐等专利到期是最被动的打法。美国与中国都设了法定通道，让仿制药/生物类似药在专利到期<b>之前</b>就发起挑战，并把上市审批与专利纠纷绑在一起解决——第 11 章工具表里的 <span class="en">Orange Book</span> 与 <span class="en">Purple Book</span>，正是这些制度的登记底册；第 7 章末尾提到的中国 9 个月等待期，也出自这套机制。</p>
+          <p><b>美国小分子：Hatch-Waxman 与 Paragraph IV。</b>1984 年《药品价格竞争与专利期恢复法》（<span class="en">Hatch-Waxman Act</span>）是一笔双向交易：仿制药获得简略申请通道（<span class="en">ANDA</span>，只需证明生物等效，可引用原研的安全性与有效性数据），原研则获得第 8 章讲的 PTE 补偿。递交 ANDA 时，申请人必须对 Orange Book 登记的每一件专利作出四类认证之一，其中杀伤力最大的是<b>第四类认证（<span class="en">Paragraph IV</span>）</b>：宣称该专利无效、或仿制药不侵权。作出第四类认证后须通知原研；原研在 <b>45 天</b>内起诉的，FDA 的批准自动<b>暂缓 30 个月</b>，等诉讼见分晓（专利先到期则以到期为准）。作为对「替行业打掉坏专利」的奖励，<b>首个</b>提交第四类认证的申请人可获得 <b>180 天市场独占期</b>：期间 FDA 不批准后续同品种 ANDA。于是挑战变成一场赛跑——抢到首仿，就等于在原研与其他所有仿制药之间独占半年市场。</p>
+          <p><b>美国生物药：BPCIA 与「专利舞蹈」。</b>生物药走的是《生物药价格竞争与创新法》（<span class="en">BPCIA</span>）的简略通道（<span class="en">aBLA</span>），原研生物药另有 12 年参照产品独占期（第 8 章提过）。纠纷解决靠一套法定编排的<b>专利舞蹈（<span class="en">patent dance</span>）</b>：类似药申请被 FDA 受理后 20 天内，申请人要把申请文件与生产工艺信息交给原研；原研在 60 天内回一份「认为会被侵犯」的专利清单；申请人再逐件表明立场（无效/不侵权）或提出自己的清单；双方先用 15 天协商一份共同清单，谈不拢就交换「第一波诉讼清单」，原研须在 30 天内就清单内专利起诉。与 Orange Book 不同，<span class="en">Purple Book</span> 只登记已获批生物药、类似药及其「可互换」（<span class="en">interchangeable</span>）状态，<b>不登载专利清单</b>——专利清单只在舞蹈中私下交换。2017 年联邦最高法院在 <span class="en">Sandoz v. Amgen</span> 案中确认：舞蹈并非强制，申请人可以拒绝交出申请文件，代价是原研可以立即起诉摊牌。</p>
+          <p><b>中国：药品专利链接制度。</b>2020 年《专利法》修改引入、2021 年《药品专利纠纷早期解决机制实施办法（试行）》落地，结构上是 Hatch-Waxman 的本土版：原研把专利登记在<b>中国上市药品专利信息登记平台</b>上；化学仿制药申请上市时作四类声明之一，其中<b>第四类声明</b>（专利应被宣告无效，或仿制药不落入其保护范围）即对应 Paragraph IV。原研在收到通知后 45 天内向法院起诉或请求国家知识产权局行政裁决的，国家药监局即设置<b>最长 9 个月的等待期</b>：期间技术审评照常推进、只是不作批准决定，等判决或裁决结果再决定放行。奖励同样给第一个：<b>首个挑战成功并首家获批</b>的仿制药获得 <b>12 个月市场独占期</b>，期间不再批准同品种仿制药上市，且独占期不超过被挑战专利的剩余期限。注意适用范围：等待期与首仿独占目前只针对<b>化学仿制药</b>；生物制品与中药只做登记与声明，不设等待期。</p>
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:30%">制度（适用对象）</th><th style="width:20%">登记底册</th><th style="width:15%" class="num">起诉后暂停期</th><th style="width:35%">首位挑战者的奖励</th></tr></thead>
+              <tbody>
+                <tr><td data-h="制度（适用对象）"><b>美国 Hatch-Waxman</b>（小分子仿制药 · <span class="en">ANDA</span>）</td><td data-h="登记底册"><span class="en">Orange Book</span>：登记专利与独占期</td><td data-h="起诉后暂停期" class="num">30 个月</td><td data-h="首位挑战者的奖励">180 天独占期：FDA 暂不批准后续同品种 ANDA</td></tr>
+                <tr><td data-h="制度（适用对象）"><b>美国 BPCIA</b>（生物类似药 · <span class="en">aBLA</span>）</td><td data-h="登记底册"><span class="en">Purple Book</span>：登记获批与可互换状态，不登专利</td><td data-h="起诉后暂停期" class="num">—</td><td data-h="首位挑战者的奖励">无独占奖励；靠 patent dance 提前摊牌与上市先机</td></tr>
+                <tr><td data-h="制度（适用对象）"><b>中国药品专利链接</b>（化学仿制药）</td><td data-h="登记底册">中国上市药品专利信息登记平台</td><td data-h="起诉后暂停期" class="num">9 个月</td><td data-h="首位挑战者的奖励">12 个月市场独占期：期间不批准同品种仿制药</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>三套制度的共同逻辑，是把「到期日当天才爆发的战争」改成「有赛程的提前对决」：原研要提前排兵布阵（登记哪些专利、何时起诉），挑战者则在「抢首仿奖励」与「暂停期成本」之间算账。落到 10.1 的悬崖分析上：悬崖的时点不只由到期日决定——一次成功的 Paragraph IV 挑战，能把悬崖提前好几年。</p>
+
+          <h3>10.3 FTO：有专利 ≠ 能卖</h3>
+          <p><b>自由实施分析（<span class="en">Freedom to Operate</span>）</b>回答的是另一个问题：把我的产品在这个国家上市，会不会侵犯<b>别人还有效的</b>专利？流程是：拆解自家产品的全部技术特征 → 检索目标国的有效专利 → 逐条比对权利要求（字面侵权 + 等同原则）→ 对高风险专利给出绕开设计、许可、无效或等到期的方案。BD 交易、产品立项、进入新市场之前必做；漏做一步，可能换来禁令——产品上市了被法院叫停，比没上市更贵。</p>
+
+          <h3>10.4 专利怎么变成钱</h3>
+          <ul>
+            <li><b>许可（<span class="en">License</span>）</b>：授权他人实施，收首付款 + 里程碑 + 销售分成（<span class="en">royalty</span>）。授权范围按专利家族清单划定：给哪些国家的哪些成员、独占还是非独占、能否再分许可——谈判桌上逐项抠的正是第 6 章的家族知识。合作中还要分清 <span class="en">background IP</span>（合作前已有或合作外独立开发的 IP）与 <span class="en">foreground IP</span>（合作期间依协议产生的 IP）：二者的归属与授权由合同约定，许可范围常按专利家族清单划定。</li>
+            <li><b>转让与并购</b>：专利组合整体出售，或随公司被收购。辉瑞收购 Seagen、药企买 Biotech，本质都在买管线 + 专利剩余寿命。</li>
+            <li><b>估值</b>：药物资产估值的核心工具是风险调整净现值（<span class="en">rNPV</span>）——把未来现金流按研发成功率（LOA）打折再折现。其中「现金流能收到哪一年」由专利到期日决定，「每个适应证值多少钱」由用途专利层决定。专利分析做错，估值就系统性地错。</li>
+            <li><b>背景/前景知识产权（<span class="en">Background / Foreground IP</span>）</b>：合作前各自已有的专利是背景 IP，合作期间共同产生的归前景 IP，归属与授权必须在合作协议里预先写明——这是 BD 合同里最容易埋雷的条款之一。</li>
+          </ul>
+
+          <h3>10.5 判断一条通路/一个靶点「值不值钱」的专利视角</h3>
+          <p>科学上成立只是第一步。专利视角还要问三句：① 核心化合物专利还剩几年、家族覆盖了哪些市场？② 有没有制剂与用途专利接棒，还是悬崖就是一堵墙？③ 这条赛道上有没有别人的在先专利挡住 FTO？三个问题答完，商业价值才算有了下限。</p>
+        </section>
+
+        <!-- ================= 第 11 章 ================= -->
+        <section class="chapter" id="s11">
+          <h2><span class="chno">11</span>查专利的工具与读法</h2>
+          <p class="ch-sub">全部免费、公开可查。会查专利，是药企商业岗位最被低估的硬技能之一。</p>
+
+          <div class="tblwrap">
+            <table class="tbl">
+              <thead><tr><th style="width:22%">工具</th><th style="width:30%">运营方</th><th style="width:48%">强项与用法</th></tr></thead>
+              <tbody>
+                <tr><td data-h="工具"><b>Espacenet</b></td><td data-h="运营方">欧洲专利局 EPO</td><td data-h="强项与用法">INPADOC 全球家族与法律状态数据库的官方入口；查家族、看各国法律状态最权威</td></tr>
+                <tr><td data-h="工具"><b>Google Patents</b></td><td data-h="运营方">Google</td><td data-h="强项与用法">界面最友好、全文检索强、家族与引用关系展示清楚；适合快速上手与日常查询</td></tr>
+                <tr><td data-h="工具"><b>Patentscope</b></td><td data-h="运营方">WIPO</td><td data-h="强项与用法">PCT 国际申请的官方库；查 WO 文本、国家阶段进入情况</td></tr>
+                <tr><td data-h="工具"><b>国家知识产权局系统</b></td><td data-h="运营方">中国 CNIPA</td><td data-h="强项与用法">中国专利的审查过程、年费、法律状态以官方系统为准</td></tr>
+                <tr><td data-h="工具"><b>Orange Book</b></td><td data-h="运营方">美国 FDA</td><td data-h="强项与用法">已上市小分子药的关联专利与独占期官方清单；查美国药品专利到期先看它（生物药看 Purple Book）</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>11.1 一次标准检索的动作分解</h3>
+          <ol>
+            <li><b>定坐标</b>：从已知的一件专利（如核心化合物专利号）出发，比关键词大海捞针可靠得多。</li>
+            <li><b>展家族</b>：打开家族视图，确认覆盖国家、各成员法律状态与到期日（区分简单同族/扩展同族口径）。</li>
+            <li><b>读权利要求</b>：读授权文本的权利要求 1，再看从属权利要求的梯度。</li>
+            <li><b>顺藤摸瓜</b>：看引用与被引用专利（<span class="en">citations</span>）——审查员引的对比文件、后续竞品专利都在这里，是画竞争格局最快的路。</li>
+            <li><b>核法律状态</b>：最后确认「还活着吗」：年费、无效、诉讼、延长记录。</li>
+          </ol>
+          <div class="notebox">
+            <div class="nb-title">练习题（做完再翻第 12 章）</div>
+            <p>任选一款你熟悉的上市药，在 Google Patents 找到它的化合物专利，回答：优先权日是哪天？家族覆盖多少个国家/地区？美国成员经 PTE 延到哪一年？它有几件制剂专利接棒？——这四个问题答得出来，你已经会拆任何一款药的专利布局了。</p>
+          </div>
+        </section>
+
+        <!-- ================= 第 12 章 ================= -->
+        <section class="chapter" id="s12">
+          <h2><span class="chno">12</span>自测题</h2>
+          <p class="ch-sub">点选项立即判对错。全部答完会显示得分。</p>
+          <div id="quiz"></div>
+          <p class="quiz-score" id="quizScore" aria-live="polite"></p>
+        </section>
+
+        <!-- ================= 附：术语 ================= -->
+        <section class="chapter" id="s13">
+          <h2><span class="chno">附</span>术语速查</h2>
+          <p class="ch-sub">面试与日常工作中最高频的 20 个词。</p>
+          <dl class="glossary">
+            <div><dt>优先权日 <span class="en">Priority Date</span>：</dt><dd>家族里第一件申请的提交日，判断新颖性的时间锚点。</dd></div>
+            <div><dt>现有技术 <span class="en">Prior Art</span>：</dt><dd>申请日之前公众已知的全部技术，审查与无效的弹药库。</dd></div>
+            <div><dt>权利要求 <span class="en">Claim</span>：</dt><dd>界定保护范围的编号条款，专利的「地界碑」。</dd></div>
+            <div><dt>马库什结构 <span class="en">Markush</span>：</dt><dd>用通式 + 可变基团一次覆盖一类化合物的写法。</dd></div>
+            <div><dt>瑞士型权利要求 <span class="en">Swiss-type Claim</span>：</dt><dd>「物质 X 在制备治疗 Y 的药物中的用途」，治疗方法不可专利国家的用途写法。</dd></div>
+            <div><dt>分案申请 <span class="en">Divisional</span>：</dt><dd>从母案拆出的新申请，保留原申请日。</dd></div>
+            <div><dt>继续申请 <span class="en">Continuation</span>：</dt><dd>美国制度：同说明书再提新申请，换一套权利要求。</dd></div>
+            <div><dt>INPADOC 同族：</dt><dd>共享至少一个优先权的扩展同族，Espacenet 的默认家族口径。</dd></div>
+            <div><dt>国家阶段 <span class="en">National Phase</span>：</dt><dd>PCT 申请在 30/31 个月时进入各目标国审查的环节。</dd></div>
+            <div><dt>审查意见 <span class="en">Office Action, OA</span>：</dt><dd>审查员发出的驳回/质疑通知，申请人须答复。</dd></div>
+            <div><dt>PTE / SPC / PTA：</dt><dd>美式专利期延长 / 欧洲补充保护证书 / 美式审查拖延调整，见第 8 章。</dd></div>
+            <div><dt>专利悬崖 <span class="en">Patent Cliff</span>：</dt><dd>核心专利到期、仿制药涌入后销售额的断崖式下跌。</dd></div>
+            <div><dt>FTO：</dt><dd>自由实施分析，判断产品上市是否侵犯他人有效专利。</dd></div>
+            <div><dt>无效宣告 <span class="en">Invalidation</span>：</dt><dd>请求官方撤销一件已授权专利的程序，仿制药的常用武器。</dd></div>
+            <div><dt>IPR：</dt><dd>美国双方复审程序，在专利审判与上诉委员会挑战专利有效性。</dd></div>
+            <div><dt>药品专利链接：</dt><dd>中国制度：仿制药上市审批与专利纠纷衔接，含最长 9 个月等待期。</dd></div>
+            <div><dt>Orange Book：</dt><dd>FDA 的上市药品专利与独占期清单（生物药对应 Purple Book）。</dd></div>
+            <div><dt>背景/前景 IP：</dt><dd>合作前已有 / 合作期间产生，归属由合同预先约定。</dd></div>
+            <div><dt>年费 <span class="en">Annuity</span>：</dt><dd>维持专利有效的年度费用，逐年递增，漏缴可致权利终止。</dd></div>
+            <div><dt>抵触申请：</dt><dd>在先申请、在后公布的同样发明，专门破坏新颖性。</dd></div>
+          </dl>
+
+          <h3>资料来源</h3>
+          <p class="sources">本教程的制度性内容依据《中华人民共和国专利法》（2020 年修正）及主要法域通行规则；Dupixent 案例的专利号、日期与家族数据取自 Google Patents 家族记录（家族号 41600767）与 Regeneron 2025 年 10-K 中列明的 25 件美国专利；药品销售额为公司财报口径。第 5 章权利要求、第 8 章计算器中的示例药物为虚构教学示例。专利法律状态随时可能变化，正式决策前请以各局官方数据库的最新记录为准。</p>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>专利网页教程 · 从权利要求读懂药企护城河 —— 供学习与求职准备使用，不构成法律意见；具体案件请咨询专利代理师/律师。</p>
+    </footer>
+
+    <script>
+      /* ---------- 目录：移动端折叠 + 滚动高亮 ---------- */
+      (function(){
+        var toc = document.getElementById('toc');
+        var toggle = document.getElementById('tocToggle');
+        toggle.addEventListener('click', function(){
+          var open = toc.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        toc.addEventListener('click', function(e){
+          if (e.target.closest('a') && window.innerWidth <= 900) {
+            toc.classList.remove('open');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+        var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+        var map = {};
+        links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){
+              if (en.isIntersecting) {
+                links.forEach(function(a){ a.classList.remove('active'); });
+                var a = map[en.target.id];
+                if (a) a.classList.add('active');
+              }
+            });
+          }, { rootMargin: '-12% 0px -70% 0px' });
+          Object.keys(map).forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) obs.observe(el);
+          });
+        }
+      })();
+
+      /* ---------- 权利要求解剖 ---------- */
+      (function(){
+        var texts = {
+          pre: { t:'① 前序部分（Preamble）', b:'说明权利要求的主题与类型——「一种药物组合物」。它限定了这条权利要求保护的是「组合物」这个产品类别。美国实践中前序若给出结构/用途限定还可能被赋予限定作用，撰写时不可随手写。' },
+          trans: { t:'② 过渡词（Transition）', b:'「其特征在于，包括」是典型的两段式写法：前半是与现有技术共有的部分，过渡词之后才是发明点。这里用开放式「包括」：只列必要成分，不排除额外成分，对手加料也跑不掉（对比第 5.3 节的封闭式「由……组成」）。' },
+          feat: { t:'③ 特征部分（Body）', b:'发明的实质内容：有效成分（化合物 X 或其盐）+ 载体 + 结构式限定。独立权利要求只写「必要技术特征」——少一个特征范围就大一分，但缺了必要特征会被指缺少必要技术特征或得不到支持；盐、酯、晶型等变体常在此用「或」并列扩大覆盖面。' },
+          ref: { t:'④ 从属权利要求与引用', b:'第 2、3 条以「根据权利要求 1 所述……」回指在前的权利要求，并逐层加限定（含量范围 → 具体载体与剂型）。它们范围更小但更稳：独立权利要求被现有技术打掉时，退守到从属权利要求仍可能授权或维持有效。注意「所述化合物 X」的引用基础——该特征必须已在被引用的权利要求中出现。' }
+        };
+        var explain = document.getElementById('claimExplain');
+        var segs = document.querySelectorAll('.claimdoc .seg');
+        var btns = document.querySelectorAll('.segbtns button');
+        function activate(part){
+          segs.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-part') === part); });
+          btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-seg') === part ? 'true' : 'false'); });
+          var d = texts[part];
+          if (d) explain.innerHTML = '<h4>' + d.t + '</h4><p>' + d.b + '</p>';
+        }
+        btns.forEach(function(b){ b.addEventListener('click', function(){ activate(b.getAttribute('data-seg')); }); });
+        segs.forEach(function(s){ s.addEventListener('click', function(){ activate(s.getAttribute('data-part')); }); });
+      })();
+
+      /* ---------- 家族浏览器 ---------- */
+      (function(){
+        var members = [
+          { cc:'US', pn:'US 7,608,693 B2', tag:'核心 · 已授权', kind:'化合物专利（授权文本 B2）',
+            filed:'2008-10-29', granted:'2009-10-27', base:'2027-10-02', ext:'2031-03-28（PTE）',
+            note:'家族的锚：标题为「High affinity human antibodies to human IL-4 receptor」。原始到期 2027-10-02，经专利期延长（PTE）延至 2031-03-28——正好是 FDA 批准日 2017-03-28 往后 14 年，顶格用满法定上限。' },
+          { cc:'EP', pn:'EP 2356151 B1', tag:'核心 · 已授权', kind:'化合物专利（欧洲成员）',
+            filed:'2009-10-27（PCT）', granted:'2013-04-10', base:'2029-10-27', ext:'2032-09-28（SPC）→ 2033-03-28（儿科延期）',
+            note:'经 PCT 进入欧洲。基础到期 2029-10-27；补充保护证书（SPC）延至 2032-09-28，完成儿科研究计划后再延 6 个月至 2033-03-28。' },
+          { cc:'JP', pn:'JP 5,291,802', tag:'核心 · 已授权', kind:'化合物专利（日本成员）',
+            filed:'PCT 进入日本', granted:'—', base:'与 PCT 申请日对应', ext:'延至 2034-10-27',
+            note:'日本成员经延长后到期最晚（2034-10-27）——同一家族、同一优先权，各国到期日可以相差 7 年以上，这就是为什么家族分析必须逐国看。' },
+          { cc:'EP', pn:'EP 3064511', tag:'分案申请', kind:'欧洲分案（divisional）',
+            filed:'源自 EP 2356151 母案', granted:'见官方记录', base:'随母案申请日', ext:'—',
+            note:'母案授权后拆出的分案之一，用同一说明书换一套权利要求继续布局。' },
+          { cc:'EP', pn:'EP 3351560', tag:'分案申请', kind:'欧洲分案（divisional）',
+            filed:'源自同一母案链', granted:'见官方记录', base:'随母案申请日', ext:'—',
+            note:'第二件欧洲分案。分案的存在说明权利人还在这个 2006 年的发明上持续「加砖」。' },
+          { cc:'EP', pn:'EP 3715372', tag:'分案申请', kind:'欧洲分案（divisional）',
+            filed:'源自同一母案链', granted:'见官方记录', base:'随母案申请日', ext:'—',
+            note:'第三件欧洲分案。分案链越长，后来者做 FTO 时要清查的权利要求集合就越大。' },
+          { cc:'US', pn:'US 8,337,839', tag:'继续申请', kind:'美国继续申请（continuation）',
+            filed:'源自 US 7,608,693 母案链', granted:'见官方记录', base:'随母案申请日', ext:'—',
+            note:'美国特有的继续申请：说明书不变，权利要求可以针对市场与竞品重新调整。' },
+          { cc:'US', pn:'US 8,735,095', tag:'继续申请', kind:'美国继续申请（continuation）',
+            filed:'源自同一母案链', granted:'见官方记录', base:'随母案申请日', ext:'—',
+            note:'与上一件并列的另一件继续申请。整个家族在 Google Patents 的口径下覆盖 47 个国家/地区。' }
+        ];
+        var grid = document.getElementById('famGrid');
+        var detail = document.getElementById('famDetail');
+        var nodes = [];
+        function render(i){
+          var m = members[i];
+          nodes.forEach(function(n, j){ n.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+          detail.innerHTML =
+            '<h4>' + m.pn + ' — ' + m.kind + '</h4>' +
+            '<dl>' +
+            '<div><dt>申请日</dt><dd>' + m.filed + '</dd></div>' +
+            '<div><dt>授权日</dt><dd>' + m.granted + '</dd></div>' +
+            '<div><dt>基础到期</dt><dd>' + m.base + '</dd></div>' +
+            '<div><dt>延长后到期</dt><dd>' + m.ext + '</dd></div>' +
+            '</dl><p style="margin:6px 0 0;">' + m.note + '</p>' +
+            '<p style="margin:4px 0 0;font-size:14.5px;color:var(--ink-soft);">共同优先权：2006-10-02（美国临时申请）。个别字段以 Espacenet / Google Patents 最新记录为准。</p>';
+        }
+        members.forEach(function(m, i){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'fam-node';
+          b.setAttribute('aria-pressed','false');
+          b.innerHTML = '<span class="cc">' + m.cc + '</span><span class="pn">' + m.pn + '</span><span class="tag">' + m.tag + '</span>';
+          b.addEventListener('click', function(){ render(i); });
+          grid.appendChild(b);
+          nodes.push(b);
+        });
+        render(0);
+      })();
+
+      /* ---------- 专利期计算器 ---------- */
+      (function(){
+        function addYears(d, y){ var r = new Date(d.getTime()); r.setFullYear(r.getFullYear() + y); return r; }
+        function fmt(d){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+        var out = document.getElementById('calcOut');
+        function calc(){
+          var f = document.getElementById('filingDate').value;
+          var a = document.getElementById('approvalDate').value;
+          if (!f) { out.innerHTML = '请先填申请日。'; return; }
+          var filing = new Date(f + 'T00:00:00');
+          var base = addYears(filing, 20);
+          var html = '基础到期日（申请日 + 20 年）：<b>' + fmt(base) + '</b>';
+          if (a) {
+            var appr = new Date(a + 'T00:00:00');
+            var capA = addYears(base, 5);
+            var capB = addYears(appr, 14);
+            var pte = capA < capB ? capA : capB;
+            if (pte < base) pte = base;
+            var yrs = ((pte - base) / (365.25*24*3600*1000)).toFixed(1);
+            html += '<br>PTE 后到期日：<b class="big">' + fmt(pte) + '</b>（延长约 ' + yrs + ' 年）';
+            html += '<br><span style="font-size:15px;color:var(--ink-soft);">上市后实际剩余独占：自获批日 ' + fmt(appr) + ' 起约 ' + ((pte - appr) / (365.25*24*3600*1000)).toFixed(1) + ' 年。</span>';
+          } else {
+            html += '<br><span style="font-size:15px;color:var(--ink-soft);">未填获批日：无 PTE 估算（PTE 针对已获批药品）。</span>';
+          }
+          out.innerHTML = html;
+        }
+        document.getElementById('calcBtn').addEventListener('click', calc);
+        calc();
+      })();
+
+      /* ---------- 悬崖图动画 ---------- */
+      (function(){
+        var chart = document.getElementById('cliffChart');
+        function fill(){
+          chart.querySelectorAll('.bar-fill').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+        }
+        if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          var o = new IntersectionObserver(function(es){
+            es.forEach(function(e){ if (e.isIntersecting) { fill(); o.disconnect(); } });
+          }, { threshold: .3 });
+          o.observe(chart);
+        } else { fill(); }
+      })();
+
+      /* ---------- 自测题 ---------- */
+      (function(){
+        var quiz = [
+          { q:'1. 专利权最准确的描述是？', opts:['拿到专利就能自由销售该产品','在法定期限与地域内禁止他人实施的排他权','对技术方案的永久所有权','政府对产品质量的认证'], ans:1, fb:'专利是排他权（禁止他人），不是实施自由；能不能卖要另做 FTO。期限上发明专利 20 年，地域上限于授权国。' },
+          { q:'2. 研究团队在国际会议上公开了新化合物结构，三个月后才想起申请专利（中国）。最可能的结果是？', opts:['没关系，发明人自己的公开不算现有技术','新颖性已被自己的公开破坏，原则上无法授权','只要补交一份声明即可恢复','只有国外公开才算现有技术'], ans:1, fb:'自己的公开同样构成现有技术。中国的宽限期只覆盖特定情形（如规定的展会、学术会议且 6 个月内等），且举证严格——纪律是先申请、后发表。' },
+          { q:'3. 权利要求写「由 A 和 B 组成」与写「包括 A 和 B」，区别是？', opts:['没有区别，只是措辞习惯','前者封闭：排除未列明成分；后者开放：不排除额外成分','前者范围更大','后者只能用于方法权利要求'], ans:1, fb:'「由……组成」是封闭式过渡词，对手多加一种成分即可绕开；「包括」是开放式，加了成分仍可能落入范围。' },
+          { q:'4. PCT 国际申请的作用是？', opts:['一次申请、全球授权','统一申请程序并把逐国决策推迟到优先权日起 30/31 个月，授权仍由各国决定','代替所有国家的年费','自动获得 30 个月的额外保护期'], ans:1, fb:'不存在「世界专利」。PCT 只买时间与统一程序，国家阶段仍要逐国进入、逐国审查授权。' },
+          { q:'5. 同一家族在美国的成员到期 2031 年、日本成员延至 2034 年，原因是？', opts:['数据录入错误','各国 20 年起算点相同，但延长制度（PTE/SPC/日本延长）各国单算','日本专利期是 25 年','优先权日不同'], ans:1, fb:'基础期限规则相近，但延长按各国制度分别核定，到期日必然分叉——家族分析必须逐国看。' },
+          { q:'6. 从属权利要求的作用不包括？', opts:['为独立权利要求提供逐层收窄的退路','扩大独立权利要求的保护范围','在无效程序中多一层防线','进一步限定技术特征以满足创造性要求'], ans:1, fb:'从属权利要求引用并限定在前权利要求，范围必然更小，不可能反过来扩大独立权利要求的范围。' },
+          { q:'7. 下列哪项在中国不能获得专利？', opts:['一种新的药物组合物','用化合物 X 治疗哮喘的方法','化合物 X 在制备治疗哮喘药物中的用途','一种新型注射笔的结构（实用新型）'], ans:1, fb:'疾病的诊断和治疗方法在中国被排除；同一发明要改写为制药用途（瑞士型）权利要求。美国则允许治疗方法权利要求。' },
+          { q:'8. 判断一款竞品药「专利悬崖」时，最完整的看法是？', opts:['看化合物专利到期日即可','化合物、制剂、用途三层到期日 + 数据独占期 + 诉讼/和解进展，取最晚约束','看商标到期日','看第一件专利的申请日'], ans:1, fb:'Dupixent 的例子：2031（化合物）→ 2032（制剂）→ 2043（方法）逐层下沉，再叠加独占期与诉讼因素，悬崖是一条曲线不是一个点。' }
+        ];
+        var wrap = document.getElementById('quiz');
+        var scoreEl = document.getElementById('quizScore');
+        var done = 0, right = 0;
+        quiz.forEach(function(item){
+          var box = document.createElement('div');
+          box.className = 'quiz-item';
+          var q = document.createElement('p');
+          q.className = 'q'; q.textContent = item.q;
+          box.appendChild(q);
+          var opts = document.createElement('div');
+          opts.className = 'opts';
+          var fb = document.createElement('div');
+          fb.className = 'fb'; fb.textContent = item.fb;
+          item.opts.forEach(function(text, i){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = 'ABCD'[i] + '．' + text;
+            b.addEventListener('click', function(){
+              var btns = opts.querySelectorAll('button');
+              btns.forEach(function(x){ x.disabled = true; });
+              btns[item.ans].classList.add('right');
+              if (i === item.ans) { right++; }
+              else { b.classList.add('wrong'); }
+              fb.classList.add('show');
+              done++;
+              if (done === quiz.length) {
+                scoreEl.textContent = '得分：' + right + ' / ' + quiz.length + (right === quiz.length ? ' —— 全部答对，专利家族和权利要求这两块你已经通了。' : ' —— 错题对应的章节值得再翻一遍。');
+              } else {
+                scoreEl.textContent = '已答 ' + done + ' / ' + quiz.length + ' 题';
+              }
+            });
+            opts.appendChild(b);
+          });
+          box.appendChild(opts);
+          box.appendChild(fb);
+          wrap.appendChild(box);
+        });
+      })();
+    </script>
+  </body>
+</html>

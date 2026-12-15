@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>生物医药五大交易案例分析</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f7; --surface:#ffffff; --surface2:#eef1ee; --ink:#14201c; --ink2:#43534d; --line:#d8ded9;
+  --onc:#b42318; --onc-bg:#fdf0ee; --rare:#175cd3; --rare-bg:#eef4ff; --met:#027a48; --met-bg:#ecfdf3;
+  --gold:#b54708; --gold-bg:#fffaeb; --navy:#0c2b3e;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1311; --surface:#151d1a; --surface2:#1c2622; --ink:#e8efec; --ink2:#a7b8b1; --line:#2b3833;
+  --onc-bg:#2c1714; --rare-bg:#14253f; --met-bg:#0f2b1f; --gold-bg:#2b2110; --navy:#0c2b3e; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--rare)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{line-height:1.3;margin:0}
+h2{font-family:"Noto Serif SC",serif;font-weight:900}
+p{margin:0}
+/* ---------- hero ---------- */
+.hero{background:var(--navy);color:#eef6f3;padding:52px 0 0;overflow:hidden}
+.hero .kicker{font-size:12px;letter-spacing:.22em;font-weight:700;color:#7fd1b9;text-transform:uppercase}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(34px,6vw,58px);font-weight:900;margin:14px 0 6px;color:#fff}
+.hero h1 em{font-style:normal;color:#f5c86b}
+.hero .sub{font-size:clamp(15px,2.4vw,18px);color:#c3d6cf;max-width:760px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);margin:34px 0 0}
+.hero-stats div{background:var(--navy);padding:18px 16px}
+.hero-stats b{display:block;font-size:clamp(22px,3.4vw,32px);color:#fff;font-weight:900;line-height:1.15}
+.hero-stats span{font-size:12.5px;color:#9fb8ae}
+.hero-note{padding:12px 0 18px;font-size:12.5px;color:#8fa8a0}
+/* value chart */
+.vchart{background:var(--surface);border-bottom:1px solid var(--line);padding:28px 0 8px}
+.vchart h2{font-size:19px;margin-bottom:4px}
+.vchart .hint{font-size:13px;color:var(--ink2);margin-bottom:18px}
+.vrow{display:grid;grid-template-columns:190px 1fr 74px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.vrow:last-child{border-bottom:none}
+.vrow .vname{font-weight:700;font-size:14px}
+.vrow .vname small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.vtrack{height:22px;background:var(--surface2);position:relative}
+.vbar{height:100%;min-width:3px}
+.vval{font-family:"IBM Plex Mono",monospace;font-weight:600;text-align:right;font-size:15px}
+/* ---------- nav / filter ---------- */
+.toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.toolbar .wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.toolbar .tnav{margin-left:auto;display:flex;gap:2px;flex-wrap:wrap}
+.toolbar .tnav a{color:var(--ink2);text-decoration:none;font-size:13px;font-weight:700;padding:8px 10px;border-radius:8px}
+.toolbar .tnav a:hover{background:var(--surface2);color:var(--ink)}
+/* ---------- overview cards ---------- */
+section{padding:44px 0 8px}
+.sec-head{margin-bottom:20px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.15em}
+.sec-head h2{font-size:clamp(24px,4vw,32px);margin:6px 0 8px}
+.sec-head p{color:var(--ink2);max-width:780px}
+.ocards{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:14px}
+.ocard{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:var(--radius);padding:18px;text-decoration:none;color:var(--ink);display:block}
+.ocard:hover{border-color:var(--ink2)}
+.ocard .dom{font-size:11.5px;font-weight:900;letter-spacing:.12em}
+.ocard h3{font-size:17px;margin:8px 0 4px}
+.ocard .amt{font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;margin:6px 0 2px}
+.ocard p{font-size:13px;color:var(--ink2);line-height:1.6}
+.ocard .go{font-size:13px;font-weight:700;margin-top:10px;display:block}
+.dom-onc{color:var(--onc)} .dom-rare{color:var(--rare)} .dom-met{color:var(--met)}
+.b-onc{border-top-color:var(--onc)!important} .b-rare{border-top-color:var(--rare)!important} .b-met{border-top-color:var(--met)!important}
+/* ---------- case articles ---------- */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin:26px 0;overflow:hidden}
+.case-head{padding:28px 30px 0}
+.case-tags{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12px;font-weight:900;letter-spacing:.08em;padding:4px 11px;border-radius:999px}
+.tag-onc{background:var(--onc-bg);color:var(--onc)} .tag-rare{background:var(--rare-bg);color:var(--rare)} .tag-met{background:var(--met-bg);color:var(--met)}
+.tag-type{background:var(--surface2);color:var(--ink2)}
+.case-head h2{font-size:clamp(24px,4.4vw,34px);margin:12px 0 6px}
+.case-head .en{color:var(--ink2);font-size:14px}
+.case-head .lede{margin-top:14px;font-size:16.5px;max-width:860px}
+.case-head .lede b{color:var(--onc)}
+.factgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:24px}
+.factgrid div{background:var(--surface);padding:14px 18px}
+.factgrid span{display:block;font-size:11.5px;color:var(--ink2);font-weight:700;letter-spacing:.06em}
+.factgrid b{font-size:16px}
+.factgrid b.big{font-family:"IBM Plex Mono",monospace;font-size:20px}
+.case-body{padding:8px 30px 30px}
+.case-body h3{font-size:18px;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--ink)}
+.case-body p{margin-bottom:10px;color:var(--ink)}
+.case-body p,.case-body li{font-size:15.5px}
+.case-body ul{margin:6px 0 12px;padding-left:22px}
+.case-body li{margin-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.struct{margin:14px 0 6px}
+.struct .sbar{display:flex;height:30px;border-radius:7px;overflow:hidden;font-size:12px;font-weight:700;color:#fff}
+.struct .sbar div{display:flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.s-cash{background:#0c2b3e}.s-noncon{background:#2e7d5b}.s-mile{background:#d98a1f}.s-cvr{background:#8a5cf6}
+@media (prefers-color-scheme: dark){.s-cash{background:#3d6a86}}
+.struct .sleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.struct .sleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.lens{background:var(--gold-bg);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.lens h4{margin:0 0 8px;font-size:15px;color:var(--gold);letter-spacing:.04em}
+.lens p,.lens li{font-size:14.5px}
+.verdict{border-top:2px solid var(--ink);margin-top:22px;padding-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.verdict h4{margin:0 0 6px;font-size:14px;letter-spacing:.06em}
+.verdict .risk h4{color:var(--onc)} .verdict .watch h4{color:var(--met)}
+.verdict p{font-size:14.5px;color:var(--ink2)}
+/* ---------- six-question framework ---------- */
+.framework{background:var(--surface);border-bottom:1px solid var(--line);padding:28px 0 22px}
+.framework h2{font-size:20px;margin-bottom:6px}
+.framework p.lead{color:var(--ink2);font-size:14.5px;max-width:820px;margin-bottom:18px}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;background:var(--bg)}
+.qcard b{display:flex;align-items:center;gap:8px;font-size:15px}
+.qcard b i{font-style:normal;width:28px;height:28px;border-radius:999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:13px;flex-shrink:0}
+.qcard p{font-size:13.5px;color:var(--ink2);margin-top:6px;line-height:1.65}
+.necessity{border:1px solid #f0c36d;background:#fff8e6;border-radius:12px;padding:16px 18px;margin:18px 0}
+@media (prefers-color-scheme: dark){.necessity{background:#2a2210;border-color:#6b541f}}
+.necessity h4{margin:0 0 6px;font-size:14px;letter-spacing:.04em;color:var(--gold)}
+.necessity p{font-size:14.5px}
+.sixq{margin:22px 0 6px;border-top:2px solid var(--ink);padding-top:18px}
+.sixq>h3{border:none!important;padding-left:0!important;margin-top:0!important}
+.sixq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.qitem{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface2)}
+.qitem h4{margin:0 0 6px;font-size:14.5px;display:flex;gap:8px;align-items:flex-start}
+.qitem h4 span{font-family:"IBM Plex Mono",monospace;background:var(--ink);color:var(--bg);font-size:11px;padding:2px 7px;border-radius:999px;flex-shrink:0;margin-top:2px}
+.qitem p,.qitem li{font-size:14px;line-height:1.7;color:var(--ink)}
+.qitem ul{padding-left:18px;margin:4px 0}
+.pricing{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pricing-head{background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;font-size:14px}
+.pricing-body{padding:14px 16px;background:var(--surface)}
+.pricing-body ol{margin:0;padding-left:20px}
+.pricing-body li{font-size:14.5px;margin-bottom:7px}
+.risk-table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.risk-table th,.risk-table td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+.risk-table th{background:var(--surface2);font-size:13px}
+@media (max-width:760px){.qgrid{grid-template-columns:1fr 1fr}.sixq-grid{grid-template-columns:1fr}.risk-table{display:block;overflow:visible}.risk-table tr{display:block;margin-bottom:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}.risk-table th,.risk-table td{display:block;border:none;border-bottom:1px solid var(--line)}}
+.timeline{display:flex;gap:0;flex-wrap:wrap;margin:12px 0 4px}
+.timeline div{flex:1 1 150px;border-top:3px solid var(--line);padding:10px 12px 0 0}
+.timeline b{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px}
+.timeline span{font-size:13px;color:var(--ink2);line-height:1.55;display:block}
+/* synthesis */
+.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.pat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.pat b.num{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:13px}
+.pat h3{font-size:16.5px;margin:6px 0 8px}
+.pat p{font-size:14px;color:var(--ink2)}
+.certainty{margin-top:8px}
+.crow{display:grid;grid-template-columns:170px 1fr 130px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.crow .ctrack{height:18px;background:var(--surface2);display:flex}
+.crow .cfill{height:100%;background:#0c2b3e}
+.crow .ccont{height:100%;background:#d98a1f}
+@media (prefers-color-scheme: dark){.crow .cfill{background:#3d6a86}}
+.crow .cval{text-align:right;font-size:13px;color:var(--ink2)}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 44px;font-size:13px;color:var(--ink2)}
+footer h3{font-size:14px;color:var(--ink);margin-bottom:10px}
+footer li{margin-bottom:5px;word-break:break-all}
+.hidden{display:none!important}
+@media (max-width:760px){
+  .struct .sbar{height:auto;min-height:34px;flex-wrap:wrap}
+  .struct .sbar div{white-space:normal;text-align:center;padding:7px 6px;line-height:1.4;min-width:86px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .factgrid{grid-template-columns:1fr 1fr}
+  .two,.verdict{grid-template-columns:1fr}
+  .case-head,.case-body{padding-left:18px;padding-right:18px}
+  .vrow{grid-template-columns:1fr 64px}.vrow .vtrack{grid-column:1/-1;order:3}
+  .crow{grid-template-columns:1fr}.crow .cval{text-align:left}
+  .toolbar .tnav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">BioBusiness · Deal Anatomy · 2023—2025</p>
+    <h1>五大交易，<em>三种买法</em><br>读懂大药企的支票簿</h1>
+    <p class="sub">三个领域、五笔代表作：两笔肿瘤交易（ADC 平台收购 + 双抗合作）、一笔罕见病平台收购、两笔代谢交易（肥胖竞购战 + MASH 抢筹）。每一笔都按六问拆解——为什么必要、背景是什么、为了什么、为什么是现在、金额怎么定、风险在哪里——并单列定价推导与风险分层。</p>
+    <div class="hero-stats">
+      <div><b>$97.1B</b><span>五笔交易 Headline 总价值合计</span></div>
+      <div><b>5 笔</b><span>4 笔全资收购 · 1 笔合作开发 · 其中 2 笔收购含 CVR</span></div>
+      <div><b>3 个领域</b><span>肿瘤 ×2 · 罕见病 ×1 · 代谢 ×2</span></div>
+      <div><b>2 场竞购</b><span>Metsera 与 Horizon 都经历了多方抢筹</span></div>
+    </div>
+    <p class="hero-note">金额为公告口径：收购为企业价值 / 股权价值，合作为含全部里程碑的最高总额（Headline Value）。确定能拿到手的钱和「画出来的饼」差别很大——这正是每个案例都要拆结构的原因。数据截至 2026 年 11 月，来源见页脚。</p>
+  </div>
+</header>
+
+<div class="framework"><div class="wrap">
+<h2>怎么读一笔交易：先问六个问题</h2>
+<p class="lead">金额只是结果。一笔交易是否成立，要依次回答：不做会怎样、当时发生了什么、买方到底想得到什么、为什么偏偏是现在、价格是怎么算出来的、以及最坏情况会亏在哪里。后面每个案例都按这六问展开，并单列「必要性」与「定价推导」。</p>
+<div class="qgrid">
+<div class="qcard"><b><i>1</i>为什么必要？</b><p>不做交易的反事实：专利悬崖、自研失败、赛道掉队会造成多大的收入或战略缺口？缺口有明确日期和规模，交易才是「必须」，而非「想要」。</p></div>
+<div class="qcard"><b><i>2</i>背景是什么？</b><p>行业周期、监管变化、竞品读数、资本市场窗口——哪些外部条件在公告前 12–24 个月发生了变化，把标的推到了谈判桌上？</p></div>
+<div class="qcard"><b><i>3</i>收购为了什么？</b><p>区分四类目的：补收入、买平台/能力、卡位防御、买期权。目的不同，愿意付的溢价和能接受的结构完全不同。</p></div>
+<div class="qcard"><b><i>4</i>为什么是现在？</b><p>时机由三件事决定：买方缺口的到期日、标的数据/催化剂的读出时点、竞争者的动作。早了要多付不确定性，晚了会被别人买走或涨价。</p></div>
+<div class="qcard"><b><i>5</i>金额怎么定？</b><p>可比交易给锚，DCF/rNPV 给内在价值，竞价决定最终价，结构（现金/里程碑/CVR）决定风险如何分。Headline 不是一个数算出来的，是四步博弈的结果。</p></div>
+<div class="qcard"><b><i>6</i>风险在哪里？</b><p>按临床、监管、商业、财务、整合五层拆。关键不是列风险，而是看合同结构有没有把每一层风险分配给更能承担的一方。</p></div>
+</div>
+</div></div>
+
+<div class="vchart">
+  <div class="wrap">
+    <h2>Headline 价值一览</h2>
+    <p class="hint">条越长，支票越大。但注意：Seagen 与 Horizon 是 100% 现金落袋；BNT327 的 $11.1B 里只有 $3.5B 是确定的。</p>
+    <div class="vrow"><div class="vname">辉瑞 × Seagen<small>肿瘤 · ADC 平台收购</small></div><div class="vtrack"><div class="vbar" style="width:100%;background:var(--onc)"></div></div><div class="vval">$43.0B</div></div>
+    <div class="vrow"><div class="vname">安进 × Horizon<small>罕见病 · 平台收购</small></div><div class="vtrack"><div class="vbar" style="width:64.7%;background:var(--rare)"></div></div><div class="vval">$27.8B</div></div>
+    <div class="vrow"><div class="vname">BMS × BioNTech<small>肿瘤 · BNT327 双抗合作</small></div><div class="vtrack"><div class="vbar" style="width:25.8%;background:var(--onc)"></div></div><div class="vval">$11.1B</div></div>
+    <div class="vrow"><div class="vname">辉瑞 × Metsera<small>代谢 · 肥胖管线收购</small></div><div class="vtrack"><div class="vbar" style="width:23.3%;background:var(--met)"></div></div><div class="vval">~$10.0B</div></div>
+    <div class="vrow"><div class="vname">诺和诺德 × Akero<small>代谢 · MASH 收购</small></div><div class="vtrack"><div class="vbar" style="width:12.1%;background:var(--met)"></div></div><div class="vval">$5.2B</div></div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <button class="fbtn" data-filter="all" aria-pressed="true">全部 5 笔</button>
+    <button class="fbtn" data-filter="onc" aria-pressed="false">肿瘤</button>
+    <button class="fbtn" data-filter="rare" aria-pressed="false">罕见病</button>
+    <button class="fbtn" data-filter="met" aria-pressed="false">代谢</button>
+    <nav class="tnav">
+      <a href="#case-seagen">01 Seagen</a><a href="#case-bnt327">02 BNT327</a><a href="#case-horizon">03 Horizon</a><a href="#case-metsera">04 Metsera</a><a href="#case-akero">05 Akero</a><a href="#synthesis">横向规律</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<section id="overview">
+  <div class="sec-head">
+    <p class="no">OVERVIEW</p>
+    <h2>先看全景：五笔交易，五种处境</h2>
+    <p>买方的焦虑各不相同——专利悬崖、管线断档、赛道掉队——但解法是同一个：用资产负债表买时间。点任意一张卡，跳到该案例的完整拆解。</p>
+  </div>
+  <div class="ocards">
+    <a class="ocard b-onc" data-domain="onc" href="#case-seagen"><span class="dom dom-onc">肿瘤 · ONCOLOGY</span><h3>辉瑞收购 Seagen</h3><p class="amt">$43.0B</p><p>全现金买下 ADC 平台鼻祖。辉瑞买的不是 4 个已上市药，而是「持续生产 ADC 的能力」+ 堵 2026—2028 专利悬崖。</p><span class="go">看拆解 →</span></a>
+    <a class="ocard b-onc" data-domain="onc" href="#case-bnt327"><span class="dom dom-onc">肿瘤 · ONCOLOGY</span><h3>BMS × BioNTech · BNT327</h3><p class="amt">$11.1B</p><p>PD-L1×VEGF 双抗 pumitamig 的共同开发合作。$1.5B 首付 + $2B 无条件付款 + $7.6B 里程碑，利润 50/50 分成。</p><span class="go">看拆解 →</span></a>
+    <a class="ocard b-rare" data-domain="rare" href="#case-horizon"><span class="dom dom-rare">罕见病 · RARE DISEASE</span><h3>安进收购 Horizon</h3><p class="amt">$27.8B</p><p>安进史上最大收购，一次性买入 Tepezza、Krystexxa、Uplizna 三个首创罕见病药。还打了一场 FTC 反垄断官司才交割。</p><span class="go">看拆解 →</span></a>
+    <a class="ocard b-met" data-domain="met" href="#case-metsera"><span class="dom dom-met">代谢 · METABOLIC</span><h3>辉瑞收购 Metsera</h3><p class="amt">~$10.0B</p><p>自研 GLP-1 接连折戟后，辉瑞转身买人。诺和诺德半路杀出竞购，价格从 $7.3B 一路抬到约 $10B。</p><span class="go">看拆解 →</span></a>
+    <a class="ocard b-met" data-domain="met" href="#case-akero"><span class="dom dom-met">代谢 · METABOLIC</span><h3>诺和诺德收购 Akero</h3><p class="amt">$5.2B</p><p>MASH 的 FGF21 抢筹战：罗氏买 89bio 三周后，诺和诺德以更高价拿下数据更强的 efruxifermin，补 GLP-1 管不了的肝纤维化。</p><span class="go">看拆解 →</span></a>
+  </div>
+</section>
+
+<!-- ============ CASE 1 SEAGEN ============ -->
+<article class="case" id="case-seagen" data-domain="onc">
+  <div class="case-head">
+    <div class="case-tags"><span class="tag tag-onc">肿瘤 · ADC</span><span class="tag tag-type">全资收购 · 全现金</span><span class="tag tag-type">2023 年 3 月公告 · 12 月交割</span></div>
+    <h2>01 · 辉瑞 $43B 收购 Seagen：为专利悬崖买一台「ADC 印钞机」</h2>
+    <p class="en">Pfizer Inc. (NYSE: PFE) × Seagen Inc. (NASDAQ: SGEN) — $229 / share, enterprise value ≈ $43B</p>
+    <p class="lede">这是 2023 年全球医药最大的收购，也是理解「平台型收购」定价的标本：Seagen 2022 年收入不足 $20 亿，辉瑞付了 <b>21 倍以上的市销率</b>——价格明显不是按现有收入算的，而是按 ADC 平台未来十年能「长出」多少药算的。</p>
+  </div>
+  <div class="factgrid">
+    <div><span>交易总额</span><b class="big">$43B</b></div>
+    <div><span>每股对价</span><b>$229 现金（溢价约 33%）</b></div>
+    <div><span>融资方式</span><b>$31B 新增长期债务 + 现金</b></div>
+    <div><span>标的收入（2022）</span><b>约 $2.0B</b></div>
+  </div>
+  <div class="case-body">
+    <h3>标的：Seagen 手里有什么</h3>
+    <p>Seagen（原 Seattle Genetics）是 ADC（抗体偶联药物）技术的定义者：用抗体把高毒性载荷（payload）精准送进肿瘤细胞，核心武器是 MMAE 载荷 + 可裂解 linker 的 vedotin 平台。交割时它有 4 个已上市产品：</p>
+    <ul>
+      <li><strong>Adcetris</strong>（brentuximab vedotin，CD30 ADC）— 霍奇金淋巴瘤，与武田合作；</li>
+      <li><strong>Padcev</strong>（enfortumab vedotin，Nectin-4 ADC）— 尿路上皮癌，与安斯泰来合作，后与 Keytruda 联用拿下一线，增长最快；</li>
+      <li><strong>Tivdak</strong>（tisotumab vedotin）— 复发/转移性宫颈癌；</li>
+      <li><strong>Tukysa</strong>（tucatinib，小分子）— HER2 阳性乳腺癌。</li>
+    </ul>
+    <p>但真正值钱的是管线与平台：数十个在研 ADC、vedotin 技术的专利与工艺 know-how，以及一支能反复把 ADC 做上市的团队。辉瑞在交割文件中披露的购买价格分摊很能说明问题：约 <strong>$19.9B 分给了在研研发（IPR&amp;D）</strong>、$7.9B 给已开发技术、$17.1B 记为商誉——近一半的钱，买的是还没上市的东西。</p>
+    <h3>买方逻辑：辉瑞为什么必须买</h3>
+    <div class="two">
+      <div>
+        <p><strong>① 专利悬崖有明确日期。</strong>2026—2028 年 Eliquis、Ibrance 等重磅药陆续失去独占期，约 $170 亿年收入面临侵蚀；新冠收入又在快速退潮。内部研发 3 年内长不出替代品，只能买现成的。</p>
+        <p><strong>② 肿瘤是辉瑞选定的主战场。</strong>收购让辉瑞肿瘤管线规模翻倍，并一举拿到 ADC 这一当时最热的 modality 的领导地位，与自家小分子、双抗形成组合。</p>
+      </div>
+      <div>
+        <p><strong>③ 协同是算得出来的。</strong>辉瑞的全球商业化网络可以把 Padcev 等产品推向更多市场；辉瑞官方指引 Seagen 资产到 <strong>2030 年可贡献 $100 亿以上风险调整后收入</strong>——注意「风险调整」四个字，这是管理层口径，不是市场共识。</p>
+        <p><strong>④ 时间比钱贵。</strong>$31B 举债导致穆迪把辉瑞评级从 A1 下调至 A2，但管理层判断：错过 ADC 窗口的代价比利息更高。</p>
+      </div>
+    </div>
+    <h3>交易结构：最「干净」也最贵的一种</h3>
+    <div class="struct">
+      <div class="sbar"><div class="s-cash" style="width:100%">$43B 全现金 · 交割即付清 · 无里程碑 / 无 CVR</div></div>
+      <div class="sleg"><span><i style="background:#0c2b3e"></i>现金对价 100%</span><span>卖方风险：0（交割后与 Seagen 股东再无关系）</span><span>买方风险：全部前置</span></div>
+    </div>
+    <p>全现金、无或然对价的结构意味着：<strong>所有临床与商业风险在交割那一刻全部转移给辉瑞</strong>。这与后面 BNT327、Metsera 的「分期付款」形成鲜明对照——为什么这里不用里程碑？因为标的已有 4 个上市药和成熟平台，确定性足够高；而且竞购环境下，干净的全现金出价本身就是竞争力。</p>
+    <div class="lens">
+      <h4>估值透镜 · 这笔交易怎么估</h4>
+      <ul>
+        <li><strong>市场法先看倍数：</strong>$43B ÷ 约 $2B 收入 ≈ 21× P/S，远超成熟药企的 3—5×。单看倍数必然「太贵」，所以必须换收益法。</li>
+        <li><strong>收益法（rNPV）才是定价核心：</strong>4 个上市药的现金流 + 管线按成功率风险调整 + 平台扩张期权。辉瑞的 $10B+ 2030 收入指引就是这套模型的输出。</li>
+        <li><strong>实物期权视角：</strong>vedotin 平台是一个「扩张期权组合」——每个新靶点都是一次低成本行权。Keytruda 从 1 个适应症扩到 45+ 个的历史，就是这类期权价值的上限参照。</li>
+        <li><strong>成本法在这里完全失效：</strong>Seagen 二十多年的累计研发投入远低于 $43B——成本 ≠ 价值，这笔交易是最好的反例。</li>
+      </ul>
+    </div>
+
+    <div class="necessity"><h4>必要性 · 不买会怎样？</h4><p>辉瑞面临的是<strong>有日期的收入悬崖</strong>：Eliquis、Ibrance 等核心产品在 2026–2028 年陆续失去独占，约 $170 亿年收入暴露于仿制/类似药竞争；新冠产品收入从峰值快速回落，无法长期掩盖缺口。辉瑞自有肿瘤管线以小分子和早期项目为主，没有已验证的 ADC 平台，从零自建需要 8–10 年的靶点、linker-payload 工艺和临床经验积累，等平台成熟时悬崖已经发生。换句话说，不买 Seagen，辉瑞不是「少赚一点」，而是在 2027 年前后出现一个内部研发无法填补的肿瘤收入真空，并把 ADC 这一主流 modality 的领导权拱手让给 AZ/第一三共、默沙东等对手。</p></div>
+
+    <div class="sixq"><h3>六问深挖 · Seagen</h3><div class="sixq-grid">
+      <div class="qitem"><h4><span>Q1</span>为什么交易是必要的？</h4><p>见上方必要性框。核心是<strong>时间不可再生</strong>：专利悬崖的到期日是法律确定的，ADC 平台的学习曲线无法用钱在 2 年内压缩。收购是唯一能在悬崖到来前形成规模化肿瘤收入的路径，合作或 license 单个分子解决不了平台缺失。</p></div>
+      <div class="qitem"><h4><span>Q2</span>交易背景是什么？</h4><p>2020–2022 年 ADC 从「小众技术」变成主流：Enhertu 在 HER2 低表达乳腺癌的成功、Padcev+Keytruda 在尿路上皮癌的强数据，证明 ADC 可以做大适应症一线。Seagen 股价和战略价值随之重估；同时辉瑞手握新冠带来的巨额现金与举债能力，资本市场对大额并购仍友好。默沙东此前与 Seagen 的合作/收购传闻，也让辉瑞意识到标的不会长期独立。</p></div>
+      <div class="qitem"><h4><span>Q3</span>为什么要收购？目的是什么？</h4><p>四个目的叠加：<strong>补收入</strong>（4 个上市药立即并表）、<strong>买平台</strong>（vedotin 的抗体、linker、payload 与 CMC 能力可复用到新靶点）、<strong>买管线期权</strong>（数十个在研 ADC 的扩张可能性）、<strong>防御卡位</strong>（阻止竞争对手拿走 ADC 鼻祖）。只买 Padcev 一个药的 license 无法实现后三项，所以必须是全资收购、连团队一起买。</p></div>
+      <div class="qitem"><h4><span>Q4</span>为什么在 2023 年 3 月这个时间点？</h4><p>三条时钟对齐：①辉瑞悬崖时钟——2023 年动手，整合与管线推进还能赶在 2026 年前形成接力；再晚一年，买方议价会因「更急」而更弱。②标的时钟——Padcev 联用一线数据临近读出，若等阳性数据完全落地，Seagen 估值还会更高；赶在价值完全兑现前锁定，是买方的时间套利。③利率时钟——2023 年初融资成本虽已上升但长期债仍可大规模发行，辉瑞用 $31B 新债完成融资，之后利率环境更紧会抬高同等交易的成本。</p></div>
+      <div class="qitem"><h4><span>Q5</span>如何确定 $43B / $229 每股？</h4><p>见下方定价推导。$229 对公告前股价溢价约 33%，处于大药企收购上市 Biotech 的常见区间（30–50%），但绝对额由 rNPV 而非倍数决定。</p></div>
+      <div class="qitem"><h4><span>Q6</span>风险在哪里？</h4><p>见下方风险分层表。最本质的风险是：全现金结构让<strong>所有不确定性都留在买方账上</strong>——没有里程碑可以「赌输了少付」，买贵了只能靠经营兑现或减值承认。</p></div>
+    </div></div>
+
+    <div class="pricing"><div class="pricing-head">定价推导 · $43B 是怎么一步步算出来的</div><div class="pricing-body"><ol>
+      <li><strong>锚一：市场价格 + 控制权溢价。</strong>以公告前未受影响股价为基准，加约 33% 溢价得到 $229/股。溢价的功能是让 Seagen 董事会能向股东证明「卖比独立经营更划算」，并封堵其他竞购者低价截胡。</li>
+      <li><strong>锚二：可比交易。</strong>此前吉利德 $210 亿收购 Immunomedics（Trodelvy，同为 ADC）确立了「单个成功 ADC 资产即可值 $200 亿+」的参照；Seagen 有 4 个上市药 + 平台，$430 亿是这一锚的平台化放大。</li>
+      <li><strong>核心模型：分部 rNPV。</strong>把价值拆成三块加总——上市药现金流（Adcetris/Padcev/Tivdak/Tukysa，按专利期与渗透率建模）、管线风险调整价值（购买价格分摊中约 $19.9B 记为 IPR&amp;D，反映买方内部对管线的估值权重）、平台与协同（辉瑞全球渠道放大 Padcev 等产品的海外销售、研发费用协同）。三块相加需覆盖 $43B 并留出股东回报，交易才过得了辉瑞董事会。</li>
+      <li><strong>校验：2030 年 $100 亿+ 风险调整收入指引。</strong>这是管理层向市场给出的「回本叙事」量化版——若 2030 年 Seagen 资产真能贡献 $100 亿收入，按肿瘤药利润率折算，$43B 约相当于 4–5 倍 2030 年销售额，对成长性资产可辩护；若只做到一半，估值立刻显得昂贵。这也是为什么这条指引是后续最关键的验证指标。</li>
+      <li><strong>为什么不用里程碑分摊价格？</strong>标的已有上市收入、确定性高，卖方股东不会接受把对价押在辉瑞未来的经营上；且全现金在竞购中胜率最高。定价方式本身就是确定性溢价的一部分。</li>
+    </ol></div></div>
+
+    <table class="risk-table"><tr><th style="width:18%">风险层</th><th>具体风险与传导</th><th style="width:28%">谁承担 / 有何对冲</th></tr>
+    <tr><td><strong>临床</strong></td><td>管线 ADC 在新适应症失败（如 sigvotatug vedotin NSCLC III 期 OS 未达标），$19.9B IPR&amp;D 需减值；ADC 类毒性（周围神经病变、ILD 等）限制剂量与联用空间。</td><td>全部由辉瑞承担，无对冲条款；唯一对冲是管线数量足够多，单点失败不致命。</td></tr>
+    <tr><td><strong>监管/竞争</strong></td><td>Enhertu 等 DXd 平台 ADC 在多瘤种挤压 vedotin 的份额；新靶点 ADC（TROP2、HER3、B7-H3）迭代可能使 vedotin 工艺相对落后。</td><td>靠持续投入新 linker-payload 与联用 IO 维持平台代际。</td></tr>
+    <tr><td><strong>商业</strong></td><td>Padcev 需与 Keytruda 联用，处方受默沙东合作与定价影响；海外放量依赖辉瑞渠道整合速度。</td><td>辉瑞全球商业网络是主要对冲，但整合不及预期即落空。</td></tr>
+    <tr><td><strong>财务</strong></td><td>$31B 新增债务推高杠杆，穆迪评级 A1→A2；高利率下利息支出挤压回购与后续 BD 能力。</td><td>靠经营现金流去杠杆；代价是数年内再做同等规模收购的能力下降。</td></tr>
+    <tr><td><strong>整合</strong></td><td>Seagen 位于西雅图/博塞尔的研发文化与辉瑞大企业体系融合、核心科学家留存，直接决定平台价值是否还在。</td><td>保留肿瘤研发中心与团队是隐性关键条款，人员流失即平台贬值。</td></tr></table>
+
+    <div class="verdict">
+      <div class="risk"><h4>风险与争议</h4><p>杠杆率上升、评级下调；ADC 赛道随后迅速拥挤（第一三共/AZ 的 Enhertu、吉利德 Trodelvy 等），平台溢价面临竞争稀释。2026 年 6 月，源自 Seagen 管线的 sigvotatug vedotin 在 NSCLC III 期未显著改善 OS——提醒市场：$19.9B 的 IPR&amp;D 不是必然兑现的。</p></div>
+      <div class="watch"><h4>后续观察点</h4><p>Padcev 一线尿路上皮癌的放量曲线；2030 年 $10B 风险调整收入指引的兑现度；辉瑞去杠杆进度。四个上市药 2025 年合计收入约 $34.6 亿——离指引还很远，靠的是管线接力。</p></div>
+    </div>
+    <div class="timeline">
+      <div><b>2023-03-13</b><span>宣布收购，$229/股</span></div>
+      <div><b>2023 年内</b><span>通过多国反垄断审查（曾主动延长审查配合 FTC）</span></div>
+      <div><b>2023-12-14</b><span>完成交割，Seagen 退市</span></div>
+      <div><b>2026-06</b><span>sigvotatug vedotin III 期 OS 未达标，管线风险显形</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CASE 2 BNT327 ============ -->
+<article class="case" id="case-bnt327" data-domain="onc">
+  <div class="case-head">
+    <div class="case-tags"><span class="tag tag-onc">肿瘤 · 双特异抗体</span><span class="tag tag-type">共同开发 / 共同商业化 · 非收购</span><span class="tag tag-type">2025 年 6 月 2 日公告</span></div>
+    <h2>02 · BMS × BioNTech BNT327：$11.1B 买的不是药，是一张「对赌式入场券」</h2>
+    <p class="en">Bristol Myers Squibb (NYSE: BMY) × BioNTech SE (NASDAQ: BNTX) — pumitamig (BNT327), PD-L1 × VEGF-A bispecific</p>
+    <p class="lede">五笔交易里唯一不是收购的一笔。BMS 不买公司、不买断资产，而是用 <b>$3.5B「保底」+ $7.6B「对赌」</b>换取 pumitamig 一半的全球权益和 50/50 利润分成——这是大药企为单个 III 期资产付过的最高价之一，也是把风险定价写进合同结构的教科书。</p>
+  </div>
+  <div class="factgrid">
+    <div><span>Headline 总额</span><b class="big">Up to $11.1B</b></div>
+    <div><span>首付款（2025 Q3 已付）</span><b class="big">$1.5B</b></div>
+    <div><span>无条件周年付款（至 2028）</span><b class="big">$2.0B</b></div>
+    <div><span>里程碑上限</span><b class="big">$7.6B</b></div>
+  </div>
+  <div class="case-body">
+    <h3>标的：pumitamig 是什么</h3>
+    <p>BNT327（pumitamig）是一款 PD-L1 × VEGF-A 双特异抗体：一个分子同时做免疫检查点抑制（PD-L1）和抗血管生成（VEGF）——相当于把 Keytruda 的机制和 Avastin 的机制装进同一个分子。它源自中国 Biotheus（普米斯）的 PM8002，BioNTech 于 2024 年 11 月以 $8 亿首付（总额最高 $9.5 亿）全资收购 Biotheus 拿到全球权益——<strong>半年多后，这笔资产的一半权益就卖出了 $11.1B 的 Headline 价格</strong>，这是本案最值得玩味的一条价值链。</p>
+    <p>签约时 pumitamig 已在开展一线 ES-SCLC、一线 NSCLC 的全球 III 期（ROSETTA 项目），另有 10+ 个 II 期联用试验。立项逻辑直接对标 Summit 的 ivonescimab（PD-L1×VEGF，源自康方）在 HARMONi-2 中头对头击败 Keytruda 的结果——「IO 2.0」被普遍视为后 Keytruda 时代最可能的大赛道。</p>
+    <h3>买方逻辑：BMS 的 Opdivo 之后</h3>
+    <ul>
+      <li><strong>IO 旗舰接续问题：</strong>Opdivo（PD-1）面临专利到期与 Keytruda 的长期压制，BMS 需要一款能定义「下一代 IO」的资产，而不是再买一个 me-too PD-1。</li>
+      <li><strong>速度：</strong>pumitamig 已在 III 期，自研同类分子至少落后 4—5 年；在 ivonescimab 已验证机制、竞品纷纷入场（辉瑞随后以 $1.25B 首付引进三生制药同类双抗）的窗口期，等不起。</li>
+      <li><strong>组合协同：</strong>BMS 有庞大的肿瘤管线可与 pumitamig 联用（ADC、KRAS 等），50/50 共同商业化保留了其美国肿瘤商业团队的用武之地。</li>
+    </ul>
+    <h3>交易结构：确定性只有 31.5%</h3>
+    <div class="struct">
+      <div class="sbar"><div class="s-cash" style="width:13.5%">首付 $1.5B</div><div class="s-noncon" style="width:18%">无条件 $2.0B</div><div class="s-mile" style="width:68.5%">里程碑 $7.6B（开发 / 注册 / 商业）</div></div>
+      <div class="sleg"><span><i style="background:#0c2b3e"></i>首付款</span><span><i style="background:#2e7d5b"></i>无条件付款（签约即承诺，分期至 2028）</span><span><i style="background:#d98a1f"></i>或然里程碑（达成才付）</span></div>
+    </div>
+    <p>拆开看这笔交易的「含金量」：<strong>保底部分 = $1.5B 首付 + $2B 无条件周年付款 = $3.5B，占 Headline 的 31.5%</strong>；其余 $7.6B 要等临床、获批、销售逐级达标才支付。另外协议给 BMS 留了阶段性<strong>取消选择权</strong>——这也是为什么 BioNTech 直到 2026 年 Q3 第一个取消选择权失效，才确认其中 €613m 收入：会计确认跟着「后悔权」的消灭走。</p>
+    <p>还有一个常被忽略的条款：<strong>利润 50/50 分成、成本共担</strong>。这不是授权费 + 版税的传统 license，而是 co-co（共同开发共同商业化）——BioNTech 保留了一半上行，也承担一半后续研发烧钱。对卖方而言，总回报上限远高于一次性卖断。</p>
+    <div class="lens">
+      <h4>估值透镜 · 用 rNPV 验一验 $11.1B</h4>
+      <ul>
+        <li><strong>阶段决定概率：</strong>以一线 NSCLC 为例——项目尚在 II/III 期过渡，肿瘤药 II→III（24.6%）× III→NDA（47.7%）× 获批（92%）≈ 10.8% 行业基准，考虑双靶点均已验证、II 期数据强（ES-SCLC ORR 76.3%），上调至约 12%。ES-SCLC 已进 III 期，概率可达约 50%。</li>
+        <li><strong>同一个药、三个适应症、价值差两个数量级：</strong>按 11% 折现的 rNPV 测算，ES-SCLC 约 $699m、TNBC 约 $292m、NSCLC 约 $0——NSCLC 峰值销售假设 $3B 也不值钱，因为概率乘数太小、现金流太远。</li>
+        <li><strong>那 BMS 为什么付 $3.5B 保底？</strong>因为 rNPV 是「静态承诺」价值：它假设研发费一次押上、不能反悔。BMS 买的还有实物期权——分阶段投入、数据差可退出（放弃期权）、首个适应症成功后向 10+ 适应症扩张（扩张期权）。$3.5B 保底与 rNPV 的差额，本质上是期权价值 + 竞争性竞价的溢价。</li>
+        <li><strong>卖方的套利：</strong>BioNTech 收购 Biotheus 成本最高 $9.5 亿，半年后仅一半权益的保底对价就是 $3.5B——中国源头创新 → 全球开发放大 → 向大药企分销权益，是当前跨境 BD 最清晰的一条价值链。</li>
+      </ul>
+    </div>
+
+    <div class="necessity"><h4>必要性 · 不做会怎样？</h4><p>对 BMS：Opdivo 是其肿瘤 IO 的旗舰，但 PD-1 单药时代正在结束——Keytruda 长期领先、专利与联用生态更强，下一代竞争已转向「IO+抗血管」「IO+ADC」等双机制。若 BMS 没有一款进入 III 期的 PD-L1×VEGF，它在后 Keytruda 时代的肺癌一线（最大的 IO 市场）将没有入场券，自研同类分子至少落后 4–5 年，等自研读出时，ivonescimab 与 pumitamig 的标准之争早已分出胜负。对 BioNTech：pumitamig 的全球 III 期项目（ROSETTA 多项研究 + 10+ 联用）烧钱规模远超一家以 mRNA 疫苗收入下滑中的公司能独立承担的舒适区，且其美国肿瘤商业化能力几乎为零。不引入 BMS，资产的开发速度和商业上限都会被资金与渠道封顶。<strong>所以这不是「BMS 想买、BioNTech 想卖」，而是双方各自的短板恰好互补到不合作就双输。</strong></p></div>
+
+    <div class="sixq"><h3>六问深挖 · BNT327</h3><div class="sixq-grid">
+      <div class="qitem"><h4><span>Q1</span>为什么必要？</h4><p>BMS 需要下一代 IO 的<strong>时间窗口</strong>，BioNTech 需要<strong>资金、III 期执行力与美国商业渠道</strong>。合作把一款中国源头分子的全球价值最大化，是双方单独行动都达不到的结果。</p></div>
+      <div class="qitem"><h4><span>Q2</span>背景是什么？</h4><p>直接催化剂是康方 ivonescimab 在 HARMONi-2 头对头击败 Keytruda，验证 PD-(L)1×VEGF 双抗可能优于 PD-1 单药。消息一出，全球大药企集体扫货同类资产：辉瑞引进三生制药同类双抗、默沙东引进礼新医药 PD-L1×VEGF 等，赛道在几个月内从「一个分子的故事」变成「军备竞赛」。BioNTech 2024 年 11 月刚全资收购 Biotheus 补齐全球权益，正是为了能在这一窗口以完整权利谈判。</p></div>
+      <div class="qitem"><h4><span>Q3</span>合作为了什么？为什么不收购？</h4><p>BMS 要的是<strong>资产的一半经济学 + 共同主导开发</strong>，不是 BioNTech 整家公司（其 mRNA 平台与 BMS 战略无关，全资收购要为无关资产付钱）。50/50 利润分成让 BMS 深度绑定开发决策与美国商业化，同时把一半研发成本分给伙伴。BioNTech 则保留一半上行，避免像普通 license 那样把大部分价值让给买方。</p></div>
+      <div class="qitem"><h4><span>Q4</span>为什么在 2025 年 6 月？</h4><p>①数据时钟：ES-SCLC/NSCLC III 期已启动、II 期数据（ES-SCLC ORR 76.3%）足够亮眼但 III 期未读出——这是卖方议价最高、买方还能用里程碑对冲的「甜蜜点」；等 III 期成功再谈，价格会贵得多，等失败则一文不值。②竞争时钟：辉瑞等对手正在签同类资产，BMS 再等就会面临「无货可买」。③BioNTech 时钟：其新冠收入退坡，需要一笔大额 BD 来证明肿瘤转型，2025 年中是财报与股价叙事的关键节点。</p></div>
+      <div class="qitem"><h4><span>Q5</span>$11.1B 怎么定？</h4><p>见下方定价推导。关键理解：$11.1B 是<strong>成功状态下的总对价</strong>，不是估值本身；真正的「估值」是 $3.5B 保底 + 按概率加权的里程碑期望值。</p></div>
+      <div class="qitem"><h4><span>Q6</span>风险在哪里？</h4><p>见下方分层表。结构设计的精妙之处在于：临床风险主要通过里程碑与取消选择权分配——BMS 赌输了可以止损，BioNTech 则用「保底 $3.5B」锁住下限。</p></div>
+    </div></div>
+
+    <div class="pricing"><div class="pricing-head">定价推导 · 从 $9.5 亿买入到 $11.1B Headline 的四步</div><div class="pricing-body"><ol>
+      <li><strong>成本锚（卖方底线）：</strong>BioNTech 收购 Biotheus 的总对价最高 $9.5 亿（$8 亿首付）。任何低于这一量级的合作对 BioNTech 都无意义——这确立了谈判的地板。</li>
+      <li><strong>rNPV 锚（买方内在价值）：</strong>按适应症逐个建模：ES-SCLC（III 期，PoS 约 50%）rNPV 约 $699m、TNBC（III 期，约 45%）约 $292m、NSCLC（II/III 期，约 12%）约 $0，合计商业 rNPV 约 $987m，再加 BMS 周年付款等里程碑的现值（约 $812m），得到约 $1,799m 的总价值参照（折现率 11%、年中折现）。注意：这是 BioNTech 一侧可分得的价值量级，BMS 内部模型参数不同，但数量级提供了谈判区间。</li>
+      <li><strong>为什么保底（$3.5B）高于静态 rNPV？</strong>差额来自三部分：实物期权价值（10+ 适应症扩张、联用组合、分阶段放弃权）、竞争性溢价（多家大药企同时抢 PD-L1×VEGF）、以及 50/50 结构下 BMS 获得的共同控制权价值。rNPV 假设「按计划走到黑」，而 BMS 买的恰恰是「数据好就加注、差就退出」的灵活性。</li>
+      <li><strong>里程碑如何定档：</strong>$7.6B 按开发（III 期关键节点）、注册（各主要市场获批）、商业（年销售额门槛）三级拆分，每一档对应一个「价值跃升事件」——事件发生时资产的 rNPV 跳升幅度应覆盖该档付款，买方永远只为已兑现的价值付大钱。</li>
+      <li><strong>无条件 $2B 的信号功能：</strong>在首付之外再承诺 $2B 无条件周年付款（至 2028 年），是 BMS 向 BioNTech 与市场证明「不是试水」的承诺装置，也直接抬高了其退出成本——这解释了为何取消选择权的行使与否成为 BioNTech 收入确认（2026Q3 确认 €613m）的会计开关。</li>
+    </ol></div></div>
+
+    <table class="risk-table"><tr><th style="width:18%">风险层</th><th>具体风险与传导</th><th style="width:28%">结构如何分配</th></tr>
+    <tr><td><strong>临床</strong></td><td>III 期 ES-SCLC/NSCLC 若 OS 未达标，双抗叙事崩塌；VEGF 相关毒性（出血、高血压）可能限制一线人群。</td><td>$7.6B 里程碑自动蒸发，BMS 损失锁定在保底；BioNTech 保住 $3.5B 但失去全部上行。</td></tr>
+    <tr><td><strong>竞争</strong></td><td>ivonescimab 若率先在美国获批并确立标准，pumitamig 即使成功也只能做「同类第二」，峰值销售假设需大幅下修。</td><td>商业里程碑与销售额挂钩，第二名的代价由卖方共同承担。</td></tr>
+    <tr><td><strong>执行/治理</strong></td><td>50/50 共治容易在适应症优先级、联用选择、定价上产生分歧，拖慢开发。</td><td>联合委员会机制缓解，但决策效率天然低于单一所有者——这是 co-co 结构的固有成本。</td></tr>
+    <tr><td><strong>财务/会计</strong></td><td>BioNTech 收入确认依赖取消选择权逐个失效，报表收入与现金流长期错位，易被市场误读为「利润质量差」。</td><td>现金 2025Q3 已到账，确认只是时间问题；风险在沟通不在偿付。</td></tr>
+    <tr><td><strong>地缘/来源</strong></td><td>分子源自中国 Biotech，在美国监管与政治环境下可能面临额外的审视与舆论成本。</td><td>由 BioNTech（德国）持有全球权益、BMS 共同开发，部分缓冲了来源敏感性。</td></tr></table>
+
+    <div class="verdict">
+      <div class="risk"><h4>风险与争议</h4><p>PD-L1×VEGF 的 III 期确证数据尚未读出，HARMONi 系列的 OS 获益仍有争议；若 ES-SCLC / NSCLC III 期失败，$7.6B 里程碑大部分蒸发，BMS 的实际损失锁定在保底部分——结构本身就是为这个风险设计的。</p></div>
+      <div class="watch"><h4>后续观察点</h4><p>ROSETTA Lung-01（ES-SCLC）与 Lung-02（NSCLC）III 期读数；BMS 后续取消选择权是否继续失效（决定 BioNTech 的收入确认节奏）；与 ivonescimab 的头对头竞争格局。</p></div>
+    </div>
+    <div class="timeline">
+      <div><b>2024-11</b><span>BioNTech 收购 Biotheus，拿下 PM8002</span></div>
+      <div><b>2025-06-02</b><span>BMS 合作公告，Headline $11.1B</span></div>
+      <div><b>2025 Q3</b><span>$1.5B 首付款到账</span></div>
+      <div><b>2026 Q3</b><span>首个取消选择权失效，BioNTech 确认 €613m 收入</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CASE 3 HORIZON ============ -->
+<article class="case" id="case-horizon" data-domain="rare">
+  <div class="case-head">
+    <div class="case-tags"><span class="tag tag-rare">罕见病 · 自身免疫</span><span class="tag tag-type">全资收购 · 全现金</span><span class="tag tag-type">2022 年 12 月公告 · 2023 年 10 月交割</span></div>
+    <h2>03 · 安进 $27.8B 收购 Horizon：罕见病为什么「越小众越贵」</h2>
+    <p class="en">Amgen Inc. (NASDAQ: AMGN) × Horizon Therapeutics plc (NASDAQ: HZNP) — $116.50 / share, ≈ $27.8B</p>
+    <p class="lede">罕见病是五笔交易里商业逻辑最「反直觉」的一个：患者人数少，单价却极高、竞争者寥寥、支付方议价弱。安进为 Horizon 付了 <b>约 20% 溢价</b>，又为过 FTC 审查多等了近一年——它买的是三个首创药撑起的一整个罕见病事业部。</p>
+  </div>
+  <div class="factgrid">
+    <div><span>交易总额</span><b class="big">$27.8B</b></div>
+    <div><span>每股对价</span><b>$116.50 现金</b></div>
+    <div><span>融资方式</span><b>$24B 高级票据 + $4B 定期贷款</b></div>
+    <div><span>交割耗时</span><b>约 10 个月（含 FTC 诉讼）</b></div>
+  </div>
+  <div class="case-body">
+    <h3>标的：三个「首创」撑起估值</h3>
+    <ul>
+      <li><strong>Tepezza</strong>（teprotumumab，IGF-1R 单抗）— 甲状腺眼病（TED）首个且长期唯一获批疗法，2020 年上市，峰值年销超 $20 亿级别，是 Horizon 的头号资产；</li>
+      <li><strong>Krystexxa</strong>（pegloticase）— 难治性慢性痛风的唯一选择，尿酸酶类药物，定价高、黏性强；</li>
+      <li><strong>Uplizna</strong>（inebilizumab，CD19 单抗）— 视神经脊髓炎谱系疾病（NMOSD），后又扩展 IgG4 相关性疾病（2025 年 4 月获批）；</li>
+      <li>外加 Actimmune、Procysbi、Ravicti 等超罕见病产品组合与一条罕见病管线。</li>
+    </ul>
+    <p>这些产品的共同点：<strong>适应症人群小（千人—十万人级），但几乎无直接竞争、替代弹性低、且多处于生命周期早期</strong>。在安进手里第一个完整年（2024），Horizon 资产贡献约 $37—45 亿年化收入，其中 Tepezza 约 $18.5 亿、Krystexxa 约 $11.9 亿——收购价对应的市销率约 6—7×，在五笔交易里属于「看得见现金流」的一档。</p>
+    <h3>买方逻辑：安进的增长换挡</h3>
+    <div class="two">
+      <div>
+        <p><strong>① 老产品承压。</strong>Enbrel 受生物类似药与医保谈判挤压，Prolia 面临专利到期，安进急需一个高增长、低专利风险的新支柱品类。</p>
+        <p><strong>② 罕见病是「定价权」生意。</strong>孤儿药独占期、患者援助体系与专科渠道构成壁垒；患者基数小意味着销售团队小、商业化成本低，利润率结构优于大病种。</p>
+      </div>
+      <div>
+        <p><strong>③ 平台协同。</strong>安进的生物药制造与全球注册能力可以放大 Horizon 偏美国本土的商业化（Horizon 收入高度集中于美国）；安进此前已通过 ChemoCentryx（Tavneos）试水罕见病，Horizon 是把试水变主业。</p>
+        <p><strong>④ 竞购抬价。</strong>Horizon 曾同时与安进、强生、赛诺菲三家谈判——稀缺的「成建制罕见病平台」是三家都缺的东西。</p>
+      </div>
+    </div>
+    <h3>交易结构与那场 FTC 官司</h3>
+    <div class="struct">
+      <div class="sbar"><div class="s-cash" style="width:100%">$27.8B 全现金 · 无里程碑 · 风险不在对价里，在审查里</div></div>
+      <div class="sleg"><span><i style="background:#0c2b3e"></i>现金对价 100%</span><span>真正的或然项：能否交割</span></div>
+    </div>
+    <p>2023 年 5 月，FTC 罕见地起诉阻止这笔交易，理由不是 Horizon 与安进产品重叠，而是担心安进会用其大品种（如 Enbrel、Otezla）与药房福利管理方（PBM）做<strong>捆绑谈判（bundling）</strong>，为 Tepezza、Krystexxa 换取有利报销地位——一种「跨产品杠杆」理论。最终双方和解：安进承诺不做此类捆绑，交易于 2023 年 10 月 6 日交割。<strong>这起案件改写了医药 M&amp;A 的审查预期：此后大额收购都要为「组合杠杆」理论预留审查时间和行为承诺。</strong></p>
+    <div class="lens">
+      <h4>估值透镜 · 罕见病的定价公式不一样</h4>
+      <ul>
+        <li><strong>收入 = 患者数 × 渗透率 × 年治疗费用。</strong>罕见病三项都「小而稳」：患者池增长慢但流失低，年费可达数十万美元，现金流可预测性反而高于大病种——折现率可以给得更低。</li>
+        <li><strong>生命周期早期 = 久期长。</strong>Tepezza 2020 年才上市、适应症仍在扩展（慢性 TED、给药方案优化），rNPV 里最值钱的恰是这种「刚过峰值爬坡期、专利还远」的资产。</li>
+        <li><strong>对照 Seagen：</strong>同样 $20—40B 量级，Horizon 的收入确定性更高、倍数更低（约 6—7× P/S vs Seagen 21×）——市场为「平台期权」和「确定现金流」开的是两种价格。</li>
+      </ul>
+    </div>
+
+    <div class="necessity"><h4>必要性 · 不买会怎样？</h4><p>安进的困境是<strong>「大而慢」</strong>：Enbrel 持续受生物类似药与价格压力侵蚀，Prolia/Xgeva 面临专利到期，增长靠 Otezla、Repatha 等单品苦撑，缺乏一个能以双位数增长、且短期无专利悬崖的新板块。自建罕见病事业部需要从零搭建专科销售、患者服务与医学事务体系，且市场上「已上市、还在增长、愿意出售」的罕见病组合极度稀缺——Horizon 几乎是唯一成建制的标的。若安进不出手，强生或赛诺菲（当时同在谈判桌上）拿下 Horizon 后，安进在罕见病/专科药领域将长期缺席，只能眼看对手用高利润率资产补贴研发与分红。不买的代价不是省下 $278 亿，而是<strong>错过整个品类的入场券，且入场券会被对手拿走</strong>。</p></div>
+
+    <div class="sixq"><h3>六问深挖 · Horizon</h3><div class="sixq-grid">
+      <div class="qitem"><h4><span>Q1</span>为什么必要？</h4><p>安进需要一次<strong>组合层面的换挡</strong>：用一笔交易同时获得收入、增长、利润率与新品类能力。内部管线无法在 2–3 年内产生 $40 亿级的新收入，收购是唯一解。</p></div>
+      <div class="qitem"><h4><span>Q2</span>背景是什么？</h4><p>2022 年的环境对这笔交易格外有利：Biotech 估值处于低谷，Horizon 股价较峰值大幅回落，但其产品收入仍在增长——「好资产、坏股价」的窗口出现。同时 IRA 药价谈判阴影让大药企更偏好小人群、高临床价值、谈判暴露较低的孤儿药。Horizon 自身则经历了 Tepezza 供应与增长波动，董事会更愿意接受确定性溢价退出。</p></div>
+      <div class="qitem"><h4><span>Q3</span>收购为了什么？</h4><p><strong>买现金流 + 买品类地位。</strong>Tepezza/Krystexxa/Uplizna 都是各自适应症的首创或唯一疗法，买下即成为罕见病领域的重要玩家；同时这些产品的美国专科渠道、患者援助与 hub 服务体系可复用于安进后续罕见病管线（如 Tavneos）。与 Seagen 买「未来平台」不同，这笔买的主要是<strong>已经兑现的定价权</strong>。</p></div>
+      <div class="qitem"><h4><span>Q4</span>为什么在 2022 年 12 月？</h4><p>①估值时钟：Horizon 股价低位，溢价 20% 即可成交，若等 Tepezza 恢复高增长，卖方要价会显著更高。②竞争时钟：三方同时谈判，拖延意味着被强生/赛诺菲抢先签约。③安进时钟：其老产品压力在 2023–2025 年逐年加重，越早并表越能平滑报表与指引。代价是必须接受漫长的 FTC 审查——事实证明交割拖了 10 个月，但安进判断<strong>审查风险可管理、标的稀缺性不可复制</strong>。</p></div>
+      <div class="qitem"><h4><span>Q5</span>$27.8B / $116.50 怎么定？</h4><p>见下方定价推导。这笔是五案中<strong>最接近传统 DCF 定价</strong>的一笔：主体价值来自已上市产品的可预测现金流，管线只是加分项。</p></div>
+      <div class="qitem"><h4><span>Q6</span>风险在哪里？</h4><p>见下方分层表。本案的独特之处是：最大的风险不在对价结构（全现金、无或然），而在<strong>能否交割（FTC）与交割后的债务负担</strong>。</p></div>
+    </div></div>
+
+    <div class="pricing"><div class="pricing-head">定价推导 · 为什么是 $116.50，而不是 $90 或 $140</div><div class="pricing-body"><ol>
+      <li><strong>起点：未受影响股价 + 适度溢价。</strong>$116.50 对谈判消息前股价溢价约 20%——低于 Seagen 的 33% 与 Metsera 的 42%+。溢价较低的原因是 Horizon 已是成熟上市公司、机构股东套利空间有限，且其股价已部分反映被收购预期；但三方竞购保证了溢价不能更低。</li>
+      <li><strong>核心：已上市产品 DCF。</strong>Tepezza（峰值 $20 亿+ 级别、仍在扩适应症与优化给药）、Krystexxa（约 $10 亿级、黏性极强）、Uplizna（增长期）三者的现金流久期长、波动低，可用较低折现率估值。交割后首个完整年（2024）Horizon 资产贡献约 $37–45 亿收入，验证 $27.8B 约为 6–7× 销售额——对高利润率孤儿药组合属合理区间。</li>
+      <li><strong>加项：管线与协同。</strong>Horizon 的在研管线、安进的全球注册与制造放大（Horizon 收入高度集中于美国，海外扩张是纯增量）、以及费用协同，共同把 DCF 上限推高到出价附近。</li>
+      <li><strong>减项：债务成本与审查成本。</strong>安进为此发行 $24B 高级票据 + $4B 定期贷款，在 2022 年末利率上行期融资成本不低；FTC 诉讼带来的 10 个月延迟与行为承诺（不捆绑）实际上降低了协同的理论上限——这些都应在定价时从协同价值中扣除。</li>
+      <li><strong>竞购的定价功能：</strong>强生与赛诺菲的存在，使最终价不是安进单方面模型的结果，而是「第二高出价 + 一点」的拍卖结果。安进赢在愿意接受 FTC 风险与全现金确定性。</li>
+    </ol></div></div>
+
+    <table class="risk-table"><tr><th style="width:18%">风险层</th><th>具体风险与传导</th><th style="width:28%">谁承担 / 有何对冲</th></tr>
+    <tr><td><strong>监管（交割）</strong></td><td>FTC 以「捆绑谈判」理论起诉——若败诉或被要求剥离核心产品，交易逻辑直接崩塌。</td><td>签约时由安进承担审查风险；最终以行为承诺和解，但为全行业留下先例成本。</td></tr>
+    <tr><td><strong>商业</strong></td><td>Tepezza 增长依赖 TED 患者确诊率与眼科/内分泌科教育，历史上有过不及预期；Krystexxa 的静脉给药负担限制渗透。</td><td>靠安进的医学事务与渠道投入对冲，无合同对冲（全现金已付清）。</td></tr>
+    <tr><td><strong>竞争/专利</strong></td><td>IGF-1R、CD19 等机制均有跟随者在研；孤儿药独占期结束后类似药威胁浮现。</td><td>适应症扩展（Uplizna 的 IgG4-RD 等）与给药方案创新延长生命周期。</td></tr>
+    <tr><td><strong>财务</strong></td><td>总债务升至约 $600 亿量级，无形资产摊销长期拖累 GAAP 利润，评级与再融资成本承压。</td><td>Horizon 资产的高现金流是对冲本身——这正是买「已兑现现金流」而非「故事」的意义。</td></tr>
+    <tr><td><strong>整合/声誉</strong></td><td>Horizon 的高定价产品组合在药价舆论与 IRA 环境下更受关注；团队与患者服务体系若被大企业流程稀释，黏性会下降。</td><td>保留罕见病事业部相对独立运营是常见做法，执行质量决定成败。</td></tr></table>
+
+    <div class="verdict">
+      <div class="risk"><h4>风险与争议</h4><p>收购使安进总债务升至约 $600 亿量级，摊销拖累 GAAP EPS；Tepezza 增长曾因供应与 TED 患者教育不及预期而波动；Krystexxa 面临给药负担与竞争疗法（如酶疗法新进入者）的长期挑战。</p></div>
+      <div class="watch"><h4>后续观察点</h4><p>Tepezza 向慢性期 TED 与皮下给药的扩展；Uplizna 新适应症放量；安进罕见病板块能否持续双位数增长以覆盖债务成本。</p></div>
+    </div>
+    <div class="timeline">
+      <div><b>2022-12</b><span>宣布收购，$116.50/股，三方竞购落定安进</span></div>
+      <div><b>2023-05</b><span>FTC 起诉阻止交易（捆绑谈判理论）</span></div>
+      <div><b>2023-09</b><span>与 FTC 和解，承诺不捆绑</span></div>
+      <div><b>2023-10-06</b><span>完成交割，Horizon 退市</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CASE 4 METSERA ============ -->
+<article class="case" id="case-metsera" data-domain="met">
+  <div class="case-head">
+    <div class="case-tags"><span class="tag tag-met">代谢 · 肥胖 / GLP-1</span><span class="tag tag-type">全资收购 · 现金 + CVR</span><span class="tag tag-type">2025 年 9 月公告 · 11 月交割</span></div>
+    <h2>04 · 辉瑞收购 Metsera：一场把价格抬高 37% 的肥胖竞购战</h2>
+    <p class="en">Pfizer Inc. (NYSE: PFE) × Metsera, Inc. (NASDAQ: MTSR) — initial $47.50/share; final $65.60/share + CVR up to $20.65, total up to ≈ $10B</p>
+    <p class="lede">Metsera 2025 年 1 月才 IPO（发行价 $18）、零收入、全部资产都在临床期。九个月后，它被以最高约 <b>$10B</b> 收购——中间还经历了诺和诺德半路截胡、辉瑞起诉、双方对抬报价的完整竞购战。这是「赛道稀缺性定价」的极端样本。</p>
+  </div>
+  <div class="factgrid">
+    <div><span>初始协议（9 月 22 日）</span><b>$47.50/股现金 + CVR 最高 $22.50 → 共 $7.3B</b></div>
+    <div><span>最终成交（11 月 13 日交割）</span><b>$65.60/股现金（约 $7B）+ CVR 最高 $20.65 → 共约 $10B</b></div>
+    <div><span>IPO 对照</span><b>2025 年 1 月 IPO $18/股，募资 $2.75 亿</b></div>
+    <div><span>标的收入</span><b>$0（临床期，无上市产品）</b></div>
+  </div>
+  <div class="case-body">
+    <h3>标的：四个「下一代」肠促胰素项目</h3>
+    <ul>
+      <li><strong>MET-097i</strong>— 超长效 GLP-1 注射剂，目标<strong>每月一次</strong>给药（现主流为每周一次），半衰期设计是核心卖点；</li>
+      <li><strong>MET-233i</strong>— 长效胰淀素（amylin）类似物，可单用或与 MET-097i 联用（联用是减重疗效与耐受性的关键叙事）；</li>
+      <li><strong>两个口服 GLP-1 小分子</strong>及临床前营养刺激激素项目。</li>
+    </ul>
+    <p>差异化逻辑很清晰：礼来与诺和诺德的现役产品是「每周注射」，谁先做出可信的「每月一次 + 口服组合」，谁就可能在依从性和产能上改写格局。Metsera 卖的正是这个时间窗口。</p>
+    <h3>买方逻辑：辉瑞的「买入式自救」</h3>
+    <p>辉瑞在肥胖赛道是带着伤入场的：自研口服 GLP-1 danuglipron 因耐受性与肝安全性问题在 2023—2025 年间先后放弃每日两次与每日一次剂型，lotiglipron 也早早终止。在一个被广泛预测峰值超 $1,000—1,500 亿的市场里，辉瑞的内部管线几乎归零。<strong>Metsera 交易的本质，是辉瑞承认「自研失败」后，用并购一次性买回参赛资格</strong>——与 Seagen 案同理：买的还是时间。</p>
+    <h3>竞购战全记录：价格是怎么被抬上去的</h3>
+    <div class="timeline">
+      <div><b>2025-09-22</b><span>辉瑞宣布收购：$47.50 现金 + CVR 最高 $22.50，总额最高 $7.3B（对前收盘溢价 42.6%）</span></div>
+      <div><b>2025-10 末</b><span>诺和诺德提出未经请求的竞争报价，总额约 $8.5B，后加码至约 $10B</span></div>
+      <div><b>2025-11 初</b><span>辉瑞起诉，指控诺和诺德报价及 Metsera 接受程序违反原协议；同时匹配报价</span></div>
+      <div><b>2025-11-13</b><span>辉瑞以 $65.60 现金 + CVR 最高 $20.65（总额约 $10B）完成收购</span></div>
+    </div>
+    <p>Metsera 董事会最终选择辉瑞的一个关键理由是<strong>确定性</strong>：诺和诺德作为 GLP-1 在位者，其收购面临显著反垄断风险（可能被要求剥离或直接受阻），报价再高也有交割不了的概率。这给所有竞购者上了一课——<strong>出价 = 金额 × 交割概率，董事会比的是期望值，不是 Headline</strong>。</p>
+    <h3>交易结构：CVR 把「故事」变成可定价的合约</h3>
+    <div class="struct">
+      <div class="sbar"><div class="s-cash" style="width:76%">现金约 $7B（$65.60/股）</div><div class="s-cvr" style="width:24%">CVR 最高约 $2.2B</div></div>
+      <div class="sleg"><span><i style="background:#0c2b3e"></i>交割现金</span><span><i style="background:#8a5cf6"></i>或然价值权（CVR，不可转让）</span></div>
+    </div>
+    <p>初始协议的 CVR 设计堪称模板：三档里程碑层层递进——联用方案进入 III 期付 $5/股、MET-097i 单药获 FDA 批准付 $7/股、联用获批付 $10.50/股。<strong>CVR 的作用是弥合买卖双方的估值鸿沟</strong>：卖方相信管线值 $10B，买方只肯为已证明的部分付现金，那就把差额写成「赌赢了再付」的合约。最终版本 CVR 上限调整为 $20.65/股，但逻辑不变。</p>
+    <div class="lens">
+      <h4>估值透镜 · 零收入公司凭什么值 $10B</h4>
+      <ul>
+        <li><strong>没有 P/S，没有现金流——只剩 rNPV + 期权。</strong>每月给药若成立，单品峰值销售可按百亿级建模；哪怕成功率只给 15—25%，风险调整后的期望值也足以支撑数十亿。</li>
+        <li><strong>稀缺性溢价是真实存在的变量。</strong>当时市场上「有 III 期临近数据、机制差异化、且愿意出售」的肥胖资产屈指可数；两个买家同场，价格由第二名决定——竞购把辉瑞的保留价格完整暴露了出来（$7.3B → $10B，+37%）。</li>
+        <li><strong>警惕赢家诅咒。</strong>辉瑞为这笔交易指引了到 2030 年的 EPS 摊薄与 2026 年约 $0.16 的 EPS 拖累。若 MET-097i 的 III 期减重数据不及礼来 retatrutide 等竞品，这 $10B 里的大部分会变成商誉减值。</li>
+      </ul>
+    </div>
+
+    <div class="necessity"><h4>必要性 · 不买会怎样？</h4><p>肥胖/GLP-1 是这一代药企<strong>输不起的市场</strong>：峰值规模被广泛预测在 $1,000–1,500 亿以上，且会外溢到心血管、肾病、睡眠呼吸暂停、MASH 等多个适应症，成为未来二十年的「平台型品类」。辉瑞的自研路线已实质出局——danuglipron 两种剂型先后因耐受性/肝安全性终止，lotiglipron 更早出局，内部重启一个有竞争力的项目至少需要 5–7 年，届时礼来与诺和诺德的专利、产能、支付方合同与医生习惯将形成几乎不可逾越的双寡头壁垒。不买 Metsera，辉瑞失去的不只是一个减重药，而是<strong>整个代谢品类的下一代入场券</strong>，其 Seagen 之后的增长故事将只剩肿瘤一条腿。这正是辉瑞在竞购中把价格从 $7.3B 追到约 $10B 也不退出的根本原因——对它而言，这笔交易的对手方不是 Metsera 的股东，而是「被排除在 GLP-1 时代之外」的反事实。</p></div>
+
+    <div class="sixq"><h3>六问深挖 · Metsera</h3><div class="sixq-grid">
+      <div class="qitem"><h4><span>Q1</span>为什么必要？</h4><p>自研失败 + 市场太大 + 窗口正在关闭，三者叠加。辉瑞买的不是管线本身，而是<strong>重新进入双寡头赛道的资格</strong>，且必须赶在 Metsera 的 III 期数据读出、估值再上一个台阶之前。</p></div>
+      <div class="qitem"><h4><span>Q2</span>背景是什么？</h4><p>2023–2025 年 GLP-1 供应短缺与产能竞赛让全行业意识到：差异化不再只是减重百分比，而是给药频率、口服便利性、耐受性与产能。Metsera 2025 年 1 月以 $18/股 IPO，其「每月一次注射 + amylin 联用 + 口服后备」的组合精准命中这些差异化点，上市后即成为稀缺的并购标的。同期辉瑞自研接连终止，买方需求与标的供给在 2025 年秋同时到达临界点。</p></div>
+      <div class="qitem"><h4><span>Q3</span>收购为了什么？</h4><p><strong>买时间 + 买组合 + 防御。</strong>MET-097i（月制剂）与 MET-233i（amylin）的联用叙事，是辉瑞能向医生与支付方讲出的、区别于现役周制剂的唯一故事；口服项目提供第二曲线。防御面上，阻止诺和诺德把 Metsera 收入囊中同样重要——若诺和拿下，长效+amylin 的专利与数据将进一步加固其壁垒。</p></div>
+      <div class="qitem"><h4><span>Q4</span>为什么在 2025 年 9 月？为什么竞购拖到 11 月？</h4><p>9 月签约的时机卡在 Metsera 关键数据读出与 III 期启动之前：此时 rNPV 的概率参数仍低，卖方愿意用 CVR 分享不确定性；再等一年若数据强劲，现金对价部分会大幅抬高。10 月诺和诺德的截胡则改变了博弈性质——交易从「买卖谈判」变成「拍卖 + 法律战」：辉瑞以原协议的排他/匹配权起诉并跟价，Metsera 董事会最终在 11 月选择辉瑞，核心变量是<strong>诺和报价的反垄断交割风险</strong>。时机教训：签约不是终点，交割确定性才是。</p></div>
+      <div class="qitem"><h4><span>Q5</span>从 $7.3B 到约 $10B，价格怎么变的？</h4><p>见下方定价推导。本案是五案中<strong>竞价对价格影响最大</strong>的一笔：rNPV 给出底价区间，拍卖把价格推到区间上沿，CVR 则负责让双方对「上沿是否合理」各退一步。</p></div>
+      <div class="qitem"><h4><span>Q6</span>风险在哪里？</h4><p>见下方分层表。零收入标的的风险密度是五案最高的，CVR 只能对冲其中一部分——$70 亿现金在交割时即已暴露于 III 期失败风险之下。</p></div>
+    </div></div>
+
+    <div class="pricing"><div class="pricing-head">定价推导 · 零收入公司 $10B 的四层构成</div><div class="pricing-body"><ol>
+      <li><strong>第一层：IPO 锚与市值。</strong>2025 年 1 月 IPO 价 $18/股是公开市场的起点定价；此后股价随 GLP-1 情绪与数据预期上行，收购谈判以市值为地板，任何低于市值的出价都不可能被董事会接受。</li>
+      <li><strong>第二层：rNPV 区间。</strong>对 MET-097i/233i 按「月制剂若获批，峰值销售可达百亿级 × 临床期成功率（约 15–25% 量级）× 代谢药利润率」建模，再加口服项目的期权价值，可得到数十亿至 $100 亿上沿的宽区间。区间之宽本身说明：<strong>这类资产没有「正确价格」，只有「双方都能接受的风险分配」</strong>。</li>
+      <li><strong>第三层：初始结构的弥合（$7.3B）。</strong>9 月协议 = $47.50 现金（对前收盘溢价 42.6%）+ 最高 $22.50 CVR。现金部分对应辉瑞愿意为「已证明的 I/II 期数据 + 平台」支付的确定价值；CVR 三档（联用进 III 期 $5 / 单药获批 $7 / 联用获批 $10.50）对应卖方坚持的「未来价值」，赌赢才付。</li>
+      <li><strong>第四层：竞购加价（→ 约 $10B）。</strong>诺和诺德约 $8.5B 并加码至约 $10B 的报价，迫使辉瑞把现金提高到 $65.60/股（约 $70 亿），CVR 上限调整为 $20.65/股。加价的 $27 亿几乎全部是<strong>拍卖溢价</strong>而非模型变化——管线在这两个月里没有产生新数据。这正是「赢家诅咒」风险的来源：你付的价格由最乐观的对手决定。</li>
+      <li><strong>为什么董事会选辉瑞而非更高调的诺和？</strong>期望值 = 金额 × 交割概率。诺和作为在位者收购同赛道资产，反垄断审查可能要求剥离甚至阻止，交割概率显著低于辉瑞。董事会选择确定性更高的报价，是 CVR 之外第二个「概率定价」的实例。</li>
+    </ol></div></div>
+
+    <table class="risk-table"><tr><th style="width:18%">风险层</th><th>具体风险与传导</th><th style="width:28%">结构如何分配</th></tr>
+    <tr><td><strong>临床</strong></td><td>MET-097i III 期减重幅度、耐受性（恶心/呕吐导致的停药率）若不及礼来 orforglipron/retatrutide，月制剂的频率优势不足以弥补疗效差距。</td><td>CVR 后两档（获批才付）部分对冲；但约 $70 亿现金已沉没，是本案最大的裸露风险。</td></tr>
+    <tr><td><strong>竞争/迭代</strong></td><td>赛道以季度为单位迭代：口服小分子、三靶点、amylin 竞品（如礼来、AZ、罗氏管线）都可能在 Metsera 上市前抹平差异化。</td><td>无合同对冲；唯一对冲是辉瑞的开发速度与产能投入。</td></tr>
+    <tr><td><strong>监管</strong></td><td>FDA 对减重药的心血管结局与长期安全性要求趋严；竞购期间的诉讼与程序争议也提示交易文件本身的脆弱性。</td><td>已交割，程序风险落地；产品监管风险由辉瑞独担。</td></tr>
+    <tr><td><strong>财务</strong></td><td>辉瑞指引交易摊薄至 2030 年、2026 年 EPS 拖累约 $0.16；若再叠加 Seagen 的杠杆，资产负债表弹性持续下降。</td><td>靠肿瘤与代谢两条线的未来现金流覆盖，容错率低于 Seagen 案。</td></tr>
+    <tr><td><strong>整合</strong></td><td>Metsera 是小团队、快节奏的 Biotech 文化，辉瑞的大型 III 期机器既能加速也能拖慢；核心人才在竞购动荡后留存存疑。</td><td>保留原团队主导开发是关键，CVR 的第一档（联用进 III 期）客观上也起到激励留任作用。</td></tr></table>
+
+    <div class="verdict">
+      <div class="risk"><h4>风险与争议</h4><p>全部价值系于未读出的 III 期数据；GLP-1 赛道迭代极快（口服、双靶点、三靶点、amylin 竞品林立），「每月一次」的差异化窗口可能在上市前就被抹平；竞购后的价格已计入相当乐观的成功假设。</p></div>
+      <div class="watch"><h4>后续观察点</h4><p>MET-097i + MET-233i 联用 III 期启动与数据；CVR 第一档（III 期启动）是否触发；辉瑞能否在 2028—2030 窗口把资产推上市。</p></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ CASE 5 AKERO ============ -->
+<article class="case" id="case-akero" data-domain="met">
+  <div class="case-head">
+    <div class="case-tags"><span class="tag tag-met">代谢 · MASH / 肝病</span><span class="tag tag-type">全资收购 · 现金 + CVR</span><span class="tag tag-type">2025 年 10 月 9 日公告</span></div>
+    <h2>05 · 诺和诺德 $5.2B 收购 Akero：MASH 的 FGF21「抢椅子」游戏</h2>
+    <p class="en">Novo Nordisk A/S (NYSE: NVO) × Akero Therapeutics, Inc. (NASDAQ: AKRO) — $54/share cash + CVR $6/share, up to $5.2B</p>
+    <p class="lede">2025 年秋，FGF21 类似物成了 MASH（代谢功能障碍相关脂肪性肝炎）最抢手的资产类别：GSK、罗氏先后出手，三周内罗氏以 $3.5B 买 89bio，诺和诺德随即以 <b>$5.2B</b> 拿下数据更强的一家——Akero。价格差的 $1.7B，买的是 efruxifermin 在 F4 肝硬化人群里独一无二的数据。</p>
+  </div>
+  <div class="factgrid">
+    <div><span>交易总额</span><b class="big">Up to $5.2B</b></div>
+    <div><span>交割现金</span><b>$54/股 ≈ $4.7B（溢价约 16%）</b></div>
+    <div><span>CVR</span><b>$6/股 ≈ $0.5B</b></div>
+    <div><span>CVR 触发条件</span><b>EFX 于 2031 年 6 月 30 日前获 FDA 批准用于代偿期肝硬化（F4）MASH</b></div>
+  </div>
+  <div class="case-body">
+    <h3>标的：efruxifermin（EFX）与 FGF21 机制</h3>
+    <p>EFX 是一种 FGF21（成纤维细胞生长因子 21）类似物（Fc-FGF21 融合蛋白），每周皮下注射一次，通过减少肝脏脂肪、炎症并直接抗纤维化起效。它正在开展 SYNCHRONY 项目的三项 III 期：覆盖肝纤维化 F2—F3（肝硬化前）与 F4（代偿期肝硬化）人群，合计约 3,500 名患者。</p>
+    <p>让 Akero 身价倍增的是 2025 年 1 月的 IIb 期 SYMMETRY 数据：<strong>EFX 是首个在代偿期肝硬化（F4）患者中显示出显著纤维化逆转的药物</strong>——F4 是 MASH 最难治、最接近肝衰竭与移植的人群，此前普遍认为纤维化不可逆。在 F2—F3 人群中，其纤维化改善率较安慰剂高出约 30 个百分点。</p>
+    <h3>买方逻辑：GLP-1 帝国补上「肝脏拼图」</h3>
+    <div class="two">
+      <div>
+        <p><strong>① GLP-1 治「因」，FGF21 治「果」。</strong>司美格鲁肽能减重、改善代谢并已向 MASH 适应症推进，但对已形成的晚期纤维化逆转有限。EFX 与 Wegovy 恰好互补：一个管上游代谢，一个管下游肝损伤，且存在联用叙事。</p>
+        <p><strong>② 心代谢版图扩张。</strong>诺和诺德的战略是把糖尿病/肥胖的患者池向并发症延伸（心衰、肾病、MASH），每个并发症都是一次「同一患者、第二种药」的扩张期权行权。</p>
+      </div>
+      <div>
+        <p><strong>③ 竞争卡位。</strong>罗氏 $3.5B 收购 89bio（pegozafermin，同为 FGF21）在先，若诺和诺德不出手，最好的 FGF21 资产将被对手拿光。这是新任 CEO Mike Doustdar 上任后的第一笔大交易，信号意义大于财务影响（公司指引其令 2026 年经营利润增速减少约 3 个百分点）。</p>
+        <p><strong>④ 溢价的锚很诚实：</strong>$54/股对公告前收盘价溢价仅约 16%，但对 2025 年 5 月传闻前价格溢价 42%——股价早已把「会被收购」的预期price in了大半。</p>
+      </div>
+    </div>
+    <h3>交易结构：一张只赌「最难终点」的 CVR</h3>
+    <div class="struct">
+      <div class="sbar"><div class="s-cash" style="width:90%">现金 $4.7B（90.4%）</div><div class="s-cvr" style="width:10%">CVR $0.5B</div></div>
+      <div class="sleg"><span><i style="background:#0c2b3e"></i>交割现金</span><span><i style="background:#8a5cf6"></i>CVR：仅当 F4 肝硬化适应症获批才付</span></div>
+    </div>
+    <p>与 Metsera 的三档 CVR 不同，Akero 的 CVR 是<strong>单点、全有全无</strong>：只有 EFX 在 2031 年年中之前拿到 F4（代偿期肝硬化）适应症批准，才付 $6/股。这等于把估值分歧精准定位在一个问题上——买卖双方对 F2—F3 获批相对有共识（计入现金对价），真正吵不清的是「F4 逆转」这个高价值、高不确定性的终点，那就把它单独拎出来对赌。</p>
+    <div class="lens">
+      <h4>估值透镜 · 同机制、不同价：数据值多少钱</h4>
+      <ul>
+        <li><strong>可比交易法在这里直接可用：</strong>同为 III 期 FGF21，罗氏为 89bio 付 $3.5B（$14.50/股现金 + CVR），诺和诺德为 Akero 付 $5.2B。约 49% 的价差，对应的正是 SYMMETRY 的 F4 逆转数据 + 更大的 III 期项目规模——这是「市场法 + 数据调整」的活例子。</li>
+        <li><strong>F4 人群是价值杠杆点：</strong>F4 患者无任何获批疗法、支付意愿最强、且获批后可反向巩固 F2—F3 的处方信心。CVR 只挂钩 F4，说明买方内部模型里 F4 贡献了不成比例的 rNPV。</li>
+        <li><strong>MASH 的历史教训要打折：</strong>Intercept 的 OCA 曾两度被 FDA 拒绝、2023 年后 MASH 才迎来首个获批药（Madrigal 的 Rezdiffra，THR-β 激动剂）。监管对肝活检替代终点的态度，是所有 MASH rNPV 里最敏感的假设。</li>
+      </ul>
+    </div>
+
+    <div class="necessity"><h4>必要性 · 不买会怎样？</h4><p>诺和诺德的处境与辉瑞相反：它不是掉队者，而是<strong>守擂者出现裂缝</strong>。司美格鲁肽面临礼来替尔泊肽的强力竞争、专利与产能压力，且 GLP-1 对已形成的晚期肝纤维化逆转有限——而 MASH 恰是其糖尿病/肥胖患者池中规模最大的并发症之一。若诺和不买 Akero，罗氏（已买 89bio）、GSK 等对手将垄断 FGF21 这一唯一在 F4 人群显示逆转数据的机制类别，未来 MASH 的标准治疗可能变成「别家的 FGF21 + 通用 GLP-1」，诺和的核心患者池会被从并发症一侧反向侵蚀。同时 Akero 是单资产公司、III 期已全面展开，市场上同等级的 FGF21 标的在 89bio 被买走后只剩这一个——<strong>稀缺性 + 守擂需求</strong>叠加，使「等 III 期数据再买」成为最贵的选项：数据若阳性，价格将远超 $52 亿且可能已被他人买走。</p></div>
+
+    <div class="sixq"><h3>六问深挖 · Akero</h3><div class="sixq-grid">
+      <div class="qitem"><h4><span>Q1</span>为什么必要？</h4><p>本质是<strong>保卫患者池的完整性</strong>：诺和的战略是让同一个代谢患者在并发症阶段继续使用诺和的药。MASH/F4 是这条链上价值最高、且 GLP-1 自身覆盖不了的一环，必须用收购补齐。</p></div>
+      <div class="qitem"><h4><span>Q2</span>背景是什么？</h4><p>三重背景：①2024 年 Rezdiffra 成为首个获批 MASH 药，证明该市场可商业化，终结了「MASH 是坟场」的叙事；②2025 年 1 月 SYMMETRY 数据显示 F4 纤维化可逆转，FGF21 从「众多机制之一」跃升为最热类别；③2025 年秋 GSK、罗氏连续出手 FGF21，资产价格在几周内被重新锚定。诺和新 CEO 上任后也需要一笔交易确立心代谢扩张的战略信号。</p></div>
+      <div class="qitem"><h4><span>Q3</span>收购为了什么？</h4><p><strong>互补而非替代。</strong>EFX 与 Wegovy/Ozempic 的关系是「下游肝损伤 × 上游代谢」的组合：可单药服务 F4 患者，可与 GLP-1 联用服务 F2–F3 患者，还能为诺和的销售团队提供同一个医生办公室里的第二件产品。这种协同是五案中最容易讲清、也最难被竞品复制的一种——因为它建立在诺和已有的患者与渠道资产之上。</p></div>
+      <div class="qitem"><h4><span>Q4</span>为什么在 2025 年 10 月？</h4><p>时机由<strong>对手的动作</strong>决定：罗氏 9 月 18 日以 $3.5B 买下 89bio 后，FGF21 的估值锚确立、剩余标的只剩 Akero，等待只会让竞价者增加。数据时钟同样关键：SYNCHRONY III 期已入组推进但未读出，此时买入可用 CVR 把最不确定的 F4 终点单独定价；等 Histology 读出后再买，现金部分必然更高。此外，Akero 股价自 5 月传闻以来已涨，16% 的表面溢价背后是 42% 的真实溢价（对传闻前），越拖这个基数越高。</p></div>
+      <div class="qitem"><h4><span>Q5</span>$5.2B 怎么定？为什么比 89bio 贵 $1.7B？</h4><p>见下方定价推导。本案是<strong>可比交易法用得最教科书</strong>的一笔：同机制、同阶段的 89bio 交易发生在三周前，价差必须用数据差异逐项解释。</p></div>
+      <div class="qitem"><h4><span>Q6</span>风险在哪里？</h4><p>见下方分层表。核心风险高度集中：单资产、单机制、III 期未读出——分散度是五案最低的，CVR 只覆盖了 F4 这一项尾部风险。</p></div>
+    </div></div>
+
+    <div class="pricing"><div class="pricing-head">定价推导 · $54 现金 + $6 CVR 的拆账</div><div class="pricing-body"><ol>
+      <li><strong>可比锚：89bio 的 $3.5B。</strong>罗氏为同为 III 期 FGF21 的 pegozafermin 支付 $14.50/股现金 + CVR，总额 $3.5B。任何对 Akero 的出价都必须先回答「为什么比它贵」，这是谈判桌上最有力的约束。</li>
+      <li><strong>价差的解释：数据质量。</strong>Akero 的 SYMMETRY 是首个在 F4 代偿期肝硬化显示纤维化逆转的 IIb 数据，F2–F3 的安慰剂校正改善幅度（约 30 个百分点）亦处于类别前列；且 SYNCHRONY 三项 III 期合计约 3,500 例、覆盖 F2–F4 全谱系，项目成熟度更高。$1.7B 的价差（约 +49%）即市场为「更强数据 + 更全人群覆盖」支付的价格。</li>
+      <li><strong>现金部分的定价：$54/股 ≈ $4.7B。</strong>对公告前收盘溢价仅约 16%，看似克制；但对 2025 年 5 月收购传闻前的价格溢价达 42%——说明股价已提前资本化了被收购预期，真实控制权溢价并不低。现金部分对应买卖双方有共识的价值：F2–F3 获批路径 + III 期项目本身。</li>
+      <li><strong>CVR 的定价：$6/股 ≈ $0.5B，只赌一件事。</strong>EFX 须在 2031 年 6 月 30 日前获 FDA 批准用于 F4 代偿期肝硬化 MASH。把分歧最大的单一终点做成全有全无的二元合约，避免了在现金对价里为「F4 到底值多少」无休止争吵——这是 CVR 最精炼的用法：<strong>一个 CVR 只解决一个分歧</strong>。</li>
+      <li><strong>买方财务校验：</strong>诺和指引交易令 2026 年经营利润增速减少约 3 个百分点，主要为研发与摊销——相对其 GLP-1 现金流规模，这笔交易即使全额减值也不伤筋动骨。财务承受力强，解释了为何诺和能快速决策、且不需要里程碑来分摊大部分对价（现金占 90%）。</li>
+    </ol></div></div>
+
+    <table class="risk-table"><tr><th style="width:18%">风险层</th><th>具体风险与传导</th><th style="width:28%">结构如何分配</th></tr>
+    <tr><td><strong>临床</strong></td><td>SYNCHRONY 三项 III 期若组织学终点未达标，或获益无法转化为肝硬化临床结局，单资产公司的价值将趋近于零——无其他管线兜底。</td><td>仅 F4 部分有 CVR 对冲（$0.5B）；$4.7B 现金暴露在外，是本案最大的风险集中点。</td></tr>
+    <tr><td><strong>监管</strong></td><td>FDA 对 MASH 肝活检替代终点的接受度仍在演变，OCA 两度被拒是前车之鉴；F4 适应症的终点要求（临床结局 vs 组织学）直接决定 CVR 与上市时间。</td><td>CVR 截止日（2031 年中）本身即是对监管时间线的定价：晚于此日获批，卖方一分不得。</td></tr>
+    <tr><td><strong>竞争</strong></td><td>罗氏 pegozafermin 同机制正面竞争，Rezdiffra 已占据先发，GLP-1 类（替尔泊肽、司美格鲁肽）的 MASH 数据也在推进，可能压缩 FGF21 的适用人群定位。</td><td>靠诺和的联用开发（EFX + 司美格鲁肽）与渠道优势对冲，差异化窗口以年计。</td></tr>
+    <tr><td><strong>安全性</strong></td><td>FGF21 类的长期问题（胃肠道耐受、骨代谢等）需大样本 III 期与上市后数据验证，任何安全性信号都会同时打击单资产价值。</td><td>无结构对冲；III 期安全性数据库是读出时与疗效同等重要的指标。</td></tr>
+    <tr><td><strong>财务/战略</strong></td><td>交易分散管理层对 GLP-1 主业（产能、口服剂型竞争）的注意力；若司美格鲁肽份额持续流失，市场会质疑「用并发症收购掩盖主业问题」。</td><td>金额相对诺和体量较小（约 $52 亿），财务风险可控，主要成本是战略注意力。</td></tr></table>
+
+    <div class="verdict">
+      <div class="risk"><h4>风险与争议</h4><p>SYNCHRONY 三项 III 期尚未读出，IIb 的组织学获益能否在 III 期复现并转化为临床结局（Outcomes 试验）仍是未知数；FGF21 类药物的长期安全性（骨、胃肠道）与罗氏 pegozafermin 的正面竞争，都会影响峰值销售假设。</p></div>
+      <div class="watch"><h4>后续观察点</h4><p>SYNCHRONY Histology（F2—F3）读数时间；EFX 与司美格鲁肽联用的开发计划；2031 年 CVR 截止日前的 F4 申报节奏。</p></div>
+    </div>
+    <div class="timeline">
+      <div><b>2025-01</b><span>SYMMETRY IIb 数据：F4 肝硬化纤维化逆转，股价大涨</span></div>
+      <div><b>2025-09-18</b><span>罗氏以 $3.5B 收购同机制 89bio，FGF21 估值锚确立</span></div>
+      <div><b>2025-10-09</b><span>诺和诺德宣布收购 Akero，最高 $5.2B</span></div>
+      <div><b>2025 年末</b><span>预期交割（主要债务融资）</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ SYNTHESIS ============ -->
+<section id="synthesis">
+  <div class="sec-head">
+    <p class="no">SYNTHESIS</p>
+    <h2>横向对比：钱有多「确定」，结构就有多诚实</h2>
+    <p>把五笔交易的对价按「确定性」切开，规律一目了然：资产越接近上市、现金流越可见，买方越敢全现金一次付清；资产越早期、故事越性感，合同里的或然部分（里程碑 / CVR）占比越高。</p>
+  </div>
+  <div class="certainty">
+    <div class="crow"><b>辉瑞 × Seagen</b><div class="ctrack"><div class="cfill" style="width:100%"></div></div><span class="cval">确定 100% · 或然 0%</span></div>
+    <div class="crow"><b>安进 × Horizon</b><div class="ctrack"><div class="cfill" style="width:100%"></div></div><span class="cval">确定 100% · 或然 0%</span></div>
+    <div class="crow"><b>诺和诺德 × Akero</b><div class="ctrack"><div class="cfill" style="width:90%"></div><div class="ccont" style="width:10%"></div></div><span class="cval">确定 90% · CVR 10%</span></div>
+    <div class="crow"><b>辉瑞 × Metsera</b><div class="ctrack"><div class="cfill" style="width:76%"></div><div class="ccont" style="width:24%"></div></div><span class="cval">确定 ~76% · CVR ~24%</span></div>
+    <div class="crow"><b>BMS × BNT327</b><div class="ctrack"><div class="cfill" style="width:31.5%"></div><div class="ccont" style="width:68.5%"></div></div><span class="cval">保底 31.5% · 里程碑 68.5%</span></div>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink2);margin:10px 0 26px">深色 = 交割/签约即确定的对价；橙色 = 达成临床或注册条件才支付的或然对价。BNT327 的「确定」含 $1.5B 首付 + $2B 无条件周年付款。</p>
+
+  <div class="patterns">
+    <div class="pat"><b class="num">PATTERN 01</b><h3>买方买的都是「时间」</h3><p>辉瑞的专利悬崖、安进的老产品承压、BMS 的 IO 接续、诺和诺德的并发症扩张——自研来不及时，资产负债表就是最快的研发管线。五笔交易没有一笔是「因为便宜」。</p></div>
+    <div class="pat"><b class="num">PATTERN 02</b><h3>平台 &gt; 单品</h3><p>Seagen 的 vedotin 平台、Horizon 的罕见病组合、Metsera 的肠促胰素矩阵——最高价永远付给「能持续产出药的系统」，单品药（如纯 license）则更多用里程碑分期。平台 = 一篮子扩张期权。</p></div>
+    <div class="pat"><b class="num">PATTERN 03</b><h3>或然对价是估值分歧的缝合线</h3><p>里程碑与 CVR 不是财务技巧，而是把「卖方讲的故事」逐条变成可验证的付款条件：进 III 期付一档、获批付一档、F4 这种最难终点单独定价。分歧越大，或然占比越高（BNT327 达 68.5%）。</p></div>
+    <div class="pat"><b class="num">PATTERN 04</b><h3>竞购决定价格，确定性决定胜负</h3><p>Metsera 的价格被诺和诺德抬高 37%，但诺和诺德最终输给「交割确定性」；Horizon 三方竞购、Akero 的 FGF21 抢筹同理——稀缺资产的价格由拍卖形成，赢家却由风险调整后的期望值决定。</p></div>
+    <div class="pat"><b class="num">PATTERN 05</b><h3>监管是第六个谈判方</h3><p>FTC 对 Horizon 的捆绑诉讼、对 Metsera 竞购的反垄断阴影，都直接改变了交易的时间表与赢家名单。2023 年后做大额医药 M&amp;A，反垄断预案与对价同等重要。</p></div>
+    <div class="pat"><b class="num">PATTERN 06</b><h3>中国源头创新进入主供应链</h3><p>pumitamig 源自普米斯、ivonescimab 源自康方、三生制药双抗被辉瑞引进——五笔交易背后的赛道竞争，主角之一是中国 Biotech 的分子。跨境 BD 的价值链（源头 → 放大 → 分销）正在固化。</p></div>
+  </div>
+
+  <div class="lens" style="margin-top:26px">
+    <h4>方法论回扣 · 这五笔交易用到的估值工具</h4>
+    <p>成本法在五笔里全部失效（没有一笔价格与历史研发投入成比例）；<strong>市场法</strong>给了锚（89bio 的 $3.5B 之于 Akero、Seagen 的倍数之于 ADC 平台）；<strong>收益法 / rNPV</strong> 是定价引擎（成功率按阶段连乘、现金流按年中惯例折现）；<strong>实物期权</strong>解释了 rNPV 之外的溢价（扩张、放弃、分阶段投入）；而<strong>交易结构设计</strong>（里程碑、CVR、取消选择权、利润分成）负责把模型里的不确定性，一条条翻译成合同语言。看懂这五笔，就等于把 IP 估值的四种方法在真实世界里各跑了一遍。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>主要来源（公告与监管文件口径）</h3>
+    <ul>
+      <li>Pfizer–Metsera 初始协议（SEC 8-K Exhibit 99.1, 2025-09-22）：<a href="https://www.sec.gov/Archives/edgar/data/2040807/000119312525210030/d921605dex991.htm">sec.gov</a>；最终成交价与竞购过程：<a href="https://www.mergersight.com/post/pfizer-s-10bn-acquisition-of-metsera">MergerSight 复盘</a>、<a href="https://mnawatch.com/legal-reports/y376qmrnq8dyv92bk98olx233l4p8o">M&amp;A Watch</a></li>
+      <li>Amgen–Horizon 交割与对价（Amgen SEC 文件）：<a href="https://www.sec.gov/Archives/edgar/data/318154/000031815424000020/R10.htm">sec.gov</a>；FTC 诉讼与交割：<a href="https://en.wikipedia.org/wiki/Horizon_Therapeutics">Horizon Therapeutics 词条及所引报道</a></li>
+      <li>BMS–BioNTech BNT327 合作条款（2025-06-02 公告）：<a href="https://njbiz.com/tag/cancer-immunotherapy/feed/">NJBIZ 报道汇总</a>；交易数据库记录：<a href="https://onco.cc/companies/bms/">Onco.cc — BMS deals</a></li>
+      <li>Pfizer–Seagen 条款与价格分摊：<a href="https://legalclarity.org/pfizers-acquisition-of-seagen-timeline-and-key-details/">LegalClarity 交易复盘</a>；后续管线进展：<a href="https://thelondonreview.org.uk/articles/2026-10-29-did-pfizer-pay-43-billion-for-a-promise-it-couldnt-keep">The London Review 复盘（2026）</a></li>
+      <li>Novo Nordisk–Akero 公告（2025-10-09）：<a href="https://www.life-sciences-europe.com/news/akero-therapeutics-acquired-novo-inc-nasdaq-akro-pippin-2001-124869.html">Akero 新闻稿全文</a>；FGF21 可比交易：<a href="https://theraradar.com/insights/pharma-ma-2025/">TheraRadar 2025 Pharma M&amp;A 复盘</a></li>
+    </ul>
+    <p style="margin-top:14px">说明：Headline 价值为公告最高口径（含未触发的里程碑 / CVR），不等于已支付金额；rNPV 与成功率测算为教学性估算（行业基准来自 BIO/Informa/QLS 肿瘤领域历史通过率），不构成投资建议。页面数据整理于 2026 年 11 月。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.fbtn');
+  var cards = document.querySelectorAll('.ocard');
+  var cases = document.querySelectorAll('.case');
+  function apply(f){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===f ? 'true':'false'); });
+    cards.forEach(function(c){ c.classList.toggle('hidden', f!=='all' && c.getAttribute('data-domain')!==f); });
+    cases.forEach(function(c){ c.classList.toggle('hidden', f!=='all' && c.getAttribute('data-domain')!==f); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){
+    apply(b.getAttribute('data-filter'));
+    document.getElementById('overview').scrollIntoView({behavior:'smooth', block:'start'});
+  }); });
+})();
+</script>
+</body>
+</html>

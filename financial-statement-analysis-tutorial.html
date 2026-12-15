@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:," />
+<title>财务报表分析教程 · 《财务报表分析》（第4版）张新民、钱爱民</title>
+<style>
+:root{
+  --bg:#fbfcfe; --panel:#ffffff; --panel2:#eef3f9; --ink:#16283f; --ink2:#43536a;
+  --line:#d5dee9; --navy:#173f5f; --navy2:#20608f; --gold:#c98a1b; --goldbg:#fdf3dd;
+  --teal:#1f7a6d; --tealbg:#e2f2ef; --red:#b3402e; --redbg:#fae9e5;
+  --shadow:0 2px 14px rgba(23,63,95,.08);
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1622; --panel:#16233a; --panel2:#1b2c47; --ink:#e8eef6; --ink2:#a9b8cc;
+    --line:#2c405e; --navy:#7db3dd; --navy2:#a5cbe9; --gold:#e3aa3c; --goldbg:#2c2410;
+    --teal:#4cc2b0; --tealbg:#12332e; --red:#e08a76; --redbg:#3a1f18;
+    --shadow:0 2px 14px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+  font-size:17px; line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+input,select,button{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--gold);width:0;z-index:50}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+header.hero{padding:44px 0 8px}
+h1{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:2.35rem;line-height:1.3;margin:0 0 10px;color:var(--navy)}
+.subtitle{font-size:1.13rem;color:var(--ink2);margin:0 0 6px}
+.bookline{font-size:1.02rem;color:var(--ink2);margin:0}
+.bookline b{color:var(--ink)}
+.guarantee{margin:18px 0 0;padding:12px 16px;background:var(--tealbg);border-radius:10px;font-size:.98rem}
+.keynums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+.keynum{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 10px;text-align:center;box-shadow:var(--shadow)}
+.keynum .n{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:2.1rem;font-weight:700;color:var(--navy);line-height:1.15}
+.keynum .l{font-size:.92rem;color:var(--ink2)}
+nav.contents{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:12px;padding:20px 22px;margin:26px 0 10px;box-shadow:var(--shadow)}
+nav.contents h2{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin:0 0 12px;font-size:1.3rem;color:var(--navy)}
+nav.contents ol{margin:0;padding:0;list-style:none;counter-reset:toc}
+nav.contents li{counter-increment:toc;padding:7px 0;border-bottom:1px dashed var(--line)}
+nav.contents li:last-child{border-bottom:none}
+nav.contents a{color:var(--ink);text-decoration:none;display:flex;gap:12px;align-items:baseline;min-height:2.25rem;padding:4px 2px}
+nav.contents a:hover{color:var(--navy2)}
+nav.contents a::before{content:counter(toc,decimal-leading-zero);font-weight:700;color:var(--gold);font-size:1.02rem;min-width:2em}
+nav.contents .d{color:var(--ink2);font-size:.94rem}
+section{margin:46px 0 0}
+section>h2{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:1.62rem;color:var(--navy);margin:0 0 6px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+section>h2 .no{color:var(--gold);margin-right:.45em}
+h3{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:1.22rem;color:var(--navy);margin:26px 0 8px}
+p{margin:10px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
+.note{background:var(--goldbg);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.98rem}
+.warn{background:var(--redbg);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.98rem}
+.ok{background:var(--tealbg);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.98rem}
+table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0;font-size:.99rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:break-word}
+th{background:var(--panel2);color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow);margin:16px 0}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:.93rem;color:var(--ink2);margin-top:10px;text-align:center}
+svg text{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+.mini h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin:0 0 6px;color:var(--navy);font-size:1.08rem}
+.mini p{font-size:.97rem;margin:4px 0}
+ul.tight{margin:8px 0;padding-left:1.3em}
+ul.tight li{margin:5px 0}
+.formula{background:var(--panel2);border-radius:10px;padding:14px 18px;text-align:center;font-size:1.08rem;margin:14px 0;overflow-x:auto;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.chip{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:1rem;padding:10px 16px;border-radius:999px;border:1.5px solid var(--navy);background:var(--panel);color:var(--navy);cursor:pointer;min-height:2.75rem}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.chip[aria-pressed="true"]{color:#0e1622}}
+.chipdetail{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+.chipdetail h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin:0 0 6px;color:var(--navy);font-size:1.12rem}
+.calc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.calc .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.calc label{display:block;font-size:.95rem;color:var(--ink2);margin-bottom:4px}
+.calc input{width:100%;padding:8px 10px;font-size:1.05rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.calc .out{margin-top:16px;background:var(--panel2);border-radius:10px;padding:14px 18px}
+.calc .out .big{font-size:1.5rem;font-weight:700;color:var(--navy)}
+.bar-row{display:grid;grid-template-columns:9.5em 1fr 5.2em;align-items:center;gap:10px;margin:8px 0;font-size:.97rem}
+.bar-track{background:var(--panel2);border-radius:6px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--navy2);border-radius:6px;width:0;transition:width .8s ease}
+.bar-fill.gold{background:var(--gold)} .bar-fill.teal{background:var(--teal)} .bar-fill.red{background:var(--red)}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes dashmove{to{stroke-dashoffset:-24}}
+.flowline{stroke-dasharray:6 6;animation:dashmove 1.2s linear infinite}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+.player{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin:16px 0}
+.player .stage{background:var(--panel2);border-radius:12px;padding:14px;min-height:120px}
+.player .controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.pbtn{font-family:inherit;font-size:1rem;padding:10px 18px;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;min-height:2.75rem}
+.pbtn.alt{background:var(--panel);color:var(--navy)}
+.dots{display:flex;gap:8px;margin-left:auto}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:none;cursor:pointer;min-height:12px;padding:0}
+.dot.on{background:var(--gold);transform:scale(1.25)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.legend span{font-size:.9rem;padding:5px 10px;border-radius:999px;background:var(--panel2)}
+@media (prefers-color-scheme: dark){.pbtn{color:#0e1622;background:var(--navy);border-color:var(--navy)} .pbtn.alt{background:var(--panel);color:var(--navy)}}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:.94rem}
+a{color:var(--navy2)}
+@media (max-width:640px){
+  body{font-size:16px}
+  h1{font-size:1.8rem}
+  .keynums{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .calc .row{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:7.2em 1fr 4.4em;font-size:.9rem}
+  th,td{padding:8px 8px;font-size:.93rem}
+  .formula{font-size:.98rem;white-space:normal;overflow-x:visible;line-height:1.9}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .bar-fill{transition:none}
+  .flowline,.floaty{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="hero">
+  <h1>财务报表分析教程</h1>
+  <p class="subtitle">读懂《财务报表分析》（第4版）：从“算比率”到“看质量”——资产、资本、利润、现金流的四维体检法</p>
+  <p class="bookline"><b>原书</b>：《财务报表分析》（第4版） · <b>作者</b>：张新民、钱爱民 · <b>出版社</b>：中国人民大学出版社 · <b>丛书</b>：教育部经济管理类核心课程教材、“十二五”普通高等教育本科国家级规划教材 · <b>ISBN</b>：978-7-300-25040-3 · <b>出版</b>：2017年11月（初版2008年，此后2011、2014年两度修订）</p>
+  <p class="guarantee">本页的书目信息（作者、版次、ISBN、出版时间）与全书 9 章目录，已对照出版社丛书信息、图书目录数据及本书官方配套用书《案例分析与学习指导》的章节结构核实；正文讲解为本页原创阐释，示例数字均为虚构的教学示例，不对应任何真实公司。</p>
+  <div class="keynums" aria-label="关键数字">
+    <div class="keynum"><div class="n" data-count="9">0</div><div class="l">全书章节（章）</div></div>
+    <div class="keynum"><div class="n" data-count="4">0</div><div class="l">质量分析维度：资产 · 资本 · 利润 · 现金流</div></div>
+    <div class="keynum"><div class="n" data-count="5">0</div><div class="l">五因子杜邦分解的因子数（个）</div></div>
+    <div class="keynum"><div class="n" data-count="3">0</div><div class="l">现金流三大类别：经营 · 投资 · 筹资</div></div>
+  </div>
+  <div class="fig" role="img" aria-label="三张报表像三台仪器同时体检企业">
+    <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg"><g font-size="16">
+      <g class="floaty"><rect x="40" y="35" width="260" height="110" rx="14" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/><text x="170" y="75" text-anchor="middle" font-weight="700" fill="var(--ink)">资产负债表</text><text x="170" y="105" text-anchor="middle" fill="var(--ink2)">某一刻 · 家底照片</text></g>
+      <g class="floaty"><rect x="350" y="35" width="260" height="110" rx="14" fill="var(--goldbg)" stroke="var(--gold)" stroke-width="2"/><text x="480" y="75" text-anchor="middle" font-weight="700" fill="var(--ink)">利润表</text><text x="480" y="105" text-anchor="middle" fill="var(--ink2)">一段时间 · 经营录像</text></g>
+      <g class="floaty"><rect x="660" y="35" width="260" height="110" rx="14" fill="var(--panel2)" stroke="var(--navy)" stroke-width="2"/><text x="790" y="75" text-anchor="middle" font-weight="700" fill="var(--ink)">现金流量表</text><text x="790" y="105" text-anchor="middle" fill="var(--ink2)">一段时间 · 现金日记</text></g>
+      <path class="flowline" d="M300 90 H350 M610 90 H660" stroke="var(--gold)" stroke-width="3" fill="none"/>
+    </g></svg>
+    <p class="figcap">开篇图 · 三张表不是三份孤立文件：一张拍家底、一张录经营、一张记现金——本页所有分析都在三者之间互相印证。</p>
+  </div>
+</header>
+
+<nav class="contents" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">这本书与两位作者 <span class="d">— 版次沿革、教材定位与它在同类书中的位置</span></a></li>
+    <li><a href="#s2">全书地图：9 章怎么组织 <span class="d">— 可点击的章节浏览器，先看森林再看树木</span></a></li>
+    <li><a href="#s3">核心思想：从“比率”到“质量” <span class="d">— 这本书区别于普通教材的那一步</span></a></li>
+    <li><a href="#linkage">三表勾稽演示（可播放） <span class="d">— 利润、资产负债与现金流如何互相咬合，一步步播放看懂</span></a></li>
+    <li><a href="#s4">资产质量分析（第3章） <span class="d">— 账面资产离真金白银有多远</span></a></li>
+    <li><a href="#s5">资本结构质量分析（第4章） <span class="d">— 钱从哪里来，决定了风险长什么样</span></a></li>
+    <li><a href="#s6">利润质量分析（第5章） <span class="d">— 核心利润：把“赚到的钱”拆开称重</span></a></li>
+    <li><a href="#s7">现金流量质量分析（第6章） <span class="d">— 利润是观点，现金是事实；附现金转换周期计算器</span></a></li>
+    <li><a href="#s8">比率分析全景 <span class="d">— 四大类比率的公式、口径与误读清单</span></a></li>
+    <li><a href="#s9">杜邦分析实验室（第9章） <span class="d">— 交互计算器：ROE 是怎样被一层层拆出来的</span></a></li>
+    <li><a href="#s10">合并报表与报表之外的信息（第7、8章） <span class="d">— 母公司报表与合并报表为何要对照着看</span></a></li>
+    <li><a href="#s11">综合分析工作流 <span class="d">— 把全书方法收成一张可执行的一页纸流程</span></a></li>
+    <li><a href="#appA">附录 A · 术语表 <span class="d">— 本页出现的核心术语与英文对照</span></a></li>
+    <li><a href="#appB">附录 B · 来源与核实说明 <span class="d">— 书目与目录的核实依据</span></a></li>
+  </ol>
+</nav>
+
+<section id="s1" class="reveal">
+  <h2><span class="no">01</span>这本书与两位作者</h2>
+  <p>《财务报表分析》是对外经济贸易大学张新民、钱爱民两位教授合著的教材，2008 年初版，此后大约每三年修订一次：2011 年第 2 版、2014 年第 3 版、2017 年 11 月第 4 版。它被列入教育部经济管理类核心课程教材与“十二五”普通高等教育本科国家级规划教材，是国内许多高校会计、财务管理专业的指定教材，并配有同名的国家级精品课程、视频公开课与资源共享课。</p>
+  <p>两位作者的共同研究标签是“财务状况质量分析”：张新民、钱爱民合作的论文《新准则下利润结构质量分析体系的重构》曾获第六届高等学校科学研究优秀成果奖（人文社会科学）三等奖。钱爱民为经济学博士、对外经济贸易大学国际商学院教授、博士生导师，中国注册会计师，曾任多家上市公司独立董事与财务顾问。这本书的方法论不是从美国教材翻译来的比率清单，而是两位作者在中国上市公司案例土壤里长出来的一套框架——这一点决定了它和 Damodaran、Penman 等书的读法不同。</p>
+  <div class="fig" role="img" aria-label="版本沿革时间线：2008 初版，2011 第2版，2014 第3版，2017 第4版">
+    <svg viewBox="0 0 960 170" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="86" x2="920" y2="86" stroke="var(--line)" stroke-width="4"/>
+      <g font-size="17">
+        <circle cx="120" cy="86" r="13" fill="var(--navy)"/><text x="120" y="52" text-anchor="middle" fill="var(--ink)" font-weight="700">2008</text><text x="120" y="128" text-anchor="middle" fill="var(--ink2)">初版问世</text>
+        <circle cx="360" cy="86" r="13" fill="var(--navy2)"/><text x="360" y="52" text-anchor="middle" fill="var(--ink)" font-weight="700">2011</text><text x="360" y="128" text-anchor="middle" fill="var(--ink2)">第 2 版</text>
+        <circle cx="600" cy="86" r="13" fill="var(--navy2)"/><text x="600" y="52" text-anchor="middle" fill="var(--ink)" font-weight="700">2014</text><text x="600" y="128" text-anchor="middle" fill="var(--ink2)">第 3 版</text>
+        <circle cx="840" cy="86" r="15" fill="var(--gold)"/><text x="840" y="52" text-anchor="middle" fill="var(--ink)" font-weight="700">2017</text><text x="840" y="128" text-anchor="middle" fill="var(--ink2)">第 4 版 · 本页所据</text>
+      </g>
+    </svg>
+    <p class="figcap">图 1 · 《财务报表分析》的版本沿革。第 4 版在第 3 版基础上进一步完善理论框架与分析方法，并更新、增补了大量中国上市公司案例。</p>
+  </div>
+  <table>
+    <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+    <tr><th>项目</th><th>内容</th></tr>
+    <tr><td>作者</td><td>张新民、钱爱民（对外经济贸易大学国际商学院）</td></tr>
+    <tr><td>出版社 / 版次</td><td>中国人民大学出版社，第 4 版，2017 年 11 月</td></tr>
+    <tr><td>ISBN</td><td>978-7-300-25040-3</td></tr>
+    <tr><td>丛书</td><td>教育部经济管理类核心课程教材；“十二五”普通高等教育本科国家级规划教材</td></tr>
+    <tr><td>配套用书</td><td>《财务报表分析（第4版）案例分析与学习指导》（钱爱民、张新民，2018 年，中国人民大学出版社，ISBN 978-7-300-25472-2）</td></tr>
+    <tr><td>方法论标签</td><td>财务状况质量分析：资产质量、资本结构质量、利润质量、现金流量质量</td></tr>
+  </table>
+  <div class="note"><b>阅读定位：</b>在选读书单里它被列为“中级”——默认读者已会读三张报表、懂基本会计科目。它要教的不是“报表是什么”，而是“报表数字可信几分、说明什么”。完全零基础的读者，建议先补一遍资产负债表、利润表、现金流量表的结构再回来。</div>
+</section>
+
+<section id="s2" class="reveal">
+  <h2><span class="no">02</span>全书地图：9 章怎么组织</h2>
+  <p>全书的骨架是“两章打底、四章质量、一章合并、一章表外、一章综合”。点下面的任意一章，下方会显示这一章要回答的问题与核心抓手——先把地图看熟，后面各节就是逐章展开。</p>
+  <div class="chips" id="chapChips" role="group" aria-label="章节选择"></div>
+  <div class="chipdetail" id="chapDetail" aria-live="polite"></div>
+  <div class="fig" role="img" aria-label="全书结构图：基础两章、四维质量分析、合并与表外、综合分析">
+    <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="16.5">
+        <rect x="30" y="105" width="170" height="90" rx="10" fill="var(--panel2)" stroke="var(--line)"/>
+        <text x="115" y="140" text-anchor="middle" fill="var(--ink)" font-weight="700">打底（第1–2章）</text>
+        <text x="115" y="168" text-anchor="middle" fill="var(--ink2)">概论 · 分析基础</text>
+        <rect x="250" y="30" width="200" height="62" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="350" y="68" text-anchor="middle" fill="var(--ink)">第3章 资产质量</text>
+        <rect x="250" y="105" width="200" height="62" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="350" y="143" text-anchor="middle" fill="var(--ink)">第4章 资本结构质量</text>
+        <rect x="250" y="180" width="200" height="62" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="350" y="218" text-anchor="middle" fill="var(--ink)">第5章 利润质量</text>
+        <rect x="490" y="105" width="200" height="62" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="590" y="143" text-anchor="middle" fill="var(--ink)">第6章 现金流量质量</text>
+        <rect x="490" y="30" width="200" height="62" rx="10" fill="var(--goldbg)" stroke="var(--line)"/>
+        <text x="590" y="68" text-anchor="middle" fill="var(--ink)">第7章 合并报表</text>
+        <rect x="490" y="180" width="200" height="62" rx="10" fill="var(--goldbg)" stroke="var(--line)"/>
+        <text x="590" y="218" text-anchor="middle" fill="var(--ink)">第8章 其他重要信息</text>
+        <rect x="740" y="105" width="190" height="90" rx="10" fill="var(--panel2)" stroke="var(--gold)" stroke-width="2"/>
+        <text x="835" y="140" text-anchor="middle" fill="var(--ink)" font-weight="700">综合（第9章）</text>
+        <text x="835" y="168" text-anchor="middle" fill="var(--ink2)">综合分析方法</text>
+        <line x1="200" y1="150" x2="248" y2="150" stroke="var(--gold)" stroke-width="3"/>
+        <line x1="690" y1="150" x2="738" y2="150" stroke="var(--gold)" stroke-width="3"/>
+        <line x1="450" y1="136" x2="488" y2="136" stroke="var(--gold)" stroke-width="3"/>
+      </g>
+    </svg>
+    <p class="figcap">图 2 · 全书结构：先建立分析框架与信息基础，再对资产、资本、利润、现金流逐项做“质量”体检，然后处理集团合并与表外信息，最后综合成整体判断。</p>
+  </div>
+</section>
+
+<section id="s3" class="reveal">
+  <h2><span class="no">03</span>核心思想：从“比率”到“质量”</h2>
+  <p>普通教材的路径是：拿到报表 → 套公式算比率 → 与行业均值比大小。这本书多问一步：<b>这个数字本身的质量如何？</b>同样是 100 元应收账款，欠款方是财政部还是已经失联的小经销商，质量天差地别；同样是 20% 的净利率，靠主营业务赚的和靠卖楼赚的，含金量完全不同。“质量”在这本书里有明确含义：一项资产、一笔利润、一条现金流，<b>在多大程度上符合它名义上代表的经济实质</b>——资产能否按账面价值变现或被使用，利润是否可持续且有现金支撑，资本来源是否稳定且成本可控。</p>
+  <div class="fig" role="img" aria-label="四维质量框架图">
+    <svg viewBox="0 0 960 320" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="16.5">
+        <rect x="380" y="118" width="200" height="84" rx="12" fill="var(--navy)"/>
+        <text x="480" y="152" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="19">财务状况质量</text>
+        <text x="480" y="180" text-anchor="middle" fill="#ffffff">企业整体可信度</text>
+        <rect x="40" y="30" width="230" height="76" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="155" y="62" text-anchor="middle" fill="var(--ink)" font-weight="700">资产质量</text>
+        <text x="155" y="88" text-anchor="middle" fill="var(--ink2)">账面资产的真实成色</text>
+        <rect x="690" y="30" width="230" height="76" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="805" y="62" text-anchor="middle" fill="var(--ink)" font-weight="700">资本结构质量</text>
+        <text x="805" y="88" text-anchor="middle" fill="var(--ink2)">资金来源的稳定性与成本</text>
+        <rect x="40" y="214" width="230" height="76" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="155" y="246" text-anchor="middle" fill="var(--ink)" font-weight="700">利润质量</text>
+        <text x="155" y="272" text-anchor="middle" fill="var(--ink2)">利润的来源与可持续性</text>
+        <rect x="690" y="214" width="230" height="76" rx="10" fill="var(--tealbg)" stroke="var(--line)"/>
+        <text x="805" y="246" text-anchor="middle" fill="var(--ink)" font-weight="700">现金流量质量</text>
+        <text x="805" y="272" text-anchor="middle" fill="var(--ink2)">造血能力与现金的成色</text>
+        <line x1="270" y1="80" x2="378" y2="130" stroke="var(--gold)" stroke-width="3"/>
+        <line x1="690" y1="80" x2="582" y2="130" stroke="var(--gold)" stroke-width="3"/>
+        <line x1="270" y1="240" x2="378" y2="192" stroke="var(--gold)" stroke-width="3"/>
+        <line x1="690" y1="240" x2="582" y2="192" stroke="var(--gold)" stroke-width="3"/>
+      </g>
+    </svg>
+    <p class="figcap">图 3 · 本书的四维质量框架。比率分析并没有被抛弃，而是被放在质量判断之后：先确认数字的成色，再比较数字的大小。</p>
+  </div>
+  <div class="grid2">
+    <div class="mini"><h4>传统比率路径的盲区</h4><p>流动比率 2.0 看起来安全，但如果流动资产里塞满了卖不掉的存货和收不回的应收账款，这个 2.0 只是账面幻觉。比率把结构压成一个数，压掉的正是质量信息。</p></div>
+    <div class="mini"><h4>质量路径多做的三件事</h4><p>① 逐项审视主要资产、负债、利润构成项目的内在性质；② 把报表项目与企业的战略、上下游关系对照；③ 用现金流验证利润、用附注验证报表——交叉印证，而不是单表下结论。</p></div>
+  </div>
+  <div class="ok"><b>一句话记住全书：</b>先问“这个数字是真的吗、成色如何”，再问“这个数字是大是小”。顺序反过来，分析就会被精心修饰过的报表牵着走。</div>
+</section>
+
+<section id="linkage" class="reveal">
+  <h2><span class="no">★</span>三表勾稽演示：利润是怎么“流”进另外两张表的</h2>
+  <p>点「播放」，看一笔赊销如何同时改动三张表——这是全书交叉印证的起点。也可以用上一步／下一步手动步进。</p>
+  <div class="player" aria-label="三表勾稽步进演示">
+    <svg viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三表勾稽示意"><g font-size="16">
+      <rect x="30" y="60" width="270" height="120" rx="12" fill="var(--goldbg)" stroke="var(--gold)" stroke-width="2"/><text x="165" y="100" text-anchor="middle" font-weight="700" fill="var(--ink)">利润表</text><text id="lkP" x="165" y="135" text-anchor="middle" fill="var(--ink2)">收入 100 · 利润 +100</text>
+      <rect x="345" y="60" width="270" height="120" rx="12" fill="var(--tealbg)" stroke="var(--teal)" stroke-width="2"/><text x="480" y="100" text-anchor="middle" font-weight="700" fill="var(--ink)">资产负债表</text><text id="lkB" x="480" y="135" text-anchor="middle" fill="var(--ink2)">应收 +100 · 留存收益 +100</text>
+      <rect x="660" y="60" width="270" height="120" rx="12" fill="var(--panel2)" stroke="var(--navy)" stroke-width="2"/><text x="795" y="100" text-anchor="middle" font-weight="700" fill="var(--ink)">现金流量表</text><text id="lkC" x="795" y="135" text-anchor="middle" fill="var(--ink2)">经营现金流 0（还没收到钱）</text>
+      <path class="flowline" d="M300 120 H345 M615 120 H660" stroke="var(--gold)" stroke-width="3" fill="none"/>
+    </g></svg>
+    <div class="stage"><h3 id="lkTitle" style="margin-top:0">第 1 步 · 赊销发生</h3><p id="lkText">卖出商品 100 万元但尚未收款：利润表立刻确认收入与利润，资产负债表多出一笔应收账款、留存收益同步增加——但现金一分没进。这就是“利润是观点、现金是事实”的现场。</p></div>
+    <div class="controls"><button type="button" class="pbtn" id="lkPlay">▶ 播放</button><button type="button" class="pbtn alt" id="lkPrev">← 上一步</button><button type="button" class="pbtn alt" id="lkNext">下一步 →</button><span id="lkCount">1 / 4</span><span class="dots" id="lkDots"></span></div>
+  </div>
+  <div class="legend"><span>勾稽 1：净利润 → 留存收益</span><span>勾稽 2：现金期末余额 ＝ 现金流量表净额</span><span>勾稽 3：利润 − 现金流差额藏在应收／存货里</span></div>
+</section>
+
+<section id="s4" class="reveal">
+  <h2><span class="no">04</span>资产质量分析（第3章）</h2>
+  <p>资产负债表左边的每一行都在声称：“我值这么多钱。”资产质量分析就是逐项验货。判断标准有三条：<b>资产的存在性与真实性</b>（是不是真的有）、<b>周转与变现能力</b>（能不能按账面价值及时变成现金或被生产消耗）、<b>与其他资产组合的盈利性</b>（放在这家企业的经营里能不能赚钱）。下面以一家虚构的教学示例公司“澄江家居”（单位：百万元）演示验货顺序。</p>
+  <div class="fig" aria-label="示例公司资产质量分层条形图">
+    <div class="bar-row"><span>货币资金</span><div class="bar-track"><div class="bar-fill teal" data-w="92"></div></div><span class="bar-val">92 分</span></div>
+    <div class="bar-row"><span>应收账款</span><div class="bar-track"><div class="bar-fill" data-w="64"></div></div><span class="bar-val">64 分</span></div>
+    <div class="bar-row"><span>存货</span><div class="bar-track"><div class="bar-fill gold" data-w="48"></div></div><span class="bar-val">48 分</span></div>
+    <div class="bar-row"><span>固定资产</span><div class="bar-track"><div class="bar-fill" data-w="71"></div></div><span class="bar-val">71 分</span></div>
+    <div class="bar-row"><span>商誉</span><div class="bar-track"><div class="bar-fill red" data-w="25"></div></div><span class="bar-val">25 分</span></div>
+    <p class="figcap">图 4 · 教学示例：同一张资产负债表里，不同资产的质量评分可以相差悬殊。货币资金接近“所见即所得”；商誉不能单独变现、只能依附于被收购企业整体经营，一旦业绩变脸就靠减值“挤水分”。评分是本页为讲解设定的示意标尺，不是原书的评分体系。</p>
+  </div>
+  <h3>逐项验货的要点</h3>
+  <table>
+    <colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup>
+    <tr><th>资产项目</th><th>质量看什么</th><th>危险信号</th></tr>
+    <tr><td>货币资金</td><td>是否存在受限资金（保证金、冻结）；存量与经营规模、债务到期是否匹配</td><td>账上现金很多却同时大额举债付息——“存贷双高”要追问现金真实性</td></tr>
+    <tr><td>应收账款</td><td>账龄结构、欠款方集中度、坏账准备是否充分；增速与收入增速是否背离</td><td>收入增长 10%，应收账款增长 60%：可能在向渠道压货换报表收入</td></tr>
+    <tr><td>存货</td><td>构成（原材料/在产品/库存商品）、库龄、跌价准备；周转天数与同行的差距</td><td>库存商品连年积压却不计提跌价，利润和资产被同时高估</td></tr>
+    <tr><td>固定资产</td><td>成新率、产能利用率、折旧政策与同行相比是否“手松”</td><td>延长折旧年限直接做大当期利润；大量闲置设备不减值</td></tr>
+    <tr><td>长期股权投资 / 商誉</td><td>被投资企业的真实经营状况；并购对价与业绩承诺的兑现进度</td><td>高溢价并购、业绩承诺期满立刻变脸，随后巨额商誉减值</td></tr>
+  </table>
+  <div class="warn"><b>验货口诀：</b>越靠近现金的资产质量越容易验证，越依赖“未来故事”的资产（商誉、资本化开发支出、长期待摊）越要打折看待。资产总额不是实力，资产的“含现金量”才是。</div>
+</section>
+
+<section id="s5" class="reveal">
+  <h2><span class="no">05</span>资本结构质量分析（第4章）</h2>
+  <p>资产负债表右边回答“钱从哪里来”。资本结构质量看三件事：<b>来源的稳定性</b>（股东的钱不用还、不用付息，是最稳的底盘；短期借款随时可能被抽走）、<b>成本</b>（不同来源的价格与隐性代价）、<b>与资产结构的匹配</b>（用短期借款去盖一座三年才投产的工厂，就是期限错配，风险迟早兑现）。</p>
+  <div class="fig" role="img" aria-label="资本来源稳定性阶梯图">
+    <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="16">
+        <rect x="60" y="226" width="840" height="46" rx="8" fill="var(--teal)"/>
+        <text x="480" y="256" text-anchor="middle" fill="#ffffff" font-weight="700">股东入资与留存收益 — 不用偿还 · 无固定付息 · 稳定性最高</text>
+        <rect x="130" y="160" width="700" height="46" rx="8" fill="var(--navy2)"/>
+        <text x="480" y="190" text-anchor="middle" fill="#ffffff">长期借款与应付债券 — 期限长 · 成本明确</text>
+        <rect x="200" y="94" width="560" height="46" rx="8" fill="var(--gold)"/>
+        <text x="480" y="124" text-anchor="middle" fill="#ffffff">经营性负债（应付账款等）— 无息但依赖商业信用</text>
+        <rect x="270" y="28" width="420" height="46" rx="8" fill="var(--red)"/>
+        <text x="480" y="58" text-anchor="middle" fill="#ffffff">短期借款 — 到期刚性 · 稳定性最低</text>
+      </g>
+    </svg>
+    <p class="figcap">图 5 · 资本来源的稳定性阶梯（下稳上险）。分析时先看结构占比，再看每一层的具体条款：经营性负债无息是好事，但若是靠拖欠供应商撑出来的，一旦信用收缩会立刻反噬现金流。</p>
+  </div>
+  <h3>两个容易被忽略的分析动作</h3>
+  <ul class="tight">
+    <li><b>区分金融性负债与经营性负债。</b>有息借款是向金融机构借的钱，要付利息、到期必须还；应付账款、预收款项是经营中“占上下游的钱”，通常无息。一家企业的负债率 60%，若大头是预收款（先收钱后交货，如畅销产品的经销商打款），与大头是短期借款，风险完全不同。只看资产负债率一个数，会把这两种企业混为一谈。</li>
+    <li><b>看股东入资的“含金量”。</b>实收资本里有没有以高估的无形资产、土地使用权出资？资本公积的形成过程是否伴随资产重估的虚增？股东入资质量差，等于地基里掺了沙。</li>
+  </ul>
+  <div class="formula">资产负债率 = 负债总额 ÷ 资产总额；产权比率 = 负债总额 ÷ 股东权益；利息保障倍数 = 息税前利润 ÷ 利息费用</div>
+  <div class="note"><b>与资产章的联动：</b>资本结构质量必须和资产质量对照看——用稳定的长期资本支撑长期资产、用经营性现金流覆盖短期债务，是稳健结构；反之，“短债长投 + 资产难变现”是爆雷企业的经典组合。</div>
+</section>
+
+<section id="s6" class="reveal">
+  <h2><span class="no">06</span>利润质量分析（第5章）</h2>
+  <p>利润表最下面那个“净利润”把很多性质不同的东西加在了一起。本书利润质量分析的核心工具是<b>核心利润</b>：只算企业靠日常经营、靠卖产品和服务赚到的钱，把投资收益、公允价值变动、资产处置、政府补助、营业外收支这些“非日常、难持续”的部分剥出去。核心利润的形成过程，就是毛利减去与经营直接相关的税金及附加、销售费用、管理费用、研发费用和财务费用。</p>
+  <div class="formula">核心利润 ≈ 营业收入 − 营业成本 − 税金及附加 − 销售费用 − 管理费用 − 研发费用 − 财务费用</div>
+  <div class="fig" aria-label="利润结构拆解条形图（教学示例）">
+    <div class="bar-row"><span>核心利润</span><div class="bar-track"><div class="bar-fill teal" data-w="58"></div></div><span class="bar-val">58</span></div>
+    <div class="bar-row"><span>投资收益</span><div class="bar-track"><div class="bar-fill gold" data-w="22"></div></div><span class="bar-val">22</span></div>
+    <div class="bar-row"><span>资产处置收益</span><div class="bar-track"><div class="bar-fill gold" data-w="9"></div></div><span class="bar-val">9</span></div>
+    <div class="bar-row"><span>政府补助等其他</span><div class="bar-track"><div class="bar-fill gold" data-w="11"></div></div><span class="bar-val">11</span></div>
+    <p class="figcap">图 6 · 教学示例：某公司净利润 100（百万元）的构成。只有 58 来自核心经营；其余 42 来自投资收益、卖资产和补助——明年还能不能有，要逐项打问号。看利润先看结构，再看总额。</p>
+  </div>
+  <h3>利润质量的三个层次</h3>
+  <div class="grid3">
+    <div class="mini"><h4>结构质量</h4><p>核心利润占利润总额的比重越高，利润的“主心骨”越硬；靠非经常项目凑出来的增长，基数效应一过就会现形。</p></div>
+    <div class="mini"><h4>形成过程质量</h4><p>收入确认是否激进（提前确认、压货确认）、成本费用是否完整（该计提的减值与费用有没有往后拖），决定利润是不是“做”出来的。</p></div>
+    <div class="mini"><h4>结果质量</h4><p>利润最终要接受现金流的检验：净利润常年大于经营活动现金净流量、差额越拉越大，说明利润停留在应收账款和存货里，没有变成钱。</p></div>
+  </div>
+  <div class="warn"><b>经典陷阱：</b>“扣非净利润”与净利润长期大幅背离、投资收益常年占利润三成以上、第四季度突然靠资产处置扭亏——这些都是利润质量亮红灯的典型形态，本书的案例章节反复演练的正是这类识别。</div>
+</section>
+
+<section id="s7" class="reveal">
+  <h2><span class="no">07</span>现金流量质量分析（第6章）</h2>
+  <p>现金流量表按经营、投资、筹资三类记录现金进出。现金流量质量分析先看<b>经营活动现金净流量</b>：它是企业不靠借钱、不靠股东投钱、仅凭主业自我造血的能力。再看三类现金流的组合形态——不同组合对应企业完全不同的生命周期与风险状态。</p>
+  <table>
+    <colgroup><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:61%"></colgroup>
+    <tr><th class="num">经营</th><th class="num">投资</th><th class="num">筹资</th><th>组合解读</th></tr>
+    <tr><td class="num">＋</td><td class="num">−</td><td class="num">−</td><td>成熟健康型：主业造血，一边扩张投资、一边还债或分红，三张表互相印证。</td></tr>
+    <tr><td class="num">＋</td><td class="num">−</td><td class="num">＋</td><td>扩张融资型：造血为正但不够花，靠外部融资补扩张缺口，看投资去向与回报。</td></tr>
+    <tr><td class="num">−</td><td class="num">＋</td><td class="num">＋</td><td>失血变卖型：主业亏现金，靠卖资产和借钱续命，持续性最差，要高度警惕。</td></tr>
+    <tr><td class="num">−</td><td class="num">−</td><td class="num">＋</td><td>初创投入型：尚未造血、持续投入、全靠融资——初创企业常见，成熟企业出现则异常。</td></tr>
+  </table>
+  <h3>现金转换周期计算器：钱被压在营运里多少天</h3>
+  <p>利润质量最终落在营运效率上。现金转换周期（Cash Conversion Cycle, CCC）把存货、应收、应付三段占用拼成一条时间轴：从付钱买货到收回货款，企业自己的钱被垫进去多少天。改一改下面三个输入（教学示例数据），看周期如何变化。</p>
+  <div class="calc" aria-label="现金转换周期计算器">
+    <div class="row">
+      <div><label for="dio">存货周转天数 DIO（天）</label><input id="dio" type="number" value="68" min="0" step="1"></div>
+      <div><label for="dso">应收账款周转天数 DSO（天）</label><input id="dso" type="number" value="45" min="0" step="1"></div>
+      <div><label for="dpo">应付账款周转天数 DPO（天）</label><input id="dpo" type="number" value="52" min="0" step="1"></div>
+    </div>
+    <div class="out">
+      <div>现金转换周期 CCC ＝ DIO ＋ DSO − DPO ＝ <span class="big" id="cccOut">61 天</span></div>
+      <div id="cccMsg" style="margin-top:6px"></div>
+      <div class="bar-row" style="margin-top:12px"><span>存货占用</span><div class="bar-track"><div class="bar-fill" id="barDio"></div></div><span class="bar-val" id="valDio"></span></div>
+      <div class="bar-row"><span>应收占用</span><div class="bar-track"><div class="bar-fill gold" id="barDso"></div></div><span class="bar-val" id="valDso"></span></div>
+      <div class="bar-row"><span>应付抵减</span><div class="bar-track"><div class="bar-fill teal" id="barDpo"></div></div><span class="bar-val" id="valDpo"></span></div>
+    </div>
+  </div>
+  <div class="note"><b>怎么读 CCC：</b>周期越长，企业为每一轮经营垫付的资金越多，增长越快越“吃钱”；周期为负（如强势零售商先收钱、后付供应商）意味着上下游在为企业提供无息融资。CCC 突然拉长，往往是存货积压或渠道压货的早期信号，比利润下滑更早出现。</div>
+</section>
+
+<section id="s8" class="reveal">
+  <h2><span class="no">08</span>比率分析全景</h2>
+  <p>在质量判断之后，比率才登场。比率的正确用法是<b>趋势看变化、同行看位置、结构看原因</b>，而不是背“流动比率大于 2 就好”这类脱离行业的教条。下表汇总四大类常用比率（分母用平均余额是通行口径，速动资产＝流动资产−存货）。</p>
+  <div class="fig" role="img" aria-label="比率罗盘：四类比率各看一面"><svg viewBox="0 0 960 170" xmlns="http://www.w3.org/2000/svg"><g font-size="16"><circle cx="480" cy="85" r="58" fill="var(--panel2)" stroke="var(--gold)" stroke-width="3"/><text x="480" y="80" text-anchor="middle" font-weight="700" fill="var(--ink)">比率</text><text x="480" y="105" text-anchor="middle" fill="var(--ink2)">是提问工具</text><g class="floaty"><rect x="40" y="45" width="200" height="80" rx="10" fill="var(--tealbg)"/><text x="140" y="80" text-anchor="middle" fill="var(--ink)" font-weight="700">偿债</text><text x="140" y="105" text-anchor="middle" fill="var(--ink2)">还得起吗</text></g><g class="floaty"><rect x="720" y="45" width="200" height="80" rx="10" fill="var(--tealbg)"/><text x="820" y="80" text-anchor="middle" fill="var(--ink)" font-weight="700">营运</text><text x="820" y="105" text-anchor="middle" fill="var(--ink2)">转得快吗</text></g><text x="330" y="90" text-anchor="middle" fill="var(--ink)">盈利 · 赚得多吗</text><text x="630" y="90" text-anchor="middle" fill="var(--ink)">发展 · 长得稳吗</text></g></svg><p class="figcap">图 · 比率罗盘：四类比率各照一面，任何一面发亮都不能单独下结论。</p></div>
+  <table>
+    <colgroup><col style="width:16%"><col style="width:22%"><col style="width:34%"><col style="width:28%"></colgroup>
+    <tr><th>类别</th><th>比率</th><th>公式</th><th>最常见的误读</th></tr>
+    <tr><td>偿债能力</td><td>流动比率</td><td>流动资产 ÷ 流动负债</td><td>不看流动资产的成色，存货与烂应收会把比率“灌水”</td></tr>
+    <tr><td>偿债能力</td><td>速动比率</td><td>速动资产 ÷ 流动负债</td><td>以为剔除存货就万事大吉，应收账款同样可能收不回</td></tr>
+    <tr><td>偿债能力</td><td>资产负债率</td><td>负债总额 ÷ 资产总额</td><td>不分经营性与金融性负债，把预收款多的企业误判为高风险</td></tr>
+    <tr><td>营运能力</td><td>应收账款周转天数</td><td>365 ÷（营业收入 ÷ 平均应收账款）</td><td>只看年末时点数，不用平均余额，会被年末突击回款美化</td></tr>
+    <tr><td>营运能力</td><td>存货周转天数</td><td>365 ÷（营业成本 ÷ 平均存货）</td><td>与收入口径混用；不同行业的正常天数相差数倍，不能跨行业比</td></tr>
+    <tr><td>盈利能力</td><td>销售净利率</td><td>净利润 ÷ 营业收入</td><td>不拆利润结构，非经常收益会把净利率垫高（见第 06 节）</td></tr>
+    <tr><td>盈利能力</td><td>总资产报酬率 ROA</td><td>净利润 ÷ 平均资产总额</td><td>与 ROE 混用；ROA 衡量资产赚钱效率，不含杠杆放大</td></tr>
+    <tr><td>盈利能力</td><td>净资产收益率 ROE</td><td>净利润 ÷ 平均股东权益</td><td>高 ROE 可能是高杠杆撑的，必须用杜邦分解拆开看（下节）</td></tr>
+    <tr><td>发展能力</td><td>营业收入增长率</td><td>（本年收入 − 上年收入）÷ 上年收入</td><td>只看增速不看应收与现金流，压货式增长会伪装成高成长</td></tr>
+  </table>
+  <div class="ok"><b>比率使用的三条纪律：</b>① 任何单个比率都不下结论，至少三类证据交叉印证；② 与同行比之前先统一口径（平均余额还是时点数、是否扣非）；③ 比率异常先回到报表项目本身找原因——比率是提问工具，不是答案。</div>
+</section>
+
+<section id="s9" class="reveal">
+  <h2><span class="no">09</span>杜邦分析实验室（第9章）</h2>
+  <p>第 9 章的综合分析方法里，杜邦分析（DuPont Analysis）是最经典的一件工具：它把 ROE 一层层拆开，让你看清高回报到底来自<b>赚得多（净利率）</b>、<b>转得快（资产周转）</b>还是<b>借得多（权益乘数）</b>。三因子再往下拆，就是五因子：税负、利息负担、经营利润率、周转率、杠杆。修改下面任意输入，ROE 与分解会即时重算（教学示例数据）。</p>
+  <div class="formula">ROE ＝ 销售净利率 × 总资产周转率 × 权益乘数 ＝（净利润÷收入）×（收入÷平均资产）×（平均资产÷平均权益）</div>
+  <div class="calc" aria-label="杜邦分析计算器">
+    <div class="row">
+      <div><label for="ni">净利润（百万元）</label><input id="ni" type="number" value="120" step="1"></div>
+      <div><label for="rev">营业收入（百万元）</label><input id="rev" type="number" value="2000" step="10"></div>
+      <div><label for="ta">平均资产总额（百万元）</label><input id="ta" type="number" value="1600" step="10"></div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <div><label for="eq">平均股东权益（百万元）</label><input id="eq" type="number" value="800" step="10"></div>
+      <div><label for="ebt">利润总额（百万元，五因子用）</label><input id="ebt" type="number" value="160" step="1"></div>
+      <div><label for="ebit">息税前利润（百万元，五因子用）</label><input id="ebit" type="number" value="210" step="1"></div>
+    </div>
+    <div class="out">
+      <div>净资产收益率 ROE ＝ <span class="big" id="roeOut">15.0%</span> <span id="roeCheck"></span></div>
+      <div class="bar-row" style="margin-top:12px"><span>销售净利率</span><div class="bar-track"><div class="bar-fill" id="barNpm"></div></div><span class="bar-val" id="valNpm"></span></div>
+      <div class="bar-row"><span>资产周转率</span><div class="bar-track"><div class="bar-fill gold" id="barTat"></div></div><span class="bar-val" id="valTat"></span></div>
+      <div class="bar-row"><span>权益乘数</span><div class="bar-track"><div class="bar-fill teal" id="barEm"></div></div><span class="bar-val" id="valEm"></span></div>
+      <div id="dupMsg" style="margin-top:10px"></div>
+      <div id="fiveOut" style="margin-top:8px;font-size:.98rem"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="mini"><h4>薄利多销型</h4><p>净利率低、周转快：超市与快消品的典型形态。ROE 的命门在周转与费用控制，毛利率的小数点后一位都是生死线。</p></div>
+    <div class="mini"><h4>厚利慢周转型</h4><p>净利率高、周转慢：高端白酒、奢侈品的形态。命门在品牌与定价权，一旦提价能力丢失，ROE 会成倍下滑。</p></div>
+  </div>
+  <div class="warn"><b>杜邦的警示功能：</b>若 ROE 上升主要由权益乘数（加杠杆）贡献，而净利率与周转率在下滑，这不是经营改善，而是风险加码——这正是把杜邦放进“质量分析”框架里看的意义。</div>
+</section>
+
+<section id="s10" class="reveal">
+  <h2><span class="no">10</span>合并报表与报表之外的信息（第7、8章）</h2>
+  <p>集团企业有两套报表：母公司个别报表与合并报表。本书特别强调<b>对照着看</b>：合并报表展示集团整体实力，母公司报表决定上市公司本身能拿出多少钱分红、还债。两者的裂口处，藏着集团运作的关键信息。</p>
+  <div class="fig" role="img" aria-label="母公司报表与合并报表对照图">
+    <svg viewBox="0 0 960 260" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="16">
+        <rect x="50" y="40" width="380" height="180" rx="12" fill="var(--panel2)" stroke="var(--line)"/>
+        <text x="240" y="76" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="18">母公司个别报表</text>
+        <text x="240" y="112" text-anchor="middle" fill="var(--ink2)">长期股权投资按成本法躺在账上</text>
+        <text x="240" y="142" text-anchor="middle" fill="var(--ink2)">利润主要来自子公司分红</text>
+        <text x="240" y="172" text-anchor="middle" fill="var(--ink2)">决定分红与偿债的真实钱袋</text>
+        <rect x="530" y="40" width="380" height="180" rx="12" fill="var(--goldbg)" stroke="var(--line)"/>
+        <text x="720" y="76" text-anchor="middle" fill="var(--ink)" font-weight="700" font-size="18">合并报表</text>
+        <text x="720" y="112" text-anchor="middle" fill="var(--ink2)">子公司资产负债逐项并入</text>
+        <text x="720" y="142" text-anchor="middle" fill="var(--ink2)">内部交易抵销后的集团全貌</text>
+        <text x="720" y="172" text-anchor="middle" fill="var(--ink2)">商誉在这里确认与减值</text>
+        <line x1="430" y1="130" x2="528" y2="130" stroke="var(--gold)" stroke-width="3"/>
+        <text x="479" y="112" text-anchor="middle" fill="var(--ink)" font-weight="700">对照</text>
+      </g>
+    </svg>
+    <p class="figcap">图 7 · 两套报表的分工：看集团实力用合并报表，看上市公司自身的现金与分配能力必须回到母公司报表；两者差异（如合并赚钱、母公司账上没钱）本身就是分析线索。</p>
+  </div>
+  <h3>第 8 章：报表之外的四类信息</h3>
+  <ul class="tight">
+    <li><b>附注</b>：会计政策与估计变更、关联方交易、或有事项、承诺事项——修饰报表的手法大多会在附注里留下脚印，改折旧年限、改收入确认政策都要在这里找。</li>
+    <li><b>审计报告</b>：标准无保留意见之外，保留意见、强调事项段、关键审计事项（KAM）是审计师留给读者的风险提示，非标意见直接亮红灯。</li>
+    <li><b>管理层讨论与分析（MD&amp;A）</b>：管理层对经营的自述，要与报表数字互证；只谈成绩不谈现金流缺口的 MD&amp;A 本身就是信息。</li>
+    <li><b>其他披露</b>：股东结构与质押、诉讼仲裁、对外担保——表外风险往往先在这些角落出现，再传导进报表。</li>
+  </ul>
+</section>
+
+<section id="s11" class="reveal">
+  <h2><span class="no">11</span>综合分析工作流</h2>
+  <p>把全书收束成一张可执行的一页纸流程。拿到一家公司的年报，按这个顺序走，基本就是本书九章的实战版：</p>
+  <div class="fig" role="img" aria-label="综合分析六步流程图">
+    <svg viewBox="0 0 960 150" xmlns="http://www.w3.org/2000/svg">
+      <g font-size="15.5">
+        <rect x="10" y="45" width="140" height="60" rx="9" fill="var(--panel2)" stroke="var(--line)"/><text x="80" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">1 定框架</text><text x="80" y="94" text-anchor="middle" fill="var(--ink2)">行业与战略背景</text>
+        <rect x="170" y="45" width="140" height="60" rx="9" fill="var(--tealbg)" stroke="var(--line)"/><text x="240" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">2 验资产</text><text x="240" y="94" text-anchor="middle" fill="var(--ink2)">资产质量</text>
+        <rect x="330" y="45" width="140" height="60" rx="9" fill="var(--tealbg)" stroke="var(--line)"/><text x="400" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">3 看资本</text><text x="400" y="94" text-anchor="middle" fill="var(--ink2)">结构与期限匹配</text>
+        <rect x="490" y="45" width="140" height="60" rx="9" fill="var(--tealbg)" stroke="var(--line)"/><text x="560" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">4 称利润</text><text x="560" y="94" text-anchor="middle" fill="var(--ink2)">核心利润占比</text>
+        <rect x="650" y="45" width="140" height="60" rx="9" fill="var(--tealbg)" stroke="var(--line)"/><text x="720" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">5 核现金</text><text x="720" y="94" text-anchor="middle" fill="var(--ink2)">造血与 CCC</text>
+        <rect x="810" y="45" width="140" height="60" rx="9" fill="var(--goldbg)" stroke="var(--gold)" stroke-width="2"/><text x="880" y="72" text-anchor="middle" fill="var(--ink)" font-weight="700">6 下综合</text><text x="880" y="94" text-anchor="middle" fill="var(--ink2)">杜邦 + 结论</text>
+        <g stroke="var(--gold)" stroke-width="3"><line x1="150" y1="75" x2="168" y2="75"/><line x1="310" y1="75" x2="328" y2="75"/><line x1="470" y1="75" x2="488" y2="75"/><line x1="630" y1="75" x2="648" y2="75"/><line x1="790" y1="75" x2="808" y2="75"/></g>
+      </g>
+    </svg>
+    <p class="figcap">图 8 · 六步综合分析流程：先背景、后四维质量、最后综合。每一步的结论都要能指回具体的报表项目与附注页码。</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">一页纸检查清单</h3>
+    <ul class="tight">
+      <li>货币资金与有息负债是否“双高”？受限资金占比多少？</li>
+      <li>应收账款、存货增速是否显著跑赢收入增速？账龄与库龄结构如何？</li>
+      <li>商誉与长期资产有没有该减值而未减值的迹象？</li>
+      <li>负债里经营性与金融性的比例如何？短债是否支撑了长投？</li>
+      <li>核心利润占利润总额多少？非经常项目今年靠什么撑？</li>
+      <li>经营现金净流量与净利润的差额走向如何？CCC 拉长还是缩短？</li>
+      <li>母公司报表与合并报表的裂口在哪里？分红能力是真是假？</li>
+      <li>附注里的政策变更、关联交易、担保与诉讼，审计意见是否非标？</li>
+      <li>ROE 的驱动来自净利率、周转还是杠杆？与同行比差在哪一项？</li>
+    </ul>
+  </div>
+  <div class="note"><b>与后续学习的衔接：</b>这套质量框架是“看报表”的功夫；把它接到估值上（报表调整 → 预测 → 折现），就是 Damodaran《投资估价》与财务建模类教材的地盘。先有质量判断，预测数字才不至于建在沙地上。</div>
+</section>
+
+<section id="appA" class="reveal">
+  <h2><span class="no">附录 A</span>术语表</h2>
+  <table>
+    <colgroup><col style="width:24%"><col style="width:26%"><col style="width:50%"></colgroup>
+    <tr><th>术语</th><th>英文</th><th>含义（本页口径）</th></tr>
+    <tr><td>资产质量</td><td>Asset Quality</td><td>账面资产与其实质变现、使用价值的吻合程度。</td></tr>
+    <tr><td>资本结构质量</td><td>Capital Structure Quality</td><td>资金来源的稳定性、成本与期限匹配程度。</td></tr>
+    <tr><td>核心利润</td><td>Core Profit</td><td>日常经营活动形成的利润，剥离投资收益、处置收益、补助等非核心项目后的经营成果。</td></tr>
+    <tr><td>利润质量</td><td>Earnings Quality</td><td>利润的结构、可持续性与现金支撑程度。</td></tr>
+    <tr><td>现金转换周期</td><td>Cash Conversion Cycle (CCC)</td><td>DIO＋DSO−DPO，企业资金被营运环节占用的净天数。</td></tr>
+    <tr><td>权益乘数</td><td>Equity Multiplier</td><td>平均资产总额 ÷ 平均股东权益，衡量杠杆放大倍数。</td></tr>
+    <tr><td>杜邦分析</td><td>DuPont Analysis</td><td>把 ROE 分解为盈利、周转、杠杆因子的综合分析方法。</td></tr>
+    <tr><td>经营性负债</td><td>Operating Liabilities</td><td>经营中形成的应付账款、预收款项等，通常无息。</td></tr>
+    <tr><td>金融性负债</td><td>Financial Liabilities</td><td>向金融机构或资本市场借入、需付息偿还的负债。</td></tr>
+    <tr><td>商誉减值</td><td>Goodwill Impairment</td><td>并购形成的商誉在被收购资产组盈利不及预期时计提的减值损失。</td></tr>
+    <tr><td>关键审计事项</td><td>Key Audit Matters (KAM)</td><td>审计师在审计报告中沟通的、对本期审计最为重要的事项。</td></tr>
+    <tr><td>非经常性损益</td><td>Non-recurring Gains/Losses</td><td>与日常经营无直接关系、不可持续的损益项目，证监会口径下需单独披露。</td></tr>
+  </table>
+</section>
+
+<section id="appB" class="reveal">
+  <h2><span class="no">附录 B</span>来源与核实说明</h2>
+  <p>本页书目信息与目录结构的核实依据如下（访问于 2026 年 12 月）：</p>
+  <ul class="tight">
+    <li>《财务报表分析（第4版）》图书目录数据（出版社：中国人民大学出版社；ISBN：9787300250403；版次：4；出版时间：2017 年 11 月）：<a href="https://tushu.tinynews.org/books/12236965" target="_blank" rel="noopener">图书页</a></li>
+    <li>官方配套用书《财务报表分析（第4版）案例分析与学习指导》（中国人民大学出版社，2018 年，ISBN 9787300254722）目录与作者简介——其章节划分与主教材九章一一对应，本页全书地图据此核对：<a href="https://book.tinynews.org/books/12309037" target="_blank" rel="noopener">配套用书页</a></li>
+    <li>作者与版次沿革（初版 2008、第 2 版 2011、第 3 版 2014、第 4 版 2017）：见配套用书作者简介与主教材前言信息，同上链接。</li>
+  </ul>
+  <p>说明：原书各章的节级细目未能从公开一手渠道逐节核全，本页因此只呈现已核实的<b>章级目录</b>，节级内容为本页围绕原书框架所作的原创讲解，不冒充原书原文；所有公司数字均为虚构教学示例。个别年份与奖项信息以配套用书公开的作者简介为准。</p>
+</section>
+
+<footer>
+  <p>《财务报表分析》（第4版）教程页 · 原书：张新民、钱爱民著，中国人民大学出版社，ISBN 978-7-300-25040-3。本页为学习讲解，与原书作者及出版社无隶属关系；引用框架名称（资产质量、资本结构质量、利润质量、现金流量质量、核心利润）为原书方法论术语。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // progress bar
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  // count-up
+  var counted = new WeakSet();
+  function countUp(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    if(reduced){ el.textContent = target; return; }
+    var t0 = null, dur = 1100;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts-t0)/dur, 1);
+      el.textContent = Math.round(target * (0.2 + 0.8*p) * (p<1?1:1) * (p===1?1:1)) && Math.round(target*p);
+      if(p<1) requestAnimationFrame(step); else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+  // reveal + bars + counters
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add("in");
+      e.target.querySelectorAll("[data-count]").forEach(function(el){ if(!counted.has(el)){ counted.add(el); countUp(el);} });
+      e.target.querySelectorAll(".bar-fill[data-w]").forEach(function(f){ f.style.width = f.getAttribute("data-w") + "%"; });
+      io.unobserve(e.target);
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".reveal").forEach(function(s){ io.observe(s); });
+  document.querySelectorAll(".keynum .n").forEach(function(el){
+    var io2 = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting && !counted.has(el)){ counted.add(el); countUp(el); io2.disconnect(); } }); }, {threshold:.4});
+    io2.observe(el);
+  });
+  if(reduced){ document.querySelectorAll(".bar-fill[data-w]").forEach(function(f){ f.style.width = f.getAttribute("data-w")+"%"; }); }
+  // Safety fallback: never leave body text hidden if observer misses
+  setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(s){ s.classList.add("in"); s.querySelectorAll(".bar-fill[data-w]").forEach(function(f){ f.style.width=f.getAttribute("data-w")+"%"; }); }); }, 2800);
+  // Three-statement linkage player
+  (function(){
+    var steps=[
+      {t:"第 1 步 · 赊销发生",x:"卖出商品 100 万元但尚未收款：利润表立刻确认收入与利润，资产负债表多出一笔应收账款、留存收益同步增加——但现金一分没进。这就是“利润是观点、现金是事实”的现场。",p:"收入 100 · 利润 +100",b:"应收 +100 · 留存收益 +100",c:"经营现金流 0（还没收到钱）"},
+      {t:"第 2 步 · 采购与备货",x:"企业花现金 60 万元购入存货：利润表暂无影响，资产负债表里现金变存货（资产内部换形态），现金流量表经营流出 −60。利润没变，现金先走。",p:"暂无影响",b:"现金 −60 · 存货 +60",c:"经营现金流 −60"},
+      {t:"第 3 步 · 客户回款",x:"客户支付 100 万元货款：利润表不再重复确认收入，资产负债表应收变现金，现金流量表经营流入 +100。此刻第 1 步的“纸面利润”才真正落袋。",p:"不再重复确认",b:"应收 −100 · 现金 +100",c:"经营现金流 +100"},
+      {t:"第 4 步 · 分红与留存",x:"公司决定分红 30 万元：留存收益与现金同时减少 30，利润表不受影响。看懂这一步，就懂了为什么“合并报表赚钱、母公司没钱分红”必须回到母公司报表核查。",p:"不受影响",b:"现金 −30 · 留存收益 −30",c:"筹资现金流 −30（分红）"}
+    ];
+    var i=0,timer=null, T=document.getElementById("lkTitle"), X=document.getElementById("lkText"), C=document.getElementById("lkCount"), D=document.getElementById("lkDots"), P=document.getElementById("lkPlay");
+    if(!T) return;
+    steps.forEach(function(_,k){ var d=document.createElement("button"); d.type="button"; d.className="dot"; d.setAttribute("aria-label","第"+(k+1)+"步"); d.addEventListener("click",function(){stop();show(k);}); D.appendChild(d); });
+    function show(k){ i=(k+steps.length)%steps.length; var s=steps[i]; T.textContent=s.t; X.textContent=s.x; document.getElementById("lkP").textContent=s.p; document.getElementById("lkB").textContent=s.b; document.getElementById("lkC").textContent=s.c; C.textContent=(i+1)+" / "+steps.length; Array.prototype.forEach.call(D.children,function(d,j){ d.classList.toggle("on",j===i); }); }
+    function stop(){ if(timer){clearInterval(timer);timer=null;P.textContent="▶ 播放";} }
+    P.addEventListener("click",function(){ if(timer){stop();return;} if(reduced){show(i+1);return;} P.textContent="⏸ 暂停"; timer=setInterval(function(){ if(i===steps.length-1){stop();return;} show(i+1); },2600); });
+    document.getElementById("lkPrev").addEventListener("click",function(){stop();show(i-1);});
+    document.getElementById("lkNext").addEventListener("click",function(){stop();show(i+1);});
+    show(0);
+  })();
+
+  // chapter explorer
+  var chapters = [
+    {t:"第1章 财务报表分析概论", q:"要回答的问题：谁在用报表分析？分析的目标、对象与信息来源是什么？", p:"抓手：分析主体（股东、债权人、管理层、监管者）各自的关切不同，同一套报表会读出不同结论；先明确“为谁分析、分析什么”，后面的指标选择才有方向。"},
+    {t:"第2章 财务报表分析基础", q:"要回答的问题：报表信息从哪里来？会计政策与估计如何影响数字的可比性？", p:"抓手：报表体系（主表＋附注）、审计意见的类型、会计政策变更的识别；比较分析、比率分析、趋势分析、因素分析四种基本方法的适用场景。"},
+    {t:"第3章 资产质量分析", q:"要回答的问题：账面资产离真实价值有多远？", p:"抓手：逐项验货——货币资金、应收款项、存货、固定资产、长期投资与商誉，逐项看真实性、变现力与盈利性（见第 04 节）。"},
+    {t:"第4章 资本结构质量分析", q:"要回答的问题：企业的钱从哪里来，稳不稳、贵不贵、配不配？", p:"抓手：区分经营性与金融性负债，看来源稳定性阶梯与资产期限的匹配（见第 05 节）。"},
+    {t:"第5章 利润质量分析", q:"要回答的问题：利润是主业赚的，还是凑出来的？明年还有吗？", p:"抓手：核心利润的剥离与计算、利润结构与形成过程、利润与现金流的互证（见第 06 节）。"},
+    {t:"第6章 现金流量质量分析", q:"要回答的问题：企业自己造血的能力如何？现金的组合形态说明它处在什么状态？", p:"抓手：经营现金净流量的成色、三类现金流的组合解读、营运资本占用与 CCC（见第 07 节）。"},
+    {t:"第7章 合并报表分析", q:"要回答的问题：集团整体与上市公司本身，是不是一回事？", p:"抓手：母公司报表与合并报表对照，关注长期股权投资、商誉、内部交易抵销与少数股东权益（见第 10 节）。"},
+    {t:"第8章 财务报告的其他重要信息分析", q:"要回答的问题：主表之外，风险还藏在哪里？", p:"抓手：附注、审计报告与关键审计事项、MD&A、关联交易与或有事项（见第 10 节）。"},
+    {t:"第9章 财务报表的综合分析方法", q:"要回答的问题：把分项判断拼成整体结论，用什么工具？", p:"抓手：杜邦分析体系为代表的综合分解方法，把盈利、营运、杠杆放回同一个框架（见第 09 节）。"}
+  ];
+  var chipsBox = document.getElementById("chapChips");
+  var detail = document.getElementById("chapDetail");
+  function showChap(i){
+    chapters.forEach(function(c, j){ chipsBox.children[j].setAttribute("aria-pressed", j===i ? "true" : "false"); });
+    var c = chapters[i];
+    detail.innerHTML = "<h4>" + c.t + "</h4><p><b>" + c.q + "</b></p><p>" + c.p + "</p>";
+  }
+  chapters.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = "第" + (i+1) + "章";
+    b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){ showChap(i); });
+    chipsBox.appendChild(b);
+  });
+  showChap(4);
+
+  // CCC calculator
+  var dio = document.getElementById("dio"), dso = document.getElementById("dso"), dpo = document.getElementById("dpo");
+  function num(el){ var v = parseFloat(el.value); return isNaN(v) ? 0 : v; }
+  function setBar(fill, val, days, max){
+    document.getElementById(fill).style.width = Math.max(0, Math.min(days/max*100, 100)) + "%";
+    document.getElementById(val).textContent = days + " 天";
+  }
+  function calcCCC(){
+    var a = num(dio), b = num(dso), c = num(dpo), ccc = a + b - c;
+    document.getElementById("cccOut").textContent = ccc + " 天";
+    var max = Math.max(a, b, c, 1);
+    setBar("barDio", "valDio", a, max); setBar("barDso", "valDso", b, max); setBar("barDpo", "valDpo", c, max);
+    var msg = document.getElementById("cccMsg");
+    if(ccc < 0) msg.innerHTML = "<b>负周期：</b>先收钱、后付款，上下游在为企业提供无息融资，常见于强势渠道型企业——但要确认不是靠拖欠供应商硬撑。";
+    else if(ccc <= 40) msg.innerHTML = "<b>周期较短：</b>营运资金占用较轻，增长对现金的消耗较小；继续盯紧存货与应收的增速是否跑赢收入。";
+    else if(ccc <= 90) msg.innerHTML = "<b>周期中等：</b>每一轮经营要垫付约 " + ccc + " 天的资金，扩张越快、资金缺口越大，需要稳定的融资安排配合。";
+    else msg.innerHTML = "<b>周期偏长：</b>资金被存货与应收长期占用，企业增长高度“吃钱”；优先排查存货积压与渠道压货。";
+  }
+  [dio, dso, dpo].forEach(function(el){ el.addEventListener("input", calcCCC); });
+  calcCCC();
+
+  // DuPont calculator
+  var ni = document.getElementById("ni"), rev = document.getElementById("rev"), ta = document.getElementById("ta"),
+      eq = document.getElementById("eq"), ebt = document.getElementById("ebt"), ebit = document.getElementById("ebit");
+  function pct(x){ return (x*100).toFixed(1) + "%"; }
+  function calcDup(){
+    var NI = num(ni), R = num(rev), A = num(ta), E = num(eq), EBT = num(ebt), EBIT = num(ebit);
+    var npm = R!==0 ? NI/R : 0, tat = A!==0 ? R/A : 0, em = E!==0 ? A/E : 0;
+    var roe = npm * tat * em, roeDirect = E!==0 ? NI/E : 0;
+    document.getElementById("roeOut").textContent = pct(roe);
+    document.getElementById("roeCheck").textContent = "（直接法 净利润÷权益 ＝ " + pct(roeDirect) + "，两法应一致）";
+    document.getElementById("barNpm").style.width = Math.min(Math.abs(npm)*400, 100) + "%";
+    document.getElementById("valNpm").textContent = pct(npm);
+    document.getElementById("barTat").style.width = Math.min(tat*40, 100) + "%";
+    document.getElementById("valTat").textContent = tat.toFixed(2) + " 次";
+    document.getElementById("barEm").style.width = Math.min(em*25, 100) + "%";
+    document.getElementById("valEm").textContent = em.toFixed(2) + " 倍";
+    var msg = document.getElementById("dupMsg");
+    var parts = [[Math.abs(npm), "净利率"], [Math.abs(tat)/3, "周转"], [Math.abs(em)/6, "杠杆"]];
+    if(em >= 3) msg.innerHTML = "<b>提示：</b>权益乘数已达 " + em.toFixed(2) + " 倍，ROE 中杠杆的贡献显著——请回到第 05 节核对负债结构与利息保障倍数，再判断这份回报的质量。";
+    else if(npm >= 0.15) msg.innerHTML = "<b>提示：</b>净利率是当前 ROE 的主要支柱，属于“厚利”型驱动；重点验证核心利润占比与定价权的可持续性（第 06 节）。";
+    else if(tat >= 1.5) msg.innerHTML = "<b>提示：</b>周转率是当前 ROE 的主要支柱，属于“薄利多销”型驱动；重点看 CCC 与费用控制（第 07 节）。";
+    else msg.innerHTML = "<b>提示：</b>三个因子相对均衡；把同一组数与同行、与自身历史各比一遍，找出变化最大的那个因子，那就是今年 ROE 变动的解释。";
+    if(R!==0 && A!==0 && EBT!==0 && EBIT!==0){
+      var tax = NI/EBT, intb = EBT/EBIT, opm = EBIT/R;
+      document.getElementById("fiveOut").innerHTML = "<b>五因子分解：</b>ROE ＝ 税负因子 " + tax.toFixed(3) + " × 利息负担因子 " + intb.toFixed(3) + " × 息税前利润率 " + pct(opm) + " × 周转率 " + tat.toFixed(2) + " × 权益乘数 " + em.toFixed(2) + " ＝ " + pct(tax*intb*opm*tat*em) + "。利息负担因子越低，说明利息吃掉的利润越多，杠杆的代价越贵。";
+    }
+  }
+  [ni, rev, ta, eq, ebt, ebit].forEach(function(el){ el.addEventListener("input", calcDup); });
+  calcDup();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>投资价值评估教程 · 《投资价值评估》（中国市场出版社）精读</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f7f5f0; --surface:#fffdf8; --surface2:#efe9dc; --ink:#23201a; --muted:#6d6656;
+    --line:#ddd3bf; --accent:#8a5a1e; --accent2:#1f5f4a; --accent-soft:#f3e7cf;
+    --good:#1f7a4d; --warn:#b3541e; --bad:#a83232; --chart-grid:#d8cfba;
+    --shadow:0 1px 3px rgba(60,45,15,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171512; --surface:#211e19; --surface2:#2a2620; --ink:#ece5d5; --muted:#a99e86;
+      --line:#3d372c; --accent:#d9a44f; --accent2:#5fc09d; --accent-soft:#33291a;
+      --good:#4cc07e; --warn:#e08a4c; --bad:#e07070; --chart-grid:#3d372c;
+      --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman", Times, "STKaiti", "华文楷体", KaiTi, serif;
+    font-size:17px; line-height:1.75;
+  }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 18px 64px; }
+  header.hero{ padding:40px 0 8px; }
+  .kicker{ color:var(--accent); font-size:.95rem; letter-spacing:.14em; margin:0 0 10px; }
+  h1{ font-size:2.15rem; line-height:1.3; margin:0 0 10px; font-weight:700; }
+  .subtitle{ font-size:1.12rem; color:var(--muted); margin:0 0 20px; line-height:1.65; }
+  h2{ font-size:1.5rem; line-height:1.4; margin:44px 0 6px; padding-top:10px; border-top:2px solid var(--accent); }
+  h2 .no{ color:var(--accent); margin-right:.45em; }
+  h3{ font-size:1.18rem; margin:26px 0 6px; }
+  p{ margin:10px 0; }
+  .lead{ font-size:1.08rem; }
+  .muted{ color:var(--muted); }
+  .small{ font-size:.92rem; }
+  a{ color:var(--accent2); }
+  .bookcard{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; box-shadow:var(--shadow); margin:18px 0 6px;
+  }
+  .bookcard table{ margin:0; }
+  nav.toc{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 22px 10px; margin:22px 0 4px; box-shadow:var(--shadow);
+  }
+  nav.toc h2{ border:none; margin:0 0 8px; padding:0; font-size:1.2rem; }
+  nav.toc ol{ margin:0 0 10px; padding-left:1.5em; }
+  nav.toc li{ margin:5px 0; }
+  nav.toc a{ text-decoration:none; color:var(--ink); display:inline-block; padding:4px 2px; min-height:2rem; }
+  nav.toc a:hover{ color:var(--accent); text-decoration:underline; }
+  .stats{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 4px; }
+  .stat{
+    flex:1 1 120px; background:var(--surface); border:1px solid var(--line);
+    border-radius:10px; padding:10px 14px; text-align:center; box-shadow:var(--shadow);
+  }
+  .stat b{ display:block; font-size:1.45rem; color:var(--accent); line-height:1.25; }
+  .stat span{ font-size:.9rem; color:var(--muted); }
+  .callout{
+    background:var(--accent-soft); border-radius:10px; padding:14px 18px; margin:16px 0;
+  }
+  .callout p:first-child{ margin-top:0; } .callout p:last-child{ margin-bottom:0; }
+  .warnbox{
+    background:var(--surface); border:1px solid var(--warn); border-radius:10px; padding:14px 18px; margin:16px 0;
+  }
+  .warnbox p:first-child{ margin-top:0; } .warnbox p:last-child{ margin-bottom:0; }
+  table{ width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0 20px; font-size:.97rem; }
+  th, td{ border:1px solid var(--line); padding:8px 10px; vertical-align:top; overflow-wrap:break-word; }
+  th{ background:var(--surface2); text-align:left; }
+  .fig{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:16px 16px 8px; margin:18px 0; box-shadow:var(--shadow);
+  }
+  .fig svg{ width:100%; height:auto; display:block; }
+  .fig figcaption{ font-size:.92rem; color:var(--muted); padding:8px 2px 6px; }
+  .calc{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin:18px 0; box-shadow:var(--shadow);
+  }
+  .calc h3{ margin-top:0; }
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px 20px; }
+  @media (max-width:560px){ .grid{ grid-template-columns:1fr; } }
+  label.f{ display:block; font-size:.95rem; line-height:1.55; padding-bottom:4px; }
+  input[type="range"]{ display:block; }
+  label.f output{ font-weight:700; color:var(--accent); }
+  input[type="range"]{ width:100%; accent-color:var(--accent); min-height:2.25rem; }
+  input[type="number"]{
+    width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px;
+    background:var(--bg); color:var(--ink); font:inherit; font-size:1rem;
+  }
+  .result{
+    background:var(--surface2); border-radius:10px; padding:12px 16px; margin-top:14px;
+  }
+  .result p{ margin:6px 0; }
+  .result b.big{ font-size:1.3rem; color:var(--accent); }
+  .cards{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0; }
+  @media (max-width:560px){ .cards{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:14px 18px; box-shadow:var(--shadow);
+  }
+  .card h3{ margin-top:2px; }
+  .card p:last-child{ margin-bottom:4px; }
+  ul, ol{ padding-left:1.5em; } li{ margin:5px 0; }
+  .formula{
+    background:var(--surface2); border-radius:10px; padding:12px 18px; margin:14px 0;
+    text-align:center; font-size:1.08rem; overflow-wrap:break-word;
+  }
+  .tag{
+    display:inline-block; background:var(--accent-soft); color:var(--accent);
+    border-radius:999px; padding:1px 12px; font-size:.88rem; margin-right:6px;
+  }
+  /* ===== 动效层（重做新增） ===== */
+  .rv{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .rv.in{ opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce){
+    .rv{ opacity:1 !important; transform:none !important; }
+    .hbars .hfill{ animation:none !important; }
+    .pulse{ animation:none !important; }
+  }
+  @keyframes growbar{ from{ transform:scaleX(0); } to{ transform:scaleX(1); } }
+  @keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+  .pulse{ animation:pulse 2.2s ease-in-out infinite; }
+  .hbars{ margin:14px 0 4px; }
+  .hrow{ display:flex; align-items:center; gap:10px; margin:7px 0; font-size:.93rem; }
+  .hrow span{ flex:0 0 9.5em; }
+  .hrow b{ flex:0 0 4.6em; text-align:right; color:var(--accent); }
+  .htrack{ flex:1; height:20px; background:var(--surface2); border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+  .hfill{ height:100%; border-radius:9px; transform-origin:left center; animation:growbar 1.15s cubic-bezier(.22,.8,.3,1) both; }
+  .viz{ margin-top:14px; border-top:1px dashed var(--line); padding-top:10px; }
+  .vrow{ display:flex; align-items:center; gap:10px; margin:6px 0; font-size:.92rem; }
+  .vrow span{ flex:0 0 7em; }
+  .vrow b{ flex:0 0 3.4em; text-align:right; color:var(--accent); }
+  .vtrack{ flex:1; height:16px; background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .vfill{ height:100%; border-radius:8px; transition:width .45s ease; }
+  .player{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin:18px 0; box-shadow:var(--shadow);
+  }
+  .player h3{ margin-top:0; }
+  .scene{ margin:40px 0 6px; }
+  .sbar{ position:relative; display:flex; height:54px; border:2px solid transparent; border-radius:10px; transition:border-color .45s ease; }
+  .sbar.on{ border-color:var(--accent2); }
+  .seg{ height:100%; display:flex; align-items:center; justify-content:center; font-size:.92rem; overflow:hidden; white-space:nowrap; transition:width .7s ease, opacity .5s ease; }
+  .seg-v{ width:76.92%; background:var(--surface2); border:1px solid var(--line); border-radius:8px 0 0 8px; }
+  .seg-s{ width:0; opacity:0; background:var(--accent-soft); border:1px solid var(--accent); border-radius:0 8px 8px 0; color:var(--ink); }
+  .seg-s.on{ width:23.08%; opacity:1; }
+  .pricemark{ position:absolute; top:-12px; bottom:-12px; left:88.46%; border-left:3px solid var(--warn); opacity:0; transition:opacity .5s ease; }
+  .pricemark.on{ opacity:1; }
+  .pricemark span{ position:absolute; top:-27px; left:50%; transform:translateX(-72%); white-space:nowrap; font-size:.88rem; color:var(--warn); font-weight:700; }
+  .ivlabel{ text-align:right; font-size:.92rem; color:var(--accent2); font-weight:700; margin-top:8px; opacity:0; transition:opacity .5s ease; }
+  .ivlabel.on{ opacity:1; }
+  .keepline{ background:var(--accent-soft); border-radius:10px; padding:10px 14px; margin-top:12px; opacity:0; transform:translateY(8px); transition:opacity .5s ease, transform .5s ease; }
+  .keepline.on{ opacity:1; transform:none; }
+  .ptext{ min-height:3.4em; margin:12px 0 6px; }
+  .pctl{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:8px; }
+  .pctl button{
+    font:inherit; font-size:.95rem; padding:8px 18px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--accent); background:var(--surface); color:var(--accent); min-height:2.75rem;
+  }
+  .pctl button:hover{ background:var(--accent-soft); }
+  .pctl button.primary{ background:var(--accent); color:var(--surface); }
+  .pdots{ display:inline-flex; gap:7px; margin-left:6px; }
+  .pdots i{ width:10px; height:10px; border-radius:50%; background:var(--line); display:block; transition:background .3s; }
+  .pdots i.on{ background:var(--accent); }
+  footer{ margin-top:52px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:.92rem; }
+  .src li{ margin:8px 0; overflow-wrap:break-word; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">推荐选读书目 · 中级 · 第 14 / 16 本</p>
+  <h1>《投资价值评估》精读教程</h1>
+  <p class="subtitle">同一项资产，为什么对你值 13 亿、对别人只值 10 亿？这本由国务院国资委产权管理局课题组历时三年写成的书，回答的是资产评估里最容易被混淆的一个问题：<strong>投资价值</strong>——资产对<em>特定投资者</em>的价值——与<strong>市场价值</strong>到底差在哪里，差的那一部分（协同效应）该怎么算、怎么分、写进报告时怎么披露。本教程按原书七章逐章拆解，并配两个可动手算的交互工具。</p>
+
+  <div class="bookcard">
+    <table>
+      <tr><th style="width:26%">书名</th><td>《投资价值评估》（英文名 Valuation Based on Investment Value）</td></tr>
+      <tr><th>作者</th><td>国务院国资委产权管理局投资价值评估课题组（由国资委产权管理局牵头，组织部分中央企业、评估机构、投资银行、高校等各方专家组成）</td></tr>
+      <tr><th>出版社 / 版次</th><td>中国市场出版社，第 1 版，2016 年 1 月出版</td></tr>
+      <tr><th>ISBN / 篇幅</th><td>9787509214329；平装 16 开，358 页，约 33 万字</td></tr>
+      <tr><th>成书过程</th><td>2012 年国资委产权管理局立项研究 → 2013 年列为国务院国资委软科学研究课题 → 2014–2015 年在两份研究报告基础上系统成书（据原书前言）</td></tr>
+      <tr><th>全书结构</th><td>共七章：并购与投资价值评估 → 理论基础 → 定义及内涵 → 方法选择与参数确定 → 操作实务 → 应用 → 研究结论；第六章后附矿业、PE/VC 两个附录</td></tr>
+    </table>
+    <p class="small muted" style="margin-bottom:2px">同名书辨析：市面上另有刘志东主编《投资价值评估》（清华大学出版社，2025 年，ISBN 978-7-302-68915-7，普通高等教育经管类教材）与达莫达兰《投资估价》（清华大学出版社）——三者作者、出版社、内容均不同。本页讲的只是上表这本中国市场出版社版本；书目信息与目录据公开图书数据核实（见附录 B），教程正文为原创讲解，文中数字算例均为教学示例、非书中原案例。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b><span class="cnt" data-to="7">7</span> 章</b><span>全书结构</span></div>
+    <div class="stat"><b><span class="cnt" data-to="358">358</span> 页</b><span>约 33 万字</span></div>
+    <div class="stat"><b><span class="cnt" data-to="7">7</span> 国</b><span>准则中投资价值定义比较</span></div>
+    <div class="stat"><b><span class="cnt" data-to="8">8</span> 个</b><span>投资价值定义基本要件</span></div>
+    <div class="stat"><b><span class="cnt" data-to="4">4</span> 类</b><span>协同效应（后行指导意见）</span></div>
+  </div>
+
+  <figure class="fig" style="margin-top:20px">
+    <div class="hbars" role="img" aria-label="价值桥动画示意：独立价值 10.0 亿元加协同价值 3.0 亿元等于投资价值 13.0 亿元，成交价 11.5 亿元">
+      <div class="hrow"><span>独立价值（市场口径）</span><div class="htrack"><div class="hfill" style="width:76.9%;background:var(--muted);animation-delay:.1s"></div></div><b>10.0 亿</b></div>
+      <div class="hrow"><span>＋ 协同价值</span><div class="htrack"><div class="hfill" style="width:23.1%;background:var(--accent);animation-delay:.55s"></div></div><b>3.0 亿</b></div>
+      <div class="hrow"><span>＝ 投资价值（出价上限）</span><div class="htrack"><div class="hfill" style="width:100%;background:var(--accent2);animation-delay:1s"></div></div><b>13.0 亿</b></div>
+      <div class="hrow"><span>成交价（谈判决定）</span><div class="htrack"><div class="hfill" style="width:88.5%;background:var(--warn);animation-delay:1.45s"></div></div><b>11.5 亿</b></div>
+    </div>
+    <figcaption>全书一图流（教学示例数字）：投资价值 = 独立价值 + 协同价值；成交价落在两者之间时，差额 1.5 亿就是买方真正保留的协同。§4 有可拖动的谈判区间计算器，演示区还有五步播放动画。</figcaption>
+  </figure>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">这本书要解决什么问题：并购定价缺了一块</a></li>
+    <li><a href="#s2">理论基础：价值类型、协同效应与定价理论</a></li>
+    <li><a href="#s3">核心定义：投资价值是什么，八个基本要件</a></li>
+    <li><a href="#s4">投资价值 vs 市场价值 vs 交易价格（含交互：谈判区间）</a></li>
+    <li><a href="#s5">方法选择：「加法」与「减法」两条技术路径</a></li>
+    <li><a href="#s6">动手算：DCF 独立价值 + 协同价值 = 投资价值（计算器）</a></li>
+    <li><a href="#s7">参数确定：折现率与现金流为什么必须「换口径」</a></li>
+    <li><a href="#s8">操作实务：业务特点、程序、结论形式与报告披露</a></li>
+    <li><a href="#s9">四大应用场景：PE/VC、矿业、境外并购、电信</a></li>
+    <li><a href="#s10">研究结论与未决问题：这本书留下了什么</a></li>
+    <li><a href="#s11">全书真实目录（核实版）</a></li>
+    <li><a href="#appA">附录 A · 术语表</a></li>
+    <li><a href="#appB">附录 B · 来源与核实说明</a></li>
+  </ol>
+</nav>
+
+<!-- ================= §1 ================= -->
+<section id="s1">
+  <h2><span class="no">01</span>这本书要解决什么问题：并购定价缺了一块</h2>
+  <p class="lead">先把场景摆出来。一家央企要收购境外一家公司。按现行以<strong>市场价值</strong>为主线的评估准则，评估师给出标的的公允市场价值：假设一个「典型买家」在公开市场上愿意付的钱。可是这家央企买下它之后，能把自己的渠道、产能、牌照与标的拼起来，多赚出一大块钱——这块钱叫<strong>协同效应</strong>，只属于<em>这个</em>买家。市场价值口径里装不下它，于是决策层手里就缺了一个数：<strong>这项资产对我最高值多少？我最多能出到什么价？</strong></p>
+  <p>原书前言把当时的困境说得很直白（此处为转述）：国内投资价值类型评估在理论研究、评估准则、制度规范、案例与实践操作上均有欠缺；现行以市场价值为主线构建的技术方法难以满足投资并购的现实需求；国有企业境外并购的评估多由境外机构进行，境内机构很少参与。这本书就是国资委产权管理局自 2012 年起组织中央企业、评估机构、投行与高校专家、历时三年多要补的这块缺口。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 190" role="img" aria-label="成书时间线：2012立项，2013软科学课题，2014至2015成书，2016出版">
+      <line x1="40" y1="95" x2="760" y2="95" stroke="var(--chart-grid)" stroke-width="3"/>
+      <circle cx="90" cy="95" r="9" fill="var(--accent)"/><circle cx="290" cy="95" r="9" fill="var(--accent)"/>
+      <circle cx="500" cy="95" r="9" fill="var(--accent)"/><circle cx="700" cy="95" r="9" fill="var(--accent2)"/>
+      <text x="90" y="60" text-anchor="middle" font-size="17" fill="var(--ink)">2012</text>
+      <text x="90" y="135" text-anchor="middle" font-size="14" fill="var(--muted)">产权管理局组织专家</text>
+      <text x="90" y="156" text-anchor="middle" font-size="14" fill="var(--muted)">立项系统研究</text>
+      <text x="290" y="60" text-anchor="middle" font-size="17" fill="var(--ink)">2013</text>
+      <text x="290" y="135" text-anchor="middle" font-size="14" fill="var(--muted)">列为国资委软科学</text>
+      <text x="290" y="156" text-anchor="middle" font-size="14" fill="var(--muted)">研究课题，深入研究</text>
+      <text x="500" y="60" text-anchor="middle" font-size="17" fill="var(--ink)">2014–2015</text>
+      <text x="500" y="135" text-anchor="middle" font-size="14" fill="var(--muted)">在两份研究报告基础上</text>
+      <text x="500" y="156" text-anchor="middle" font-size="14" fill="var(--muted)">系统研究、形成书稿</text>
+      <text x="700" y="60" text-anchor="middle" font-size="17" fill="var(--ink)">2016 年 1 月</text>
+      <text x="700" y="135" text-anchor="middle" font-size="14" fill="var(--muted)">中国市场出版社</text>
+      <text x="700" y="156" text-anchor="middle" font-size="14" fill="var(--muted)">第 1 版出版</text>
+    </svg>
+    <figcaption>图 1 · 成书时间线，据原书前言与后记整理。注意定位：这不是一本面向个人投资者的「选股估值」书，而是一本为<strong>企业投资并购（尤其是国有企业并购）</strong>服务的评估专著——第一章即从企业投资并购讲起。</figcaption>
+  </figure>
+  <p>第一章的逻辑链条是：并购是企业实现战略目标、创造价值增量的手段 → 并购成败很大程度取决于定价 → 定价需要科学依据 → 价值评估正是提供这个依据的手段，但前提是<strong>价值类型选对</strong>。用市场价值给并购定价，等于在谈判前先把自己的协同优势「免费送给」了对方：你按市场价成交看似不吃亏，实际上你创造的协同里有一部分被卖方通过竞价拿走了；而若出价超过自己的投资价值，则是把协同提前透支——这正是大量并购「买贵了」的机制。</p>
+  <div class="callout">
+    <p><strong>一句话记住全书：</strong>市场价值回答「它在市场上值多少」，投资价值回答「它<em>对我</em>值多少」。并购出价上限由后者决定，不是由前者决定。</p>
+  </div>
+</section>
+
+<!-- ================= §2 ================= -->
+<section id="s2">
+  <h2><span class="no">02</span>理论基础：价值类型、协同效应与定价理论</h2>
+  <p>第二章先做文献综述（关于投资价值的定义、产生原因、与市场价值的关系、评估思路与方法），再立起三根理论支柱。理解这三根支柱，后面所有方法与参数才有根。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 240" role="img" aria-label="三根理论支柱示意图：价值类型理论、协同效应理论、评估与定价理论">
+      <rect x="30" y="30" width="225" height="110" rx="10" fill="var(--surface2)" stroke="var(--line)"/>
+      <rect x="288" y="30" width="225" height="110" rx="10" fill="var(--accent-soft)" stroke="var(--line)"/>
+      <rect x="546" y="30" width="225" height="110" rx="10" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="142" y="70" text-anchor="middle" font-size="17" fill="var(--ink)">价值类型理论</text>
+      <text x="142" y="98" text-anchor="middle" font-size="13.5" fill="var(--muted)">同一资产，价值类型不同</text>
+      <text x="142" y="120" text-anchor="middle" font-size="13.5" fill="var(--muted)">结论可以完全不同</text>
+      <text x="400" y="70" text-anchor="middle" font-size="17" fill="var(--ink)">协同效应理论</text>
+      <text x="400" y="98" text-anchor="middle" font-size="13.5" fill="var(--muted)">投资价值高于市场价值的</text>
+      <text x="400" y="120" text-anchor="middle" font-size="13.5" fill="var(--muted)">主要来源：1 + 1 &gt; 2</text>
+      <text x="658" y="70" text-anchor="middle" font-size="17" fill="var(--ink)">评估与定价理论</text>
+      <text x="658" y="98" text-anchor="middle" font-size="13.5" fill="var(--muted)">评估给价值区间</text>
+      <text x="658" y="120" text-anchor="middle" font-size="13.5" fill="var(--muted)">谈判与机制定价格</text>
+      <rect x="180" y="175" width="440" height="42" rx="10" fill="var(--surface)" stroke="var(--accent)"/>
+      <text x="400" y="203" text-anchor="middle" font-size="16" fill="var(--ink)">投资价值评估 = 三者的交汇点</text>
+    </svg>
+    <figcaption>图 2 · 第二章的理论地基。顺序不能乱：先定价值类型（算的是哪种价值），再识别协同（多出来的价值从哪来），最后才谈评估如何支撑定价。</figcaption>
+  </figure>
+  <h3>支柱一：价值类型理论——先问「哪种价值」</h3>
+  <p>资产评估有个反直觉的起点：<strong>价值不是资产的固有属性，而是相对于特定主体、特定目的、特定时点的判断</strong>。同一项资产，在市场价值、投资价值、在用价值、清算价值等不同价值类型下可以是几个完全不同的数。评估实务中大量的「两份报告差出一大截」，根源往往不是算错，而是价值类型、基准日、评估假设三者口径不一致。投资价值只是价值类型谱系中的一员，它的特点是把「主体」从抽象的典型市场参与者，换成了<strong>具名的、特定的投资者</strong>。</p>
+  <h3>支柱二：协同效应理论——多出来的价值从哪来</h3>
+  <p>投资价值与市场价值之差，主要来自协同效应：并购双方结合后产生的、超过（或低于）标的独立运营时的经济效益。注意定义里有「低于」二字——协同可以是负的，整合失败、文化冲突、管理半径过大都会吃掉价值。后行的《企业并购投资价值评估指导意见》（中国资产评估协会，2021 年 3 月 1 日施行）把协同效应分为四类，本教程沿用这一分类讲解：</p>
+  <table>
+    <tr><th style="width:20%">协同类型</th><th style="width:42%">机制</th><th>评估时落到哪个参数</th></tr>
+    <tr><td>管理协同</td><td>管理效率提高、重复管理机构合并，节省管理费用</td><td>预测期费用率下降 → 现金流上升</td></tr>
+    <tr><td>经营协同</td><td>规模经济、市场份额扩大、渠道与产品互补、服务更全面</td><td>收入增长、毛利率提升 → 现金流上升</td></tr>
+    <tr><td>财务协同</td><td>融资成本降低、信用等级提升带来融资能力提高、税务优化</td><td>折现率（资本成本）下降、税后现金流上升</td></tr>
+    <tr><td>其他协同</td><td>不属于以上三类的协同，如战略卡位、技术互补</td><td>逐项识别，落到现金流或折现率</td></tr>
+  </table>
+  <h3>支柱三：评估与定价理论——价值 ≠ 价格</h3>
+  <p>评估给出的永远是<strong>价值判断</strong>，成交的是<strong>价格</strong>。价格由谈判地位、竞买人数、信息不对称、支付方式、交易结构共同决定，在价值区间内游走。把评估结论直接当成交价、或把成交价倒推为「评估不准」，都是混淆了这两层。第三章会把这组关系形式化（见 §4）。</p>
+</section>
+
+<!-- ================= §3 ================= -->
+<section id="s3">
+  <h2><span class="no">03</span>核心定义：投资价值是什么，八个基本要件</h2>
+  <p>第三章是全书的理论核心。它先横向比较了<strong>七套评估准则</strong>对投资价值的规范——国际评估准则、欧洲评估准则、美国评估准则、英国评估准则、德国评估准则、俄罗斯评估准则与中国评估准则——再在此基础上提出本书自己的投资价值定义及<strong>八个基本要件</strong>，并分析投资价值的层级。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="七套准则比较示意：国际、欧洲、美国、英国、德国、俄罗斯、中国">
+      <g font-size="15" fill="var(--ink)" text-anchor="middle">
+        <rect x="25" y="45" width="100" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="75" y="80">国际 IVS</text>
+        <rect x="140" y="45" width="100" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="190" y="80">欧洲</text>
+        <rect x="255" y="45" width="100" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="305" y="80">美国</text>
+        <rect x="370" y="45" width="100" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="420" y="80">英国</text>
+        <rect x="485" y="45" width="100" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="535" y="80">德国</text>
+        <rect x="600" y="45" width="86" height="56" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="643" y="80">俄罗斯</text>
+        <rect x="700" y="45" width="80" height="56" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="740" y="80">中国</text>
+      </g>
+      <text x="400" y="140" text-anchor="middle" font-size="14.5" fill="var(--muted)">七套准则的共同内核：价值系于「特定投资者」——脱离主体谈投资价值，定义即不成立</text>
+    </svg>
+    <figcaption>图 3 · 第三章第一节的比较范围（据原书目录）。各准则措辞不同，但共同点高度一致：投资价值的主体是<strong>特定的</strong>投资者，其目标、协同与回报要求都进入定义本身。</figcaption>
+  </figure>
+  <p>国际评估准则（IVS）对投资价值的经典表述是：<em>资产对所有者或潜在所有者、就其个体投资或经营目标而言的价值</em>（the value of an asset to the owner or a prospective owner for individual investment or operational objectives）。而中国后行的《企业并购投资价值评估指导意见》把并购场景下的定义收得更紧：企业并购投资价值，是指<strong>并购标的资产在明确的并购双方基于特定目的、考虑协同效应和投资回报水平的情况下，在评估基准日的价值估算数额</strong>。把两份定义对照着读，本书所说的「基本要件」要锁定的无非是这几件事（以下为教程归纳，帮助理解定义的结构；要件的原文表述以原书第三章第二节为准）：</p>
+  <table>
+    <tr><th style="width:24%">要件维度</th><th style="width:38%">含义</th><th>缺了它会怎样</th></tr>
+    <tr><td>主体特定</td><td>价值是对「这个」投资者而言的，换买家就要重算</td><td>退化为市场价值，协同无从谈起</td></tr>
+    <tr><td>目的特定</td><td>基于明确的并购目的与并购方案，而非抽象持有</td><td>协同识别没有依据，变成拍脑袋加价</td></tr>
+    <tr><td>考虑协同效应</td><td>并购整合后产生的增量效益进入测算</td><td>与独立价值无区别，投资价值失去存在理由</td></tr>
+    <tr><td>考虑投资回报水平</td><td>该投资者要求的回报率反映在其折现率中</td><td>不同风险偏好的买家算出同一个数，不合逻辑</td></tr>
+    <tr><td>基准日锚定</td><td>结论对应评估基准日这一时点</td><td>跨期比较与报告有效期管理失去基准</td></tr>
+    <tr><td>结论是估算数额</td><td>它是专业估计，可表现为区间，而非精确成交价</td><td>把估算当承诺，误用报告</td></tr>
+  </table>
+  <div class="warnbox">
+    <p><strong>最常见的误用：</strong>把 A 公司算出的投资价值拿去给 B 公司当出价依据。投资价值的主体一换，协同、折现率、甚至现金流预测全部要变——它天生是「定向」的数。第五章把这一点写成了业务特点：投资价值评估报告具有<strong>定向使用</strong>特点（见 §8）。</p>
+  </div>
+</section>
+
+<!-- ================= §4 ================= -->
+<section id="s4">
+  <h2><span class="no">04</span>投资价值 vs 市场价值 vs 交易价格</h2>
+  <p>第三章后两节处理两组关系。先看逻辑关系：市场价值是投资价值的<strong>特例与锚</strong>——当投资者就是典型市场参与者、无专属协同时，投资价值收敛于市场价值。再看数量关系：投资价值可以高于、等于或低于市场价值，取决于协同为正、为零还是为负，以及该投资者要求的回报水平与市场平均水平的差异。交易价格则落在谈判区间内：卖方的底线通常锚定其保留价值（多以市场价值为参照），买方的上限就是自己的投资价值；成交价把协同价值在买卖双方之间切了一刀——<strong>买方保留的协同 = 投资价值 − 成交价</strong>，这才是并购真正为买方股东创造的价值。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 210" role="img" aria-label="价值桥：独立市场价值加协同价值等于投资价值，成交价位于其间">
+      <rect x="60" y="60" width="300" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="210" y="92" text-anchor="middle" font-size="16" fill="var(--ink)">独立价值（市场价值口径）</text>
+      <text x="385" y="94" text-anchor="middle" font-size="22" fill="var(--accent)">+</text>
+      <rect x="410" y="60" width="150" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="485" y="92" text-anchor="middle" font-size="16" fill="var(--ink)">协同价值</text>
+      <text x="585" y="94" text-anchor="middle" font-size="22" fill="var(--accent)">=</text>
+      <rect x="610" y="60" width="150" height="52" rx="8" fill="var(--surface)" stroke="var(--accent2)" stroke-width="2"/>
+      <text x="685" y="92" text-anchor="middle" font-size="16" fill="var(--ink)">投资价值</text>
+      <line x1="60" y1="160" x2="760" y2="160" stroke="var(--chart-grid)" stroke-width="2"/>
+      <circle cx="210" cy="160" r="6" fill="var(--muted)"/>
+      <circle cx="520" cy="160" r="6" fill="var(--warn)"/>
+      <circle cx="685" cy="160" r="6" fill="var(--accent2)"/>
+      <text x="210" y="190" text-anchor="middle" font-size="13.5" fill="var(--muted)">卖方底线参照</text>
+      <text x="520" y="140" text-anchor="middle" font-size="13.5" fill="var(--warn)">成交价（谈判决定）</text>
+      <text x="685" y="190" text-anchor="middle" font-size="13.5" fill="var(--muted)">买方出价上限</text>
+    </svg>
+    <figcaption>图 4 · 价值桥与谈判区间。成交价高于投资价值 = 买方把协同全部送出还倒贴，即所谓「赢家的诅咒」；成交价越接近独立价值，买方保留的协同越多。</figcaption>
+  </figure>
+
+  <div class="calc" id="calc1">
+    <h3>交互 1 · 谈判区间与协同分配</h3>
+    <p class="small muted">教学示例：拖动三个滑块，看投资价值、出价上限与协同的分配如何变化。单位：亿元。</p>
+    <div class="grid">
+      <label class="f">标的独立价值（市场价值口径）V₀：<output id="o_v0">10.0</output> 亿
+        <input type="range" id="i_v0" min="2" max="30" step="0.5" value="10" /></label>
+      <label class="f">协同效应现值 S：<output id="o_syn">3.0</output> 亿
+        <input type="range" id="i_syn" min="-2" max="10" step="0.25" value="3" /></label>
+      <label class="f">成交价中卖方拿走的协同比例：<output id="o_share">50</output>%
+        <input type="range" id="i_share" min="0" max="130" step="5" value="50" /></label>
+    </div>
+    <div class="result" id="r1" aria-live="polite"></div>
+  </div>
+  <p>把协同比例拖过 100% 试试：成交价会冲破投资价值——这正是竞价过热时发生的事。多个买家竞价时，卖方拿走的往往不止「平均」协同，而是<strong>出价最高那个买家的全部协同</strong>；所以纪律性强的买家会在开价前先算好自己的投资价值并锁死上限，而不是在拍卖场里跟着情绪加价。</p>
+
+  <div class="player" id="player">
+    <h3>动画演示 · 一次并购出价是怎样算出来的（五步）</h3>
+    <p class="small muted">沿用上面的教学示例：独立价值 10.0 亿、协同 3.0 亿。点「播放」自动走完五步，也可以逐步点按。</p>
+    <div class="scene">
+      <div class="sbar" id="sbar">
+        <div class="seg seg-v">独立价值 10.0</div>
+        <div class="seg seg-s" id="segS">协同 3.0</div>
+        <div class="pricemark" id="pmark"><span>成交价 11.5</span></div>
+      </div>
+      <div class="ivlabel" id="ivlabel">投资价值 = 13.0 亿元 —— 买方的出价上限</div>
+      <div class="keepline" id="keepline">买方保留的协同 = 投资价值 13.0 − 成交价 11.5 = <b>1.5 亿元</b>。这 1.5 亿，才是这笔并购真正为买方股东创造的价值；成交价一旦越过 13.0，买方就是在为别人的协同买单。</div>
+    </div>
+    <p class="ptext" id="ptext" aria-live="polite"></p>
+    <div class="pctl">
+      <button type="button" id="pPrev">‹ 上一步</button>
+      <button type="button" id="pPlay" class="primary">▶ 播放五步</button>
+      <button type="button" id="pNext">下一步 ›</button>
+      <span class="pdots" id="pdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §5 ================= -->
+<section id="s5">
+  <h2><span class="no">05</span>方法选择：「加法」与「减法」两条技术路径</h2>
+  <p>第四章先立总体思路，再谈方法与参数。总体思路被概括为两条技术路径，这是全书最具操作辨识度的提法：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 250" role="img" aria-label="加法与减法两条技术路径示意图">
+      <text x="200" y="32" text-anchor="middle" font-size="17" fill="var(--accent)">「加法」路径</text>
+      <rect x="40" y="50" width="320" height="44" rx="8" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="200" y="78" text-anchor="middle" font-size="14.5" fill="var(--ink)">第一步：算标的独立价值（市场价值口径）</text>
+      <rect x="40" y="110" width="320" height="44" rx="8" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="200" y="138" text-anchor="middle" font-size="14.5" fill="var(--ink)">第二步：单独测算协同效应价值</text>
+      <rect x="40" y="170" width="320" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="200" y="198" text-anchor="middle" font-size="14.5" fill="var(--ink)">投资价值 = 独立价值 + 协同价值</text>
+      <text x="600" y="32" text-anchor="middle" font-size="17" fill="var(--accent)">「减法」路径</text>
+      <rect x="440" y="50" width="320" height="44" rx="8" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="600" y="78" text-anchor="middle" font-size="14.5" fill="var(--ink)">第一步：算并购后整体（含协同）价值</text>
+      <rect x="440" y="110" width="320" height="44" rx="8" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="600" y="138" text-anchor="middle" font-size="14.5" fill="var(--ink)">第二步：扣除不属于标的的部分</text>
+      <rect x="440" y="170" width="320" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="600" y="198" text-anchor="middle" font-size="14.5" fill="var(--ink)">投资价值 = 整体价值 − 收购方原有价值等</text>
+    </svg>
+    <figcaption>图 5 · 两条路径（据第四章第一节的提法绘制）。加法路径胜在协同可单独识别、便于归属分析与披露；减法路径胜在协同难以拆分、但合并后整体现金流可预测时更稳健。两条路应互相校验。</figcaption>
+  </figure>
+  <p>在路径之下是三大基本方法（途径）的适用性分析——同一方法换上投资价值口径，用法要点完全不同：</p>
+  <table>
+    <tr><th style="width:16%">方法</th><th style="width:42%">市场价值口径下的常规用法</th><th>投资价值口径下的关键变化</th></tr>
+    <tr><td>收益法</td><td>用标的历史与行业平均水平预测独立现金流，按市场平均回报定折现率</td><td>现金流换成<strong>并购整合后</strong>的口径（含协同的收入、成本、税效应）；折现率反映<strong>特定投资者</strong>的回报要求。这是投资价值评估的主力方法</td></tr>
+    <tr><td>市场法</td><td>找可比公司/可比交易，用价值比率乘标的指标</td><td>价值比率的分子分母口径必须一致，且分母应是<strong>考虑协同后的整合后指标</strong>；可比交易本身含他人协同时要小心「把别人的协同当成自己的」</td></tr>
+    <tr><td>资产基础法</td><td>逐项评估资产负债、加总得值</td><td>必须先明确<strong>并购交易的资产边界</strong>（价格支付对应哪些资产）；它对协同的刻画最弱，通常只作底线校验</td></tr>
+  </table>
+  <p>第四章第三节还强调方法的<strong>综合运用</strong>与其他分析方法（如敏感性分析、情景分析）的配合：投资价值对假设的敏感度远高于市场价值，只报一个点估计而不报敏感性，等于把最大的风险藏起来。下一节的计算器就内置了这种敏感性——改一个参数，看投资价值怎么动。</p>
+</section>
+
+<!-- ================= §6 ================= -->
+<section id="s6">
+  <h2><span class="no">06</span>动手算：DCF 独立价值 + 协同价值 = 投资价值</h2>
+  <p>把前五节拼成一个完整算例（教学示例，数字均为虚构）。收购方拟收购目标公司：先用两阶段 DCF 算目标独立经营的企业价值（收益法、市场价值口径），再单独测算协同现金流的现值（加法路径），两者相加得投资价值，最后与要价比较得出谈判纪律。</p>
+  <div class="formula">投资价值 = 独立价值 V₀ ＋ 协同价值 S　·　最高可接受溢价率 = S ÷ V₀</div>
+  <div class="calc" id="calc2">
+    <h3>交互 2 · DCF + 协同计算器（加法路径）</h3>
+    <div class="grid">
+      <label class="f">目标公司下一年 FCFF（亿元）：<output id="o_fcff">1.20</output>
+        <input type="range" id="i_fcff" min="0.2" max="4" step="0.05" value="1.2" /></label>
+      <label class="f">显性期（5 年）FCFF 增长率：<output id="o_g1">8</output>%
+        <input type="range" id="i_g1" min="-2" max="20" step="0.5" value="8" /></label>
+      <label class="f">WACC（独立口径折现率）：<output id="o_wacc">9.0</output>%
+        <input type="range" id="i_wacc" min="5" max="15" step="0.25" value="9" /></label>
+      <label class="f">永续增长率：<output id="o_g2">2.5</output>%
+        <input type="range" id="i_g2" min="0" max="4.5" step="0.25" value="2.5" /></label>
+      <label class="f">协同现金流（整合后每年净增，亿元）：<output id="o_scf">0.35</output>
+        <input type="range" id="i_scf" min="-0.2" max="1.2" step="0.05" value="0.35" /></label>
+      <label class="f">协同折现率（可与 WACC 不同）：<output id="o_sw">10.0</output>%
+        <input type="range" id="i_sw" min="5" max="16" step="0.25" value="10" /></label>
+    </div>
+    <p class="small muted">模型约定：独立价值 = 5 年显性期 FCFF 折现 + 永续期终值折现；协同价值 = 协同现金流自第 2 年起完全实现、按永续增长 2% 折现的现值（简化处理，整合爬坡与一次性整合成本未计入——真实项目必须计入，见下方提醒）。</p>
+    <div class="result" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="warnbox">
+    <p><strong>用这个计算器练三件事：</strong>① 把协同折现率从 10% 拉到 14%——协同实现的不确定性越高，折现率越高，协同价值缩水越明显，这就是「协同要打折听」；② 把卖方要价（结果区显示）与投资价值对比，溢价超过 S 就意味着买方在为<em>还没实现的协同</em>预付全款；③ 把协同现金流拖成负数，模拟整合失败——投资价值会跌破独立价值，此时正确动作是压价或放弃，而不是「战略性亏损也要买」。</p>
+  </div>
+  <p>还要补一个真实项目与教学模型的差距：协同现金流必须是<strong>净额</strong>——扣掉整合成本（系统整合、人员安置、顾问费）、协同爬坡期（通常 2–3 年才完全实现）与协同带来的新增资本开支。只算毛协同不算整合成本，是并购估值里最常见的注水手法。</p>
+</section>
+
+<!-- ================= §7 ================= -->
+<section id="s7">
+  <h2><span class="no">07</span>参数确定：折现率与现金流为什么必须「换口径」</h2>
+  <p>第四章第四节讲参数。投资价值评估里，参数不是从市场价值评估「借用」一下就行——口径必须与价值类型匹配，否则会出现系统性错误。下表把四个关键参数的口径转换讲清：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 200" role="img" aria-label="参数口径转换示意：从市场口径到特定投资者口径">
+      <rect x="40" y="55" width="300" height="90" rx="10" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="190" y="92" text-anchor="middle" font-size="16" fill="var(--ink)">市场价值口径</text>
+      <text x="190" y="120" text-anchor="middle" font-size="13.5" fill="var(--muted)">典型参与者 · 行业平均 · 公开信息</text>
+      <text x="400" y="112" text-anchor="middle" font-size="26" fill="var(--accent)">→</text>
+      <rect x="460" y="55" width="300" height="90" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="610" y="92" text-anchor="middle" font-size="16" fill="var(--ink)">投资价值口径</text>
+      <text x="610" y="120" text-anchor="middle" font-size="13.5" fill="var(--muted)">特定投资者 · 并购方案 · 该投资者的回报要求</text>
+      <text x="400" y="32" text-anchor="middle" font-size="15" fill="var(--muted)">同一参数，两套取值依据</text>
+      <text x="400" y="182" text-anchor="middle" font-size="14" fill="var(--muted)">参数确定的基本原则：与价值类型一致、与现金流口径一致、有并购方案或可研作为依据</text>
+    </svg>
+    <figcaption>图 6 · 参数口径转换。后行指导意见亦要求：执行并购投资价值评估应获取并购方案或可行性研究报告作为主要依据，并据此确定评估事项与参数——参数不能无源。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:18%">参数</th><th style="width:40%">市场价值口径</th><th>投资价值口径</th></tr>
+    <tr><td>收益（现金流）</td><td>标的独立运营、行业一般水平下的预期收益</td><td>并购整合后的收益：含协同增量、扣整合成本，按并购方案的整合措施与时间表展开</td></tr>
+    <tr><td>折现率</td><td>市场平均回报水平（如按 CAPM 与行业数据构建的 WACC）</td><td>反映特定投资者的投资回报水平与风险判断；财务协同若降低了资本成本，也应在此体现并说明</td></tr>
+    <tr><td>增长率 / 预测期</td><td>行业长期平均与标的历史趋势</td><td>与整合进程匹配：协同爬坡期单独刻画，永续期假设不得把短期协同红利无限外推</td></tr>
+    <tr><td>价值比率（市场法）</td><td>可比公司/交易的市场比率直接套用</td><td>比率分母换成整合后指标；可比交易对价中含的控制权溢价与他人协同要辨析剥离</td></tr>
+  </table>
+  <p>一条贯穿性的纪律是<strong>一致性</strong>：含协同的现金流必须配投资者口径的折现率；若现金流按整合后口径、折现率却仍用市场平均数（或反过来），得出的既不是市场价值也不是投资价值，而是一个四不像。这类口径错配在实务复核中是最先被挑出来的问题。</p>
+</section>
+
+<!-- ================= §8 ================= -->
+<section id="s8">
+  <h2><span class="no">08</span>操作实务：业务特点、程序、结论形式与报告披露</h2>
+  <p>第五章从「与市场价值评估比较」的角度讲操作。先记住投资价值评估的三个业务特点，它们决定了这类业务接单、执行、交付全程的注意事项：</p>
+  <div class="cards">
+    <div class="card"><h3>全程多元</h3><p>业务贯穿并购前期、中期多个阶段，服务内容多元：从早期价值测算、定价咨询到正式评估，评估师介入的时点与深度远超一纸报告。</p></div>
+    <div class="card"><h3>报价咨询</h3><p>结论直接服务于报价决策：它要回答的不是「值多少」而是「我最多出多少、如何出价」，带有鲜明的投资咨询属性。</p></div>
+    <div class="card"><h3>报告定向使用</h3><p>结论只对特定委托人（特定投资者）成立，报告使用受限：换一个主体，结论即不可直接引用。这是 §3「主体特定」在报告层面的落地。</p></div>
+    <div class="card"><h3>执业角色与原则</h3><p>评估师既要理解并购方案、站在委托人视角识别协同，又要保持专业独立与审慎：协同数据多由委托人提供，必须核查其实现条件与基础，不能照单全收。</p></div>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 800 150" role="img" aria-label="投资价值评估程序流程：明确业务基本事项、获取并购方案、识别协同、选方法定参数、测算、形成结论与价格建议、出具报告并披露">
+      <g font-size="13.5" fill="var(--ink)" text-anchor="middle">
+        <rect x="8" y="50" width="104" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="60" y="72">明确业务</text><text x="60" y="92">基本事项</text>
+        <rect x="128" y="50" width="104" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="180" y="72">获取并购方案</text><text x="180" y="92">/ 可研报告</text>
+        <rect x="248" y="50" width="104" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="300" y="72">识别与核查</text><text x="300" y="92">协同效应</text>
+        <rect x="368" y="50" width="104" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="420" y="72">选方法</text><text x="420" y="92">定参数</text>
+        <rect x="488" y="50" width="104" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="540" y="72">测算投资价值</text><text x="540" y="92">（加法/减法）</text>
+        <rect x="608" y="50" width="88" height="52" rx="8" fill="var(--surface2)" stroke="var(--line)"/><text x="652" y="72">结论与</text><text x="652" y="92">价格建议</text>
+        <rect x="712" y="50" width="80" height="52" rx="8" fill="var(--surface)" stroke="var(--accent2)"/><text x="752" y="72">报告与</text><text x="752" y="92">披露</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="2"><line x1="112" y1="76" x2="126" y2="76"/><line x1="232" y1="76" x2="246" y2="76"/><line x1="352" y1="76" x2="366" y2="76"/><line x1="472" y1="76" x2="486" y2="76"/><line x1="592" y1="76" x2="606" y2="76"/><line x1="696" y1="76" x2="710" y2="76"/></g>
+      <text x="400" y="28" text-anchor="middle" font-size="14.5" fill="var(--muted)">核心假设贯穿全程：并购按方案实施、整合措施按预定时间发挥作用</text>
+    </svg>
+    <figcaption>图 7 · 投资价值评估程序（据第五章第三节及后行指导意见归纳绘制）。与市场价值评估最大的流程差异在第二、三步：没有并购方案就没有参数依据，没有协同核查就没有投资价值。</figcaption>
+  </figure>
+  <h3>结论形式：可以是一个区间</h3>
+  <p>第五章第四节专门讨论结论及其使用：投资价值评估结论可以采用<strong>区间值</strong>或其他形式的专业意见（后行指导意见亦明确：经与委托人沟通，结论可以是区间值；并可同时载明标的并购前独立的市场价值测算结果与投资价值最大可能值及具体协同类型）。这一节还处理两个最实用的问题：<strong>协同效应价值的归属</strong>——协同在买卖双方之间如何分配才合理（回到 §4 的谈判区间）；以及<strong>并购价格建议</strong>——结合竞买格局、支付方式、交易结构等因素，把价值结论翻译成出价策略。影响并购价格的因素远不止价值本身，这也是为什么「评估结论 ≠ 建议成交价」。</p>
+  <h3>报告披露：把假设与协同摊开写</h3>
+  <p>第五章第五节讲报告编写与信息披露。投资价值报告必须重点披露：并购方案主要内容、协同效应的类型、投资价值类型及其定义、设定的评估假设、程序受限情况、报告使用限制、结论区间与最大可能值。逻辑很朴素：投资价值比市场价值更依赖假设与委托人提供的信息，<strong>披露的密度必须与结论的主观性成正比</strong>——读者看不到协同是怎么来的，就无法判断这个数能不能用。</p>
+</section>
+
+<!-- ================= §9 ================= -->
+<section id="s9">
+  <h2><span class="no">09</span>四大应用场景：PE/VC、矿业、境外并购、电信</h2>
+  <p>第六章用四个领域检验框架（每节均为「应用要点 + 案例分析」，部分附案例思考），并附两个附录（矿业概念、行业分类及特点；PE、VC 行业概况）。四个场景的难点各不相同，正好覆盖投资价值评估的四类典型困难：</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 190" role="img" aria-label="四象限：四种应用场景的难点定位">
+      <line x1="400" y1="15" x2="400" y2="175" stroke="var(--chart-grid)" stroke-width="2"/>
+      <line x1="30" y1="95" x2="770" y2="95" stroke="var(--chart-grid)" stroke-width="2"/>
+      <text x="215" y="45" text-anchor="middle" font-size="16" fill="var(--ink)">PE / VC 项目</text>
+      <text x="215" y="68" text-anchor="middle" font-size="13" fill="var(--muted)">难点：早期项目现金流为负、退出价值主导</text>
+      <text x="585" y="45" text-anchor="middle" font-size="16" fill="var(--ink)">矿业投资并购</text>
+      <text x="585" y="68" text-anchor="middle" font-size="13" fill="var(--muted)">难点：资源储量与价格周期主导价值</text>
+      <text x="215" y="128" text-anchor="middle" font-size="16" fill="var(--ink)">境外投资并购</text>
+      <text x="215" y="151" text-anchor="middle" font-size="13" fill="var(--muted)">难点：准则衔接、汇率与国别风险、机构参与受限</text>
+      <text x="585" y="128" text-anchor="middle" font-size="16" fill="var(--ink)">电信投资并购</text>
+      <text x="585" y="151" text-anchor="middle" font-size="13" fill="var(--muted)">难点：牌照与网络资产、行业整合型协同</text>
+    </svg>
+    <figcaption>图 8 · 第六章的四个应用场景。这四个领域不是随便挑的：它们正是当时国有企业并购最活跃、且市场价值口径最不够用的地带——课题组多位成员即来自电信、五矿、国家电网等一线单位（据后记）。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:18%">场景</th><th style="width:41%">投资价值的特殊性</th><th>评估抓手</th></tr>
+    <tr><td>PE / VC 项目</td><td>基金作为特定投资者，其投资价值含投后赋能（资源导入、治理改善）与退出安排，不同基金对同一项目出价天然不同</td><td>以退出情景与要求回报率倒推进入价格上限；关注条款（对赌、清算优先权）对价值的影响</td></tr>
+    <tr><td>矿业</td><td>价值高度依赖储量、品位与大宗商品价格周期；买家的冶炼/渠道协同差异极大</td><td>先补行业基础（附录 1）；价格假设与储量核查是参数生命线，协同多在加工与销售端</td></tr>
+    <tr><td>境外并购</td><td>本书的出发点之一：境内准则以市场价值为主线、境内机构参与少，投资价值口径缺位最明显</td><td>投资价值框架为境内决策与监管提供共同语言；汇率、国别风险进入折现率与情景分析</td></tr>
+    <tr><td>电信</td><td>行业整合型并购多，网络、频谱、用户规模的协同显著且相对可测</td><td>经营协同（网络共享、渠道整合）可量化程度高，适合加法路径逐项测算</td></tr>
+  </table>
+</section>
+
+<!-- ================= §10 ================= -->
+<section id="s10">
+  <h2><span class="no">10</span>研究结论与未决问题：这本书留下了什么</h2>
+  <p>第七章收束全书：先汇总研究结论——投资价值的定义与要件、与市场价值及交易价格的关系、方法与参数要点、操作实务框架与应用要点，构成一套可落地的投资价值评估体系；再坦率列出<strong>需要进一步研究的问题</strong>，分三组：</p>
+  <ol>
+    <li><strong>理论层面</strong>：投资价值评估理论本身仍需深化——定义虽已提出，但与不断演进的国际准则、各国实践的衔接仍在进行中。</li>
+    <li><strong>互动层面</strong>：投资价值评估与并购投资项目决策的互动——评估如何更早、更深地嵌入投资决策流程，而非在决策末端补一份报告。</li>
+    <li><strong>责任层面</strong>：投资价值评估的执业责任——结论更依赖委托人提供的并购方案与协同信息时，评估师的核查边界与责任边界划在哪里。</li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 800 170" role="img" aria-label="本书的后续影响链条：2016成书到2021指导意见">
+      <rect x="30" y="50" width="220" height="64" rx="10" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="140" y="78" text-anchor="middle" font-size="15" fill="var(--ink)">2016 · 本书出版</text>
+      <text x="140" y="100" text-anchor="middle" font-size="12.5" fill="var(--muted)">填补国内系统研究空白</text>
+      <text x="282" y="90" text-anchor="middle" font-size="22" fill="var(--accent)">→</text>
+      <rect x="315" y="50" width="220" height="64" rx="10" fill="var(--surface2)" stroke="var(--line)"/>
+      <text x="425" y="78" text-anchor="middle" font-size="15" fill="var(--ink)">实践积累</text>
+      <text x="425" y="100" text-anchor="middle" font-size="12.5" fill="var(--muted)">国企并购评估需求持续增长</text>
+      <text x="567" y="90" text-anchor="middle" font-size="22" fill="var(--accent)">→</text>
+      <rect x="600" y="50" width="180" height="64" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="690" y="78" text-anchor="middle" font-size="15" fill="var(--ink)">2021 · 指导意见施行</text>
+      <text x="690" y="100" text-anchor="middle" font-size="12.5" fill="var(--muted)">《企业并购投资价值评估</text>
+      <text x="690" y="118" text-anchor="middle" font-size="12.5" fill="var(--muted)">指导意见》2021-03-01 起施行</text>
+    </svg>
+    <figcaption>图 9 · 从专著到行业规范的线索：本书提出的定义、协同分类与实务框架，与 2021 年施行的《企业并购投资价值评估指导意见》在核心表述上一脉相承（如投资价值定义、协同四分类、结论可为区间值）。读这本书，等于读这份现行指导意见的「理论说明书」。</figcaption>
+  </figure>
+  <p><strong>这本书在整套选读书目中的位置（中级）：</strong>它不教基本估值公式——DCF、倍数法在其他书里学；它教的是公式<em>之前</em>的判断：这次评估该用哪种价值类型、口径怎么定、协同怎么处理、结论怎么向决策层交代。对做并购、PE 投资与国企投资管理的人，它的价值是框架性的；对只做二级市场选股的读者，它解释了「为什么收购方算出的价值可以理直气壮地高于市价」以及「高多少算合理」。</p>
+  <div class="callout">
+    <p><strong>读完应能回答的四个问题：</strong>① 投资价值与市场价值的差别是主体差别，不是精度差别；② 协同有哪四类、分别落到现金流还是折现率；③ 加法与减法两条路径各自何时用；④ 为什么投资价值报告必须定向使用、且结论可以是区间。能答上来，这本书就读通了。</p>
+  </div>
+</section>
+
+<!-- ================= §11 ================= -->
+<section id="s11">
+  <h2><span class="no">11</span>全书真实目录（核实版）</h2>
+  <p class="muted">以下目录据公开图书数据逐章核实（来源见附录 B），仅列章与节标题；教程正文的讲解顺序与原书章节对应关系已在各节标明。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 800 96" role="img" aria-label="全书七章路线图：并购与评估、理论基础、定义及内涵、方法与参数、操作实务、应用、研究结论">
+      <line x1="55" y1="38" x2="745" y2="38" stroke="var(--chart-grid)" stroke-width="3"/>
+      <g text-anchor="middle">
+        <circle class="pulse" cx="55" cy="38" r="10" fill="var(--accent)"/><circle class="pulse" cx="170" cy="38" r="10" fill="var(--accent)" style="animation-delay:.3s"/><circle class="pulse" cx="285" cy="38" r="10" fill="var(--accent)" style="animation-delay:.6s"/><circle class="pulse" cx="400" cy="38" r="10" fill="var(--accent2)" style="animation-delay:.9s"/><circle class="pulse" cx="515" cy="38" r="10" fill="var(--accent)" style="animation-delay:1.2s"/><circle class="pulse" cx="630" cy="38" r="10" fill="var(--accent)" style="animation-delay:1.5s"/><circle class="pulse" cx="745" cy="38" r="10" fill="var(--accent2)" style="animation-delay:1.8s"/>
+        <text x="55" y="72" font-size="12.5" fill="var(--muted)">并购与评估</text>
+        <text x="170" y="72" font-size="12.5" fill="var(--muted)">理论基础</text>
+        <text x="285" y="72" font-size="12.5" fill="var(--muted)">定义及内涵</text>
+        <text x="400" y="72" font-size="12.5" fill="var(--muted)">方法与参数</text>
+        <text x="515" y="72" font-size="12.5" fill="var(--muted)">操作实务</text>
+        <text x="630" y="72" font-size="12.5" fill="var(--muted)">四大应用</text>
+        <text x="745" y="72" font-size="12.5" fill="var(--muted)">研究结论</text>
+      </g>
+    </svg>
+    <figcaption>七章路线图：从「为什么需要投资价值」（第一章）一路走到「还剩什么问题没解决」（第七章）——本教程 §1–§10 与这条线一一对应。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:34%">章</th><th>节</th></tr>
+    <tr><td>第一章 企业投资并购与投资价值评估</td><td>第一节 企业投资并购概述；第二节 企业投资并购与交易定价；第三节 企业投资并购中的价值评估</td></tr>
+    <tr><td>第二章 投资价值评估的理论基础</td><td>第一节 投资价值理论研究文献综述；第二节 企业价值与价值类型理论；第三节 企业投资并购与协同效应理论；第四节 企业价值评估与定价理论</td></tr>
+    <tr><td>第三章 投资价值的定义及内涵</td><td>第一节 国内外评估规范有关投资价值定义综述；第二节 投资价值定义及其基本要件；第三节 投资价值与市场价值的关系；第四节 投资价值与交易价格的关系</td></tr>
+    <tr><td>第四章 投资价值评估方法选择与评估参数确定</td><td>第一节 投资价值评估的总体思路；第二节 投资价值评估方法的选择与应用；第三节 评估方法的综合运用及其他分析方法的使用；第四节 投资价值评估参数的确定</td></tr>
+    <tr><td>第五章 投资价值评估操作实务</td><td>第一节 投资价值评估业务特点；第二节 投资价值评估执业角色和执业原则；第三节 投资价值评估假设、依据与程序；第四节 投资价值评估结论及其使用；第五节 投资价值评估报告的编写与信息披露</td></tr>
+    <tr><td>第六章 投资价值评估的应用</td><td>第一节 投资价值评估在 PE、VC 项目中的应用；第二节 在矿业投资并购中的应用；第三节 在境外投资并购中的应用；第四节 在电信投资并购中的应用；附录 1 矿业概念、行业分类及特点；附录 2 PE、VC 行业概况</td></tr>
+    <tr><td>第七章 投资价值评估研究结论</td><td>第一节 投资价值评估研究结论；第二节 需要进一步研究的问题（理论 / 与并购投资项目决策的互动 / 执业责任）</td></tr>
+  </table>
+</section>
+
+<!-- ================= 附录 A ================= -->
+<section id="appA">
+  <h2><span class="no">附录 A</span>术语表</h2>
+  <table>
+    <tr><th style="width:22%">术语</th><th style="width:40%">英文 / 出处</th><th>释义</th></tr>
+    <tr><td>投资价值</td><td>Investment Value</td><td>资产对特定投资者（所有者或潜在所有者）基于其个体投资或经营目的而言的价值；并购语境下须考虑协同效应与该投资者的投资回报水平。</td></tr>
+    <tr><td>市场价值</td><td>Market Value</td><td>自愿买方与自愿卖方在理性、信息充分、无强迫前提下，于评估基准日进行有序交易的价值估计数额；主体是典型市场参与者。</td></tr>
+    <tr><td>价值类型</td><td>Value Type / Basis of Value</td><td>评估结论的性质类别（市场价值、投资价值、在用价值、清算价值等），由评估目的决定；类型不同，同一资产可得出不同结论。</td></tr>
+    <tr><td>协同效应</td><td>Synergy</td><td>并购双方基于特定并购目的实施并购并整合后，产生的超过或低于标的独立运营时的经济效益；分管理、经营、财务、其他四类。</td></tr>
+    <tr><td>协同价值</td><td>Synergistic Value</td><td>协同效应经测算折现后的价值量，即投资价值与独立（市场）价值之差的主要构成。</td></tr>
+    <tr><td>交易价格</td><td>Transaction Price</td><td>买卖双方谈判达成的实际成交对价，由价值区间、谈判地位与交易结构共同决定，不等于任何一方的价值评估结论。</td></tr>
+    <tr><td>加法路径</td><td>—（本书第四章提法）</td><td>先测算标的独立价值，再单独测算协同价值，两者相加得投资价值的技术路径。</td></tr>
+    <tr><td>减法路径</td><td>—（本书第四章提法）</td><td>先测算并购后整体（含协同）价值，再扣除不属于标的的部分，反推投资价值的技术路径。</td></tr>
+    <tr><td>评估基准日</td><td>Valuation Date</td><td>评估结论所对应的时点；所有参数、权属与价格状态以该日为准。</td></tr>
+    <tr><td>自由现金流（企业）</td><td>FCFF</td><td>企业经营产生的、可供全部资本提供者分配的现金流；收益法企业价值测算的基础现金流口径。</td></tr>
+    <tr><td>加权平均资本成本</td><td>WACC</td><td>按市值权重平均的债务与股权资本成本；FCFF 的常用折现率，投资价值口径下须反映特定投资者的回报要求。</td></tr>
+    <tr><td>定向使用</td><td>Restricted Use</td><td>投资价值评估报告的使用限制：结论仅对特定委托人/特定目的有效，第三方不得直接引用。</td></tr>
+    <tr><td>赢家的诅咒</td><td>Winner's Curse</td><td>竞价中出价最高者往往高估标的价值的现象；出价超过自身投资价值即是其财务表现。</td></tr>
+  </table>
+</section>
+
+<!-- ================= 附录 B ================= -->
+<section id="appB">
+  <h2><span class="no">附录 B</span>来源与核实说明</h2>
+  <p><strong>核实方式：</strong>书名、作者、出版社、ISBN、版次、页数与全书目录，核对自该书的公开图书数据页（原京东图书数据镜像，含内容简介、前言、后记与完整目录）；同名书辨析核对自清华大学出版社的 CIP 数据页。协同效应四分类、并购投资价值定义、结论可为区间值与披露要求，对照 2021 年施行的《企业并购投资价值评估指导意见》原文。IVS 投资价值定义对照国际评估准则框架的公开说明。本教程正文为原创讲解：书中框架、提法与目录按上述来源转述，交互计算器中的公司与数字均为教学示例，不对应书中任何真实案例。</p>
+  <ul class="src">
+    <li>本书图书数据（作者、出版社、ISBN 9787509214329、2016 年第 1 版、358 页、内容简介、前言、后记、完整目录）：<a href="https://windowsfront.com/books/12013704" target="_blank" rel="noopener">https://windowsfront.com/books/12013704</a></li>
+    <li>《企业并购投资价值评估指导意见》（2021 年 3 月 1 日施行；投资价值与协同效应定义、协同四分类、结论与披露要求）：<a href="https://www.shas.org.cn/wp-content/uploads/2025/10/2025100902540891.pdf" target="_blank" rel="noopener">https://www.shas.org.cn/wp-content/uploads/2025/10/2025100902540891.pdf</a></li>
+    <li>IVS 价值基础（市场价值、投资价值、协同价值的定义）：<a href="https://www.bvresources.com/articles/bvwire/ivsc-issues-exposure-draft-on-valuation-bases-136-3" target="_blank" rel="noopener">https://www.bvresources.com/articles/bvwire/ivsc-issues-exposure-draft-on-valuation-bases-136-3</a></li>
+    <li>同名书辨析——刘志东主编《投资价值评估》（清华大学出版社 2025 年，ISBN 978-7-302-68915-7）CIP 数据：<a href="http://www.tup.com.cn/upload/books/yz/068744-01.pdf" target="_blank" rel="noopener">http://www.tup.com.cn/upload/books/yz/068744-01.pdf</a></li>
+    <li>价值类型术语对照（市场价值、投资价值、在用价值、清算价值等）：<a href="https://pinggu.bcac.com.cn/cishu.html" target="_blank" rel="noopener">https://pinggu.bcac.com.cn/cishu.html</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>《投资价值评估》精读教程 · 推荐选读书目中级第 14 / 16 本 · 本页为学习教程，书目与目录信息据公开来源核实，讲解与算例为原创教学内容，不构成投资建议。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){ return document.getElementById(id); }
+  function fmt(n, d){ return n.toFixed(d === undefined ? 2 : d); }
+
+  /* ---- 交互 1：谈判区间 ---- */
+  var v0=$("i_v0"), syn=$("i_syn"), share=$("i_share");
+  function calc1(){
+    var V=parseFloat(v0.value), S=parseFloat(syn.value), p=parseFloat(share.value)/100;
+    $("o_v0").textContent=fmt(V,1); $("o_syn").textContent=fmt(S,2); $("o_share").textContent=share.value;
+    var IV=V+S, price=V+S*p, buyerKeeps=IV-price, verdict;
+    if (S < 0) verdict="协同为负：投资价值低于独立价值。此时的纪律是压价到投资价值以下或放弃交易——为负协同付正溢价是双重损失。";
+    else if (price > IV) verdict="⚠ 成交价已超过投资价值：买方不仅送出了全部协同，还在倒贴——这是「赢家的诅咒」区间，应立即止步。";
+    else if (p >= 0.99) verdict="卖方几乎拿走全部协同：买方股东从这笔并购中保留的价值接近于零，交易只对卖方有意义。";
+    else verdict="成交价位于谈判区间内：买方保留了部分协同，并购在财务上为买方创造了价值（未计交易费用与整合风险）。";
+    $("r1").innerHTML =
+      "<p>投资价值（买方出价上限）＝ V₀ ＋ S ＝ <b class='big'>"+fmt(IV)+" 亿元</b></p>"+
+      "<p>按 "+share.value+"% 协同归卖方，成交价 ≈ <b>"+fmt(price)+" 亿元</b>（对独立价值的溢价率 "+(V>0?fmt((price-V)/V*100,1):"—")+"%）</p>"+
+      "<p>买方保留的协同 ＝ 投资价值 − 成交价 ＝ <b>"+fmt(buyerKeeps)+" 亿元</b></p>"+
+      "<p>"+verdict+"</p>";
+    var sc1=Math.max(V,IV,price,0.01);
+    function row1(l,v,c){ var w=Math.max(0,Math.min(100,v/sc1*100)); return "<div class='vrow'><span>"+l+"</span><div class='vtrack'><div class='vfill' style='width:"+w.toFixed(1)+"%;background:"+c+"'></div></div><b>"+fmt(v)+"</b></div>"; }
+    $("r1").innerHTML += "<div class='viz'>"+row1("独立价值 V₀",V,"var(--muted)")+row1("投资价值（上限）",IV,"var(--accent)")+row1("成交价",price,"var(--accent2)")+"</div>";
+  }
+  [v0,syn,share].forEach(function(el){ el.addEventListener("input", calc1); });
+  calc1();
+
+  /* ---- 交互 2：DCF + 协同 ---- */
+  var fcff=$("i_fcff"), g1=$("i_g1"), wacc=$("i_wacc"), g2=$("i_g2"), scf=$("i_scf"), sw=$("i_sw");
+  function calc2(){
+    var F=parseFloat(fcff.value), a=parseFloat(g1.value)/100, w=parseFloat(wacc.value)/100,
+        t=parseFloat(g2.value)/100, C=parseFloat(scf.value), r=parseFloat(sw.value)/100;
+    $("o_fcff").textContent=fmt(F); $("o_g1").textContent=g1.value; $("o_wacc").textContent=fmt(parseFloat(wacc.value),2).replace(/0$/,"");
+    $("o_g2").textContent=g2.value; $("o_scf").textContent=fmt(C); $("o_sw").textContent=fmt(parseFloat(sw.value),2).replace(/0$/,"");
+    var pv=0, cf=F, i;
+    for (i=1;i<=5;i++){ pv += cf/Math.pow(1+w,i); if(i<5){ cf*= (1+a); } }
+    var cf6 = cf*(1+t);
+    var tv = cf6/(w-t);
+    var pvTv = tv/Math.pow(1+w,5);
+    var V0 = pv + pvTv;
+    var gs = 0.02;
+    var S = (C*(1+gs)/(r-gs))/ (1+r); /* 协同自第2年起完全实现：先算第2年起永续价值再折回1年 */
+    var IV = V0 + S;
+    var maxPrem = V0>0 ? S/V0*100 : 0;
+    $("r2").innerHTML =
+      "<p>独立价值 V₀（DCF）＝ 显性期现值 "+fmt(pv)+" 亿 ＋ 终值现值 "+fmt(pvTv)+" 亿 ＝ <b>"+fmt(V0)+" 亿元</b></p>"+
+      "<p>协同价值 S（折现率 "+sw.value+"%）＝ <b>"+fmt(S)+" 亿元</b></p>"+
+      "<p>投资价值 ＝ V₀ ＋ S ＝ <b class='big'>"+fmt(IV)+" 亿元</b>　·　最高可接受溢价率 ≈ <b>"+fmt(maxPrem,1)+"%</b></p>"+
+      "<p class='small'>读法：卖方要价若高于投资价值，超出部分没有任何现金流支撑；要价在 V₀ 与投资价值之间，谈的是协同怎么分；要价低于 V₀，则连独立价值都没付满（需另行核查是否存在未披露风险）。</p>";
+    var sc2=Math.max(Math.abs(V0),Math.abs(S),Math.abs(IV),0.01);
+    function row2(l,v,c){ var w=Math.max(0,Math.min(100,Math.abs(v)/sc2*100)); return "<div class='vrow'><span>"+l+"</span><div class='vtrack'><div class='vfill' style='width:"+w.toFixed(1)+"%;background:"+c+"'></div></div><b>"+fmt(v)+"</b></div>"; }
+    $("r2").innerHTML += "<div class='viz'>"+row2("独立价值 V₀",V0,"var(--muted)")+row2("协同价值 S",S,S<0?"var(--bad)":"var(--accent)")+row2("投资价值",IV,"var(--accent2)")+"</div>";
+  }
+  [fcff,g1,wacc,g2,scf,sw].forEach(function(el){ el.addEventListener("input", calc2); });
+  calc2();
+
+  /* ---- 动效层：滚动显现 + 数字滚动 + 五步演示 ---- */
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var rvEls = document.querySelectorAll("section, .fig, .card, .calc, .callout, .warnbox, .player, .bookcard");
+  if ("IntersectionObserver" in window && !reduce){
+    rvEls.forEach(function(e){ e.classList.add("rv"); });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.04, rootMargin: "0px 0px 6% 0px" });
+    rvEls.forEach(function(e){ io.observe(e); });
+    setTimeout(function(){ rvEls.forEach(function(e){ e.classList.add("in"); }); }, 4000);
+  }
+
+  var cnts = document.querySelectorAll(".cnt");
+  function runCount(el){
+    var to = parseFloat(el.getAttribute("data-to"));
+    if (reduce || !("requestAnimationFrame" in window)){ el.textContent = to; return; }
+    var t0 = null;
+    function tick(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 950);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(to * eased);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = to;
+    }
+    requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window && !reduce){
+    var cio = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting){ runCount(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.4 });
+    cnts.forEach(function(e){ cio.observe(e); });
+  }
+
+  /* 五步演示播放器 */
+  var steps = [
+    "第一步 · 先算独立价值：假设没有这桩并购，标的按市场价值口径独立经营值 10.0 亿元——这是卖方底线的参照，也是价值桥的起点。",
+    "第二步 · 识别协同：这家买主能把自己的渠道、产能与标的拼起来，多赚出的部分折现后值 3.0 亿元。注意：这 3.0 亿只属于这个买家，换一个买家就要重算。",
+    "第三步 · 相加得投资价值：10.0 + 3.0 = 13.0 亿元。这是买方的出价上限——高于它出价，等于把协同全部送给卖方还倒贴。",
+    "第四步 · 谈判定价：成交价 11.5 亿元落在独立价值与投资价值之间。卖方拿走了协同中的 1.5 亿（对独立价值的溢价），谈判的本质就是切这块协同。",
+    "第五步 · 看买方留下什么：13.0 − 11.5 = 1.5 亿元留在买方手里。并购是否创造价值，不看买到了什么，只看这一步还剩多少。"
+  ];
+  var cur = 0, timer = null;
+  var segS = $("segS"), sbar = $("sbar"), pmark = $("pmark"), ivlabel = $("ivlabel"), keepline = $("keepline"),
+      ptext = $("ptext"), pdots = $("pdots").children,
+      pPlay = $("pPlay"), pPrev = $("pPrev"), pNext = $("pNext");
+  function applyStep(i){
+    cur = Math.max(0, Math.min(4, i));
+    segS.classList.toggle("on", cur >= 1);
+    sbar.classList.toggle("on", cur >= 2);
+    ivlabel.classList.toggle("on", cur >= 2);
+    pmark.classList.toggle("on", cur >= 3);
+    keepline.classList.toggle("on", cur >= 4);
+    ptext.textContent = steps[cur];
+    for (var k = 0; k < pdots.length; k++) pdots[k].classList.toggle("on", k <= cur);
+    pPrev.disabled = (cur === 0); pNext.disabled = (cur === 4);
+  }
+  function stopPlay(){ if (timer){ clearInterval(timer); timer = null; pPlay.textContent = "▶ 播放五步"; } }
+  pPlay.addEventListener("click", function(){
+    if (timer){ stopPlay(); return; }
+    if (cur === 4) applyStep(0);
+    pPlay.textContent = "⏸ 暂停";
+    timer = setInterval(function(){
+      if (cur >= 4){ stopPlay(); return; }
+      applyStep(cur + 1);
+    }, reduce ? 500 : 1600);
+  });
+  pPrev.addEventListener("click", function(){ stopPlay(); applyStep(cur - 1); });
+  pNext.addEventListener("click", function(){ stopPlay(); applyStep(cur + 1); });
+  applyStep(0);
+})();
+</script>
+</body>
+</html>

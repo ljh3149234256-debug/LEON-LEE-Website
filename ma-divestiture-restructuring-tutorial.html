@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>并购、剥离与资产重组教程 — 投资银行和私募股权实践指南</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --surface2:#efe9dd; --ink:#1c2430; --muted:#5b6572;
+  --line:#d8d0bf; --accent:#8a3b12; --accent2:#1d4e5e; --good:#1e6b3a; --bad:#9c2b2b;
+  --gold:#b8860b; --chip:#e9e2d2; --shadow:0 2px 14px rgba(28,36,48,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14171c; --surface:#1d2129; --surface2:#252a35; --ink:#ece7db; --muted:#a8b0bc;
+  --line:#3a4150; --accent:#e08a4c; --accent2:#6fc3d6; --good:#6fce8f; --bad:#f08a8a;
+  --gold:#d9a93b; --chip:#2c333f; --shadow:0 2px 14px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:18px;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 56px}
+h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;line-height:1.35;margin:0}
+h2{font-size:1.65rem;border-bottom:3px double var(--accent);padding-bottom:8px;margin:44px 0 14px}
+h3{font-size:1.22rem;margin:22px 0 8px;color:var(--accent2)}
+p{margin:8px 0}
+a{color:var(--accent2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.hero{padding:30px 0 6px}
+.kicker{font-size:.95rem;color:var(--accent);letter-spacing:.06em}
+h1{font-size:2.05rem;margin:8px 0 6px}
+.subtitle{font-size:1.12rem;color:var(--muted)}
+.bookcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px;margin:18px 0}
+.bookcard table{margin:0}
+.note{background:var(--surface2);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.96rem}
+.warn{border:1px dashed var(--gold);border-radius:10px;padding:12px 16px;margin:14px 0;font-size:.96rem}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.toc h2{margin:0 0 8px;border:none;font-size:1.3rem}
+.toc ol{margin:6px 0;padding-left:1.4em;columns:2;column-gap:36px}
+.toc li{margin:5px 0;break-inside:avoid}
+@media(max-width:640px){.toc ol{columns:1} h1{font-size:1.7rem} body{font-size:17px}}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;background:var(--surface);font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;overflow-wrap:anywhere;word-break:break-word}
+th{background:var(--surface2);text-align:left}
+.num{font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.card h3{margin-top:2px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;box-shadow:var(--shadow)}
+.fig figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;text-align:center}
+svg{max-width:100%;height:auto;display:block;margin:0 auto}
+svg text{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.45rem;color:var(--accent)}
+.stat span{font-size:.88rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.panel h3{margin-top:0}
+label{display:block;font-size:.93rem;margin:10px 0 4px}
+input[type="number"],select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem}
+input[type="range"]{width:100%;min-height:2.25rem}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font-family:inherit;font-size:.98rem;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.result{background:var(--surface2);border-radius:10px;padding:12px 16px;margin-top:12px}
+.big{font-size:1.35rem;font-weight:bold}
+.good{color:var(--good)} .bad{color:var(--bad)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 86px;gap:8px;align-items:center;margin:7px 0;font-size:.92rem}
+.bar-track{background:var(--chip);border-radius:6px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent2);border-radius:6px;transition:width .35s ease}
+.bar-fill.alt{background:var(--accent)} .bar-fill.gold{background:var(--gold)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.steps button{flex:1 1 118px}
+ul,ol{margin:8px 0;padding-left:1.35em}
+li{margin:5px 0}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:.85rem;margin:2px 3px 2px 0}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:14px;font-size:.9rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+/* ===== vivid redo ===== */
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.d1.in{transition-delay:.08s}.reveal.d2.in{transition-delay:.16s}.reveal.d3.in{transition-delay:.24s}
+.hero-art{margin:16px 0}
+.hero-art .flowline{stroke-dasharray:10 8;animation:dashmove 1.6s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-36}}
+.hero-art .pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hero-art .coin{animation:coinmove 3.2s ease-in-out infinite}
+@keyframes coinmove{0%{transform:translateX(0)}50%{transform:translateX(46px)}100%{transform:translateX(0)}}
+.bar-fill{width:0!important}
+.bar-fill.grown{transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.player{background:var(--surface);border:2px solid var(--accent2);border-radius:14px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+.player h3{margin-top:0;color:var(--accent)}
+.pstage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.pstage{grid-template-columns:1fr 1fr}}
+.pbox{border:2px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;background:var(--surface2);transition:all .45s ease;font-size:.95rem}
+.pbox b{display:block;font-size:1.05rem;margin-bottom:4px}
+.pbox.active{border-color:var(--accent);background:var(--surface);transform:scale(1.04);box-shadow:0 6px 20px rgba(0,0,0,.14)}
+.pbox.done{border-color:var(--good);opacity:.85}
+.pbar{height:12px;background:var(--chip);border-radius:99px;overflow:hidden;margin:10px 0}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.pcap{min-height:3.4em;background:var(--surface2);border-radius:10px;padding:10px 14px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pbtns button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stat b{font-variant-numeric:tabular-nums}
+.chipflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;font-size:.92rem}
+.chipflow .arr{color:var(--accent);font-weight:bold}
+@media (prefers-reduced-motion: reduce){
+ .reveal{opacity:1;transform:none}
+ .hero-art .flowline,.hero-art .pulse,.hero-art .coin{animation:none!important}
+ .bar-fill{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">中级 · 估值与交易系列教程（第 10 本）</div>
+  <h1>并购、剥离与资产重组</h1>
+  <p class="subtitle">《并购、剥离与资产重组：投资银行和私募股权实践指南》详细教程 —— 一笔交易如何定价、融资、记账、建模，并判断它到底为股东创造还是毁灭价值。</p>
+
+  <div class="bookcard">
+    <table>
+      <tr><th style="width:26%">中文书名</th><td>《并购、剥离与资产重组：投资银行和私募股权实践指南》</td></tr>
+      <tr><th>英文原著</th><td><i>Mergers, Acquisitions, Divestitures, and Other Restructurings: A Practical Guide to Investment Banking and Private Equity</i>（Wiley Finance 系列）</td></tr>
+      <tr><th>作者</th><td>保罗·皮格纳塔罗（Paul Pignataro），纽约金融学院（New York School of Finance，NYSF）创始人兼 CEO；此前供职于摩根士丹利投资银行部，以及与 Thomas H. Lee Partners 相关的私募股权机构 TH Lee Putnam Ventures</td></tr>
+      <tr><th>中文版</th><td>机械工业出版社，2018 年 1 月出版，ISBN 9787111584070，平装</td></tr>
+      <tr><th>英文原版</th><td>John Wiley &amp; Sons，2015 年，精装 ISBN 978-1-118-90871-6，368 页</td></tr>
+      <tr><th>主案例</th><td>Office Depot 收购 OfficeMax（2013 年对等合并，merger of equals）—— 全书第三部分用这一真实交易从假设一路建到完整的合并三表模型</td></tr>
+      <tr><th>本书定位</th><td>不是并购史或法律书，而是一本<strong>会计 + 建模操作手册</strong>：不同交易结构如何记账、如何搭合并模型（merger model），以及如何用增厚/稀释与贡献分析判断交易是否划算</td></tr>
+    </table>
+  </div>
+  <div class="warn"><strong>核查说明（先读）：</strong>上表书目信息与下方目录，依据公开书目记录与英文原版目录交叉核对（见附录 B 来源）。中文版<strong>译者姓名与中文版页数</strong>在本次可查的公开记录中未能可靠确认，本页<strong>不填写、不猜测</strong>；如需引用，请以你手中纸书版权页为准。本教程的讲解、公式推导与计算器均为原创教学内容，数字示例除注明为真实交易条款外，均为教学假设，不冒充书中原数。</div>
+</header>
+
+<figure class="fig hero-art reveal" aria-label="一笔并购交易的资金与控制权流动示意">
+<svg viewBox="0 0 960 220" role="img" aria-label="买方、目标与资金流动图">
+<rect x="30" y="60" width="220" height="100" rx="14" fill="none" stroke="#8a3b12" stroke-width="2.5"/>
+<text x="140" y="100" text-anchor="middle" font-size="20" fill="#8a3b12">买方</text>
+<text x="140" y="128" text-anchor="middle" font-size="14">现金 + 新债 + 新股</text>
+<rect x="370" y="60" width="220" height="100" rx="14" fill="none" stroke="#b8860b" stroke-width="2.5"/>
+<text x="480" y="100" text-anchor="middle" font-size="20" fill="#b8860b">交割日</text>
+<text x="480" y="128" text-anchor="middle" font-size="14">对价支付 · 股权过户 · 商誉诞生</text>
+<rect x="710" y="60" width="220" height="100" rx="14" fill="none" stroke="#1d4e5e" stroke-width="2.5"/>
+<text x="820" y="100" text-anchor="middle" font-size="20" fill="#1d4e5e">合并后公司</text>
+<text x="820" y="128" text-anchor="middle" font-size="14">一张合并报表 · 一个 EPS</text>
+<path class="flowline" d="M252 95 H368 M592 95 H708" stroke="#8a3b12" stroke-width="3" fill="none"/>
+<path class="flowline" d="M708 135 H592 M368 135 H252" stroke="#1d4e5e" stroke-width="3" fill="none"/>
+<g class="coin"><circle class="pulse" cx="310" cy="95" r="15" fill="#b8860b"/><text x="310" y="101" text-anchor="middle" font-size="14" fill="#fff">¥</text></g>
+<text x="480" y="35" text-anchor="middle" font-size="16">钱向右流：买方付出对价　·　控制权向左流：目标并入买方</text>
+<text x="480" y="195" text-anchor="middle" font-size="14">本书要算清的，就是这条流里的每一笔账：价格、融资、税、摊销、协同</text>
+</svg>
+<figcaption>开篇图 · 并购的本质是一次「钱与控制权的交换」。全书 14 章，就是把这次交换的定价、融资、记账与成败判断逐项算清。</figcaption>
+</figure>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">全书地图：三部分、十四章在解决什么问题</a></li>
+    <li><a href="#s2">交易全景：并购流程与五种重组工具</a></li>
+    <li><a href="#s3">地基：三表如何流转（第二章复习）</a></li>
+    <li><a href="#s4">融资：为交易筹钱——债务与股权（第三章）</a></li>
+    <li><a href="#s5">结构决定一切：股票收购、资产收购与剥离（第四章）</a></li>
+    <li><a href="#s6">核心分析：增厚 / 稀释（第五章）＋ 计算器</a></li>
+    <li><a href="#s7">协同效应：承诺的钱，要打几折？</a></li>
+    <li><a href="#s8">完整案例：Office Depot / OfficeMax 对等合并</a></li>
+    <li><a href="#s9">合并建模全流程：从假设到配平（第六至十三章）</a></li>
+    <li><a href="#s10">剥离的另一面：出售、分拆与股权切出怎么选</a></li>
+    <li><a href="#s11">公允意见与贡献分析：董事会为什么需要第二双眼睛</a></li>
+    <li><a href="#s12">实务清单：交易与建模的十二个常见错误</a></li>
+    <li><a href="#appA">附录 A：术语表</a></li>
+    <li><a href="#appB">附录 B：来源与核查说明</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2>01 · 全书地图：三部分、十四章在解决什么问题</h2>
+<p>这本书的结构本身就是投行分析师的工作顺序：<strong>先懂语言（三表），再学单点分析（融资、结构、增厚/稀释），最后把一笔真实交易完整建出来</strong>。第三部分占全书一半以上篇幅——作者的态度很明确：并购不是背概念，是把模型搭对、把表配平。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 250" role="img" aria-label="全书三部分结构图">
+<rect x="10" y="30" width="290" height="180" rx="12" fill="none" stroke="#8a3b12" stroke-width="2"/>
+<text x="155" y="62" text-anchor="middle" font-size="19" fill="#8a3b12">第一部分 · 概览</text>
+<text x="155" y="95" text-anchor="middle" font-size="16">第 1 章 并购概述与流程</text>
+<text x="155" y="125" text-anchor="middle" font-size="16">第 2 章 财务报表知识回顾</text>
+<text x="155" y="160" text-anchor="middle" font-size="14">利润表 · 资产负债表 · 折旧</text>
+<text x="155" y="185" text-anchor="middle" font-size="14">营运资本 · 偿债计划 · 三表流转</text>
+<rect x="335" y="30" width="290" height="180" rx="12" fill="none" stroke="#1d4e5e" stroke-width="2"/>
+<text x="480" y="62" text-anchor="middle" font-size="19" fill="#1d4e5e">第二部分 · 并购分析</text>
+<text x="480" y="95" text-anchor="middle" font-size="16">第 3 章 债务与权益融资</text>
+<text x="480" y="125" text-anchor="middle" font-size="16">第 4 章 资产收购与资产剥离</text>
+<text x="480" y="155" text-anchor="middle" font-size="16">第 5 章 增厚 / 稀释分析</text>
+<text x="480" y="185" text-anchor="middle" font-size="14">单点分析：先学会判断，再学会建模</text>
+<rect x="660" y="30" width="290" height="180" rx="12" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="805" y="62" text-anchor="middle" font-size="19" fill="#b8860b">第三部分 · 完整案例建模</text>
+<text x="805" y="95" text-anchor="middle" font-size="16">第 6–14 章 Office Depot /</text>
+<text x="805" y="122" text-anchor="middle" font-size="16">OfficeMax 合并模型</text>
+<text x="805" y="152" text-anchor="middle" font-size="14">假设 → 三表 → 折旧/营运资本/</text>
+<text x="805" y="177" text-anchor="middle" font-size="14">偿债计划 → 循环引用 → 增厚/稀释</text>
+</svg>
+<figcaption>图 1 · 全书三部分与附录（附录 1 建模快速指南、附录 2 财务报表流程图、附录 3 Excel 快捷键）。章节划分据中文版公开目录与英文原版目录交叉核对。</figcaption>
+</figure>
+<table>
+<tr><th style="width:22%">部分</th><th style="width:38%">章节</th><th>读完要会什么</th></tr>
+<tr><td>第一部分 概览</td><td>第 1 章 收购兼并概述；第 2 章 财务报表知识回顾</td><td>说清一笔交易的流程；能默画三表流转，理解折旧、净经营亏损结转（NOL）、偿债计划表</td></tr>
+<tr><td>第二部分 兼并与收购分析</td><td>第 3 章 权益融资与债务融资；第 4 章 资产收购与资产剥离；第 5 章 增厚/稀释分析</td><td>会比较融资方式；会区分资产交易与股权交易的会计与税务后果；能独立做一页纸的增厚/稀释测算</td></tr>
+<tr><td>第三部分 Office Depot / OfficeMax 兼并</td><td>第 6 章 假设（资金来源与运用）；第 7 章 利润表；第 8 章 现金流量表；第 9 章 资产负债表调整；第 10 章 折旧计划表；第 11 章 营运资本计划表；第 12 章 资产负债表预测；第 13 章 偿债计划和循环引用；第 14 章 增厚/稀释</td><td>能从零搭一个可配平、带循环引用开关的完整合并模型，并输出增厚/稀释、公允意见与贡献分析</td></tr>
+</table>
+<div class="note"><strong>阅读路线建议：</strong>时间紧先读第 4、5 章（结构与增厚/稀释是面试与实务的高频点）；要练建模，直接跟第三部分逐章在 Excel 里复刻；第一、二章当工具书查阅即可，不必顺序精读。</div>
+</section>
+
+<section id="s2">
+<h2>02 · 交易全景：并购流程与五种重组工具</h2>
+<p>第一章先给全景：一笔并购从战略动机出发，经历筛选、估值、结构设计、谈判、签约、审批到交割与整合。书名里的四类动作——<strong>并购（M&amp;A）、剥离（divestiture）、其他重组（restructuring）</strong>——本质是同一套工具的正反面：买进来是做加法，剥出去是做减法，目的都是让资产落到出价最高、最会用它的主人手里。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 150" role="img" aria-label="并购流程六步">
+<g font-size="15" text-anchor="middle">
+<rect x="5" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#8a3b12"/><text x="75" y="72">① 战略与筛选</text><text x="75" y="94" font-size="13">为什么买 · 买谁</text>
+<rect x="165" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#8a3b12"/><text x="235" y="72">② 估值与报价</text><text x="235" y="94" font-size="13">可比 · 先例 · DCF</text>
+<rect x="325" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#8a3b12"/><text x="395" y="72">③ 结构与融资</text><text x="395" y="94" font-size="13">现金/股票 · 债/股</text>
+<rect x="485" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#1d4e5e"/><text x="555" y="72">④ 谈判与签约</text><text x="555" y="94" font-size="13">协议 · 陈述保证</text>
+<rect x="645" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#1d4e5e"/><text x="715" y="72">⑤ 审批与交割</text><text x="715" y="94" font-size="13">股东会 · 反垄断</text>
+<rect x="805" y="45" width="140" height="60" rx="10" fill="#efe9dd" stroke="#b8860b"/><text x="875" y="72">⑥ 整合与协同</text><text x="875" y="94" font-size="13">兑现承诺的协同</text>
+</g>
+<g stroke="#5b6572" stroke-width="2"><path d="M145 75h18M305 75h18M465 75h18M625 75h18M785 75h18"/></g>
+<text x="480" y="25" text-anchor="middle" font-size="16">一笔交易的生命周期：估值决定价格，结构决定税与风险，整合决定成败</text>
+</svg>
+<figcaption>图 2 · 并购流程。本书的火力集中在 ②③ 与交割后的会计处理：价格怎么算、钱从哪来、账怎么记。</figcaption>
+</figure>
+<div class="player reveal" id="dealPlayer">
+<h3>▶ 可播放演示：一笔交易的钱，是怎么一步步流动的</h3>
+<p>点「播放」看完整流程，或用「上一步 / 下一步」逐步拆解。每一步都对应本书的一章——先看懂资金流，再学建模就不会迷路。</p>
+<div class="pstage" id="pStage">
+<div class="pbox" data-i="0"><b>① 定价</b>可比 + DCF<br>先算目标值多少</div>
+<div class="pbox" data-i="1"><b>② 筹钱</b>新债 + 新股 + 现金<br>来源 = 运用</div>
+<div class="pbox" data-i="2"><b>③ 签约</b>对价 · 陈述保证<br>把风险写进协议</div>
+<div class="pbox" data-i="3"><b>④ 交割</b>付钱 · 过户<br>资产按公允价值入账</div>
+<div class="pbox" data-i="4"><b>⑤ 记账</b>商誉 + 新摊销 + 新利息<br>三表同时改写</div>
+<div class="pbox" data-i="5"><b>⑥ 兑现</b>协同 − 整合成本<br>决定股东赚还是亏</div>
+</div>
+<div class="pbar" aria-hidden="true"><i id="pBarFill"></i></div>
+<div class="pcap" id="pCap" aria-live="polite"></div>
+<div class="pbtns">
+<button type="button" id="pPlay" class="primary">▶ 播放</button>
+<button type="button" id="pPrev">← 上一步</button>
+<button type="button" id="pNext">下一步 →</button>
+<button type="button" id="pReset">↺ 重新开始</button>
+<span style="align-self:center;font-size:.9rem;color:var(--muted)" id="pCount"></span>
+</div>
+</div>
+<div class="grid">
+<div class="card"><h3>收购方动机</h3><p>规模与市场份额、成本协同、收入协同、获得技术/渠道/牌照、消除竞争对手、税收属性（如亏损结转）。动机必须能翻译成现金流，否则只是故事。</p></div>
+<div class="card"><h3>出售方动机</h3><p>聚焦主业、剥离低回报资产、回笼现金降杠杆、满足监管要求、趁估值高位退出。同一资产对卖方是包袱、对买方是拼图——价差正是交易的来源。</p></div>
+</div>
+<table>
+<tr><th style="width:20%">工具</th><th style="width:40%">动作</th><th>典型目的</th></tr>
+<tr><td>收购 / 兼并</td><td>买入股权或资产；两家合并为一家</td><td>增长、协同、整合行业</td></tr>
+<tr><td>资产 / 业务出售（sell-off）</td><td>把一个部门卖给第三方，收现金</td><td>聚焦、降债、退出非核心</td></tr>
+<tr><td>分拆（spin-off）</td><td>把子公司股票按比例免费分给现有股东</td><td>消除集团折价、让两块业务独立定价，一般不产生现金</td></tr>
+<tr><td>股权切出（carve-out / equity carve-out）</td><td>把子公司少数股权 IPO 上市</td><td>获得现金 + 独立市值，母公司仍保留控制权</td></tr>
+<tr><td>清算 / 关闭</td><td>卖不掉的资产分拆变现或关停</td><td>止损；回收营运资本与残值</td></tr>
+</table>
+</section>
+
+<section id="s3">
+<h2>03 · 地基：三表如何流转（第二章复习）</h2>
+<p>第二章看似复习，实为全书地基：合并模型的所有难点，都来自<strong>交割那一刻三张表同时被改写</strong>——买方的资产负债表要吞下目标的资产负债并确认商誉，利润表要多出新的折旧摊销与利息，现金流量表要记录对价的流出。先把单体三表的流转吃透，合并只是「两套流转 + 一组调整分录」。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 260" role="img" aria-label="三表流转图">
+<rect x="60" y="30" width="240" height="90" rx="10" fill="none" stroke="#8a3b12" stroke-width="2"/>
+<text x="180" y="60" text-anchor="middle" font-size="18" fill="#8a3b12">利润表</text>
+<text x="180" y="88" text-anchor="middle" font-size="14">收入 − 成本费用 − 折旧摊销</text>
+<text x="180" y="108" text-anchor="middle" font-size="14">− 利息 − 税 = 净利润</text>
+<rect x="660" y="30" width="240" height="90" rx="10" fill="none" stroke="#1d4e5e" stroke-width="2"/>
+<text x="780" y="60" text-anchor="middle" font-size="18" fill="#1d4e5e">现金流量表</text>
+<text x="780" y="88" text-anchor="middle" font-size="14">经营 + 投资 + 融资</text>
+<text x="780" y="108" text-anchor="middle" font-size="14">= 现金净变动</text>
+<rect x="360" y="160" width="240" height="80" rx="10" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="480" y="190" text-anchor="middle" font-size="18" fill="#b8860b">资产负债表</text>
+<text x="480" y="216" text-anchor="middle" font-size="14">资产 = 负债 + 股东权益（必须配平）</text>
+<g stroke="#5b6572" stroke-width="2" fill="none">
+<path d="M250 120 C 300 170, 380 175, 420 158"/>
+<path d="M660 90 C 580 110, 560 140, 540 158"/>
+<path d="M300 60 C 420 20, 540 20, 658 55"/>
+</g>
+<text x="480" y="18" text-anchor="middle" font-size="14">净利润 → 留存收益；折旧/营运资本把利润「翻译」成现金</text>
+<text x="180" y="150" text-anchor="middle" font-size="13">净利润流入留存收益</text>
+<text x="790" y="150" text-anchor="middle" font-size="13">期末现金回填资产负债表</text>
+</svg>
+<figcaption>图 3 · 三表流转（与本书附录 2「财务报表流程图」同一逻辑）：利润表结出净利润 → 进权益；现金流量表结出现金变动 → 进资产；资产负债表每期必须配平，这是合并模型的验收标准。</figcaption>
+</figure>
+<h3>第二章必须带走的四个零件</h3>
+<table>
+<tr><th style="width:20%">零件</th><th style="width:40%">要点</th><th>在并购里为什么关键</th></tr>
+<tr><td>折旧与摊销计划表</td><td>按资产类别、年限分层建表（书中第十章专门展开）；直线法最常见</td><td>收购会产生<strong>资产评估增值（step-up）与新无形资产</strong>，多出一层折旧摊销，直接压合并后 EPS</td></tr>
+<tr><td>营运资本计划表</td><td>应收、存货、应付按周转天数/收入占比驱动（第十一章）</td><td>合并口径的营运资本决定真实自由现金流；谈判中的「营运资本调整」直接改最终对价</td></tr>
+<tr><td>偿债计划表（debt schedule）</td><td>期初余额 + 借入 − 强制偿还 − 自愿偿还 = 期末余额，并算利息</td><td>交易融资的债务从这里进模型；利息又回流利润表，形成<strong>循环引用</strong>（第十三章）</td></tr>
+<tr><td>净经营亏损结转（NOL）</td><td>亏损可结转抵减未来应税所得，但所有权变更后使用受限（美国税法 §382 一类限制）</td><td>亏损目标「便宜」可能正因为市场已对 NOL 打折；高估其价值是经典出价错误</td></tr>
+</table>
+<div class="note"><strong>EBITDA 的位置：</strong>作者反复强调 EBITDA（息税折旧摊销前利润）是并购定价的通用货币——EV/EBITDA 倍数、杠杆倍数（Debt/EBITDA）都建立在它之上。但 EBITDA 不是现金流：它忽略资本开支与营运资本占用，零售、制造类目标尤其不能只看 EBITDA。</div>
+</section>
+
+<section id="s4">
+<h2>04 · 融资：为交易筹钱——债务与股权（第三章）</h2>
+<p>第三章回答「钱从哪来」。资金来源与运用表（sources &amp; uses）是每笔交易的第一张表：<strong>运用 = 买下目标股权 + 偿还目标存量债务 + 交易费用；来源 = 手头现金 + 新债 + 新股 + 卖方滚存股权</strong>，两边必须相等。对价形式（现金还是股票）同时决定卖方的税、买方的 EPS 与双方的风险分担。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 210" role="img" aria-label="资金来源与运用示意图">
+<text x="240" y="28" text-anchor="middle" font-size="17">资金运用（Uses）——钱花到哪</text>
+<rect x="40" y="45" width="400" height="34" fill="#8a3b12" opacity=".85"/><text x="240" y="68" text-anchor="middle" font-size="14" fill="#fff">收购目标股权对价 70%</text>
+<rect x="40" y="85" width="400" height="34" fill="#8a3b12" opacity=".6"/><text x="240" y="108" text-anchor="middle" font-size="14" fill="#fff">再融资目标存量债务 20%</text>
+<rect x="40" y="125" width="400" height="34" fill="#8a3b12" opacity=".4"/><text x="240" y="148" text-anchor="middle" font-size="14">交易与融资费用 10%</text>
+<text x="720" y="28" text-anchor="middle" font-size="17">资金来源（Sources）——钱从哪来</text>
+<rect x="520" y="45" width="400" height="34" fill="#1d4e5e" opacity=".85"/><text x="720" y="68" text-anchor="middle" font-size="14" fill="#fff">新发债务 45%</text>
+<rect x="520" y="85" width="400" height="34" fill="#1d4e5e" opacity=".6"/><text x="720" y="108" text-anchor="middle" font-size="14" fill="#fff">新发股票（对价股份）35%</text>
+<rect x="520" y="125" width="400" height="34" fill="#1d4e5e" opacity=".4"/><text x="720" y="148" text-anchor="middle" font-size="14">资产负债表现金 20%</text>
+<text x="480" y="195" text-anchor="middle" font-size="15">来源合计必须 = 运用合计；结构比例决定利息、稀释与杠杆风险</text>
+</svg>
+<figcaption>图 4 · 资金来源与运用（比例为教学示意）。第六章的 Office Depot 案例会把这张表换成真实交易的假设。</figcaption>
+</figure>
+<table>
+<tr><th style="width:18%">方式</th><th style="width:27%">成本</th><th style="width:27%">好处</th><th>代价 / 风险</th></tr>
+<tr><td>债务融资</td><td>利息，可税前扣除（税盾）</td><td>不稀释股权；通常对 EPS 增厚友好；约束管理层现金使用</td><td>固定偿付义务；提高杠杆与违约风险；契约（covenants）限制经营</td></tr>
+<tr><td>股权融资</td><td>新股东分走未来利润</td><td>无强制偿付；改善资产负债表；股票对价可与卖方共担风险</td><td>稀释现有股东；股价低时发股等于贱卖公司；传递「管理层认为股价高估」的信号风险</td></tr>
+<tr><td>资产负债表现金</td><td>放弃利息收入与流动性缓冲</td><td>最快、无发行成本</td><td>掏空安全垫；评级机构关注流动性</td></tr>
+<tr><td>卖方滚存（rollover）</td><td>卖方保留少数股权</td><td>绑定卖方利益、减少现金支出</td><td>治理复杂；PE 卖方通常要求退出路径</td></tr>
+</table>
+<div class="note"><strong>判断口诀：</strong>债务便宜但危险，股权安全但稀释。增厚/稀释分析（下一章）正是把这个权衡量化：<strong>用谁的钱，EPS 就会给出即时答案——但 EPS 增厚 ≠ 创造价值</strong>，杠杆推高的 EPS 伴随着更高的风险与更高的资本成本。</div>
+</section>
+
+<section id="s5">
+<h2>05 · 结构决定一切：股票收购、资产收购与剥离（第四章）</h2>
+<p>第四章是全书最「值钱」的一章：<strong>同一家公司、同一个价格，用股票收购还是资产收购，买方拿到的税基、承担的负债、卖方交的税完全不同</strong>。点选下方四种结构，对照法律、税务、会计三条线的影响——这也是面试与实务中最高频的比较题。</p>
+<div class="panel">
+<h3>交互 · 交易结构对照器</h3>
+<div class="btnrow" role="group" aria-label="选择交易结构">
+<button type="button" class="struct-btn" data-k="stock" aria-pressed="true">股票收购</button>
+<button type="button" class="struct-btn" data-k="asset" aria-pressed="false">资产收购</button>
+<button type="button" class="struct-btn" data-k="selloff" aria-pressed="false">资产剥离 / 出售</button>
+<button type="button" class="struct-btn" data-k="spinoff" aria-pressed="false">分拆 Spin-off</button>
+</div>
+<div class="result" id="structOut" aria-live="polite"></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 960 190" role="img" aria-label="资产收购税基提升示意图">
+<text x="480" y="25" text-anchor="middle" font-size="16">资产收购的核心甜头：税基提升（step-up）——按公允价值重新入账，多提折旧、多省税</text>
+<rect x="120" y="140" width="180" height="30" fill="#5b6572"/><text x="210" y="130" text-anchor="middle" font-size="14">账面税基 100</text>
+<rect x="390" y="80" width="180" height="90" fill="#1d4e5e"/><text x="480" y="70" text-anchor="middle" font-size="14">成交价 / 新税基 250</text>
+<rect x="660" y="80" width="180" height="90" fill="#b8860b"/><text x="750" y="70" text-anchor="middle" font-size="14">其中商誉 90</text>
+<text x="480" y="185" text-anchor="middle" font-size="13">教学示意：增值部分未来逐年折旧摊销抵税；股票收购通常无此待遇（除非作 §338 等特殊税务选择，美国法）</text>
+</svg>
+<figcaption>图 5 · 资产收购的税基逻辑。省下的税是真金白银，所以资产交易里买方常愿意为 step-up 多付一点，卖方则要为多交的税要求补偿——价格谈判有一半在谈税。</figcaption>
+</figure>
+<h3>会计处理：购买法（acquisition method）主线</h3>
+<ol>
+<li><strong>确定对价</strong>：现金 + 股票公允价值 + 或有对价。</li>
+<li><strong>可辨认净资产按公允价值入账</strong>：存货、固定资产、无形资产（客户关系、商标、技术）逐项评估；增值部分形成新的折旧摊销。</li>
+<li><strong>差额确认商誉（goodwill）</strong>：对价超过可辨认净资产公允价值的部分。商誉不摊销，但每年减值测试——买贵了，未来某年会以减值形式「秋后算账」。</li>
+<li><strong>交易费用</strong>：咨询、投行费用一般费用化，不进对价（股票/债务发行费用另行处理）。</li>
+</ol>
+<div class="note"><strong>剥离的镜像逻辑：</strong>卖方出售资产/部门时，售价与账面价值的差额确认处置损益，并就增值缴税；买方则获得 step-up。同一笔税，卖方想少交、买方想多抵——结构设计（资产 vs 股权、分期、税务选择）就是在双方之间分配这块「税的蛋糕」，并折算进价格。</div>
+</section>
+
+<section id="s6">
+<h2>06 · 核心分析：增厚 / 稀释（第五章）＋ 计算器</h2>
+<p>第五章给出全书第一个完整分析框架，三步走：<strong>① 定收购价 → ② 列资金来源与运用 → ③ 拼预测合并利润表，算合并后 EPS 与收购方原 EPS 的差</strong>。合并后 EPS 高于原 EPS 叫增厚（accretion），低于叫稀释（dilution）。四项经典调整必须齐全：协同的成本节约、新无形资产摊销、新债务利息、新发行股份。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 170" role="img" aria-label="增厚稀释公式图">
+<rect x="30" y="40" width="270" height="90" rx="10" fill="none" stroke="#8a3b12" stroke-width="2"/>
+<text x="165" y="72" text-anchor="middle" font-size="16">合并净利润</text>
+<text x="165" y="98" text-anchor="middle" font-size="13">= 买方利润 + 目标利润 + 协同(税后)</text>
+<text x="165" y="118" text-anchor="middle" font-size="13">− 新利息(税后) − 新摊销(税后)</text>
+<text x="330" y="92" font-size="24" text-anchor="middle">÷</text>
+<rect x="360" y="40" width="240" height="90" rx="10" fill="none" stroke="#1d4e5e" stroke-width="2"/>
+<text x="480" y="72" text-anchor="middle" font-size="16">合并股数</text>
+<text x="480" y="98" text-anchor="middle" font-size="13">= 原股数 + 为对价新发的股份</text>
+<text x="480" y="118" text-anchor="middle" font-size="13">现金对价不增加股数</text>
+<text x="630" y="92" font-size="24" text-anchor="middle">=</text>
+<rect x="660" y="40" width="270" height="90" rx="10" fill="none" stroke="#b8860b" stroke-width="2"/>
+<text x="795" y="72" text-anchor="middle" font-size="16">合并 EPS</text>
+<text x="795" y="98" text-anchor="middle" font-size="13">与买方原 EPS 比较</text>
+<text x="795" y="118" text-anchor="middle" font-size="13">&gt; 原 EPS 增厚 · &lt; 原 EPS 稀释</text>
+</svg>
+<figcaption>图 6 · 增厚/稀释的计算骨架（对应原书第五章三步法与四项调整）。</figcaption>
+</figure>
+<div class="panel">
+<h3>交互 · 增厚 / 稀释计算器</h3>
+<p>改动任意输入即时重算。默认值为教学假设（一家盈利收购方全现金+发债混合收购盈利目标），不是书中案例原数。</p>
+<div class="grid">
+<div>
+<label for="aNI">收购方净利润（百万元）</label><input type="number" id="aNI" value="500" step="any">
+<label for="aSh">收购方股数（百万股）</label><input type="number" id="aSh" value="200" step="any">
+<label for="aPx">收购方股价（元/股）</label><input type="number" id="aPx" value="25" step="any">
+<label for="tNI">目标净利润（百万元）</label><input type="number" id="tNI" value="80" step="any">
+<label for="offer">收购股权对价（百万元）</label><input type="number" id="offer" value="1600" step="any">
+</div>
+<div>
+<label for="stockPct">对价中股票占比（%）</label><input type="number" id="stockPct" value="40" min="0" max="100" step="any">
+<label for="debtRate">现金部分新债利率（%）</label><input type="number" id="debtRate" value="5" step="any">
+<label for="taxRate">税率（%）</label><input type="number" id="taxRate" value="25" step="any">
+<label for="syn">协同成本节约·税前（百万元/年）</label><input type="number" id="syn" value="30" step="any">
+<label for="amort">新增无形资产摊销（百万元/年）</label><input type="number" id="amort" value="20" step="any">
+</div>
+</div>
+<div class="result" id="adOut" aria-live="polite"></div>
+<p style="font-size:.92rem;color:var(--muted)">试一试：把股票占比拉到 100% 看稀释如何放大；把对价从 1600 提高到 2400，看「买贵了」如何先杀 EPS；把协同清零，看交易还剩什么。</p>
+</div>
+<div class="warn"><strong>最重要的警告（原书与实务共识）：</strong>增厚 ≠ 创造价值。一家高市盈率公司用股票收购低市盈率公司，EPS 几乎必然增厚（所谓 bootstrap effect，靴带效应）——这只是算术，不是协同。用债务把 EPS 顶上去，同样可能只是用风险换数字。增厚/稀释是<strong>沟通工具与初步筛子</strong>，价值判断要回到 DCF 与协同的真实性（下一节）。</div>
+</section>
+
+<section id="s7">
+<h2>07 · 协同效应：承诺的钱，要打几折？</h2>
+<p>协同（synergy）是溢价的唯一正当理由：买方愿意付高于市价的价格，是因为两家合在一起的价值大于分开之和。但协同也是并购中最容易注水的数字——宣布时是「预计」，兑现要过整合这一关。用下方滑杆给协同打折，看看一笔交易的净现值如何翻脸。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 160" role="img" aria-label="协同价值等式">
+<rect x="40" y="45" width="230" height="70" rx="10" fill="none" stroke="#8a3b12" stroke-width="2"/><text x="155" y="75" text-anchor="middle" font-size="16">合并后价值</text><text x="155" y="100" text-anchor="middle" font-size="13">V(AB)</text>
+<text x="290" y="90" font-size="22" text-anchor="middle">−</text>
+<rect x="315" y="45" width="230" height="70" rx="10" fill="none" stroke="#1d4e5e" stroke-width="2"/><text x="430" y="75" text-anchor="middle" font-size="16">两家独立价值之和</text><text x="430" y="100" text-anchor="middle" font-size="13">V(A) + V(B)</text>
+<text x="565" y="90" font-size="22" text-anchor="middle">=</text>
+<rect x="590" y="45" width="330" height="70" rx="10" fill="none" stroke="#b8860b" stroke-width="2"/><text x="755" y="75" text-anchor="middle" font-size="16">协同价值</text><text x="755" y="100" text-anchor="middle" font-size="13">必须 &gt; 溢价 + 整合成本，才真正赚钱</text>
+</svg>
+<figcaption>图 7 · 协同的价值等式。买方股东真正赚到的 = 协同现值 − 支付的溢价 − 整合成本现值。</figcaption>
+</figure>
+<div class="panel">
+<h3>交互 · 协同价值试算</h3>
+<label for="synFull">完全兑现时的年成本协同（百万元，税前）<span id="synFullV"></span></label>
+<input type="range" id="synFull" min="0" max="800" step="10" value="500">
+<label for="ramp">兑现进度：第 1 年达到完全协同的比例（%）<span id="rampV"></span></label>
+<input type="range" id="ramp" min="10" max="100" step="5" value="40">
+<label for="haircut">可信度折扣：最终只能兑现承诺协同的（%）<span id="haircutV"></span></label>
+<input type="range" id="haircut" min="20" max="100" step="5" value="80">
+<label for="integ">一次性整合成本（百万元，税前）<span id="integV"></span></label>
+<input type="range" id="integ" min="0" max="1200" step="50" value="600">
+<label for="premium">为目标支付的溢价（百万元）<span id="premiumV"></span></label>
+<input type="range" id="premium" min="0" max="2000" step="50" value="900">
+<div class="result" id="synOut" aria-live="polite"></div>
+<p style="font-size:.92rem;color:var(--muted)">模型假设：协同三年爬坡至完全兑现（第 1 年 = 完全值 × 兑现进度，第 2 年取进度与 100% 的中点，第 3 年起 100%），税率 25%，折现率 9%，第 3 年后按永续年金估值；整合成本在第 0 年发生（税后）。均为教学简化假设。</p>
+</div>
+<table>
+<tr><th style="width:22%">协同类型</th><th style="width:39%">来源</th><th>可信度提示</th></tr>
+<tr><td>成本协同</td><td>采购规模、重复门店/产能关闭、供应链合并、广告与行政标准化</td><td>最可算、最可验，一般给最高权重——Office Depot 案的协同几乎全属此类（见下节）</td></tr>
+<tr><td>收入协同</td><td>交叉销售、渠道共享、定价权提升</td><td>最难兑现：客户可能流失、文化可能冲突。估值时应大幅打折或直接不计入出价</td></tr>
+<tr><td>财务 / 税务协同</td><td>更低融资成本、亏损结转利用、税基提升</td><td>真实但受法规上限约束（如 NOL 的 §382 限制），逐项核实再计入</td></tr>
+</table>
+</section>
+
+<section id="s8">
+<h2>08 · 完整案例：Office Depot / OfficeMax 对等合并</h2>
+<p>全书第三部分（第 6–14 章）只做一件事：把 2013 年这笔真实交易<strong>完整建模</strong>。两家公司是美国办公用品零售的老二与老三，面对 Staples 与 Amazon 的挤压，选择全股票对等合并——没有现金对价、没有控制权溢价，正是检验「协同是不是唯一主角」的绝佳样本。以下条款来自交易完成时的 SEC 申报文件（EX-99.1，2013 年 11 月 5 日）与 2013 年 2 月的交易问答文件（Form 425）。</p>
+<div class="stats">
+<div class="stat"><b>2.69</b><span>换股比例：每 1 股 OfficeMax 换 2.69 股 Office Depot</span></div>
+<div class="stat"><b>约 45%</b><span>OfficeMax 原股东在合并后约 5.30 亿股总股本中的占比（新发约 2.40 亿股）</span></div>
+<div class="stat"><b>约 $170 亿</b><span>合并后近 12 个月收入（截至 2013 年 9 月 28 日）</span></div>
+<div class="stat"><b>$4–6 亿</b><span>预计年度成本协同：交割后第 3 年末达成（完成公告称落在原区间上半段）</span></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 960 170" role="img" aria-label="Office Depot OfficeMax 交易时间线">
+<g font-size="14" text-anchor="middle">
+<circle cx="120" cy="70" r="10" fill="#8a3b12"/><text x="120" y="105">2013-02-20</text><text x="120" y="128" font-size="13">宣布对等合并</text><text x="120" y="148" font-size="13">全股票 · 换股 2.69</text>
+<circle cx="380" cy="70" r="10" fill="#1d4e5e"/><text x="380" y="105">2013 年内</text><text x="380" y="128" font-size="13">股东批准与监管审查</text><text x="380" y="148" font-size="13">董事会双方等额代表</text>
+<circle cx="640" cy="70" r="10" fill="#b8860b"/><text x="640" y="105">2013-11-05</text><text x="640" y="128" font-size="13">交割完成</text><text x="640" y="148" font-size="13">合并公司沿用 Office Depot 之名</text>
+<circle cx="860" cy="70" r="10" fill="#5b6572"/><text x="860" y="105">交割后 3 年</text><text x="860" y="128" font-size="13">协同爬坡期</text><text x="860" y="148" font-size="13">目标 $4–6 亿/年</text>
+</g>
+<path d="M130 70h240M390 70h240M650 70h200" stroke="#5b6572" stroke-width="2"/>
+<text x="480" y="30" text-anchor="middle" font-size="16">约 66,000 名员工 · 合并时点备考现金约 $12 亿（BC Partners 权益赎回前）</text>
+</svg>
+<figcaption>图 8 · 交易时间线与关键条款。来源：SEC EDGAR 申报文件（见附录 B）。</figcaption>
+</figure>
+<h3>协同的构成（2013 年 2 月交易问答口径）</h3>
+<div class="bar-row"><span>采购效率</span><div class="bar-track"><div class="bar-fill" style="width:83%"></div></div><span class="num">$1.3–2.0 亿</span></div>
+<div class="bar-row"><span>行政标准化</span><div class="bar-track"><div class="bar-fill alt" style="width:83%"></div></div><span class="num">$1.3–2.0 亿</span></div>
+<div class="bar-row"><span>供应链与配送</span><div class="bar-track"><div class="bar-fill gold" style="width:50%"></div></div><span class="num">$0.7–1.0 亿</span></div>
+<div class="bar-row"><span>广告与营销</span><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><span class="num">$0.7–1.0 亿</span></div>
+<p>四项合计 $4–6 亿，与总目标自洽；且全部为成本协同——这正是它比「收入协同故事」可信的原因。但代价同样真实：完成公告披露 2013 年一次性合并相关运营成本约 $2 亿，其后三年另有至多约 $4 亿整合成本与约 $2–2.5 亿资本开支。<strong>协同是毛额，整合成本是它的影子，两个数字必须一起读。</strong></p>
+<h3>为什么选「对等合并 + 全股票」？</h3>
+<ul>
+<li><strong>没有现金，就没有融资悬崖</strong>：双方都不必大举借债，资产负债表保持弹性（备考现金约 $12 亿、循环额度扩至 $12 亿）。</li>
+<li><strong>风险共担</strong>：OfficeMax 股东拿到的是合并公司约 45% 股权，协同兑现与否双方一起承担，谈判不必为「溢价几个点」撕破脸。</li>
+<li><strong>治理对等</strong>：董事会等额代表，避免「谁吞并谁」的组织抵触——但 CEO 人选悬而未决也埋下整合期的权力真空风险，这是对等合并的经典代价。</li>
+<li><strong>建模含义</strong>：全股票对等合并里，增厚/稀释要对<strong>双方</strong>都算，并辅以贡献分析（contribution analysis）检验换股比例是否公平——这正是第十四章的收尾内容。</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2>09 · 合并建模全流程：从假设到配平（第六至十三章）</h2>
+<p>第三部分的八章是一条流水线。点选每一步，看它在模型里具体做什么、输入输出是什么——这是本书最值得动手复刻的部分。</p>
+<div class="panel">
+<div class="steps" role="group" aria-label="建模步骤">
+<button type="button" class="step-btn" data-k="0" aria-pressed="true">1 假设</button>
+<button type="button" class="step-btn" data-k="1" aria-pressed="false">2 利润表</button>
+<button type="button" class="step-btn" data-k="2" aria-pressed="false">3 现金流量表</button>
+<button type="button" class="step-btn" data-k="3" aria-pressed="false">4 资产负债表调整</button>
+<button type="button" class="step-btn" data-k="4" aria-pressed="false">5 折旧计划</button>
+<button type="button" class="step-btn" data-k="5" aria-pressed="false">6 营运资本</button>
+<button type="button" class="step-btn" data-k="6" aria-pressed="false">7 配平</button>
+<button type="button" class="step-btn" data-k="7" aria-pressed="false">8 偿债与循环引用</button>
+</div>
+<div class="result" id="stepOut" aria-live="polite"></div>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 960 150" role="img" aria-label="循环引用示意图">
+<rect x="60" y="45" width="220" height="60" rx="10" fill="none" stroke="#8a3b12" stroke-width="2"/><text x="170" y="72" text-anchor="middle" font-size="15">利息费用</text><text x="170" y="94" text-anchor="middle" font-size="13">取决于平均债务余额</text>
+<rect x="370" y="45" width="220" height="60" rx="10" fill="none" stroke="#1d4e5e" stroke-width="2"/><text x="480" y="72" text-anchor="middle" font-size="15">净利润 / 现金</text><text x="480" y="94" text-anchor="middle" font-size="13">利息越少，现金越多</text>
+<rect x="680" y="45" width="220" height="60" rx="10" fill="none" stroke="#b8860b" stroke-width="2"/><text x="790" y="72" text-anchor="middle" font-size="15">债务偿还</text><text x="790" y="94" text-anchor="middle" font-size="13">现金越多，还得越多</text>
+<g stroke="#5b6572" stroke-width="2" fill="none"><path d="M280 75h88M590 75h88M790 108 C 700 140, 260 140, 175 108"/></g>
+<text x="480" y="22" text-anchor="middle" font-size="15">循环引用：三者互相决定 —— 用迭代计算 + 「开关」（circuit breaker）控制，绝不硬编码塞数</text>
+</svg>
+<figcaption>图 9 · 第十三章的核心难题：利息 ↔ 现金 ↔ 偿债的循环。规范做法是保留循环、开迭代计算，并加一个 0/1 开关随时断开排查。</figcaption>
+</figure>
+<div class="note"><strong>配平的纪律（第十二章）：</strong>资产负债表不平，永远不许用「插值（plug）」硬塞现金或权益了事——不平意味着某条流转断了。排查顺序：先查现金流表与资产负债表的勾稽，再查折旧、营运资本、偿债三张计划表，最后查交割调整分录。模型配平不是洁癖，是审计自己有没有算错的唯一办法。</div>
+</section>
+
+<section id="s10">
+<h2>10 · 剥离的另一面：出售、分拆与股权切出怎么选</h2>
+<p>书名一半篇幅给「剥离与重组」，因为对很多集团来说，<strong>把资产放错地方的损失，不亚于买错资产</strong>：好业务埋在集团里被低估（conglomerate discount，集团折价）、资本被差业务占用、管理层注意力被分散。三种剥离方式的核心差别在两点：<strong>有没有现金进来、要不要交税</strong>。拖动滑杆，比较同一块业务的三种出路。</p>
+<div class="panel">
+<h3>交互 · 剥离方式价值比较</h3>
+<label for="subVal">待剥离业务的独立公允价值（百万元）<span id="subValV"></span></label>
+<input type="range" id="subVal" min="100" max="3000" step="50" value="1000">
+<label for="basis">该业务在集团账上的税基（百万元）<span id="basisV"></span></label>
+<input type="range" id="basis" min="0" max="2000" step="50" value="300">
+<label for="disc">若不剥离，市场给集团的折价（%）<span id="discV"></span></label>
+<input type="range" id="disc" min="0" max="40" step="1" value="15">
+<div class="result" id="spinOut" aria-live="polite"></div>
+<p style="font-size:.92rem;color:var(--muted)">假设：出售按 25% 税率就增值部分缴税；分拆（spin-off）满足免税重组条件时不缴税、但无现金流入，股东直接持有两家股票；股权切出按出售 30% 股权计现金与税，余下 70% 仍并表、按独立市值重估。均为教学简化，真实交易须逐项核对当地税法与免税重组要件。</p>
+</div>
+<table>
+<tr><th style="width:20%">方式</th><th style="width:26%">现金</th><th style="width:26%">税务</th><th>适用情形</th></tr>
+<tr><td>整体出售</td><td>全额进账，可降债/回购</td><td>就增值缴税，常是最大漏损</td><td>买家出价高、集团急需现金、业务与主业协同低</td></tr>
+<tr><td>分拆 spin-off</td><td>无</td><td>满足要件可免税（美国 §355 一类规则）</td><td>两块业务都值得独立上市、折价主要来自「被埋没」</td></tr>
+<tr><td>股权切出 carve-out</td><td>部分进账（IPO 出售少数股权）</td><td>出售部分按比例缴税</td><td>想先验市值、保留控制权与未来分拆期权</td></tr>
+</table>
+<div class="note"><strong>决策顺序：</strong>先问「这块业务在别人手里是不是更值钱」——是，先谈出售；再问「折价来自市场看不懂，还是业务本身差」——看不懂用分拆/切出让市场单独定价；最后算税：增值越大，出售的税漏损越狠，免税分拆的相对优势越大。</div>
+</section>
+
+<section id="s11">
+<h2>11 · 公允意见与贡献分析：董事会为什么需要第二双眼睛</h2>
+<p>第十四章在增厚/稀释之外补上两件董事会的「护身符」。<strong>公允意见（fairness opinion）</strong>由独立投行出具，回答的不是「价格好不好」，而是「从财务角度看，该对价对本方股东是否公允（fair, from a financial point of view）」——措辞克制，是因为它支撑的是董事的审慎义务，而非替股东做决定。</p>
+<figure class="fig">
+<svg viewBox="0 0 960 170" role="img" aria-label="贡献分析示意图">
+<text x="480" y="25" text-anchor="middle" font-size="16">贡献分析：双方各贡献了多少，就该分到多少 —— 检验换股比例的公平尺</text>
+<rect x="60" y="50" width="840" height="34" fill="#8a3b12" opacity=".8"/><text x="480" y="73" text-anchor="middle" font-size="14" fill="#fff">收入贡献：Office Depot 约 60% · OfficeMax 约 40%（按合并收入约 $170 亿量级示意）</text>
+<rect x="60" y="95" width="840" height="34" fill="#1d4e5e" opacity=".8"/><text x="480" y="118" text-anchor="middle" font-size="14" fill="#fff">股权所得：Office Depot 原股东约 55% · OfficeMax 原股东约 45%</text>
+<text x="480" y="155" text-anchor="middle" font-size="13">教学示意：还要逐项比 EBITDA、净利润、市值贡献；某方「贡献 40% 却只拿 30%」就是谈判桌上要解释的问题</text>
+</svg>
+<figcaption>图 10 · 贡献分析（contribution analysis）逻辑。对等合并没有溢价可谈，公平性全靠这把尺子——这也是本书把第十四章命名为「增厚/稀释」却装进公允意见、优先股与贡献分析的原因。</figcaption>
+</figure>
+<ul>
+<li><strong>分析工具箱：</strong>公允意见背后通常并列呈现可比公司、先例交易、DCF 与增厚/稀释区间——任何单一方法都不单独下结论。</li>
+<li><strong>利益冲突要披露：</strong>出具公允意见的投行若同时担任交易顾问并收成功费，其独立性会被质疑；实务中董事会有时会另聘一家只出意见、不做交易的机构。</li>
+<li><strong>优先股细节（第十四章）：</strong>案例中涉及的优先股（如 BC Partners 持有的 Office Depot 优先权益）在交割安排中需要赎回或转换——建模时漏掉这一项，资金运用表就会缺口。读合并模型先查「资本结构里有没有我没见过的证券」。</li>
+</ul>
+</section>
+
+<section id="s12">
+<h2>12 · 实务清单：交易与建模的十二个常见错误</h2>
+<figure class="fig">
+<svg viewBox="0 0 960 130" role="img" aria-label="错误分布示意">
+<g font-size="14" text-anchor="middle">
+<rect x="30" y="40" width="280" height="60" rx="10" fill="none" stroke="#9c2b2b" stroke-width="2"/><text x="170" y="66">出价端</text><text x="170" y="90" font-size="13">协同注水 · 收入协同全额计入</text>
+<rect x="340" y="40" width="280" height="60" rx="10" fill="none" stroke="#9c2b2b" stroke-width="2"/><text x="480" y="66">结构端</text><text x="480" y="90" font-size="13">忽略税基 · 漏算费用与优先股</text>
+<rect x="650" y="40" width="280" height="60" rx="10" fill="none" stroke="#9c2b2b" stroke-width="2"/><text x="790" y="66">模型端</text><text x="790" y="90" font-size="13">硬编码 · 插值配平 · 循环失控</text>
+</g>
+<text x="480" y="22" text-anchor="middle" font-size="15">十二个错误，集中在三端</text>
+</svg>
+<figcaption>图 11 · 常见错误分布。多数并购亏损不是「看错行业」，而是死在这些可避免的细节上。</figcaption>
+</figure>
+<ol>
+<li><strong>把收入协同按全额计入出价</strong>——收入协同兑现率最低，应打折或不计入。</li>
+<li><strong>只报协同毛额，不报整合成本</strong>——Office Depot 案：$4–6 亿协同对应数亿美元一次性成本与资本开支。</li>
+<li><strong>用 EPS 增厚代替价值判断</strong>——靴带效应下高 P/E 买低 P/E 必然增厚，与价值无关。</li>
+<li><strong>忽略交易费用与融资费用</strong>——费用进资金运用表，漏算会让来源端凭空缺口。</li>
+<li><strong>忘记资本结构里的特殊证券</strong>——优先股、可转债、滚存股权都要在交割时处理。</li>
+<li><strong>高估 NOL 与税收属性</strong>——所有权变更后使用受限，先查规则再计价。</li>
+<li><strong>资产交易不算卖方税负</strong>——卖方多交的税会以更高要价的形式回到买方头上。</li>
+<li><strong>商誉拍脑袋</strong>——商誉是倒挤的差额；可辨认无形资产识别不足，会低估未来摊销、高估 EPS。</li>
+<li><strong>营运资本用期末数拍</strong>——应按周转驱动建表；交割营运资本调整更是直接的价格条款。</li>
+<li><strong>模型硬编码</strong>——数字写死在公式里，假设一改全盘皆错；输入、计算、输出必须分开。</li>
+<li><strong>用插值强行配平资产负债表</strong>——不平是报错，不是让你塞数。</li>
+<li><strong>循环引用失控</strong>——不开开关、不查迭代设置，模型可能在错误数值上「假收敛」。</li>
+</ol>
+</section>
+
+<section id="appA">
+<h2>附录 A · 术语表</h2>
+<div class="chipflow" aria-label="术语速览：一笔交易的关键词链条">
+<span class="tag">来源与运用</span><span class="arr">→</span><span class="tag">备考报表</span><span class="arr">→</span><span class="tag">Step-Up</span><span class="arr">→</span><span class="tag">商誉</span><span class="arr">→</span><span class="tag">增厚 / 稀释</span><span class="arr">→</span><span class="tag">贡献分析</span><span class="arr">→</span><span class="tag">公允意见</span><span class="arr">→</span><span class="tag">协同兑现</span>
+</div>
+<p>先记住这条链：钱从哪来（来源与运用）→ 假设已交割的报表长什么样（备考）→ 资产如何重新入账（Step-Up 与商誉）→ 每股收益怎么变（增厚/稀释）→ 换股是否公平（贡献分析与公允意见）→ 最后由协同兑现决定成败。下表逐项展开。</p>
+<table>
+<tr><th style="width:26%">术语</th><th>解释</th></tr>
+<tr><td>增厚 / 稀释 Accretion / Dilution</td><td>交易后收购方每股收益（EPS）较交易前上升 / 下降。是沟通与筛选工具，不等于创造 / 毁灭价值。</td></tr>
+<tr><td>备考 Pro Forma</td><td>「假设交易已在期初完成」的模拟报表口径，用于增厚/稀释与杠杆测算。</td></tr>
+<tr><td>资金来源与运用 Sources &amp; Uses</td><td>交易资金从哪来、花到哪去的对照表，两边必须相等，是合并模型的第一张表。</td></tr>
+<tr><td>税基提升 Step-Up</td><td>资产收购中资产按公允价值重新确立税基，未来多提折旧抵税；股票收购一般无此待遇。</td></tr>
+<tr><td>商誉 Goodwill</td><td>收购对价超过可辨认净资产公允价值的差额；不摊销，每年做减值测试。</td></tr>
+<tr><td>协同 Synergy</td><td>合并价值超过两家独立价值之和的部分，分成本、收入、财务/税务三类，可信度依次递减的是收入协同。</td></tr>
+<tr><td>对等合并 Merger of Equals</td><td>规模相近两家以换股合并、治理对等，通常无控制权溢价；公平性靠贡献分析检验。</td></tr>
+<tr><td>贡献分析 Contribution Analysis</td><td>比较双方对合并公司的收入、利润、市值贡献与所获股权比例，判断换股比例是否公平。</td></tr>
+<tr><td>公允意见 Fairness Opinion</td><td>独立投行就对价「从财务角度是否公允」向董事会出具的意见，支撑董事审慎义务。</td></tr>
+<tr><td>剥离 Divestiture</td><td>出售、关闭或分拆非核心资产/业务的统称；方式包括出售、分拆、股权切出。</td></tr>
+<tr><td>分拆 Spin-Off</td><td>把子公司股份按比例分配给现有股东，子公司独立上市；无现金流入，满足要件可免税。</td></tr>
+<tr><td>股权切出 Equity Carve-Out</td><td>子公司少数股权 IPO 出售，母公司保留控制权；兼得现金与独立市值。</td></tr>
+<tr><td>集团折价 Conglomerate Discount</td><td>多元化集团市值低于各业务独立估值之和的差额，是剥离决策的核心动机之一。</td></tr>
+<tr><td>净经营亏损结转 NOL</td><td>历年亏损结转抵减未来应税所得的税收属性；控制权变更后使用受限。</td></tr>
+<tr><td>偿债计划表 Debt Schedule</td><td>跟踪各笔债务期初、借入、偿还、期末与利息的计划表；与利润表、现金流量表三方勾稽。</td></tr>
+<tr><td>循环引用 Circular Reference</td><td>利息—现金—偿债互相决定形成的公式循环，用迭代计算与开关（circuit breaker）控制。</td></tr>
+<tr><td>滚存股权 Rollover</td><td>卖方以部分对价换取合并后公司股权、继续持股的安排，常见于私募股权交易。</td></tr>
+<tr><td>EBITDA</td><td>息税折旧摊销前利润，并购定价与杠杆倍数的通用口径；不是现金流，须结合资本开支与营运资本看。</td></tr>
+</table>
+</section>
+
+<section id="appB">
+<h2>附录 B · 来源与核查说明</h2>
+<ul>
+<li>中文版书目（作者、出版社、2018 年 1 月、ISBN 9787111584070）与中文目录：公开书目记录 <a href="https://pdf.onlinetoolsland.com/27663627.pdf">并购、剥离与资产重组书目与目录页（PDF）</a>。</li>
+<li>英文原版书目与完整目录：Paul Pignataro, <i>Mergers, Acquisitions, Divestitures, and Other Restructurings</i>, Wiley Finance, 2015, ISBN 978-1-118-90871-6（原版目录文本见 <a href="https://www.passeidireto.com/arquivo/148779389/mergers-acquisitions-divestitures-and-other-restructurings-a-practical-guide-to-">Passeidireto 上的原版全文目录</a>）；瑞典国家图书馆馆藏记录 <a href="https://libris.kb.se/bib/17792550">LIBRIS 17792550</a>。</li>
+<li>交易完成条款（换股 2.69、新发约 2.40 亿股、合计约 5.30 亿股、合并收入约 $170 亿、约 66,000 名员工、协同落在 $4–6 亿区间上半段、一次性与整合成本）：SEC EDGAR <a href="https://www.sec.gov/Archives/edgar/data/12978/000119312513433122/d624667dex991.htm">Office Depot / OfficeMax 完成合并公告 EX-99.1（2013-11-05）</a>。</li>
+<li>交易宣布条款与协同构成（采购 $1.3–2.0 亿、供应链 $0.7–1.0 亿、广告 $0.7–1.0 亿、行政 $1.3–2.0 亿；一次性整合费用约 $3.5–4.5 亿 + 约 $2 亿资本投入）：SEC EDGAR <a href="https://www.sec.gov/Archives/edgar/data/12978/000119312513070803/d492612d425.htm">Form 425 合并问答（2013-02-22）</a>。</li>
+<li>作者履历（NYSF 创始人兼 CEO、曾供职摩根士丹利投行部与 TH Lee Putnam Ventures）：中文版书目页作者介绍（同上第一项来源）。</li>
+</ul>
+<div class="note"><strong>未能核实项：</strong>中文版译者姓名、中文版页数与定价，在本次可查的公开记录中未获得可靠来源，本页不予填写。英文原版与中文版目录在第二章的编排上略有差异（英文版单列现金流量表一节），本页目录以中文版公开目录为准。教程中所有计算器与试算的默认数字均为教学假设；真实交易数字仅限上列 SEC 文件明确披露者。</div>
+</section>
+
+<footer>
+<p>本教程为读书讲解与教学演示，不构成投资、税务或法律意见；交易结构与税务处理请以现行法规与专业顾问意见为准。页面中的交互计算为简化模型，忽略费用摊销时点、少数股东权益等细节，实务建模请以完整三表模型为准。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v;}
+function fmt(n,d){return n.toLocaleString("zh-CN",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+
+/* ---- structure comparator ---- */
+var STRUCT={
+stock:{t:"股票收购（Stock Purchase）",rows:[["买什么","目标公司的股份——连同全部资产、负债与历史包袱整体易主"],["税基","目标资产税基延续（carryover），一般无 step-up；卖方通常只在股份层面交一次税"],["负债与风险","目标的已知与未知负债全部跟随；靠尽调、陈述保证与赔偿条款防身"],["会计","购买法：可辨认净资产按公允价值入账，差额为商誉"],["适用","目标有不可转让的合同/牌照、股东分散的上市公司收购"]]},
+asset:{t:"资产收购（Asset Purchase）",rows:[["买什么","逐项挑选资产（可含商誉）并约定承担哪些负债——「点菜式」收购"],["税基","资产按公允价值 step-up，未来多提折旧摊销抵税；卖方在资产层面先交税，可能双重征税"],["负债与风险","未明确承担的负债原则上留给卖方，买方风险隔离最好"],["会计","对价按公允价值分摊到各项资产与商誉，无历史留存收益承接"],["适用","只想要一块业务、目标负债风险高、step-up 税盾价值大时"]]},
+selloff:{t:"资产剥离 / 出售（Divestiture / Sell-off）",rows:[["卖什么","从卖方视角把部门/资产卖给第三方，换回现金"],["税基","售价高于税基的部分缴税；增值越大税漏损越大，可用分拆等结构对冲"],["负债与风险","买方承担范围写入资产购买协议；卖方常保留部分历史责任与过渡服务（TSA）"],["会计","确认处置损益，终止经营可能单独列报（discontinued operations）"],["适用","聚焦主业、降杠杆、退出低回报业务、应对监管要求"]]},
+spinoff:{t:"分拆（Spin-off）",rows:[["分什么","子公司股份按持股比例免费分给现有股东，两家公司从此独立上市"],["税基","满足免税重组要件时公司与股东层面均可免税（规则因法域而异，须逐项核对）"],["负债与风险","债务要在两家之间重新分配；分拆后各自独立承担"],["会计","按账面价值分配（一般不确认损益），母公司权益相应减少"],["适用","消除集团折价、两块业务估值逻辑完全不同、管理层激励需要独立股价"]]}
+};
+function renderStruct(k){
+  var d=STRUCT[k],h="<p class='big'>"+d.t+"</p><table>";
+  d.rows.forEach(function(r){h+="<tr><th style='width:24%'>"+r[0]+"</th><td>"+r[1]+"</td></tr>";});
+  $("structOut").innerHTML=h+"</table>";
+}
+document.querySelectorAll(".struct-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".struct-btn").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");renderStruct(b.getAttribute("data-k"));
+  });
+});
+renderStruct("stock");
+
+/* ---- accretion / dilution ---- */
+function calcAD(){
+  var aNI=num("aNI"),aSh=num("aSh"),aPx=num("aPx"),tNI=num("tNI"),offer=num("offer");
+  var stockPct=num("stockPct")/100,rate=num("debtRate")/100,tax=num("taxRate")/100;
+  var syn=num("syn"),amort=num("amort");
+  if(aSh<=0||aPx<=0){$("adOut").innerHTML="<p>请输入有效的股数与股价。</p>";return;}
+  var eps0=aNI/aSh;
+  var newShares=offer*stockPct/aPx;
+  var newDebt=offer*(1-stockPct);
+  var intAT=newDebt*rate*(1-tax);
+  var pfNI=aNI+tNI+syn*(1-tax)-intAT-amort*(1-tax);
+  var pfSh=aSh+newShares;
+  var eps1=pfNI/pfSh;
+  var chg=eps0!==0?(eps1/eps0-1)*100:0;
+  var cls=chg>=0?"good":"bad",word=chg>=0?"增厚 Accretion":"稀释 Dilution";
+  $("adOut").innerHTML="<p>收购方原 EPS：<b class='num'>"+fmt(eps0,3)+"</b> 元　→　合并备考 EPS：<b class='num'>"+fmt(eps1,3)+"</b> 元</p>"
+   +"<p class='big "+cls+"'>"+word+" "+fmt(Math.abs(chg),1)+"%</p>"
+   +"<p>新发股份 <span class='num'>"+fmt(newShares,1)+"</span> 百万股（合并股数 <span class='num'>"+fmt(pfSh,1)+"</span> 百万股）· 新增债务 <span class='num'>"+fmt(newDebt,0)+"</span> 百万元 · 税后新增利息 <span class='num'>"+fmt(intAT,1)+"</span> 百万元 · 合并净利润 <span class='num'>"+fmt(pfNI,1)+"</span> 百万元。支付对价相当于目标市盈率 <span class='num'>"+(tNI>0?fmt(offer/tNI,1):"—")+"</span> 倍，收购方自身市盈率 <span class='num'>"+(eps0>0?fmt(aPx/eps0,1):"—")+"</span> 倍——两者差距正是靴带效应的来源。</p>";
+}
+["aNI","aSh","aPx","tNI","offer","stockPct","debtRate","taxRate","syn","amort"].forEach(function(id){$(id).addEventListener("input",calcAD);});
+calcAD();
+
+/* ---- synergy ---- */
+function calcSyn(){
+  var full=num("synFull"),ramp=num("ramp")/100,hair=num("haircut")/100,integ=num("integ"),prem=num("premium");
+  $("synFullV").textContent="："+fmt(full,0)+" 百万元";
+  $("rampV").textContent="："+fmt(num("ramp"),0)+"%";
+  $("haircutV").textContent="："+fmt(num("haircut"),0)+"%";
+  $("integV").textContent="："+fmt(integ,0)+" 百万元";
+  $("premiumV").textContent="："+fmt(prem,0)+" 百万元";
+  var tax=.25,r=.09,eff=full*hair;
+  var y1=eff*ramp,y2=eff*(ramp+1)/2,y3=eff;
+  var pv=(y1*(1-tax))/1.09+(y2*(1-tax))/Math.pow(1.09,2)+(y3*(1-tax))/Math.pow(1.09,3)+((y3*(1-tax))/r)/Math.pow(1.09,3);
+  var net=pv-integ*(1-tax)-prem;
+  var cls=net>=0?"good":"bad";
+  function bar(label,val,max,color){
+    var w=max>0?Math.max(2,Math.min(100,Math.abs(val)/max*100)):2;
+    return "<div class='bar-row'><span>"+label+"</span><div class='bar-track'><div class='bar-fill "+color+"' style='width:"+w+"%'></div></div><span class='num'>"+fmt(val,0)+"</span></div>";
+  }
+  var mx=Math.max(pv,integ*(1-tax),prem,1);
+  $("synOut").innerHTML=bar("协同现值",pv,mx,"")+bar("整合成本(税后)",-integ*(1-tax),mx,"alt")+bar("支付溢价",-prem,mx,"gold")
+   +"<p class='big "+cls+"'>买方股东净所得 ≈ "+fmt(net,0)+" 百万元（"+(net>=0?"协同覆盖了溢价与整合成本":"溢价与整合成本吃光了协同——这笔交易在替卖方股东打工")+"）</p>"
+   +"<p>完全兑现的税后年协同为 <span class='num'>"+fmt(eff*(1-tax),0)+"</span> 百万元（已按可信度折扣调整）。把可信度拉到 50% 以下试试：多数「战略并购」的算术就是这样翻脸的。</p>";
+}
+["synFull","ramp","haircut","integ","premium"].forEach(function(id){$(id).addEventListener("input",calcSyn);});
+calcSyn();
+
+/* ---- modelling steps ---- */
+var STEPS=[
+["第 6 章 · 假设","先定交易参数：对价与换股、资金来源与运用、费用、交割日、优先股处理。输出：一张自洽的 S&amp;U 表——后面所有表都从它长出来。"],
+["第 7 章 · 利润表","把买方与目标的历史与预测利润表并排，叠加交割调整：协同节约、新摊销、新利息、目标原有商誉摊销的剔除。输出：备考合并利润表与 EPS。"],
+["第 8 章 · 现金流量表","从合并净利润出发，加回折旧摊销，扣营运资本变动与资本开支，再列筹资活动（新债、偿还、股利）。输出：每期现金净变动，喂给资产负债表的现金科目。"],
+["第 9 章 · 资产负债表调整","交割日分录：消掉目标原权益与原商誉，资产按公允价值 step-up，确认新无形资产、递延税与新商誉，记入新债与新股。输出：交割日备考资产负债表。"],
+["第 10 章 · 折旧计划表","分三层建表：买方存量资产、目标存量资产（按新公允价值）、全新资产/资本开支。每层按年限出折旧，汇总回利润表与现金流量表。"],
+["第 11 章 · 营运资本计划表","应收、存货、预付、应付、应计逐项按驱动（天数或收入占比）预测，变动额进现金流量表。输出：合并口径营运资本与现金转换。"],
+["第 12 章 · 资产负债表预测","把现金、债务、权益的滚动结果拼回资产负债表并验配平；不平按现金→计划表→调整分录的顺序排查，禁止插值。"],
+["第 13–14 章 · 偿债计划、循环引用与结论","偿债计划接通利息—现金—偿债循环，开迭代计算并设开关；最后输出增厚/稀释、公允意见支持材料与贡献分析——模型到此才算交差。"]
+];
+function renderStep(i){
+  $("stepOut").innerHTML="<p class='big'>"+STEPS[i][0]+"</p><p>"+STEPS[i][1]+"</p>";
+}
+document.querySelectorAll(".step-btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".step-btn").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");renderStep(parseInt(b.getAttribute("data-k"),10));
+  });
+});
+renderStep(0);
+
+/* ---- divestiture comparator ---- */
+function calcSpin(){
+  var v=num("subVal"),basis=num("basis"),disc=num("disc")/100;
+  $("subValV").textContent="："+fmt(v,0)+" 百万元";
+  $("basisV").textContent="："+fmt(basis,0)+" 百万元";
+  $("discV").textContent="："+fmt(num("disc"),0)+"%";
+  var tax=.25,gain=Math.max(0,v-basis);
+  var saleNet=v-gain*tax;
+  var stayVal=v*(1-disc);
+  var carveCash=v*.3-Math.max(0,v-basis)*.3*tax;
+  var carveTotal=carveCash+v*.7;
+  var mx=Math.max(v,saleNet,carveTotal,1);
+  function bar(label,val,color){
+    var w=Math.max(2,Math.min(100,val/mx*100));
+    return "<div class='bar-row'><span>"+label+"</span><div class='bar-track'><div class='bar-fill "+color+"' style='width:"+w+"%'></div></div><span class='num'>"+fmt(val,0)+"</span></div>";
+  }
+  $("spinOut").innerHTML=bar("留在集团内",stayVal,"gold")+bar("整体出售(税后)",saleNet,"alt")+bar("分拆 spin-off",v,"")+bar("股权切出合计",carveTotal,"alt")
+   +"<p>不出售的机会成本（折价损失）约 <span class='num'>"+fmt(v-stayVal,0)+"</span> 百万元；整体出售的税漏损约 <span class='num'>"+fmt(gain*tax,0)+"</span> 百万元。分拆不产生现金但保住全部价值——前提是免税要件成立且股东愿意自己持有两家股票；切出介于其间：拿到部分现金、付出部分税，换来独立市值与未来的选择权。</p>";
+}
+["subVal","basis","disc"].forEach(function(id){$(id).addEventListener("input",calcSpin);});
+calcSpin();
+
+/* ===== vivid redo: reveals, counters, bars, player ===== */
+var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("section, .fig, .panel, .card, .bookcard").forEach(function(el,i){
+  if(!el.classList.contains("reveal")) el.classList.add("reveal");
+  el.classList.add("d"+(i%3+1));
+});
+function growBars(scope){
+  scope.querySelectorAll(".bar-fill").forEach(function(b){
+    var w=b.style.width; if(!w) return;
+    if(reduceMotion){ b.style.setProperty("width",w,"important"); return; }
+    b.classList.add("grown"); b.style.setProperty("width",w,"important");
+  });
+}
+/* synergy/spin bars are generated dynamically: re-grow after each calc */
+var _cs=calcSyn; calcSyn=function(){ _cs(); requestAnimationFrame(function(){growBars(document);}); };
+var _cp=calcSpin; calcSpin=function(){ _cp(); requestAnimationFrame(function(){growBars(document);}); };
+calcSyn(); calcSpin();
+["synFull","ramp","haircut","integ","premium","subVal","basis","disc"].forEach(function(id){
+  var el=$(id); if(el) el.addEventListener("input",function(){ requestAnimationFrame(function(){growBars(document);}); });
+});
+
+function countUp(el){
+  var raw=el.textContent.trim(); var m=raw.match(/([\d,.]+)/); if(!m) return;
+  var target=parseFloat(m[1].replace(/,/g,"")); if(isNaN(target)) return;
+  var dec=(m[1].split(".")[1]||"").length; var pre=raw.slice(0,m.index), post=raw.slice(m.index+m[1].length);
+  if(reduceMotion||target===0) return;
+  var t0=null, dur=1100;
+  function tick(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/dur); var e=1-Math.pow(1-p,3);
+    el.textContent=pre+(target*e).toFixed(dec)+post; if(p<1) requestAnimationFrame(tick); else el.textContent=raw; }
+  requestAnimationFrame(tick);
+}
+var seen=new WeakSet();
+var io=("IntersectionObserver" in window)&&!reduceMotion?new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); growBars(e.target);
+    e.target.querySelectorAll(".stat b").forEach(function(b){ if(!seen.has(b)){seen.add(b);countUp(b);} });
+    io.unobserve(e.target); } });
+},{threshold:.12}):null;
+document.querySelectorAll(".reveal").forEach(function(el){
+  var r=el.getBoundingClientRect();
+  if(r.top<window.innerHeight&&r.bottom>0){ el.classList.add("in"); growBars(el); return; }
+  if(io) io.observe(el); else { el.classList.add("in"); growBars(el); }
+});
+if(!io){ document.querySelectorAll(".bar-fill").forEach(function(b){ b.style.setProperty("width",b.style.width,"important"); }); }
+
+/* ---- playable deal-flow explainer ---- */
+var PCAPS=[
+"① 定价：先用可比公司、先例交易与 DCF 给目标定价。价格定高了，后面所有协同都在替卖方打工——出价纪律从第一步开始。",
+"② 筹钱：资金来源与运用必须相等。新债带来税后利息、新股带来稀释、手头现金抽走流动性缓冲——结构比例直接决定合并后 EPS。",
+"③ 签约：把价格之外的风险写进协议——陈述与保证、赔偿、交割条件、营运资本调整。谈判桌上省下的每一个条款，交割后都可能变成钱。",
+"④ 交割：钱付出去、股权过户，目标资产负债按公允价值重新入账，增值部分形成新的折旧摊销，差额确认商誉——三张表在这一刻同时被改写。",
+"⑤ 记账：合并利润表多出新利息与新摊销，偿债计划接通「利息↔现金↔偿债」的循环引用，资产负债表必须配平——不平就是算错了，不许插值。",
+"⑥ 兑现：最后算总账——协同现值减去支付的溢价与整合成本。大于零，股东赚钱；小于零，这笔交易只完成了规模，没有创造价值。"
+];
+var pIdx=0,pTimer=null;
+function pRender(){
+  document.querySelectorAll("#pStage .pbox").forEach(function(b,i){
+    b.classList.toggle("active",i===pIdx); b.classList.toggle("done",i<pIdx);
+  });
+  $("pBarFill").style.width=((pIdx+1)/PCAPS.length*100)+"%";
+  $("pCap").textContent=PCAPS[pIdx];
+  $("pCount").textContent="第 "+(pIdx+1)+" / "+PCAPS.length+" 步";
+  $("pPrev").disabled=pIdx===0; $("pNext").disabled=pIdx===PCAPS.length-1;
+}
+function pStop(){ if(pTimer){clearInterval(pTimer);pTimer=null;$("pPlay").textContent="▶ 播放";} }
+$("pPlay").addEventListener("click",function(){
+  if(pTimer){pStop();return;}
+  if(pIdx>=PCAPS.length-1) pIdx=0;
+  $("pPlay").textContent="⏸ 暂停"; pRender();
+  pTimer=setInterval(function(){ if(pIdx>=PCAPS.length-1){pStop();return;} pIdx++; pRender(); },2400);
+});
+$("pNext").addEventListener("click",function(){pStop(); if(pIdx<PCAPS.length-1)pIdx++; pRender();});
+$("pPrev").addEventListener("click",function(){pStop(); if(pIdx>0)pIdx--; pRender();});
+$("pReset").addEventListener("click",function(){pStop(); pIdx=0; pRender();});
+pRender();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>财务模型：公司估值、兼并与收购、项目融资 — 详细教程</title>
+<style>
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eef2f7; --ink:#16233a; --muted:#5a6b84;
+  --line:#d3dce8; --navy:#1f3864; --navy2:#2f5597; --gold:#b98a1e; --teal:#0f766e;
+  --red:#b42318; --green:#157347; --amber-bg:#fdf6e0; --code-bg:#0f1d33; --code-ink:#e8eef7;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0c1322; --surface:#141f33; --surface2:#1a2942; --ink:#e9eef6; --muted:#a7b5c9;
+  --line:#2c3d5c; --navy:#8fb0e8; --navy2:#a9c2ef; --gold:#e0b84f; --teal:#2dd4bf;
+  --red:#f08a80; --green:#6fdc9a; --amber-bg:#2a2410; --code-bg:#060b16; --code-ink:#e8eef7; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+  font-size:17px; line-height:1.75; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+.wrap{max-width:1020px; margin:0 auto; padding:0 18px 56px}
+a{color:var(--navy2); text-decoration-thickness:1px; text-underline-offset:3px; word-break:break-all}
+h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; line-height:1.35; color:var(--ink)}
+h2{font-size:1.55rem; margin:0 0 10px; padding-top:6px}
+h3{font-size:1.18rem; margin:22px 0 6px}
+p{margin:8px 0}
+.small{font-size:.9rem; color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums}
+/* header */
+.hero{background:var(--navy); color:#fff; border-radius:0 0 18px 18px; padding:30px 22px 24px; margin:0 -18px 20px; overflow:hidden}
+@media (prefers-color-scheme: dark){ .hero{background:#1a2942; border-bottom:3px solid var(--gold)} .hero h1{color:#fff} }
+.hero .level{display:inline-block; border:1px solid #ffffff88; border-radius:999px; padding:2px 12px; font-size:.85rem; letter-spacing:.06em}
+.hero h1{color:#fff; font-size:1.9rem; margin:12px 0 6px}
+.hero .en{color:#c9d6ee; font-size:1rem; margin:0}
+.hero .lede{color:#e8eef9; margin-top:12px; max-width:46em}
+.hero-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:10px; margin-top:18px}
+.hstat{background:#ffffff14; border:1px solid #ffffff30; border-radius:12px; padding:10px 12px; text-align:center}
+.hstat .n{font-size:1.7rem; font-weight:bold; color:#ffd97a; line-height:1.15}
+.hstat .k{font-size:.82rem; color:#c9d6ee}
+.hero-bars{display:flex; align-items:flex-end; gap:5px; height:56px; margin-top:16px}
+.hero-bars i{flex:1; background:linear-gradient(180deg,#e0b84f,#2f5597); border-radius:3px 3px 0 0; transform-origin:bottom; animation:grow 1.1s ease both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* contents */
+.toc{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:22px}
+.toc h2{font-size:1.15rem; margin-bottom:8px}
+.toc ol{margin:6px 0; padding-left:1.4em}
+.toc li{margin:5px 0}
+.toc a{color:var(--ink); text-decoration:none; display:inline-block; min-height:2rem; padding:2px 0}
+.toc a:hover{text-decoration:underline}
+/* sections */
+section.block{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 22px 18px; margin-bottom:20px; overflow:hidden}
+.secnum{font-size:.85rem; color:var(--gold); font-weight:bold; letter-spacing:.08em}
+.fig{margin:16px 0; background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px}
+.fig figcaption{font-size:.88rem; color:var(--muted); margin-top:8px}
+.fig svg{width:100%; height:auto; display:block}
+.callout{border:1px solid var(--line); border-left:5px solid var(--gold); background:var(--amber-bg); border-radius:10px; padding:12px 16px; margin:14px 0}
+.callout.blue{border-left-color:var(--navy2); background:var(--surface2)}
+.formula{background:var(--code-bg); color:var(--code-ink); border-radius:10px; padding:12px 16px; margin:12px 0; white-space:normal; overflow-wrap:anywhere; font-size:.98rem; line-height:1.7}
+table{width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0; font-size:.94rem}
+th,td{border:1px solid var(--line); padding:8px 10px; vertical-align:top; word-break:break-word; overflow-wrap:anywhere; text-align:left}
+th{background:var(--navy); color:#fff; font-weight:bold}
+@media (prefers-color-scheme: dark){ th{background:#24365a} }
+td.num,th.num{text-align:right}
+ul.check{list-style:none; padding:0; margin:10px 0}
+ul.check li{padding:8px 10px 8px 34px; position:relative; border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"✓"; position:absolute; left:8px; color:var(--teal); font-weight:bold}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+@media (max-width:680px){ .grid2{grid-template-columns:1fr} .hero h1{font-size:1.5rem} section.block{padding:18px 15px 14px} }
+/* reveal + count-up */
+.reveal{opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease}
+.reveal.in{opacity:1; transform:none}
+.count{font-variant-numeric:tabular-nums}
+/* animated bars (tornado etc.) */
+.tbar{display:grid; grid-template-columns:92px 1fr 64px; gap:8px; align-items:center; margin:7px 0; font-size:.9rem}
+.tbar .track{position:relative; height:20px; background:var(--surface); border:1px solid var(--line); border-radius:6px; overflow:hidden}
+.tbar .fillL,.tbar .fillR{position:absolute; top:0; height:100%; width:0; transition:width 1.1s cubic-bezier(.2,.8,.3,1)}
+.tbar .fillR{left:50%}
+.tbar .fillL{right:50%}
+.tbar .mid{position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--ink); opacity:.5}
+/* players */
+.player{margin:16px 0; background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:14px}
+.player .stage{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px; min-height:120px}
+.pctl{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; align-items:center}
+.pbtn{background:var(--navy); color:#fff; border:none; border-radius:9px; padding:8px 18px; font-family:inherit; font-size:.98rem; cursor:pointer; min-height:2.5rem}
+.pbtn.alt{background:var(--surface); color:var(--ink); border:1px solid var(--line)}
+.pbtn:hover{opacity:.9}
+.pdots{display:flex; gap:6px; margin-left:auto}
+.pdots i{width:10px; height:10px; border-radius:50%; background:var(--line); display:block}
+.pdots i.on{background:var(--gold)}
+.pmsg{font-size:.95rem; margin-top:10px; min-height:1.6em}
+.wf-row{display:grid; grid-template-columns:1fr; gap:4px; margin:8px 0; opacity:.35; transition:opacity .5s ease}
+.wf-row.on{opacity:1}
+.wf-bar{height:30px; border-radius:7px; color:#fff; display:flex; align-items:center; padding:0 10px; font-size:.85rem; width:4%; transition:width .8s cubic-bezier(.2,.8,.3,1); white-space:nowrap; overflow:hidden}
+.wf-rem{font-size:.85rem; color:var(--muted)}
+/* sculpt player */
+.sc-cols{display:flex; align-items:flex-end; gap:6px; height:170px; padding-top:8px}
+.sc-col{flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:3px; height:100%}
+.sc-pair{display:flex; align-items:flex-end; gap:2px; height:130px}
+.sc-b{width:14px; border-radius:3px 3px 0 0; height:0; transition:height .7s cubic-bezier(.2,.8,.3,1)}
+.sc-b.cf{background:var(--navy2)} .sc-b.ds{background:var(--teal)}
+.sc-yr{font-size:.75rem; color:var(--muted)}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); margin-top:8px}
+.legend i{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-1px}
+/* monte carlo */
+.mc-hist{display:flex; align-items:flex-end; gap:2px; height:130px; margin-top:10px}
+.mc-hist i{flex:1; background:var(--navy2); border-radius:2px 2px 0 0; height:0; transition:height .3s ease; display:block}
+.mc-hist i.bad{background:var(--red)}
+/* donut */
+.donut-wrap{display:flex; gap:18px; align-items:center; flex-wrap:wrap}
+.donut-num{font-size:2rem; font-weight:bold; color:var(--navy)}
+#tvArc{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.3,1)}
+.flowdash{stroke-dasharray:6 5; animation:dashmove 1.2s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-22}}
+.spin{transform-origin:center; animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* calculator */
+.calc{background:var(--surface2); border:1px solid var(--line); border-radius:12px; padding:16px; margin:16px 0}
+.calc h3{margin-top:0}
+.fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px}
+label.fl{display:block; font-size:.88rem; color:var(--muted)}
+label.fl input,label.fl select{width:100%; margin-top:3px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:1rem}
+.btn{display:inline-block; background:var(--navy); color:#fff; border:none; border-radius:9px; padding:9px 20px; font-family:inherit; font-size:1rem; cursor:pointer; min-height:2.5rem; margin-top:12px}
+.btn:hover{opacity:.9}
+.results{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:14px}
+.res{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 12px}
+.res .k{font-size:.85rem; color:var(--muted)}
+.res .v{font-size:1.3rem; font-weight:bold; color:var(--navy)}
+.bar-row{display:grid; grid-template-columns:64px 1fr 74px; gap:8px; align-items:center; margin:5px 0; font-size:.9rem}
+.bar-track{background:var(--line); border-radius:6px; height:16px; overflow:hidden}
+.bar-fill{height:100%; background:var(--teal); border-radius:6px; transition:width .7s cubic-bezier(.2,.8,.3,1)}
+input[type=range]{width:100%; accent-color:var(--navy2)}
+dl.gloss dt{font-weight:bold; margin-top:12px}
+dl.gloss dd{margin:2px 0 0 0; color:var(--ink)}
+footer{color:var(--muted); font-size:.88rem; padding:10px 4px 30px}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important; animation:none!important}
+  .reveal{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="level">高级 · 16 / 16</span>
+  <h1>财务模型：公司估值、兼并与收购、项目融资</h1>
+  <p class="en">Corporate and Project Finance Modeling: Theory and Practice — Edward Bodmer</p>
+  <p class="lede">这是整份书单的压轴：前 15 本分别教你估值、读报表、防欺诈、做交易，这一本把它们全部收进同一个 Excel 世界——公司模型、并购模型、项目融资模型共用一套结构语言。本教程按原书四部分 47 章的真实脉络，讲清三类模型如何一体贯通，并带你亲手算一遍 DCF、并购增厚／摊薄与项目融资的债务雕刻（debt sculpting）。</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="n"><span class="count" data-count="4">0</span></div><div class="k">大部分</div></div>
+    <div class="hstat"><div class="n"><span class="count" data-count="47">0</span></div><div class="k">章</div></div>
+    <div class="hstat"><div class="n"><span class="count" data-count="3">0</span></div><div class="k">类模型共用一套结构</div></div>
+    <div class="hstat"><div class="n"><span class="count" data-count="6">0</span></div><div class="k">种循环引用解法</div></div>
+    <div class="hstat"><div class="n">¥<span class="count" data-count="109">0</span></div><div class="k">中文版定价</div></div>
+  </div>
+  <div class="hero-bars" aria-hidden="true"><i style="height:38%; animation-delay:.05s"></i><i style="height:55%; animation-delay:.12s"></i><i style="height:44%; animation-delay:.19s"></i><i style="height:70%; animation-delay:.26s"></i><i style="height:62%; animation-delay:.33s"></i><i style="height:84%; animation-delay:.40s"></i><i style="height:76%; animation-delay:.47s"></i><i style="height:96%; animation-delay:.54s"></i><i style="height:88%; animation-delay:.61s"></i><i style="height:100%; animation-delay:.68s"></i><i style="height:79%; animation-delay:.75s"></i><i style="height:65%; animation-delay:.82s"></i></div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s0">本书定位与版本核实：博德默是谁，这本书难在哪里</a></li>
+    <li><a href="#s1">全书地图：四部分、47 章，一条主线</a></li>
+    <li><a href="#s2">第一部分（第 1–12 章）模型结构与设计：先搭骨架，再谈估值</a></li>
+    <li><a href="#s3">第二部分（第 13–22 章）风险分析：敏感性、情景与蒙特卡洛</a></li>
+    <li><a href="#s4">第三部分（第 23–36 章）高级公司模型：终值、ROIC 与隐含倍数</a></li>
+    <li><a href="#s5">第四部分（第 37–47 章）循环引用与项目融资难题：雕刻、准备金与再融资</a></li>
+    <li><a href="#lab">综合实操台：DCF ＋ 并购 ＋ 项目融资雕刻，一页算清</a></li>
+    <li><a href="#s6">关键数字速查与建模检查清单</a></li>
+    <li><a href="#gloss">附录 A 术语表</a></li>
+    <li><a href="#src">附录 B 来源与核实说明</a></li>
+  </ol>
+</nav>
+
+<section class="block reveal" id="s0">
+  <div class="secnum">导读</div>
+  <h2>本书定位与版本核实：博德默是谁，这本书难在哪里</h2>
+  <p>先把书目信息钉死。本教程依据的中文版为：爱德华·博德默（Edward Bodmer）著，《财务模型：公司估值、兼并与收购、项目融资》，机械工业出版社，2018 年 3 月第 1 版，ISBN 9787111584322，定价 109.00 元，平装 16 开。它是英文原著 <em>Corporate and Project Finance Modeling: Theory and Practice</em>（Wiley Finance 系列，2014 年 11 月出版，ISBN 9781118854365）的中译本。中文版同时是注册估值分析师（CVA®）认证考试的参考用书——这解释了它为何既讲理论推导、又抠 Excel 公式到函数级别。</p>
+  <p>博德默的履历决定了这本书的气质：他曾任芝加哥第一国民银行（First National Bank of Chicago）副总裁、芝加哥能源交易所总裁，负责过能源贷款分析，后来长期为 MIT 斯隆商学院及壳牌、汇丰、花旗、星展、通用电气、沙特阿美等机构做建模培训。换句话说，他不是学院派估值学者，而是<strong>从贷款审批和项目融资实务里长出来的建模者</strong>：他最在意的不是“估值公式对不对”，而是“模型在压力下会不会崩、别人接手能不能审、现金流瀑布的顺序有没有写错”。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 170" role="img" aria-label="三类模型关系图">
+      <rect x="10" y="55" width="200" height="62" rx="10" fill="#1f3864"/><text x="110" y="82" text-anchor="middle" fill="#fff" font-size="16">公司模型</text><text x="110" y="104" text-anchor="middle" fill="#c9d6ee" font-size="12">历史 → 预测 → 终值</text>
+      <rect x="260" y="55" width="200" height="62" rx="10" fill="#2f5597"/><text x="360" y="82" text-anchor="middle" fill="#fff" font-size="16">并购模型</text><text x="360" y="104" text-anchor="middle" fill="#dbe6f7" font-size="12">价格 · 融资 · EPS 增厚</text>
+      <rect x="510" y="55" width="200" height="62" rx="10" fill="#0f766e"/><text x="610" y="82" text-anchor="middle" fill="#fff" font-size="16">项目融资模型</text><text x="610" y="104" text-anchor="middle" fill="#d7f2ee" font-size="12">阶段风险 · 雕刻 · DSCR</text>
+      <path class="flowdash" d="M210 86 H260 M460 86 H510" stroke="#b98a1e" stroke-width="3" fill="none"/>
+      <text x="360" y="30" text-anchor="middle" fill="#5a6b84" font-size="13">共用：时间轴 · 假设页 · 现金流瀑布 · 风险分析</text>
+      <text x="360" y="148" text-anchor="middle" fill="#5a6b84" font-size="13">博德默的核心主张：结构先行，公式服从结构</text>
+    </svg>
+    <figcaption>图 0-1 三类模型不是三本书的知识，而是同一套结构语言的三种方言：公司模型提供预测引擎，并购模型在其上叠加交易层，项目融资模型把时间轴拉长到全生命周期并引入债权人视角。金色虚线是三者之间流动的数据——公司模型的输出，正是并购与项目模型的输入。</figcaption>
+  </figure>
+  <p>它难在三处。第一，<strong>体量</strong>：47 章、近 600 页英文原版，从 INDEX 函数讲到用户自定义 VBA 函数（UDF）。第二，<strong>反直觉</strong>：它花整整一部分（第 23–36 章）质疑人人都在用的永续增长公式和价值驱动公式，指出常见误用。第三，<strong>循环引用</strong>：利息依赖债务余额、债务余额又依赖现金流——第四部分用近 130 页解决这个在入门书里通常被一句“打开迭代计算”打发的问题。读法建议：第一部分逐章读；第二、三部分按你当前项目挑读；第四部分当工具书，遇到循环引用再回来查。</p>
+  <div class="callout"><strong>与书单前作的关系：</strong>达莫达兰《投资估价》给你估值的理论全集，皮格纳塔罗式手册教你搭第一个三表模型；博德默这本假设你已经会搭模型，转而解决“模型变大、变复杂、要给债权人和交易对手看”之后的所有麻烦。它是操作手册，不是理论教科书——这也是它被列为“高级”的原因。</div>
+</section>
+
+<section class="block reveal" id="s1">
+  <div class="secnum">全书地图</div>
+  <h2>全书地图：四部分、47 章，一条主线</h2>
+  <p>全书的主线只有一句话：<strong>一个好模型 = 清晰的结构 × 可审计的公式 × 显式的风险分析</strong>。四部分正好对应把这句话落地的四个台阶。下表是经 Wiley 官方目录与中文版目录逐章核对后的结构（中文版章题为对应译名，页码体系与英文原版不同，此处只列章序）：</p>
+  <table>
+    <tr><th style="width:16%">部分</th><th style="width:14%">章节</th><th style="width:38%">解决什么问题</th><th style="width:32%">代表章</th></tr>
+    <tr><td>第一部分 模型结构与设计</td><td>第 1–12 章</td><td>模型怎么搭才灵活、稳定、可审计：假设组织、时间轴、税前→税后现金流、现金流瀑布、三表收尾</td><td>第 4 章 三类模型结构；第 7 章 时间轴；第 10 章 现金流瀑布</td></tr>
+    <tr><td>第二部分 风险分析</td><td>第 13–22 章</td><td>模型怎么回答“如果错了会怎样”：敏感性、盈亏平衡、情景、龙卷风图、时间序列与蒙特卡洛</td><td>第 16 章 盈亏平衡；第 18 章 龙卷风图；第 20–22 章 蒙特卡洛与参数估计</td></tr>
+    <tr><td>第三部分 高级公司模型</td><td>第 23–36 章</td><td>DCF 的终值怎么做才自洽：规范化现金流、ROIC、投入资本、四种终值法、隐含 P/E 与 EV/EBITDA</td><td>第 27 章 四种终值法；第 33 章 价值驱动公式的误用；第 35 章 隐含 EV/EBITDA</td></tr>
+    <tr><td>第四部分 复杂建模难题</td><td>第 37–47 章</td><td>融资结构带来的硬骨头：循环引用的六种解法、债务雕刻、偿债准备金、大修基金、再融资、契约与现金归集、房地产组合</td><td>第 41 章 债务雕刻；第 43 章 偿债准备金账户；第 46 章 契约与现金流归集（cash sweep）</td></tr>
+  </table>
+  <figure class="fig">
+    <svg viewBox="0 0 720 150" role="img" aria-label="四部分台阶图">
+      <rect class="stair" x="10" y="88" width="160" height="42" rx="6" fill="#1f3864"/><text x="90" y="114" text-anchor="middle" fill="#fff" font-size="13">Ⅰ 结构与设计</text>
+      <rect class="stair" x="185" y="64" width="160" height="42" rx="6" fill="#2f5597"/><text x="265" y="90" text-anchor="middle" fill="#fff" font-size="13">Ⅱ 风险分析</text>
+      <rect class="stair" x="360" y="40" width="160" height="42" rx="6" fill="#0f766e"/><text x="440" y="66" text-anchor="middle" fill="#fff" font-size="13">Ⅲ 终值与倍数</text>
+      <rect class="stair" x="535" y="16" width="175" height="42" rx="6" fill="#b98a1e"/><text x="622" y="42" text-anchor="middle" fill="#fff" font-size="13">Ⅳ 循环引用与雕刻</text>
+      <path class="flowdash" d="M170 96 L185 82 M345 72 L360 58 M520 48 L535 34" stroke="#b98a1e" stroke-width="2.5" fill="none"/>
+    </svg>
+    <figcaption>图 1-1 四部分是递进关系：没有第一部分的结构纪律，第二部分的情景切换会牵一发动全身；没有第三部分的终值自洽，DCF 算得再快也是错的；第四部分则是把融资真实结构塞进模型时必然付的学费。</figcaption>
+  </figure>
+</section>
+
+<section class="block reveal" id="s2">
+  <div class="secnum">第一部分 · 第 1–12 章</div>
+  <h2>模型结构与设计：先搭骨架，再谈估值</h2>
+  <p>第 1 章先泼冷水：模型解决不了的问题——错误的问题定义、不可预测的政治与技术突变、把相关性当因果——再精确的公式也救不回来。第 2 章提出“黑带建模者（black belt modeler）”的标准：速度来自结构，不是来自手速。第 3 章把建模目的收敛为三件事：<strong>交易结构设计、风险分析、估值</strong>，三者共用同一模型，但输出口径不同。</p>
+  <h3>三类模型的结构差异（第 4 章）</h3>
+  <table>
+    <tr><th style="width:18%">维度</th><th style="width:27%">公司模型</th><th style="width:27%">并购／收购模型</th><th style="width:28%">项目融资模型</th></tr>
+    <tr><td>时间轴</td><td>历史期＋明确预测期＋终值时点</td><td>交易期＋持有期＋退出期</td><td>开发期→建设期→运营期→退役期，全生命周期</td></tr>
+    <tr><td>核心问题</td><td>企业价值与股权价值之桥</td><td>出价多少、用什么钱买、EPS 增厚还是摊薄</td><td>项目现金流能否按契约顺序还清债</td></tr>
+    <tr><td>关键技术</td><td>INDEX 函数切换历史／预测；从 PDF 提取数据</td><td>MATCH＋INDEX 把公司模型数据搬进交易模型</td><td>分阶段折现率；项目 IRR 与公司 ROI 的调和</td></tr>
+  </table>
+  <h3>时间轴与开关（第 6–7 章）</h3>
+  <p>博德默的时间轴不是一排年份，而是一排<strong>逻辑开关</strong>：用 TRUE/FALSE 标志位区分历史期、建设期、运营期，用起始／结束日期驱动一切公式。这样改预测期长度时，公式不用重写。第 6 章的假设组织同理：假设按“输入页集中、驱动因素分层、INDEX 选情景”组织，需求驱动与供给驱动两种假设结构要分清——产能过剩行业用需求驱动假设，会系统性高估收入。</p>
+  <h3>从税前现金流到现金流瀑布（第 8–12 章）</h3>
+  <p>第 8 章先算融资前、税前现金流（收入－费用－资本开支），第 9 章处理营运资金、资产组合折旧、递延税与并购中的计税基数调整（tax basis step-up），得到税后自由现金流。第 10 章是全书枢纽：把债务放进模型靠的是<strong>现金流瀑布（cash flow waterfall）</strong>——现金按契约优先级逐级分配，每一级算完才轮到下一级。第 11 章算股东能拿到的分配（股利、回购、新股发行模拟目标资本结构），第 12 章收尾三表与所得税。</p>
+
+  <div class="player" id="wfPlayer">
+    <h3 style="margin-top:0">动手演示 · 现金流瀑布逐级分配（第 10 章）</h3>
+    <p class="small">某项目一年产生 CFADS 1,000（教学示例数字）。按播放或逐步点“下一级”，看现金如何按契约顺序逐级被截留，最后剩下的才轮到股东。</p>
+    <div class="stage">
+      <div class="wf-row" data-wf="0"><div class="wf-bar" style="background:#1f3864" data-w="100">① CFADS 可用于偿债的现金流</div><div class="wf-rem">流入 1,000</div></div>
+      <div class="wf-row" data-wf="1"><div class="wf-bar" style="background:#2f5597" data-w="85">② 税款与必要运营支出 −150</div><div class="wf-rem">剩余 850</div></div>
+      <div class="wf-row" data-wf="2"><div class="wf-bar" style="background:#0f766e" data-w="66">③ 高级债务本息 −480</div><div class="wf-rem">剩余 370</div></div>
+      <div class="wf-row" data-wf="3"><div class="wf-bar" style="background:#5b8a80" data-w="51">④ DSRA 补足与次级债 −130</div><div class="wf-rem">剩余 240</div></div>
+      <div class="wf-row" data-wf="4"><div class="wf-bar" style="background:#b98a1e" data-w="38">⑤ 股东分配</div><div class="wf-rem">股东最终拿到 240，即 CFADS 的 24%</div></div>
+    </div>
+    <div class="pctl">
+      <button class="pbtn" id="wfPlay" type="button">▶ 播放</button>
+      <button class="pbtn alt" id="wfPrev" type="button">← 上一级</button>
+      <button class="pbtn alt" id="wfNext" type="button">下一级 →</button>
+      <button class="pbtn alt" id="wfReset" type="button">重置</button>
+      <span class="pdots" id="wfDots"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <p class="pmsg" id="wfMsg">点“播放”或“下一级”开始：现金从最上面一级开始往下流。</p>
+  </div>
+  <p>图 2-1 的读法：顺序即契约。建模上每一层都是“MIN（本层应付，上层剩余）”的逻辑——博德默强调，只要瀑布结构写对，几乎任何融资结构（次级债、现金归集、分红锁定）都能用同一框架模拟。注意演示里股东拿到的 240 不是利润，而是<strong>瀑布漏完之后剩下的现金</strong>：上面任何一级的数字写错，股东这一级就全错。</p>
+  <div class="callout blue"><strong>第 5 章的审计纪律（务必内化）：</strong>输入与公式分色分sheet；不用硬编码数字进公式；每行只放一种公式并横向复制；设置平衡检查（资产负债表平不平）、合理性检查（现金不能为负）；不用易失性函数乱序计算。这些不是洁癖——模型出庭、上信贷委员会时，审计轨迹就是模型的信用。</div>
+</section>
+
+<section class="block reveal" id="s3">
+  <div class="secnum">第二部分 · 第 13–22 章</div>
+  <h2>风险分析：敏感性、情景与蒙特卡洛</h2>
+  <p>第 13 章把话说透：风险评估是估值、签约与信贷三件事的共同核心。第 14 章教风险分配矩阵（risk allocation matrix）：逐项风险写清“谁承担、靠什么缓释、在模型哪一行体现”。之后四章是展示技术：敏感性分析（第 15 章，含 INDIRECT 函数做期间自动转换）、数据表求盈亏平衡（第 16 章，例如电价跌到多少 DSCR 跌破 1.0）、灵活情景分析（第 17 章，用 VBA 或下拉＋微调按钮切换整套假设）、龙卷风图／蛛网图／瀑布图（第 18 章）。</p>
+  <figure class="fig">
+    <div class="tornado" id="tornado">
+      <p class="small" style="margin-top:0">龙卷风图：各变量 ±10% 时对项目 IRR 的冲击（示意排序，滚动到此自动展开）</p>
+      <div class="tbar"><span>售电价格</span><div class="track"><div class="fillL" data-w="45" style="background:#b42318; opacity:.55"></div><div class="fillR" data-w="45" style="background:#b42318"></div><div class="mid"></div></div><span class="mono">±4.5pp</span></div>
+      <div class="tbar"><span>建设成本</span><div class="track"><div class="fillL" data-w="36" style="background:#b98a1e; opacity:.55"></div><div class="fillR" data-w="36" style="background:#b98a1e"></div><div class="mid"></div></div><span class="mono">±3.4pp</span></div>
+      <div class="tbar"><span>利用小时数</span><div class="track"><div class="fillL" data-w="27" style="background:#2f5597; opacity:.55"></div><div class="fillR" data-w="27" style="background:#2f5597"></div><div class="mid"></div></div><span class="mono">±2.6pp</span></div>
+      <div class="tbar"><span>运营成本</span><div class="track"><div class="fillL" data-w="17" style="background:#0f766e; opacity:.55"></div><div class="fillR" data-w="17" style="background:#0f766e"></div><div class="mid"></div></div><span class="mono">±1.6pp</span></div>
+      <div class="tbar"><span>利率</span><div class="track"><div class="fillL" data-w="9" style="background:#5a6b84; opacity:.55"></div><div class="fillR" data-w="9" style="background:#5a6b84"></div><div class="mid"></div></div><span class="mono">±0.8pp</span></div>
+    </div>
+    <figcaption>图 3-1 龙卷风图的读法：条越长，变量越值得花尽调时间。它把第 14 章风险矩阵里的定性判断，变成可排序的定量证据——先打最长的那根条对应的风险。</figcaption>
+  </figure>
+  <p>第 19–22 章进入概率世界，也是全书数学密度最高的一段：时间序列方程（布朗运动、均值回归、价格上限／下限、变量间相关性）、蒙特卡洛模拟的落地步骤，以及最难的一步——<strong>从历史数据估计波动率、均值回归速度、趋势与相关性</strong>。博德默的立场很务实：蒙特卡洛不是为了得到更“精确”的分布，而是为了检验契约结构（如保底电价、价格地板）在随机冲击下是否还成立；参数估不准时，宁可用少数几个离散情景，也不要用假精确的连续分布骗自己。</p>
+  <div class="formula">均值回归直觉： dP ∝ κ ×（长期均衡价 − 当前价）　κ 越大，价格被拉回均衡的速度越快；κ→0 退化为随机游走</div>
+
+  <div class="player" id="mcPlayer">
+    <h3 style="margin-top:0">动手演示 · 蒙特卡洛：DSCR 会多容易跌破 1.0？（第 20–22 章）</h3>
+    <p class="small">设定：年 CFADS 均值 100、波动率（标准差）可调，每年偿债额固定 74。点“运行 600 次模拟”，看 DSCR 的分布一根根长出来——红色是 DSCR &lt; 1.0 的违约年份。波动率拉大，红柱就变多：这就是贷方坚持目标 DSCR 要留缓冲的统计学理由。（浏览器内即时模拟，教学示例。）</p>
+    <label class="fl" style="max-width:340px">CFADS 波动率 σ：<span class="mono" id="mcSigmaVal">20</span>
+      <input type="range" id="mcSigma" min="5" max="40" step="1" value="20">
+    </label>
+    <div class="mc-hist" id="mcHist" aria-hidden="true"></div>
+    <div class="legend"><span>DSCR 区间 0.4 → 2.0，每柱 0.1</span><span><i style="background:var(--red)"></i>DSCR &lt; 1.0</span></div>
+    <div class="pctl">
+      <button class="pbtn" id="mcRun" type="button">▶ 运行 600 次模拟</button>
+      <button class="pbtn alt" id="mcClear" type="button">清空</button>
+    </div>
+    <p class="pmsg" id="mcMsg">尚未运行。先猜一猜：σ=20 时，600 年里大约有多少年还不上债？</p>
+  </div>
+  <p>对生物医药读者的迁移提示：管线估值里的 rNPV 本质就是离散情景版的风险分析——临床成功率就是情景权重。博德默的框架提醒你两件事：情景之间要有相关性意识（同一适应症的两个读出不独立），终值假设（上市后峰值销售）要做盈亏平衡反推（峰值销售低到多少，NPV 转负）。</p>
+</section>
+
+<section class="block reveal" id="s4">
+  <div class="secnum">第三部分 · 第 23–36 章</div>
+  <h2>高级公司模型：终值、ROIC 与隐含倍数</h2>
+  <p>DCF 里终值常占企业价值的 60%–80%，所以博德默用 14 章只打磨一件事：<strong>终值年份的现金流必须是“规范化（normalized）”的稳态现金流</strong>——增长率、资本开支、折旧、营运资本投资、递延税变动全部互相自洽。第 24–26 章先打地基：历史与预测期的投入资本回报率（ROIC）、投入资本的口径（在 EBIT 线下“画一条线”区分经营与融资）、递延税、经营性现金与衍生品资产的分类。</p>
+  <figure class="fig">
+    <div class="donut-wrap">
+      <svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="终值占比圆环图">
+        <circle cx="70" cy="70" r="54" fill="none" stroke="#d3dce8" stroke-width="17"/>
+        <circle id="tvArc" cx="70" cy="70" r="54" fill="none" stroke="#b98a1e" stroke-width="17" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="339.3" stroke-dashoffset="339.3"/>
+        <text x="70" y="66" text-anchor="middle" font-size="21" font-weight="bold" fill="#b98a1e">60–80%</text>
+        <text x="70" y="86" text-anchor="middle" font-size="11" fill="#5a6b84">终值占 EV</text>
+      </svg>
+      <div style="flex:1; min-width:220px">
+        <p style="margin-top:0"><strong>为什么 14 章只打磨一个数字：</strong>一家公司的 DCF 里，预测期现金流现值往往只占企业价值的两三成，剩下六到八成全压在终值上。终值错 10%，每股价值就错 6–8%——比预测期任何一年的误差都贵。</p>
+        <p class="small" style="margin-bottom:0">圆环滚动到此会自动填充到经验区间上沿（80% 示意）。下方实操台模块一会用你自己的数字算出真实占比，超过 80% 就亮提示。</p>
+      </div>
+    </div>
+    <figcaption>图 4-0 终值占比：DCF 的胜负手不在预测期，在终值。这也是博德默把第三部分整整 14 章都押在“规范化”三个字上的原因。</figcaption>
+  </figure>
+  <h3>四种终值方法（第 27 章）</h3>
+  <table>
+    <tr><th style="width:22%">方法</th><th style="width:40%">公式骨架</th><th style="width:38%">陷阱</th></tr>
+    <tr><td>1 固定增长率（Gordon）</td><td>TV = FCF<sub>n+1</sub> /（WACC − g）</td><td>FCF<sub>n+1</sub> 随手用第 n 年现金流 ×(1+g)，但资本开支与折旧没同步稳态化</td></tr>
+    <tr><td>2 价值驱动公式</td><td>TV = NOPAT<sub>n+1</sub>×(1 − g/ROIC) /（WACC − g）</td><td>隐含假设增量 ROIC 恒定；第 33 章专章拆解误用</td></tr>
+    <tr><td>3 退出倍数</td><td>TV = EBITDA<sub>n</sub> × 可比 EV/EBITDA</td><td>倍数与 DCF 隐含增长率可能互相矛盾而不自知</td></tr>
+    <tr><td>4 推导倍数</td><td>由 g、ROIC、WACC、税率反推自洽倍数</td><td>需要资产寿命与递延税的完整处理，见第 35 章</td></tr>
+  </table>
+  <div class="formula">稳态铁三角： g = 再投资率 × ROIC　｜　再投资 = 资本开支 − 折旧 ＋ 营运资本增量 ＋ 递延税调整</div>
+  <p>第 28 章是“哲学章”：公司增长率长期不可能超过经济整体增长率，终值里的永续 g 取 5% 而名义 GDP 增速只有 3%–4%，等于假设这家公司最终比经济还大——荒谬。第 29–31 章逐项规范化：稳态营运资本投资、资本开支／折旧的长期比率（由资产寿命与增长率决定，不是拍脑袋设为 1.0）、递延税变动。第 32 章追问：竞争会让 ROIC 向 WACC 收敛，终值里假设 ROIC 永远高于 WACC 15 个百分点，需要给出护城河证据。</p>
+  <p>第 34–36 章是收官技法：从 DCF 反推<strong>隐含 P/E 与隐含 EV/EBITDA</strong>，再和市场可比倍数对照——如果你的 DCF 隐含 28 倍 EV/EBITDA 而可比公司只有 14 倍，错的很可能是 DCF 的终值，而不是市场。第 36 章进一步用基准分析与回归，从可比公司数据里估计倍数的价值驱动因子（增长、ROIC、风险），让倍数法和 DCF 在同一套驱动因子下对话。下方实操台的 DCF 模块就内置了这个“隐含倍数自检”。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 150" role="img" aria-label="企业价值到股权价值之桥">
+      <rect x="10" y="40" width="130" height="52" rx="8" fill="#1f3864"/><text x="75" y="62" text-anchor="middle" fill="#fff" font-size="13">企业价值 EV</text><text x="75" y="82" text-anchor="middle" fill="#c9d6ee" font-size="11">DCF 折现所得</text>
+      <text x="160" y="72" font-size="18">−</text>
+      <rect x="185" y="40" width="110" height="52" rx="8" fill="#b42318"/><text x="240" y="62" text-anchor="middle" fill="#fff" font-size="13">有息债务</text><text x="240" y="82" text-anchor="middle" fill="#ffd9d4" font-size="11">含租赁与养老金缺口</text>
+      <text x="315" y="72" font-size="18">＋</text>
+      <rect x="340" y="40" width="110" height="52" rx="8" fill="#0f766e"/><text x="395" y="62" text-anchor="middle" fill="#fff" font-size="13">现金及等价物</text><text x="395" y="82" text-anchor="middle" fill="#d7f2ee" font-size="11">扣除受限现金</text>
+      <text x="470" y="72" font-size="18">＝</text>
+      <rect x="495" y="40" width="130" height="52" rx="8" fill="#b98a1e"/><text x="560" y="62" text-anchor="middle" fill="#fff" font-size="13">股权价值</text><text x="560" y="82" text-anchor="middle" fill="#fdf0cd" font-size="11">÷ 稀释后股数 = 每股价值</text>
+      <path class="flowdash" d="M75 108 V128 M240 108 V128 M395 108 V128 M560 108 V128" stroke="#b98a1e" stroke-width="2" fill="none"/>
+      <text x="360" y="143" text-anchor="middle" fill="#5a6b84" font-size="12">第 25 章：桥上每一项的口径（经营现金 vs 多余现金、衍生品、递延税）都单独成节——桥错一项，每股价值全错</text>
+    </svg>
+    <figcaption>图 4-1 企业价值→股权价值之桥。第 26 章专门处理桥上最容易错的三项：递延税、经营性现金、衍生品资产／负债。</figcaption>
+  </figure>
+</section>
+
+<section class="block reveal" id="s5">
+  <div class="secnum">第四部分 · 第 37–47 章</div>
+  <h2>循环引用与项目融资难题：雕刻、准备金与再融资</h2>
+  <p>循环引用的成因一句话：<strong>利息按平均债务余额算，余额又被利息吃掉的现金流决定</strong>。第 37–38 章系统比较六种解法：期初余额近似、Excel 迭代计算开关、目标求解／Solver、复制粘贴宏、代数求解、用户自定义函数（UDF）。博德默的偏好排序很明确：能用代数或结构化现金流流程消除的，不要留迭代；UDF 是处理复杂瀑布时的正解，复制粘贴宏是最差解——不可审计、易失效。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 720 190" role="img" aria-label="循环引用示意图">
+      <g class="spin" style="transform-origin:360px 90px">
+        <path d="M360 22 A68 68 0 1 1 359 22" fill="none" stroke="#b98a1e" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <path d="M428 18 l4 14 l-14 -3 z" fill="#b98a1e"/>
+      </g>
+      <rect x="245" y="62" width="230" height="40" rx="8" fill="#1f3864"/><text x="360" y="87" text-anchor="middle" fill="#fff" font-size="14">利息 = 利率 × 平均债务余额</text>
+      <rect x="60" y="128" width="250" height="40" rx="8" fill="#2f5597"/><text x="185" y="153" text-anchor="middle" fill="#fff" font-size="14">债务余额 ← 期初 − 本期还本</text>
+      <rect x="410" y="128" width="250" height="40" rx="8" fill="#0f766e"/><text x="535" y="153" text-anchor="middle" fill="#fff" font-size="14">还本 ← 现金流 − 利息</text>
+      <path d="M310 148 H410 M475 82 L600 128 M120 128 L268 102" stroke="#5a6b84" stroke-width="2" fill="none"/>
+      <text x="360" y="185" text-anchor="middle" fill="#5a6b84" font-size="12">三格公式首尾相咬：改任何一格，其余两格都要重算——这就是循环引用（旋转虚线示意迭代收敛）</text>
+    </svg>
+    <figcaption>图 5-0 循环引用的咬合结构。Excel 默认会直接报错；打开迭代计算能“算出”结果，但收敛与否、初值敏感与否全靠运气——博德默主张优先从结构上拆掉这个环。</figcaption>
+  </figure>
+  <h3>项目融资的融资技术与债务规模（第 39–41 章）</h3>
+  <p>第 40 章用五种情形拆解建设期融资如何引发循环：按比例融资＋建设期利息资本化、按预设债务比例倒算、手续费资本化、权益优先倒挤债务、在某一时点发债。第 41 章是全书技术高点——<strong>债务雕刻（debt sculpting）</strong>：不是先定还款表再看 DSCR，而是反过来，先定目标 DSCR，让每期偿债额随 CFADS 的形状起伏，使债务规模最大化且每期 DSCR 恰好等于目标值。</p>
+  <div class="formula">雕刻公式： 每期偿债额 DS<sub>t</sub> = CFADS<sub>t</sub> / 目标DSCR　｜　债务规模 = Σ DS<sub>t</sub> /（1＋利率）<sup>t</sup>　｜　本金<sub>t</sub> = DS<sub>t</sub> − 利息<sub>t</sub></div>
+
+  <div class="player" id="scPlayer">
+    <h3 style="margin-top:0">动手演示 · 债务雕刻逐年成形（第 41 章）</h3>
+    <p class="small">CFADS 以 6%/年爬坡（深蓝），目标 DSCR 固定 1.30。按播放，看绿色偿债额柱如何逐年“雕刻”出与 CFADS 完全同形的轮廓——每一年 DSCR 都恰好 1.30，一格不多、一格不少。</p>
+    <div class="stage">
+      <div class="sc-cols" id="scCols"></div>
+      <div class="legend"><span><i style="background:var(--navy2)"></i>CFADS（现金流）</span><span><i style="background:var(--teal)"></i>偿债额 DS = CFADS / 1.30</span></div>
+    </div>
+    <div class="pctl">
+      <button class="pbtn" id="scPlay" type="button">▶ 播放</button>
+      <button class="pbtn alt" id="scStep" type="button">单步 →</button>
+      <button class="pbtn alt" id="scReset" type="button">重置</button>
+      <span class="pdots" id="scDots"></span>
+    </div>
+    <p class="pmsg" id="scMsg">点“播放”：8 年的还款表会被逐年雕刻出来。</p>
+  </div>
+  <p>对比一下等额本息：偿债额是一条平直线，压在爬坡的 CFADS 上，前期 DSCR 被压到最低、最危险，后期又浪费偿债能力。雕刻的代价是还款表不规则、需要逐期计算；收益是<strong>同样的现金流能借到更多钱，且没有一年特别危险</strong>——这正是第 41 章把它列为全书技术高点的原因。</p>
+  <h3>准备金、再融资与契约（第 42–47 章）</h3>
+  <p>第 42 章把目标求解自动化，批量算等额本息／等额本金的债务规模。第 43 章<strong>偿债准备金账户（DSRA）</strong>：预存未来 6 个月偿债额，建模要点是把建设期债务与永久债务分开核算以断循环。第 44 章大修基金（MRA）三种情形：间隔与费用都固定、费用变化、用 MATCH 处理间隔变化。第 45 章再融资：项目风险随生命周期下降（建设风险消失后），折现率与债务条件都应重估，再融资释放的价值归谁要在模型里先算清。第 46 章契约条款与<strong>现金归集（cash sweep）</strong>：超额现金强制提前还债的比例与触发条件。第 47 章以房地产模型收尾：资产组合、分期付款、滚动租赁（lease roll）——INDEX＋数据表的组合技法。</p>
+  <div class="callout"><strong>关键比率三件套：</strong>DSCR（当期 CFADS／当期偿债额，看每一期）；LLCR（贷款期内 CFADS 现值／未偿本金，看全程）；PLCR（项目全生命周期 CFADS 现值／未偿本金，含尾期价值）。贷方看 DSCR 定规模、看 LLCR 定宽限与期限——实操台里可以亲手验证。</div>
+</section>
+
+<section class="block reveal" id="lab">
+  <div class="secnum">综合实操台</div>
+  <h2>三模型一体：DCF ＋ 并购增厚 ＋ 项目融资雕刻</h2>
+  <p>下面三个模块对应博德默的三种模型，全部在本页即时计算（改任意输入即自动重算），数字为教学示例（单位：百万元，另有标注除外），不是任何真实公司的估值。先把 WACC 与永续增长率往极端推，看终值占比怎么失控；再把模块三的目标 DSCR 从 1.40 拉到 1.20，看可贷规模的变化。</p>
+
+  <div class="calc">
+    <h3>模块一 · 公司模型：DCF 与隐含倍数自检（第 23–36 章）</h3>
+    <div class="fields">
+      <label class="fl">第 1 年自由现金流 FCF₁<input type="number" id="d_fcf" value="120" step="any"></label>
+      <label class="fl">预测期 FCF 增长率 %<input type="number" id="d_g1" value="10" step="any"></label>
+      <label class="fl">预测期年数<input type="number" id="d_n" value="5" step="1"></label>
+      <label class="fl">WACC %<input type="number" id="d_wacc" value="9" step="any"></label>
+      <label class="fl">永续增长率 g %<input type="number" id="d_g" value="3" step="any"></label>
+      <label class="fl">终值年 EBITDA<input type="number" id="d_ebitda" value="320" step="any"></label>
+      <label class="fl">净债务（债务−现金）<input type="number" id="d_nd" value="400" step="any"></label>
+      <label class="fl">稀释后股数（百万股）<input type="number" id="d_sh" value="100" step="any"></label>
+    </div>
+    <div class="results">
+      <div class="res"><div class="k">预测期现金流现值</div><div class="v mono" id="d_pv1">—</div></div>
+      <div class="res"><div class="k">终值现值（占比）</div><div class="v mono" id="d_pv2">—</div></div>
+      <div class="res"><div class="k">企业价值 EV</div><div class="v mono" id="d_ev">—</div></div>
+      <div class="res"><div class="k">每股价值</div><div class="v mono" id="d_ps">—</div></div>
+      <div class="res"><div class="k">隐含 EV/EBITDA（自检）</div><div class="v mono" id="d_mult">—</div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="bar-row"><span>预测期</span><div class="bar-track"><div class="bar-fill" id="d_bar1" style="width:0%; background:var(--navy2)"></div></div><span class="mono" id="d_bar1v">—</span></div>
+      <div class="bar-row"><span>终值</span><div class="bar-track"><div class="bar-fill" id="d_bar2" style="width:0%; background:var(--gold)"></div></div><span class="mono" id="d_bar2v">—</span></div>
+    </div>
+    <p class="small" id="d_note">终值用 Gordon 公式：TV = FCF<sub>n</sub>×(1+g)/(WACC−g)。若终值占比 &gt;80% 或隐含倍数远高于可比公司，按第 33、35 章回头检查 g 与规范化现金流。</p>
+  </div>
+
+  <div class="calc">
+    <h3>模块二 · 并购模型：出价、协同与 EPS 增厚／摊薄（第 4、37 章）</h3>
+    <div class="fields">
+      <label class="fl">收购方净利润<input type="number" id="m_ae" value="500" step="any"></label>
+      <label class="fl">收购方股数（百万股）<input type="number" id="m_ash" value="200" step="any"></label>
+      <label class="fl">目标净利润<input type="number" id="m_te" value="120" step="any"></label>
+      <label class="fl">收购对价<input type="number" id="m_price" value="1800" step="any"></label>
+      <label class="fl">现金支付比例 %<input type="number" id="m_cash" value="60" step="any"></label>
+      <label class="fl">债务利率（税后）%<input type="number" id="m_r" value="3.5" step="any"></label>
+      <label class="fl">收购方股价<input type="number" id="m_px" value="25" step="any"></label>
+      <label class="fl">税后协同效应（年）<input type="number" id="m_syn" value="30" step="any"></label>
+    </div>
+    <div class="results">
+      <div class="res"><div class="k">收购方原 EPS</div><div class="v mono" id="m_eps0">—</div></div>
+      <div class="res"><div class="k">备考 EPS</div><div class="v mono" id="m_eps1">—</div></div>
+      <div class="res"><div class="k">增厚／（摊薄）</div><div class="v mono" id="m_acc">—</div></div>
+      <div class="res"><div class="k">对价隐含 P/E</div><div class="v mono" id="m_pe">—</div></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="bar-row"><span>原 EPS</span><div class="bar-track"><div class="bar-fill" id="m_bar0" style="width:0%; background:var(--navy2)"></div></div><span class="mono" id="m_bar0v">—</span></div>
+      <div class="bar-row"><span>备考 EPS</span><div class="bar-track"><div class="bar-fill" id="m_bar1" style="width:0%; background:var(--teal)"></div></div><span class="mono" id="m_bar1v">—</span></div>
+    </div>
+    <p class="small">简化口径：现金部分按税后利率计资金成本，股票部分按收购方股价增发；未计商誉摊销与交易费用。EPS 增厚不等于创造价值——对价 P/E 高于收购方自身 P/E 时，增厚往往只是融资结构幻觉，呼应第 3 章“估值先于交易结构”。</p>
+  </div>
+
+  <div class="calc">
+    <h3>模块三 · 项目融资：债务雕刻与 DSCR（第 40–43 章）</h3>
+    <div class="fields">
+      <label class="fl">第 1 年 CFADS<input type="number" id="p_cf" value="80" step="any"></label>
+      <label class="fl">CFADS 年增长率 %<input type="number" id="p_g" value="6" step="any"></label>
+      <label class="fl">贷款年限<input type="number" id="p_n" value="8" step="1"></label>
+      <label class="fl">贷款利率 %<input type="number" id="p_r" value="5" step="any"></label>
+      <label class="fl">目标 DSCR（倍）<input type="number" id="p_dscr" value="1.30" step="any"></label>
+      <label class="fl">还款方式
+        <select id="p_mode"><option value="sculpt">雕刻（DSCR 恒定）</option><option value="annuity">等额本息</option><option value="equal">等额本金</option></select>
+      </label>
+    </div>
+    <div class="results">
+      <div class="res"><div class="k">可贷债务规模</div><div class="v mono" id="p_debt">—</div></div>
+      <div class="res"><div class="k">最低 DSCR</div><div class="v mono" id="p_min">—</div></div>
+      <div class="res"><div class="k">平均 DSCR</div><div class="v mono" id="p_avg">—</div></div>
+      <div class="res"><div class="k">LLCR（贷款期）</div><div class="v mono" id="p_llcr">—</div></div>
+    </div>
+    <div id="p_bars" style="margin-top:12px"></div>
+    <p class="small">雕刻模式按 DS<sub>t</sub>=CFADS<sub>t</sub>/目标DSCR 反推本金；等额本息／等额本金则先用同一雕刻规模作本金、再按固定规则还款，对照其 DSCR 如何在前期被压低——这正是第 41 章主张雕刻的直观证据。试着切到“等额本息”：同样的贷款，前两年 DSCR 会明显低于雕刻模式。</p>
+  </div>
+</section>
+
+<section class="block reveal" id="s6">
+  <div class="secnum">速查</div>
+  <h2>关键数字速查与建模检查清单</h2>
+  <table>
+    <tr><th style="width:34%">锚点</th><th style="width:22%">数值</th><th style="width:44%">出处／含义</th></tr>
+    <tr><td>全书规模</td><td class="num">4 部分 · 47 章</td><td>Wiley 官方目录；英文原版正文至第 593 页索引</td></tr>
+    <tr><td>中文版</td><td class="num">2018 · ¥109.00</td><td>机械工业出版社第 1 版，ISBN 9787111584322</td></tr>
+    <tr><td>英文原版</td><td class="num">2014 · Wiley</td><td>ISBN 9781118854365，Wiley Finance 系列</td></tr>
+    <tr><td>终值占 EV 经验区间</td><td class="num">60%–80%</td><td>DCF 通例；&gt;80% 触发第 23–33 章的规范化复查</td></tr>
+    <tr><td>项目融资目标 DSCR 常见下限</td><td class="num">1.20–1.40×</td><td>视行业现金流稳定性而定；有照付不议合同的能源项目可低至约 1.20×</td></tr>
+    <tr><td>DSRA 常见预存额</td><td class="num">未来 6 个月偿债额</td><td>第 43 章标准结构，具体以贷款协议为准</td></tr>
+    <tr><td>永续 g 上限原则</td><td class="num">≤ 长期名义 GDP 增速</td><td>第 28 章：公司不可能永远比经济长得快</td></tr>
+  </table>
+  <h3>交表前检查清单（综合第 5、10、37–41 章）</h3>
+  <ul class="check">
+    <li>资产负债表每一期都平，现金余额从不为负，检查行就放在模型里而不是脑子里。</li>
+    <li>所有输入只出现在假设页，公式里没有硬编码数字；改一格假设，全表联动。</li>
+    <li>时间轴用开关位区分历史／建设／运营／终值，改预测期长度不用重写公式。</li>
+    <li>现金流瀑布顺序与贷款协议逐条对齐：税、高级债、准备金、次级债、分红。</li>
+    <li>终值现金流已规范化：资本开支／折旧比、营运资本、递延税都与永续 g 自洽。</li>
+    <li>DCF 隐含 EV/EBITDA 与 P/E 已反推并与可比公司对照，差异有解释。</li>
+    <li>循环引用已用代数、结构化流程或 UDF 消除；若保留迭代计算，文档里写明原因与收敛检查。</li>
+    <li>雕刻模型的每期 DSCR、最低 DSCR、LLCR 都单独成行展示，DSRA 与现金归集触发条件可切换测试。</li>
+    <li>情景切换用 INDEX／下拉一次完成，不靠手工改数；龙卷风图指向的头号变量有缓释方案。</li>
+  </ul>
+</section>
+
+<section class="block reveal" id="gloss">
+  <div class="secnum">附录 A</div>
+  <h2>术语表</h2>
+  <dl class="gloss">
+    <dt>CFADS（可用于偿债的现金流，Cash Flow Available for Debt Service）</dt><dd>项目运营现金流扣除税款、必要营运资本与维持性资本开支后、可供偿债的现金，是 DSCR 的分子。</dd>
+    <dt>DSCR（偿债覆盖率，Debt Service Coverage Ratio）</dt><dd>CFADS／当期偿债额（本金＋利息）。雕刻就是让它逐年恒定在目标值。</dd>
+    <dt>LLCR（贷款期覆盖率，Loan Life Coverage Ratio）</dt><dd>贷款期内 CFADS 按贷款利率折现的现值／未偿债务余额，衡量全程安全边际。</dd>
+    <dt>债务雕刻（Debt Sculpting）</dt><dd>按 CFADS 形状反推每期偿债额的定规模技术，使 DSCR 恒定、债务规模最大化（第 41 章）。</dd>
+    <dt>DSRA（偿债准备金账户，Debt Service Reserve Account）</dt><dd>预存约 6 个月偿债额的受控账户，现金流短暂中断时先动用它还债（第 43 章）。</dd>
+    <dt>MRA（大修准备金账户，Maintenance Reserve Account）</dt><dd>为周期性大修预提资金的账户，处理间隔与金额不规则的大修支出（第 44 章）。</dd>
+    <dt>现金归集（Cash Sweep）</dt><dd>契约要求超额现金按约定比例强制提前偿债的安排（第 46 章）。</dd>
+    <dt>现金流瀑布（Cash Flow Waterfall）</dt><dd>现金按契约优先级逐级分配的结构，是项目融资与结构化公司模型的骨架（第 10 章）。</dd>
+    <dt>循环引用（Circular Reference）</dt><dd>公式链首尾相咬（如利息↔债务余额）。解法：代数、结构化流程、UDF、迭代计算等（第 37–40 章）。</dd>
+    <dt>UDF（用户自定义函数，User-Defined Function）</dt><dd>用 VBA 写的自定义 Excel 函数，博德默用它在函数内部完成迭代求解，替代复制粘贴宏。</dd>
+    <dt>ROIC（投入资本回报率，Return on Invested Capital）</dt><dd>NOPAT／投入资本。终值自洽的核心驱动：g＝再投资率×ROIC（第 24 章）。</dd>
+    <dt>投入资本（Invested Capital）</dt><dd>经营性净资产口径：净营运资本＋固定资产净值＋其他经营性资产净额（第 25 章）。</dd>
+    <dt>规范化现金流（Normalized Cash Flow）</dt><dd>终值年份经稳态化调整的现金流：增长、资本开支、折旧、营运资本、递延税全部互相一致（第 23、29–31 章）。</dd>
+    <dt>价值驱动公式（Value Driver Formula）</dt><dd>TV＝NOPAT×(1−g/ROIC)/(WACC−g)。好用但隐含假设强，第 33 章专论误用。</dd>
+    <dt>隐含倍数（Implied Multiple）</dt><dd>由 DCF 结果反推的 P/E 或 EV/EBITDA，用于与市场可比倍数交叉验证（第 34–35 章）。</dd>
+    <dt>企业价值之桥（EV-to-Equity Bridge）</dt><dd>EV 减净债务、加非经营资产等调整得到股权价值的逐项清单（第 25 章）。</dd>
+    <dt>龙卷风图（Tornado Diagram）</dt><dd>按单变量冲击幅度排序的条形图，定位最值得尽调的变量（第 18 章）。</dd>
+    <dt>均值回归（Mean Reversion）</dt><dd>价格向长期均衡回归的时间序列性质，参数 κ 为回归速度（第 21–22 章）。</dd>
+    <dt>计税基数调整（Tax Basis Step-Up）</dt><dd>资产收购中按成交价重估资产计税基础、增加未来折旧抵税的处理（第 9 章）。</dd>
+    <dt>黑带建模者（Black Belt Modeler）</dt><dd>博德默对高阶建模者的称呼：以结构、审计与风险分析见长，而非公式炫技（第 2 章）。</dd>
+  </dl>
+</section>
+
+<section class="block reveal" id="src">
+  <div class="secnum">附录 B</div>
+  <h2>来源与核实说明</h2>
+  <p>书目与目录核实路径（2026 年 12 月查核）：中文版书名、作者、出版社、出版日期、定价与 ISBN 据图书销售页所载出版信息；全书四部分 47 章的章题与次序，据 Wiley 官方图书页目录与中文版目录页交叉核对，两者一致（中文版页码与英文原版不同，本教程只引用章序与章题，不引用页码）。作者履历据中文版作者简介与原著介绍整理。本教程的讲解、公式推导顺序、图示与计算器均为原创教学表达，未复制原书文本与截图；计算器与演示数字为教学示例。</p>
+  <ul>
+    <li>Wiley 官方目录页（英文原版 47 章全目）：<a href="https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/corporate-and-project-finance-modeling-978-1-118-85436-5">https://www.wiley-vch.de/de/fachgebiete/finanzen-wirtschaft-recht/corporate-and-project-finance-modeling-978-1-118-85436-5</a></li>
+    <li>中文版完整目录页：<a href="https://windowsfront.com/books/30193051">https://windowsfront.com/books/30193051</a></li>
+    <li>中文版书目信息页（ISBN、定价、出版日期、作者简介）：<a href="https://book.tinynews.org/books/27977722215">https://book.tinynews.org/books/27977722215</a></li>
+    <li>原版章节在线阅读（O'Reilly，第 2 章）：<a href="https://www.oreilly.com/library/view/corporate-and-project/9781118854365/c02.xhtml">https://www.oreilly.com/library/view/corporate-and-project/9781118854365/c02.xhtml</a></li>
+  </ul>
+  <p class="small">分级说明：本书在推荐书单中列为“高级”，为全单 16 本中的第 16 本。DSCR 常见区间、DSRA 预存额等行业惯例数字为实务通例，不同交易的贷款协议为准。</p>
+</section>
+
+<footer>《财务模型：公司估值、兼并与收购、项目融资》教程 · 书单 16/16（高级）· 讲解、演示与计算器为原创教学内容，示例数字不构成投资建议。</footer>
+</div>
+
+<script>
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fmt(n){ if(!isFinite(n)) return "—"; return n.toLocaleString("zh-CN",{maximumFractionDigits:1}); }
+function num(id){ var v=parseFloat(document.getElementById(id).value); return isNaN(v)?0:v; }
+function onInput(ids, fn){ ids.forEach(function(id){ var el=document.getElementById(id); if(el){ el.addEventListener("input",fn); el.addEventListener("change",fn); } }); }
+
+/* ---------- scroll reveal ---------- */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(RM || !("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("in"); }); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); },{threshold:.08});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ---------- count-ups ---------- */
+(function(){
+  function run(el){
+    var target=parseFloat(el.getAttribute("data-count")), t0=null, dur=RM?0:1100;
+    if(dur===0){ el.textContent=target; return; }
+    function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur); el.textContent=Math.round(target*(0.2+0.8*p)* (p<1?1:1) * (p>=1?1: (1-Math.pow(1-p,3))/(0.2+0.8*p)) ); if(p<1) requestAnimationFrame(step); else el.textContent=target; }
+    requestAnimationFrame(step);
+  }
+  var cs=document.querySelectorAll(".count");
+  if(!("IntersectionObserver" in window)){ cs.forEach(run); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ run(x.target); io.unobserve(x.target); } }); },{threshold:.4});
+  cs.forEach(function(e){ io.observe(e); });
+})();
+
+/* ---------- tornado bars ---------- */
+(function(){
+  var tor=document.getElementById("tornado"); if(!tor) return;
+  function fill(){ tor.querySelectorAll(".fillL,.fillR").forEach(function(b){ b.style.width=b.getAttribute("data-w")+"%"; }); }
+  if(RM || !("IntersectionObserver" in window)){ fill(); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ fill(); io.disconnect(); } }); },{threshold:.3});
+  io.observe(tor);
+})();
+
+/* ---------- terminal value donut ---------- */
+(function(){
+  var arc=document.getElementById("tvArc"); if(!arc) return;
+  var C=339.3, share=0.80;
+  function fill(){ arc.style.strokeDashoffset=(C*(1-share)).toFixed(1); }
+  if(RM || !("IntersectionObserver" in window)){ fill(); return; }
+  var io=new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ fill(); io.disconnect(); } }); },{threshold:.35});
+  io.observe(arc);
+})();
+
+/* ---------- waterfall player ---------- */
+(function(){
+  var rows=[].slice.call(document.querySelectorAll("#wfPlayer .wf-row"));
+  var dots=[].slice.call(document.querySelectorAll("#wfDots i"));
+  var msg=document.getElementById("wfMsg");
+  var texts=[
+    "第 ① 级：CFADS 1,000 流入瀑布顶端——这是项目一年能拿出的全部偿债现金。",
+    "第 ② 级：先交税与必要运营支出 150，剩 850。注意顺序：税在债之前。",
+    "第 ③ 级：高级债务本息 480 被截走，剩 370。这一级是贷方最关心的一级。",
+    "第 ④ 级：补足 DSRA 并偿还次级债 130，剩 240。",
+    "第 ⑤ 级：股东最终拿到 240——只有 CFADS 的 24%。上面任何一级写错，这一级全错。"
+  ];
+  var cur=-1, timer=null;
+  function render(){
+    rows.forEach(function(r,i){
+      var bar=r.querySelector(".wf-bar");
+      if(i<=cur){ r.classList.add("on"); bar.style.width=bar.getAttribute("data-w")+"%"; }
+      else { r.classList.remove("on"); bar.style.width="4%"; }
+    });
+    dots.forEach(function(d,i){ d.classList.toggle("on", i<=cur); });
+    msg.textContent = cur<0 ? "点“播放”或“下一级”开始：现金从最上面一级开始往下流。" : texts[cur];
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; document.getElementById("wfPlay").textContent="▶ 播放"; } }
+  document.getElementById("wfNext").addEventListener("click",function(){ stop(); if(cur<rows.length-1){ cur++; render(); } });
+  document.getElementById("wfPrev").addEventListener("click",function(){ stop(); if(cur>-1){ cur--; render(); } });
+  document.getElementById("wfReset").addEventListener("click",function(){ stop(); cur=-1; render(); });
+  document.getElementById("wfPlay").addEventListener("click",function(){
+    if(timer){ stop(); return; }
+    if(cur>=rows.length-1) cur=-1;
+    document.getElementById("wfPlay").textContent="⏸ 暂停";
+    timer=setInterval(function(){ if(cur<rows.length-1){ cur++; render(); } else { stop(); } }, RM?60:1100);
+  });
+  render();
+})();
+
+/* ---------- monte carlo ---------- */
+(function(){
+  var hist=document.getElementById("mcHist"); if(!hist) return;
+  var NB=16, bins=[], bars=[], timer=null, drawn=0, bad=0, sum=0;
+  for(var i=0;i<NB;i++){ bins.push(0); var b=document.createElement("i"); if(i<6) b.className="bad"; hist.appendChild(b); bars.push(b); }
+  var msg=document.getElementById("mcMsg"), sig=document.getElementById("mcSigma"), sigVal=document.getElementById("mcSigmaVal");
+  sig.addEventListener("input",function(){ sigVal.textContent=sig.value; });
+  function gauss(){ var u=0,v=0; while(u===0) u=Math.random(); while(v===0) v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+  function paint(){
+    var mx=Math.max.apply(null,bins.concat([1]));
+    bars.forEach(function(b,i){ b.style.height=(bins[i]/mx*100)+"%"; });
+  }
+  function clearAll(){ if(timer){ clearInterval(timer); timer=null; } bins=bins.map(function(){return 0;}); drawn=0; bad=0; sum=0; paint(); msg.textContent="已清空。调整 σ 再运行一次，对比红柱的变化。"; }
+  document.getElementById("mcClear").addEventListener("click",clearAll);
+  document.getElementById("mcRun").addEventListener("click",function(){
+    if(timer){ clearInterval(timer); timer=null; }
+    bins=bins.map(function(){return 0;}); drawn=0; bad=0; sum=0;
+    var sigma=parseFloat(sig.value), DS=74;
+    timer=setInterval(function(){
+      for(var k=0;k<25;k++){
+        var cf=100+gauss()*sigma; if(cf<5) cf=5;
+        var d=cf/DS; sum+=d; if(d<1) bad++;
+        var idx=Math.floor((d-0.4)/0.1); if(idx<0) idx=0; if(idx>NB-1) idx=NB-1;
+        bins[idx]++; drawn++;
+      }
+      paint();
+      if(drawn>=600){
+        clearInterval(timer); timer=null;
+        msg.textContent="600 次模拟完成：平均 DSCR "+(sum/600).toFixed(2)+"，其中 "+bad+" 年（"+(bad/600*100).toFixed(1)+"%）DSCR < 1.0、还不上债。σ 越大，违约年份越多——这就是第 20–22 章说的“用分布检验契约”。";
+      } else {
+        msg.textContent="模拟中……已抽样 "+drawn+" / 600 年。";
+      }
+    }, RM?30:70);
+  });
+  paint();
+})();
+
+/* ---------- sculpting player ---------- */
+(function(){
+  var wrap=document.getElementById("scCols"); if(!wrap) return;
+  var N=8, TD=1.30, cf=[], i;
+  for(i=0;i<N;i++){ cf.push(80*Math.pow(1.06,i)); }
+  var maxCf=cf[N-1];
+  var cols=[], dotsWrap=document.getElementById("scDots"), dots=[];
+  for(i=0;i<N;i++){
+    var col=document.createElement("div"); col.className="sc-col";
+    var pair=document.createElement("div"); pair.className="sc-pair";
+    var b1=document.createElement("div"); b1.className="sc-b cf";
+    var b2=document.createElement("div"); b2.className="sc-b ds";
+    pair.appendChild(b1); pair.appendChild(b2);
+    var yr=document.createElement("div"); yr.className="sc-yr"; yr.textContent="第"+(i+1)+"年";
+    col.appendChild(pair); col.appendChild(yr); wrap.appendChild(col);
+    cols.push({cf:b1, ds:b2});
+    var d=document.createElement("i"); dotsWrap.appendChild(d); dots.push(d);
+  }
+  var msg=document.getElementById("scMsg"), cur=-1, timer=null;
+  function render(){
+    cols.forEach(function(c,i){
+      if(i<=cur){ c.cf.style.height=(cf[i]/maxCf*130)+"px"; c.ds.style.height=(cf[i]/TD/maxCf*130)+"px"; }
+      else { c.cf.style.height="0px"; c.ds.style.height="0px"; }
+    });
+    dots.forEach(function(d,i){ d.classList.toggle("on", i<=cur); });
+    if(cur<0) msg.textContent="点“播放”：8 年的还款表会被逐年雕刻出来。";
+    else if(cur<N-1) msg.textContent="第 "+(cur+1)+" 年：CFADS "+cf[cur].toFixed(0)+" → 偿债额 "+(cf[cur]/TD).toFixed(0)+"，DSCR 恰好 1.30。";
+    else msg.textContent="8 年全部雕刻完成：偿债额与 CFADS 同形爬坡，每年 DSCR 恒为 1.30。把这 8 期偿债额按贷款利率折现，就是可贷债务规模——模块三可以亲手改参数验证。";
+  }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; document.getElementById("scPlay").textContent="▶ 播放"; } }
+  document.getElementById("scStep").addEventListener("click",function(){ stop(); if(cur<N-1){ cur++; render(); } });
+  document.getElementById("scReset").addEventListener("click",function(){ stop(); cur=-1; render(); });
+  document.getElementById("scPlay").addEventListener("click",function(){
+    if(timer){ stop(); return; }
+    if(cur>=N-1) cur=-1;
+    document.getElementById("scPlay").textContent="⏸ 暂停";
+    timer=setInterval(function(){ if(cur<N-1){ cur++; render(); } else { stop(); } }, RM?60:900);
+  });
+  render();
+})();
+
+/* ---------- DCF (live) ---------- */
+function calcDCF(){
+  var fcf=num("d_fcf"), g1=num("d_g1")/100, n=Math.max(1,Math.round(num("d_n"))), w=num("d_wacc")/100, g=num("d_g")/100, eb=num("d_ebitda"), nd=num("d_nd"), sh=num("d_sh");
+  var pv1=0, f=fcf, last=fcf, t;
+  for(t=1;t<=n;t++){ if(t>1){ f=f*(1+g1); } last=f; pv1+=f/Math.pow(1+w,t); }
+  var note=document.getElementById("d_note");
+  if(w<=g){
+    document.getElementById("d_pv2").textContent="WACC 须大于 g";
+    document.getElementById("d_ev").textContent="—"; document.getElementById("d_ps").textContent="—"; document.getElementById("d_mult").textContent="—";
+    document.getElementById("d_pv1").textContent=fmt(pv1);
+    document.getElementById("d_bar1").style.width="0%"; document.getElementById("d_bar2").style.width="0%";
+    note.textContent="WACC ≤ g 时 Gordon 公式发散——这正是第 28 章的红线：永续增长率不可能达到或超过折现率。";
+    return;
+  }
+  var tv=last*(1+g)/(w-g), pv2=tv/Math.pow(1+w,n), ev=pv1+pv2, share=pv2/ev;
+  document.getElementById("d_pv1").textContent=fmt(pv1);
+  document.getElementById("d_pv2").textContent=fmt(pv2)+"（"+(share*100).toFixed(0)+"%）";
+  document.getElementById("d_ev").textContent=fmt(ev);
+  document.getElementById("d_ps").textContent=sh>0?fmt((ev-nd)/sh):"—";
+  document.getElementById("d_mult").textContent=eb>0?(ev/eb).toFixed(1)+"×":"—";
+  document.getElementById("d_bar1").style.width=(pv1/ev*100)+"%";
+  document.getElementById("d_bar2").style.width=(share*100)+"%";
+  document.getElementById("d_bar1v").textContent=(pv1/ev*100).toFixed(0)+"%";
+  document.getElementById("d_bar2v").textContent=(share*100).toFixed(0)+"%";
+  note.textContent = share>0.8 ? "提示：终值占比已超过 80%——按第 28 章，先质疑永续 g 是否高于长期经济增速，再检查终值年资本开支／折旧是否规范化。" : "终值用 Gordon 公式：TV = FCF_n×(1+g)/(WACC−g)。隐含倍数请与可比公司对照（第 35 章）。";
+}
+onInput(["d_fcf","d_g1","d_n","d_wacc","d_g","d_ebitda","d_nd","d_sh"], calcDCF);
+
+/* ---------- M&A (live) ---------- */
+function calcMA(){
+  var ae=num("m_ae"), ash=num("m_ash"), te=num("m_te"), price=num("m_price"), cashPct=num("m_cash")/100, r=num("m_r")/100, px=num("m_px"), syn=num("m_syn");
+  var eps0=ash>0?ae/ash:0;
+  var cashAmt=price*cashPct, stockAmt=price-cashAmt;
+  var newSh=px>0?stockAmt/px:0;
+  var proEarn=ae+te+syn-cashAmt*r;
+  var eps1=(ash+newSh)>0?proEarn/(ash+newSh):0;
+  document.getElementById("m_eps0").textContent=eps0.toFixed(2);
+  document.getElementById("m_eps1").textContent=eps1.toFixed(2);
+  var acc=eps0>0?(eps1/eps0-1)*100:0;
+  var accEl=document.getElementById("m_acc");
+  accEl.textContent=(acc>=0?"+":"")+acc.toFixed(1)+"%";
+  accEl.style.color = acc>=0 ? "var(--green)" : "var(--red)";
+  document.getElementById("m_pe").textContent=te>0?(price/te).toFixed(1)+"×":"—";
+  var mx=Math.max(eps0,eps1,0.01);
+  document.getElementById("m_bar0").style.width=(eps0/mx*100)+"%";
+  document.getElementById("m_bar1").style.width=(eps1/mx*100)+"%";
+  document.getElementById("m_bar0v").textContent=eps0.toFixed(2);
+  document.getElementById("m_bar1v").textContent=eps1.toFixed(2);
+}
+onInput(["m_ae","m_ash","m_te","m_price","m_cash","m_r","m_px","m_syn"], calcMA);
+
+/* ---------- project finance (live) ---------- */
+function calcPF(){
+  var cf=num("p_cf"), g=num("p_g")/100, n=Math.max(1,Math.min(20,Math.round(num("p_n")))), r=num("p_r")/100, td=num("p_dscr"), mode=document.getElementById("p_mode").value;
+  if(td<=0){ td=1.3; }
+  var cfads=[], i, c=cf;
+  for(i=0;i<n;i++){ cfads.push(c); c=c*(1+g); }
+  var debt=0; for(i=0;i<n;i++){ debt+=(cfads[i]/td)/Math.pow(1+r,i+1); }
+  var bal=debt, dscrs=[], pvCF=0;
+  for(i=0;i<n;i++){ pvCF+=cfads[i]/Math.pow(1+r,i+1); }
+  var ann = r>0 ? debt*r/(1-Math.pow(1+r,-n)) : debt/n;
+  for(i=0;i<n;i++){
+    var interest=bal*r, ds, princ;
+    if(mode==="sculpt"){ ds=cfads[i]/td; princ=ds-interest; }
+    else if(mode==="annuity"){ ds=ann; princ=ds-interest; }
+    else { princ=debt/n; ds=princ+interest; }
+    if(princ>bal) princ=bal;
+    if(princ<0) princ=0;
+    ds=interest+princ;
+    dscrs.push(ds>0?cfads[i]/ds:0);
+    bal-=princ; if(bal<0) bal=0;
+  }
+  var mn=Math.min.apply(null,dscrs), avg=dscrs.reduce(function(a,b){return a+b;},0)/n;
+  document.getElementById("p_debt").textContent=fmt(debt);
+  var minEl=document.getElementById("p_min");
+  minEl.textContent=mn.toFixed(2)+"×";
+  minEl.style.color = mn<1 ? "var(--red)" : "var(--navy)";
+  document.getElementById("p_avg").textContent=avg.toFixed(2)+"×";
+  document.getElementById("p_llcr").textContent=debt>0?(pvCF/debt).toFixed(2)+"×":"—";
+  var maxD=Math.max.apply(null,dscrs.concat([td]));
+  var html="";
+  for(i=0;i<n;i++){
+    var pct=Math.max(2,dscrs[i]/maxD*100);
+    html+='<div class="bar-row"><span>第 '+(i+1)+' 年</span><div class="bar-track"><div class="bar-fill" style="width:'+pct+'%"></div></div><span class="mono">'+dscrs[i].toFixed(2)+'×</span></div>';
+  }
+  document.getElementById("p_bars").innerHTML=html;
+}
+onInput(["p_cf","p_g","p_n","p_r","p_dscr","p_mode"], calcPF);
+
+/* init */
+calcDCF(); calcMA(); calcPF();
+</script>
+</body>
+</html>

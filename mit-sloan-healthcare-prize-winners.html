@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>MIT Sloan Healthcare Innovations Prize 历年冠军</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#fffdf8; --surface2:#efe9dd; --ink:#1c1a17; --muted:#6b6459; --line:#ddd4c3;
+  --red:#a31f34; --red-soft:#f6e3e6; --teal:#0f5f5c; --teal-soft:#dceeed; --gold:#9a6b12; --gold-soft:#f3e8cd;
+  --green:#2e6b34; --green-soft:#e0ecdc; --amber:#8a5a00; --amber-soft:#f7ecd2; --gray-soft:#e9e5dc;
+  --shadow:0 10px 30px rgba(28,26,23,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141311; --surface:#1e1c19; --surface2:#292620; --ink:#f0ebe1; --muted:#b3ab9d; --line:#3d382f;
+  --red:#e07a8a; --red-soft:#3a2228; --teal:#6fc2bd; --teal-soft:#1d3332; --gold:#e3b95c; --gold-soft:#38301c;
+  --green:#9ccc97; --green-soft:#243324; --amber:#eec27a; --amber-soft:#3a3018; --gray-soft:#2c2924;
+  --shadow:0 10px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* hero */
+.hero{padding:44px 0 8px;border-bottom:3px double var(--line)}
+.kicker{font-size:.82rem;letter-spacing:.14em;font-weight:700;color:var(--red);text-transform:uppercase}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.1rem);font-weight:900;margin:12px 0 6px}
+.hero h1 .en{display:block;font-size:.52em;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-top:6px}
+.lede{font-size:1.08rem;max-width:46em;margin:14px 0 0}
+.lede strong{color:var(--red)}
+.factgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
+.fact{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);padding:14px 16px;box-shadow:var(--shadow)}
+.fact b{display:block;font-family:"Noto Serif SC",serif;font-size:1.45rem;line-height:1.2}
+.fact span{font-size:.85rem;color:var(--muted)}
+.note{background:var(--amber-soft);border:1px solid var(--line);padding:14px 18px;margin:18px 0;font-size:.93rem}
+.note b{color:var(--amber)}
+
+/* nav */
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:0 -20px;padding-left:20px;padding-right:20px;display:flex;gap:8px;flex-wrap:wrap}
+.toc a{color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:500;padding:8px 12px;border:1px solid var(--line);background:var(--surface);min-height:36px;display:inline-flex;align-items:center}
+.toc a:hover{border-color:var(--red);color:var(--red)}
+
+section{margin-top:52px}
+.sec-head{margin-bottom:18px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--red);font-size:.85rem;font-weight:600}
+.sec-head h2{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:900;margin-top:4px}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:44em}
+
+/* table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.92rem}
+th,td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-weight:700;white-space:nowrap}
+td.yr{font-family:"IBM Plex Mono",monospace;font-weight:600;white-space:nowrap}
+td .nm{font-weight:700}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pill.op{background:var(--green-soft);color:var(--green)}
+.pill.pre{background:var(--teal-soft);color:var(--teal)}
+.pill.none{background:var(--gray-soft);color:var(--muted)}
+.pill.out{background:var(--red-soft);color:var(--red)}
+.pill.warn{background:var(--amber-soft);color:var(--amber)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.filters .lbl{font-size:.88rem;color:var(--muted);font-weight:700}
+.fbtn{font:inherit;font-size:.88rem;padding:8px 16px;min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:999px}
+.fbtn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+@media (prefers-color-scheme: dark){.fbtn[aria-pressed="true"]{color:#141311}}
+
+/* winner cards */
+.winner{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden}
+.winner.hidden{display:none}
+.w-head{display:flex;gap:18px;padding:22px 24px 0;flex-wrap:wrap}
+.w-year{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:2rem;line-height:1;color:var(--red)}
+.w-title{flex:1;min-width:220px}
+.w-title h3{font-size:1.5rem;font-weight:900}
+.w-title h3 .zh{font-size:.68em;color:var(--muted);font-weight:600}
+.w-oneliner{font-size:1.02rem;margin-top:2px}
+.w-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:.78rem;background:var(--surface2);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.tag.prize{background:var(--gold-soft);border-color:var(--line);font-weight:700}
+.w-body{padding:16px 24px 6px;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.w-body .full{grid-column:1/-1}
+.w-body h4{margin:12px 0 4px;font-size:.86rem;letter-spacing:.08em;color:var(--teal);font-family:"Noto Sans SC",sans-serif}
+.w-body p{margin:0 0 8px;font-size:.96rem}
+.w-after{margin:6px 24px 0;background:var(--surface2);border-left:4px solid var(--gold);padding:12px 16px}
+.w-after h4{margin:0 0 4px;font-size:.86rem;letter-spacing:.08em;color:var(--gold)}
+.w-after p{margin:0;font-size:.95rem}
+.w-src{padding:12px 24px 20px;font-size:.82rem;color:var(--muted)}
+.w-src a{font-size:.82rem}
+details.more{padding:0 24px 4px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--red);padding:10px 0;min-height:36px}
+details.more p{font-size:.94rem;margin:0 0 10px}
+
+/* chart */
+.chartbox{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:22px 24px}
+.bar-row{display:grid;grid-template-columns:170px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.bar-track{background:var(--surface2);height:22px;position:relative}
+.bar-fill{position:absolute;inset:0 auto 0 0;background:var(--red)}
+.bar-fill.t{background:var(--teal)} .bar-fill.g{background:var(--gold)}
+.bar-num{font-family:"IBM Plex Mono",monospace;font-weight:600}
+.insights{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.insight{background:var(--surface);border:1px solid var(--line);padding:16px 18px}
+.insight h3{font-size:1.05rem;margin-bottom:6px}
+.insight p{margin:0;font-size:.94rem;color:var(--ink)}
+
+/* runner ups */
+.runner{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rcard{background:var(--surface);border:1px solid var(--line);padding:18px 20px;box-shadow:var(--shadow)}
+.rcard h3{font-size:1.12rem}
+.rcard .yr{font-family:"IBM Plex Mono",monospace;color:var(--red);font-weight:600;font-size:.85rem}
+.rcard p{margin:6px 0 0;font-size:.94rem}
+.rcard .big{font-family:"Noto Serif SC",serif;font-weight:900;color:var(--teal)}
+
+/* how it works / 2027 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--surface);border:1px solid var(--line);padding:18px 20px}
+.box h3{font-size:1.08rem;margin-bottom:8px}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin-bottom:6px;font-size:.95rem}
+.apply{background:var(--teal);color:#fff;padding:26px 28px;margin-top:18px}
+@media (prefers-color-scheme: dark){.apply{background:var(--teal-soft);color:var(--ink)}}
+.apply h3{font-size:1.35rem;color:#fff}
+@media (prefers-color-scheme: dark){.apply h3{color:var(--ink)}}
+.apply .deadline{font-family:"Noto Serif SC",serif;font-size:1.6rem;font-weight:900}
+.apply ul{padding-left:1.2em}
+.apply a{color:#ffe9a8}
+@media (prefers-color-scheme: dark){.apply a{color:var(--red)}}
+ol.takeaways{padding-left:1.4em}
+ol.takeaways li{margin-bottom:12px}
+footer{margin-top:56px;border-top:3px double var(--line);padding-top:20px;font-size:.86rem;color:var(--muted)}
+footer h3{color:var(--ink);font-size:1rem;margin-bottom:8px}
+footer ul{padding-left:1.2em}
+footer li{margin-bottom:4px}
+@media (max-width:760px){
+  .factgrid{grid-template-columns:1fr 1fr}
+  .w-body{grid-template-columns:1fr}
+  .insights,.runner,.cols{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:110px 1fr 36px;font-size:.84rem}
+  .w-head,.w-body{padding-left:18px;padding-right:18px}
+  .w-after{margin-left:18px;margin-right:18px}
+  .w-src,details.more{padding-left:18px;padding-right:18px}
+  table{min-width:0}
+  .tblwrap{overflow-x:visible}
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:none;padding:4px 13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">MIT Sloan · Healthcare Innovations Prize</div>
+  <h1>历年冠军全档案：2016–2026<span class="en">MIT Sloan Healthcare Innovations Prize (SHIP) — Every Grand Prize Winner</span></h1>
+  <p class="lede">SHIP 创办于 <strong>2016 年</strong>——那一年 MIT News 称它为「首届 MIT Sloan Healthcare Innovations Prize」，所以 2016 年之前没有冠军可查。至今共 <strong>11 届</strong>：从过滤脓毒症因子的血液滤芯、给老人用的 VR，到能在心脏里「长」成患者形状的植入物。这一页把每一届冠军的<strong>问题、技术原理、为什么赢、后来怎么样</strong>都讲清楚，并标明哪些结论有官方来源、哪些仍待核实。</p>
+  <div class="factgrid">
+    <div class="fact"><b>11 届</b><span>2016 首届 – 2026 年，共 11 位冠军</span></div>
+    <div class="fact"><b>$20,000–25,000</b><span>历届冠军奖金区间（总奖池最高 $30,000）</span></div>
+    <div class="fact"><b>9 / 11</b><span>冠军属于医疗器械 / 硬件+软件类</span></div>
+    <div class="fact"><b>2026 年 12 月 4 日</b><span>2027 届申请截止（11:59pm EST）</span></div>
+  </div>
+  <div class="note"><b>先说清两处存疑：</b>① <b>2026 年冠军 Oxyverse</b> 目前只有公司官网自述获奖，研究中未找到 MIT News 报道或 SHIP 官网的 2026 获奖公告，本页按「公司自述、待官方确认」呈现；② <b>2020、2023、2024 三届的冠军奖金金额</b>未在可靠来源中核实，本页不猜测、不填数。其余各届均有 MIT News、SHIP 官网或所在大学来源支撑，文末附全部来源。</div>
+</header>
+
+<nav class="toc" aria-label="页内导航">
+  <a href="#overview">总览表</a>
+  <a href="#winners">逐届详解</a>
+  <a href="#patterns">十一年格局</a>
+  <a href="#runners">亚军逆袭</a>
+  <a href="#how">比赛怎么运作</a>
+  <a href="#apply2027">2027 届报名</a>
+  <a href="#sources">来源与存疑</a>
+</nav>
+
+<section id="overview">
+  <div class="sec-head"><div class="no">01 / OVERVIEW</div><h2>总览：11 届冠军一览</h2>
+  <p>SHIP 是 MIT Sloan 医疗俱乐部（Healthcare Club）学生运营的路演比赛，与年度 MIT Sloan Healthcare and BioInnovations Conference（SHBC）同期举行。它<strong>没有分赛道</strong>——器械、诊断、疗法、数字健康、全球健康同台竞争，只设冠军、亚军和观众选择奖各一名。</p></div>
+  <div class="tblwrap"><table>
+    <thead><tr><th>年份</th><th>冠军项目</th><th>一句话</th><th>冠军奖金</th><th>团队背景</th><th>后来状态</th></tr></thead>
+    <tbody>
+      <tr><td class="yr">2016</td><td><span class="nm">GoodSIRS</span></td><td>选择性滤除脓毒症细胞因子的血液滤芯</td><td>$25,000</td><td>波士顿儿童医院 / MIT / 哈佛商学院</td><td><span class="pill none">无商业化痕迹</span></td></tr>
+      <tr><td class="yr">2017</td><td><span class="nm">Rendever</span></td><td>为养老机构老人设计的共享 VR 平台</td><td>$25,000</td><td>MIT Sloan</td><td><span class="pill op">持续运营</span></td></tr>
+      <tr><td class="yr">2018</td><td><span class="nm">Theraoptix</span></td><td>缓释给药的隐形眼镜（青光眼 / 术后）</td><td>$25,000</td><td>哈佛医学院 / Mass. Eye and Ear</td><td><span class="pill none">无商业化痕迹</span></td></tr>
+      <tr><td class="yr">2019</td><td><span class="nm">Umbulizer</span></td><td>约 $2,000 的便携低成本呼吸机</td><td>$20,000</td><td>波士顿大学 / 哈佛医学院 / MIT 校友</td><td><span class="pill out">2023 年停业</span></td></tr>
+      <tr><td class="yr">2020</td><td><span class="nm">Calla Health Foundation</span></td><td>面向低资源地区的宫颈癌筛查+治疗工具包</td><td>未核实</td><td>杜克大学</td><td><span class="pill pre">研究转化中</span></td></tr>
+      <tr><td class="yr">2021</td><td><span class="nm">Kano Therapeutics</span></td><td>环状单链 DNA（cssDNA）基因/细胞治疗平台</td><td>$20,000</td><td>MIT</td><td><span class="pill op">持续运营 · 融资 $7.1M</span></td></tr>
+      <tr><td class="yr">2022</td><td><span class="nm">SanaHeal</span></td><td>生物粘合「手术胶带」——水凝胶贴合湿润出血组织</td><td>$20,000</td><td>MIT 机械工程系</td><td><span class="pill pre">临床前阶段</span></td></tr>
+      <tr><td class="yr">2023</td><td><span class="nm">Zeph</span></td><td>慢性呼吸疾病的智能呼吸训练设备+平台</td><td>未核实</td><td>杜克背景创始人</td><td><span class="pill op">转型 AI 平台 · 运营中</span></td></tr>
+      <tr><td class="yr">2024</td><td><span class="nm">Third Coast Dynamics</span></td><td>用常规 CT/MR 影像做 AI 主动脉疾病风险分层</td><td>未核实（总奖池最高 $30,000）</td><td>西北大学 Feinberg 医学院</td><td><span class="pill pre">临床前 · 寻求 FDA</span></td></tr>
+      <tr><td class="yr">2025</td><td><span class="nm">Spheric Bio</span></td><td>在体内生长成形的个性化左心耳植入物，防房颤中风</td><td>$25,000</td><td>MIT / Harvard-MIT HST</td><td><span class="pill pre">早期 · NIH 资助</span></td></tr>
+      <tr><td class="yr">2026</td><td><span class="nm">Oxyverse</span> ⚠</td><td>无创 AI 可穿戴脑监测（脑灌注/氧合/代谢）</td><td>未核实</td><td>哈佛医学院背景创始人</td><td><span class="pill warn">仅公司自述获奖</span></td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:.88rem;color:var(--muted)">注：2022 年冠军公司正名为 <b>SanaHeal</b>，SHIP 部分官方页面误写为「SanaHealth」，本页用正名。2026 年一行带 ⚠，详见该届档案与文末存疑说明。</p>
+</section>
+
+<section id="winners">
+  <div class="sec-head"><div class="no">02 / THE WINNERS</div><h2>逐届详解：他们解决了什么、为什么赢、后来如何</h2>
+  <p>可用下方按钮按类型筛选。每届档案的结构相同：要解决的问题 → 技术怎么工作 → 为什么能赢 → 获奖之后。</p></div>
+
+  <div class="filters" role="group" aria-label="按类型筛选">
+    <span class="lbl">筛选：</span>
+    <button class="fbtn" data-f="all" aria-pressed="true">全部 11 届</button>
+    <button class="fbtn" data-f="device" aria-pressed="false">医疗器械</button>
+    <button class="fbtn" data-f="ai" aria-pressed="false">AI / 软件</button>
+    <button class="fbtn" data-f="global" aria-pressed="false">全球健康 / 低成本</button>
+    <button class="fbtn" data-f="platform" aria-pressed="false">平台技术</button>
+  </div>
+  <p id="fcount" style="font-size:.88rem;color:var(--muted);margin:-6px 0 16px">显示全部 11 届</p>
+
+  <!-- 2016 -->
+  <article class="winner" data-cat="device">
+    <div class="w-head"><div class="w-year">2016</div><div class="w-title">
+      <h3>GoodSIRS <span class="zh">｜ 只滤「坏」因子的血液滤芯</span></h3>
+      <div class="w-oneliner">给现有血液过滤设备加一个滤芯，只清除引发脓毒症的过量细胞因子，其余分子不动。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $25,000</span><span class="tag">波士顿儿童医院 / MIT / 哈佛商学院</span><span class="tag">首届 SHIP</span><span class="pill none">后来：无商业化痕迹</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>脓毒症（sepsis）是血液感染引发全身炎症反应综合征（SIRS），细胞因子暴增、多器官衰竭。2016 年引用 CDC 数据：美国每年约 25 万人死于脓毒症；JAMA 2014 研究称它与多达一半的美国医院死亡有关；2011 年治疗花费超 200 亿美元，是最昂贵的住院病种之一。</p></div>
+      <div><h4>技术怎么工作</h4><p>滤芯里装的是抗体–美登素偶联物（AMC）——经工程改造、只结合单一细胞因子的化学制剂。血液流过滤芯时，只把过表达的那种细胞因子清掉；因子水平回到基线，AMC 也随之被清除。材料全部为 FDA 已批准材料，临床前实验中不到 1 小时即可清除过量因子，且能直接接在 ICU 现有设备上。商业逻辑是缩短 ICU 住院与治疗，估算可省约 33 亿美元。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>关键在「选择性」：普通透析分不清有害和有益分子，GoodSIRS 只拿掉一种。这套故事同时具备临床前数据、FDA 已批准材料、与现有 ICU 硬件即插即用三张牌——对首届比赛的评委来说，是一个机制清楚、落地路径清楚的开局之作。团队也够硬：波士顿儿童医院 ICU 医生 Brian McAlvin、MIT Langer 实验室博士后 Brian Timko、哈佛商学院一年级 MBA Anne-Marie Schoonbeek。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>公开渠道几乎查不到后续。CB Insights 把 Good SIRS 列为「Seed｜Alive」，融资额 2 万美元——基本就是奖金本身；没有后续融资、FDA 申报、产品上市或被收购的记录。就公开来源看应视为停滞，但不能断言它已正式关闭。有意思的是，当年的观众选择奖 Astraeus Technologies（呼吸检测肺癌芯片）反而拿过 MIT $100K 的奖项，曝光度更高。</p></div>
+    <div class="w-src">来源：<a href="https://news.mit.edu/2016/sepsis-curing-device-wins-mit-sloan-healthcare-innovations-prize-0226" target="_blank" rel="noopener">MIT News, 2016</a> · <a href="https://www.cbinsights.com/company/good-sirs" target="_blank" rel="noopener">CB Insights — Good SIRS</a></div>
+  </article>
+
+  <!-- 2017 -->
+  <article class="winner" data-cat="ai">
+    <div class="w-head"><div class="w-year">2017</div><div class="w-title">
+      <h3>Rendever <span class="zh">｜ 给养老院老人的共享 VR</span></h3>
+      <div class="w-oneliner">多台 VR 头显 + 定制软件，让养老机构的老人一起「旅行」、重温往事，对抗孤独与认知衰退。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $25,000</span><span class="tag">MIT Sloan</span><span class="pill op">后来：持续运营，早期冠军里最成功</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>辅助生活 / 养老机构居民的社交孤立、抑郁与认知衰退。联合创始人 Dennis Lally 的原话：「我们用虚拟现实改善衰老的方式——让你不孤立、不抑郁，保持头脑快乐健康。」</p></div>
+      <div><h4>技术怎么工作</h4><p>平台 = 多台 VR 头显 + 定制软件 + 供工作人员操作的平板。老人可以虚拟旅行、重温人生经历、参与多人共享体验；平台还提供认知训练，并记录运动数据辅助痴呆早期诊断。商业模式是 B2B 卖给养老运营机构（后来扩展到居家照护），而不是卖给老人个人。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>把当时最热的消费科技（VR）用到一个被忽视的人群身上，路演情感冲击力强；客户明确（机构而非个人）；获奖时第二项试验研究已经启动，奖金明确用于研发。它上一年也参赛并打进半决赛——评委看得见这支队伍的坚持与迭代。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>2016 年创立，至今仍在运营，是早期冠军里商业上最清楚的成功案例。2025 年 11 月，Rendever 获得 NIH 近 <b>450 万美元</b>资助（其中 380 万美元用于 Thrive At Home 居家项目，另有照护者支持网络资助），与 UCSB、RAND、Right at Home 合作把社交 VR 带进居家照护；此前还有 200 万美元 NIA 二期资助支持与 UCSB 的多中心注册试验。业务已扩展到 RendeverFit（VR 健身与认知-体能监测）和痴呆共情培训。未发现被收购记录。</p></div>
+    <div class="w-src">来源：<a href="https://news.mit.edu/2017/virtual-reality-elderly-sloan-health-care-innovations-prize-0224" target="_blank" rel="noopener">MIT News, 2017</a> · <a href="https://www.ageinplacetech.com/pressrelease/rendever-receives-nearly-45-million-nih-funding-overcome-social-isolation-older-adults" target="_blank" rel="noopener">Rendever 获 NIH 近 $4.5M 资助（2025 年 11 月）</a></div>
+  </article>
+
+  <!-- 2018 -->
+  <article class="winner" data-cat="device">
+    <div class="w-head"><div class="w-year">2018</div><div class="w-title">
+      <h3>Theraoptix <span class="zh">｜ 会给药的隐形眼镜</span></h3>
+      <div class="w-oneliner">把一圈载药高分子薄膜夹进隐形眼镜，药物在数天到数周内缓慢渗出，替代总被忘掉、总会流走的眼药水。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $25,000（Optum 赞助）</span><span class="tag">哈佛医学院 / Mass. Eye and Ear（Schepens 眼科研究所）</span><span class="pill none">后来：无商业化结果</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>青光眼和眼科术后康复都靠眼药水，但药水会流出、患者会停用，依从性极差——治疗失败往往不是药不行，是药没进眼睛。</p></div>
+      <div><h4>技术怎么工作</h4><p>镜片像三明治：两层镜片材料之间夹一圈载药高分子薄膜（细小的圆环条，不挡视线），药物受控缓释数天至数周；可全天佩戴、最长两周。注意一个常被说错的细节：是<strong>材料</strong>为 FDA 已批准材料，产品本身并未获批。它解决的是依从性，不是发明新药。技术源自 Daniel Kohane 实验室（当时在 MIT 的 Robert Langer 实验室体系内）约十年前的工作，发明人是眼科医生 Joseph B. Ciolino，参赛者是 Schepens 研究所博士后 Lokendra Bengani。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>优雅、简单、监管故事低风险：已批准材料 + 人人熟悉的佩戴形式 + 青光眼这个大人群 + 近十年的实验室验证。当年亚军是 Strand Therapeutics（$2,000），观众选择奖是 Healthcare Hospitality Systems（$500）——而亚军后来的体量远远超过了冠军（见「亚军逆袭」一节）。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>截至 2026 年 11 月的检索，没有找到它的融资轮次、镜片的 FDA 许可或商业上市记录，技术似乎停留在研究项目阶段。本页只说「未找到商业化结果」，不断言其已关闭。</p></div>
+    <div class="w-src">来源：<a href="https://news.mit.edu/2018/contact-lenses-deliver-drugs-directly-eye-sloan-healthcare-innovations-prize-0309" target="_blank" rel="noopener">MIT News, 2018</a></div>
+  </article>
+
+  <!-- 2019 -->
+  <article class="winner" data-cat="device global">
+    <div class="w-head"><div class="w-year">2019</div><div class="w-title">
+      <h3>Umbulizer <span class="zh">｜ 2,000 美元的呼吸机</span></h3>
+      <div class="w-oneliner">只保留医生真正最常用的四个功能，把呼吸机从约 $15,000 做到约 $2,000，外形像一台桌面打印机。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $20,000</span><span class="tag">波士顿大学 / 哈佛医学院 / MIT 校友等</span><span class="pill out">后来：疫情高光后，2023 年停业</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>资源匮乏地区呼吸困难的患者。巴基斯坦 2 亿多人口只有不到 2,000 台呼吸机；传统呼吸机约 15,000 美元、有约 15 项功能，但很多功能很少用到。团队称其设备可帮助 90% 呼吸困难的患者。</p></div>
+      <div><h4>技术怎么工作</h4><p>低成本、便携、可电池供电的呼吸机，只做巴基斯坦医生最常用的四项功能，带远程监测，并提供面向技术人员的端到端培训与支持。奖金当时的用途是资助它在巴基斯坦的临床试验。团队横跨波士顿大学（Shaheer Piracha）、哈佛医学院（Sanchay Gupta）、MIT 校友与在校生等。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>巨大的未满足需求 + 数量级的降价 + 明确的滩头市场（巴基斯坦，再到南亚、非洲、南美；当时引用每年约 200 万例可预防的呼吸死亡）+ 已经不错的早期临床试验结果。它此前还拿过哈佛商学院新创企业大赛社会企业赛道奖。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>大起大落。2020 年 4 月它获得 <b>FDA 紧急使用授权（EUA）</b>；与巴基斯坦政府合作，宣称覆盖 1.1 亿人、800 多辆救护车、14,000 多次 COVID 急救，并与马萨诸塞州合作扩充呼吸机产能。但 PitchBook 记录它总共只融了约 150 万美元（2020 年 4 月种子轮），并将其列为 <b>2023 年 12 月 29 日「Out of Business」</b>。另需知道：2019 年曾有人公开指控其底层呼吸机设计（「Ambulator」）涉及抄袭/IP 争议——本页仅作背景记录，不作裁断。</p></div>
+    <div class="w-src">来源：<a href="https://news.mit.edu/2019/umbulizer-sloan-health-care-innovation-prize-0225" target="_blank" rel="noopener">MIT News, 2019</a> · <a href="https://mittalsouthasiainstitute.harvard.edu/2021/02/where-are-they-now-seed-for-change-winners/" target="_blank" rel="noopener">Harvard Mittal Institute, 2021</a> · <a href="https://pitchbook.com/profiles/company/434484-73" target="_blank" rel="noopener">PitchBook — Umbulizer</a></div>
+  </article>
+
+  <!-- 2020 -->
+  <article class="winner" data-cat="global device">
+    <div class="w-head"><div class="w-year">2020</div><div class="w-title">
+      <h3>Calla Health Foundation <span class="zh">｜ 把宫颈癌筛查搬到社区</span></h3>
+      <div class="w-oneliner">一整套工具：让女性在家自我成像的 Callascope、低成本便携的 Pocket Colposcope、即时消融癌前病变的凝胶——筛查到治疗全程下沉。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金：未核实</span><span class="tag">杜克大学全球女性健康技术中心（GWHT）</span><span class="pill pre">后来：研究转化中，未见规模化商业</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>低资源地区女性的宫颈癌：没有窥器检查和阴道镜的就医条件，加上污名与就诊门槛，筛查和治疗都到不了人。团队来自杜克大学 Nimmi Ramanujam 教授创立的 GWHT，联合创始人/CTO 是 Mercy Nyamewaa Asiedu（杜克博士，后为 Schmidt Science Fellow / MIT Catalyst Fellow）。</p></div>
+      <div><h4>技术怎么工作</h4><p>三件套：<b>Callascope</b>——弱光成像设备，女性可在家自己观察宫颈/阴道；<b>Pocket Colposcope</b>——低成本便携阴道镜，带机器学习算法辅助诊断癌前病变；<b>乙基纤维素-乙醇消融</b>——可注射凝胶，在床旁即时消融宫颈癌前病变，是热消融/LEEP 的低成本替代。模式是把筛查与治疗从医院去中心化到社区层面。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>全球健康影响力 + 不是单个器械而是「筛查→治疗」的完整级联 + 杜克扎实的学术根基。它此前已拿过 Duke Health Innovation Jam、Lemelson-MIT「Cure it!」奖（Asiedu，2019）和 Cisco 全球问题解决者奖。获奖本身由 SHIP 官方 2021 页面确认：「Calla Health Foundation（2020 年冠军），Vistapath BioSystems（2020 年亚军）」。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>仍在以研究转化形态运转，未见规模化商业公司。资金主要来自 NCI「平价癌症技术」资助：2019 年 R44（Pocket Colposcope 成像/ML）、2020 年 R43（乙醇消融），NIH SBIR 记录另有 2023 年约 210 万与 230 万美元、FY2024 一笔 91.29 万美元 R44。杜克 GWHT 2020 年 11 月曾表示两款设备将于 2021 年初可商业购买，但未找到实际上市、收入或 FDA 许可记录。Asiedu 本人表示已不再参与 Calla Health；Ramanujam 团队 2025–2026 年仍在发表优化该消融递送与 LMIC 可用性的论文。</p></div>
+    <div class="w-src">来源：<a href="http://www.sloan-hbc.mit.edu/innovations-prize-2021" target="_blank" rel="noopener">SHIP 官方 2021 页面</a> · <a href="https://mercynasiedu.com/" target="_blank" rel="noopener">Mercy Asiedu 个人 CV</a> · <a href="https://www.cancer.gov/about-nci/organization/cgh/global-research-programs/affordable-cancer-technology" target="_blank" rel="noopener">NCI 平价癌症技术资助</a> · <a href="https://www.dukegwht.org/post/gwht-research-teams-2" target="_blank" rel="noopener">Duke GWHT, 2020</a></div>
+  </article>
+
+  <!-- 2021 -->
+  <article class="winner" data-cat="platform">
+    <div class="w-head"><div class="w-year">2021</div><div class="w-title">
+      <h3>Kano Therapeutics <span class="zh">｜ 基因治疗的「宜家」</span></h3>
+      <div class="w-oneliner">用发酵法批量制造环状单链 DNA（cssDNA），给基因与细胞治疗换一种毒性更低、更稳定的「货物」。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $20,000</span><span class="tag">MIT（Bathe BioNanoLab）</span><span class="pill op">后来：历届融资最高的冠军</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>基因与细胞治疗被它们的 DNA 载荷卡住：双链 DNA 有毒性/免疫原性，病毒载体容量有限，RNA 又不稳定。遗传病与癌症患者需要更安全、更高效的基因递送。</p></div>
+      <div><h4>技术怎么工作</h4><p>平台用发酵（两个质粒编程一个复制型噬菌体）而非昂贵的化学合成，制造可定制长度与序列的环状单链 DNA：比双链 DNA 毒性低，比 RNA 稳定，可递送到多种组织，能插入长达 10,000 个核苷酸的完整基因。路演定位说得很直白：「细胞与基因治疗界的宜家」——做别人疗法共用的、标准化且更便宜的制造底座。团队：Bathe 实验室博士后 Floris Engelhardt、生物工程教授 Mark Bathe、Sloan MBA 一年级 John Vroom（首席商务官），经 Nucleate 结识。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>平台型（而非单药）经济学 + 卡住全行业的制造瓶颈 + MIT 实验室血统 + 在细胞/基因治疗最热时点上一个可信的非病毒故事。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>历届冠军里融资最好的一家，仍在运营。2024 年完成超额认购的 <b>500 万美元种子轮</b>（The Engine Ventures 与 Vsquared Ventures 共同领投），累计融资 <b>710 万美元</b>，用于建立 GLP 标准、临床级千碱基 ssDNA 生产与内外部项目。据 MIT News 2025 年 12 月报道，cssDNA 已可插入长达 10kb 的基因，合作方包括 Merck KGaA；员工约 17 人（Tracxn，2026 年 9 月）。尚无临床阶段资产或 FDA 申报——仍是一家平台/临床前公司。</p></div>
+    <div class="w-src">来源：<a href="http://news.mit.edu/2021/team-improving-gene-therapies-wins-sloan-health-care-prize-0301" target="_blank" rel="noopener">MIT News, 2021</a> · <a href="http://news.mit.edu/2025/better-dna-material-genetic-medicine-1212" target="_blank" rel="noopener">MIT News, 2025 年 12 月</a> · <a href="https://pulse2.com/kano-therapeutics-7-1-million-raised-to-create-ssdna-as-flexible-biomolecule-for-gene-insertions/amp/" target="_blank" rel="noopener">Kano 累计融资 $7.1M 报道</a></div>
+  </article>
+
+  <!-- 2022 -->
+  <article class="winner" data-cat="device platform">
+    <div class="w-head"><div class="w-year">2022</div><div class="w-title">
+      <h3>SanaHeal <span class="zh">｜ 外科用的「强力胶带」</span></h3>
+      <div class="w-oneliner">受藤壶黏附湿岩启发的生物粘合水凝胶胶带，几秒内牢牢贴住湿润、出血、跳动的组织。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $20,000</span><span class="tag">MIT 机械工程系（Xuanhe Zhao 实验室）</span><span class="pill pre">后来：临床前 / 监管准备中</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>手术出血与组织修复：缝线和吻合器在湿润、出血、还在动（心脏、肺、消化道）的组织上很难用；现有密封剂要么粘不牢，要么有毒性。</p></div>
+      <div><h4>技术怎么工作</h4><p>生物粘合水凝胶胶带，灵感部分来自藤壶粘住湿岩石的方式，能在数秒内与湿组织强力结合，封住出血或切口。有单面、双面版本；后来又做了应变编程贴片用于糖尿病伤口。团队：博士候选人/研究科学家 Hyunwoo Yuk（CTO，主讲人）、Xuanhe Zhao 教授、Christoph Nabzdyk。Yuk 此前已拿下 Collegiate Inventors Competition 研究生组冠军并入选 Forbes 30 Under 30。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>演示效果极具冲击力（胶带当场封住湿组织）、平台可横跨各类外科场景、MIT 实验室 + Deshpande Center / Venture Mentoring Service 的完整背书。获奖由 MIT Sloan HSI 2022 年 4 月通讯确认（「$20,000 奖金得主 SanaHeal」）。注意拼写：公司正名 <b>SanaHeal</b>，SHIP 个别页面误写 SanaHealth。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>仍在运营，处于临床前/监管阶段。2023 年获 <b>Nature Awards Spinoff Prize</b>；同年拿到 NIH SBIR Direct-to-Phase-II 资助 <b>2,210,865 美元</b>，用于糖尿病伤口的应变编程生物粘合贴片，明确目标是准备 FDA IDE 申请包、迈向关键试验。2024 年 6 月 Nature 发表动物研究显示疗效；2025 年 5 月行业报道称其「仅在动物模型中测试过」，团队正推进临床试验与 FDA 审批。截至 2026 年 11 月未见 FDA 许可或商业上市。</p></div>
+    <div class="w-src">来源：<a href="https://mailchi.mp/mit.edu/test-13621640?e=[UNIQID]" target="_blank" rel="noopener">MIT Sloan HSI Newsletter, 2022 年 4 月</a> · <a href="https://meche.mit.edu/node/2987" target="_blank" rel="noopener">MIT MechE</a> · <a href="https://www.nature.com/articles/s41587-023-01882-w" target="_blank" rel="noopener">Nature Spinoff Prize 2023</a> · <a href="https://www.inknowvation.com/sbir/awards/nih-2023-strain-programmed-bioadhesive-patch-enhanced-diabetic-wound-healing" target="_blank" rel="noopener">NIH SBIR $2,210,865</a></div>
+  </article>
+
+  <!-- 2023 -->
+  <article class="winner" data-cat="device ai">
+    <div class="w-head"><div class="w-year">2023</div><div class="w-title">
+      <h3>Zeph <span class="zh">｜ 在家练「呼吸肌」</span></h3>
+      <div class="w-oneliner">智能呼吸训练设备 + App：给慢性肺病患者做肺康复，后来转型为给临床团队用的 AI 虚拟肺康复平台。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金：未核实</span><span class="tag">Zeph Technologies / ZephBreath，2023 年创立</span><span class="pill op">后来：转型 B2B AI 平台 · 运营中</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>COPD、哮喘、支气管扩张、新冠后肺病等慢性呼吸疾病患者需要肺部强化与肺康复，但两次门诊之间，他们缺渠道、缺坚持、缺反馈。</p></div>
+      <div><h4>技术怎么工作（获奖时）</h4><p>智能呼吸设备 + 移动 App：引导式呼吸练习、肺部力量训练、进度追踪，订阅制。创始人兼首席医疗官 Shikha Anand 是杜克背景的 MD, MPH。获奖由 Black Opal Ventures 2023 年 4 月 6 日报道确认（评委在 SHBC 上「授予 Zeph 冠军」）；当年决赛名单还包括 3D Biotherapeutics、Olden Labs、NeuroBionics 等。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>庞大的慢病人群 + 在一众重临床的 SHIP 冠军里少见的「消费级设备+App」形态 + 一位执业医生创始人。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>转型后仍在运营：入选 <b>Techstars NYC（J.P. Morgan）2024 秋季班</b>，定位已变为「AI 平台帮助临床团队为肺病患者设计个性化康复与照护方案，降低再入院率、增加医疗机构收入」。2026 年 3 月宣布与 <b>Ohio State Wexner Medical Center</b> 合作开展其 AI 虚拟肺康复平台的临床研究。未找到其融资总额或 FDA 状态。走向很清楚：从卖设备给患者，转向卖 AI/虚拟康复平台给医院。</p></div>
+    <div class="w-src">来源：<a href="https://www.blackopalventures.com/post/dr-tara-bishop-gives-keynote-at-mit-sloan-s-healthcare-and-bioinnovations-conference" target="_blank" rel="noopener">Black Opal Ventures, 2023 年 4 月</a> · <a href="http://www.sloan-hbc.mit.edu/explore-ship-2027" target="_blank" rel="noopener">SHIP 官方历年名单</a> · <a href="https://www.techstars.com/newsroom/techstars-new-york-city-powered-by-j-p-morgan-announces-the-fall-2024-class" target="_blank" rel="noopener">Techstars NYC Fall 2024</a> · <a href="https://www.zephbreath.com/blog/osu-wexner-study.html" target="_blank" rel="noopener">Zeph × OSU Wexner 研究（2026 年 3 月）</a></div>
+  </article>
+
+  <!-- 2024 -->
+  <article class="winner" data-cat="ai">
+    <div class="w-head"><div class="w-year">2024</div><div class="w-title">
+      <h3>Third Coast Dynamics <span class="zh">｜ 从普通影像里算出主动脉风险</span></h3>
+      <div class="w-oneliner">云端 AI：只用医院本来就拍的常规 CT/MR 血管造影，推算出血流动力学指标，预测主动脉瘤/夹层风险。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金：未核实（总奖池最高 $30,000）</span><span class="tag">西北大学 Feinberg 医学院 / McCormick</span><span class="pill pre">后来：临床前 · 推进 FDA</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>胸主动脉瘤 / 夹层是沉默且常致命的疾病，但临床判断风险主要靠主动脉直径这一个粗糙指标；更精细的 4D-flow MRI 稀缺又昂贵，大多数医院做不了。</p></div>
+      <div><h4>技术怎么工作</h4><p>云端 AI 风险分层工具：用深度学习从<strong>标准</strong> CT 血管造影和 MR 血管造影中推导血流动力学成像生物标志物——相当于从现有扫描「估算」出 4D-flow 的血流信息——预测主动脉不良结局，指导监测与干预时机。团队由心血管/胸部影像科主任 Brad Allen 与 Michael Markl 教授领衔，参赛团队由 MD/MBA 学生 Tyler Jacobson 与 MD 学生 Gabriela Martinez 带队。获奖由 SHIP 官方 2024 页面确认（冠军 Third Coast Dynamics，亚军 BridgeHealthAI，观众选择奖 MabLab），西北大学称其从 80 份申请中夺得第一。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>一位非 MIT 冠军（在当年很醒目）+ 临床医生与工程师的强组合 + 清楚的监管与报销路径（跑在现有影像上的医疗软件 SaMD）+ 大人群（西北大学称每年惠及 50 万以上患者）。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>仍在运营，商业化前阶段。西北大学 Ryan Family Research Acceleration Fund 首轮资助 Allen/Markl 团队推进该深度学习技术，「推向市场并寻求 FDA 许可，目标每年改善 50 万以上患者的心血管照护」（Northwestern Now，2026 年 2 月）。团队相关的 NIH 资助（含 R42「用深度学习从解剖影像推导 4D 血流动力学」）记录覆盖 FY2024–2026。截至 2026 年 11 月未见 FDA 许可或融资总额。</p></div>
+    <div class="w-src">来源：<a href="http://www.sloan-hbc.mit.edu/explore-ship-2024" target="_blank" rel="noopener">SHIP 官方 2024 页面</a> · <a href="https://myemail.constantcontact.com/Recent-News--Opportunities-and-Upcoming-Seminars.html?soid=1110970468623&aid=QfzrmCXTMRg" target="_blank" rel="noopener">Northwestern InQbation Lab, 2024</a> · <a href="https://news.northwestern.edu/stories/2026/02/ryan-family-research-acceleration-fund-fuels-pioneering-life-science-discoveries" target="_blank" rel="noopener">Northwestern Now, 2026 年 2 月</a></div>
+  </article>
+
+  <!-- 2025 -->
+  <article class="winner" data-cat="device">
+    <div class="w-head"><div class="w-year">2025</div><div class="w-title">
+      <h3>Spheric Bio <span class="zh">｜ 在心脏里「长」出来的植入物</span></h3>
+      <div class="w-oneliner">经导管送入的生物材料植入物在体内膨胀、自愈、贴合患者自己的左心耳形状——像水装满杯子。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金 $25,000</span><span class="tag">MIT / Harvard-MIT HST（Ellen Roche 实验室）</span><span class="pill pre">后来：早期 · NHLBI 资助</span></div>
+    </div></div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>房颤患者的中风风险：血液在左心耳（LAA）里淤积成栓——约 90% 的房颤中风血栓来自这里。现有办法是终身吃抗凝药，或手术放入预制金属封堵器；但人的左心耳形态差异极大，多达一半的器械封不严，还伴随并发症和复杂的照护路径。</p></div>
+      <div><h4>技术怎么工作</h4><p>平台名 <b>EMULAATE</b>：一种经导管递送的生物材料植入物，进入体内后膨胀并自愈，顺应患者解剖形态——主讲人 Connor Verheyen 的说法是「直接在患者心脏里构建个性化医疗器械」，像水装满玻璃杯。完全柔软、因人而异；动物数据上号称「每位患者、每次都完全封堵」。获奖时已完成动物实验验证。当年有 7 支队伍进决赛、申请者超过 100 支；亚军是 nurtur（AI 产后抑郁检测/预防），观众选择奖是 Merunova（AI + MRI 脊髓疾病）。</p></div>
+      <div class="full"><h4>为什么能赢</h4><p>一个根本性的错配洞察（统一规格的金属 vs 无限多变的软组织）+ 惊艳的作用机制 + 动物概念验证 + 大市场（其 NIH 资助摘要称 2030 年美国房颤患者将超 1,200 万）+ Roche 实验室的血统。团队：Connor Verheyen（PhD '23，HST 博士后，主讲人）、MIT 副教授 Ellen Roche、HST 博士后 Markus Horvath（PhD '22）。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后</h4><p>仍在运营，早期阶段。公司 2022 年 9 月创立；2025 年 9 月 25 日获得 NHLBI 项目资助 <b>598,636 美元</b>（R43HL180201）支持 EMULAATE 平台，执行至 2027 年 9 月。截至 2026 年 11 月未见风险融资轮次、FDA 许可或人体数据。</p></div>
+    <div class="w-src">来源：<a href="https://news.mit.edu/2025/personalized-heart-implant-wins-mit-sloan-health-care-prize-0303" target="_blank" rel="noopener">MIT News, 2025</a> · <a href="https://www.highergov.com/awardee/spheric-bio-inc-401304649/" target="_blank" rel="noopener">Spheric Bio NHLBI 资助 $598,636</a></div>
+  </article>
+
+  <!-- 2026 -->
+  <article class="winner" data-cat="device ai">
+    <div class="w-head"><div class="w-year">2026</div><div class="w-title">
+      <h3>Oxyverse <span class="zh">｜ 无创可穿戴脑监测 ⚠ 待官方确认</span></h3>
+      <div class="w-oneliner">用光学传感 + AI 连续、无创地测脑灌注、氧合与代谢，给神经重症监护装一个「脑数字孪生」。</div>
+      <div class="w-meta"><span class="tag prize">冠军奖金：未核实</span><span class="tag">创始人 Parisa Farzam（哈佛医学院 '19）</span><span class="pill warn">获奖仅见于公司官网自述</span></div>
+    </div></div>
+    <div class="note" style="margin:0 24px"><b>核实状态：</b>研究中（2026 年 11 月 17 日检索）唯一称 Oxyverse 赢得 SHIP 2026 的来源是公司官网本身。SHIP 官方 2026 页面（现已被 2027 内容覆盖）只列到 2025 年冠军、没有 2026 获奖公告，也未找到 MIT News 的 2026 冠军报道。组织者可能只是没发稿，但本页按「可能的 2026 冠军」而非「已确认冠军」呈现。2026 决赛于 2026 年 2 月 26 日在 MIT Media Lab 举行（半决赛 2 月 9–11 日，申请截止 1 月 9 日，据 HST）。</div>
+    <div class="w-body">
+      <div><h4>要解决的问题</h4><p>神经重症患者（脑损伤、中风、神经外科术后）的大脑在无声地恶化——公司口号是「脑死亡是沉默的，我们来拉响警报」。现有监测要么有创（如颅内压螺栓），要么间断。</p></div>
+      <div><h4>技术怎么工作</h4><p>无创、AI 驱动的可穿戴脑监测平台：用光（光学传感）实时连续测量脑灌注、氧合与代谢，构建「Neuro Digital Twin」，目标是更早发现脑损伤、优化 ICU 照护。公司/MALSI 宣称已在临床环境验证、潜在可缩短约 20% ICU 住院，覆盖成人与儿童，集成 NVIDIA Holoscan，采用设备+耗材的医院/EMS/全球市场模式。创始人兼 CEO Parisa Farzam 博士曾在 IBM Watson Health 与 Bayer 主导 AI/数字健康项目，现为 Mass General Brigham 神经外科创新研究员、2026–27 哈佛商学院 Blavatnik 生命科学创业研究员。</p></div>
+      <div class="full"><h4>如果属实，它凭什么赢</h4><p>在最高危的场景里做到无创 + 连续 + AI；创始人有十年受监管 AI 产品经验；有 Mass General 的临床验证背书。</p></div>
+    </div>
+    <div class="w-after"><h4>获奖之后（公司动态）</h4><p>据报获奖后势头不减：入驻 The Engine Residency 与 Blueprint（MIT 硬科技加速器）、Harvard Innovation Labs、入选 MedTech Innovator、2026 年 6 月在 HBS Angels 路演。未找到融资总额或 FDA 状态。</p></div>
+    <div class="w-src">来源：<a href="https://oxyverse.ai/" target="_blank" rel="noopener">Oxyverse 官网（获奖自述）</a> · <a href="https://innovationlabs.harvard.edu/ventures?industry=healthcare-delivery" target="_blank" rel="noopener">Harvard Innovation Labs</a> · <a href="https://www.hbs.edu/news/releases/2026-2027-blavatnik-fellows" target="_blank" rel="noopener">HBS Blavatnik Fellows 2026–27</a> · <a href="https://labcentral.swoogo.com/malsi2025/spinoutshowcase" target="_blank" rel="noopener">MALSI Day 展示</a> · <a href="https://hst.mit.edu/news-events/twihst/volume-27-number-15" target="_blank" rel="noopener">HST — SHIP 2026 日期</a></div>
+  </article>
+</section>
+
+<section id="patterns">
+  <div class="sec-head"><div class="no">03 / PATTERNS</div><h2>十一年看下来：SHIP 到底奖励什么</h2></div>
+  <div class="chartbox">
+    <h3 style="font-size:1.05rem;margin-bottom:6px">11 位冠军的类型构成</h3>
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 10px">按研究报告口径统计：Third Coast Dynamics（AI 影像软件）与 Oxyverse 计入器械/软硬件类。</p>
+    <div class="bar-row"><span>医疗器械 / 硬件+软件</span><div class="bar-track"><div class="bar-fill" style="width:81.8%"></div></div><span class="bar-num">9</span></div>
+    <div class="bar-row"><span>纯数字健康</span><div class="bar-track"><div class="bar-fill t" style="width:9.1%"></div></div><span class="bar-num">1</span></div>
+    <div class="bar-row"><span>纯疗法 / 生物技术平台</span><div class="bar-track"><div class="bar-fill g" style="width:9.1%"></div></div><span class="bar-num">1</span></div>
+    <p style="font-size:.9rem;margin:12px 0 0"><b>没有任何一位冠军是纯药物候选。</b>唯一的生物技术冠军 Kano 也是平台/使能技术而非药物本身。SHIP 奖励的是评委在 4 分钟内能「看懂、摸到」的有形技术：有原型、有监管路径、有演示效果。</p>
+  </div>
+  <div class="insights">
+    <div class="insight"><h3>波士顿主场，但正在打开</h3><p>11 位冠军中 9 位与 MIT/哈佛有关。但 2020 年代明显去中心化：杜克（2020）、西北（2024）、哈佛（2026）——比赛已明确面向全国开放，唯一的地域约束只剩「学生/应届毕业生」规则。</p></div>
+    <div class="insight"><h3>全球健康与低成本反复出现</h3><p>Umbulizer（2,000 美元呼吸机）、Calla（LMIC 宫颈癌）、SanaHeal（更便宜的手术闭合）——评委奖励成本与可及性的故事，不只是美国高端器械。</p></div>
+    <div class="insight"><h3>AI 是最近三年的主线</h3><p>2024（影像 AI）、2025（影像驱动的个性化）、2026（AI 脑监测）连续三年 AI 赋能；2023 冠军 Zeph 获奖后也转型成了 AI 平台。此前的冠军则以材料与机械为主：水凝胶胶带、载药镜片、呼吸机。</p></div>
+    <div class="insight"><h3>夺冠 ≠ 成功，奖金只是信号</h3><p>冠军奖金十一年一直在 2 万–2.5 万美元。夺冠后资本最好的 Kano 累计融资 710 万美元、Rendever 靠 NIH 资助+收入活得很好；而 GoodSIRS 与 Theraoptix 没留下商业痕迹，Umbulizer 拿到 FDA 紧急授权、规模做到巴基斯坦全国后仍在 2023 年停业。除 Umbulizer 的疫情 EUA 外，<b>至今没有一位冠军的产品拿到 FDA 正式许可/批准</b>——多数在夺冠数年后仍处于临床前。这是这个阶段硬件/生物技术的真实节奏。</p></div>
+  </div>
+</section>
+
+<section id="runners">
+  <div class="sec-head"><div class="no">04 / RUNNERS-UP</div><h2>亚军逆袭：没夺冠的人，后来融得更多</h2>
+  <p>SHIP 的校友网络可能比冠军名单更耀眼——历史上最大的两个商业结果，都出自非冠军。</p></div>
+  <div class="runner">
+    <div class="rcard"><span class="yr">2018 · 亚军（$2,000）</span><h3>Strand Therapeutics</h3><p>可编程 mRNA 癌症疗法（STX-001、STX-003）。2025 年 8 月完成 <span class="big">1.53 亿美元 B 轮</span>（Kinnevik 领投，Regeneron、Amgen、礼来、ICONIQ 参投），累计融资 <span class="big">超 2.5 亿美元</span>，2025 年公布一期数据（含完全缓解）。是所有 SHIP 相关公司中融资额最大的一家。</p><p style="font-size:.82rem"><a href="https://www.kinnevik-na.ltd/insights/kinnevik-leads-strand-therapeutics.html" target="_blank" rel="noopener">来源：Kinnevik — Strand B 轮</a></p></div>
+    <div class="rcard"><span class="yr">2018 · 决赛选手（未获奖）</span><h3>Iterative Scopes → Iterative Health</h3><p>AI 结肠镜（SKOUT）+ 临床研究中心网络。SKOUT 于 2022 年 8 月获 <span class="big">FDA 510(k) 许可</span>；2026 年 4 月完成 <span class="big">7,700 万美元 C 轮</span>，累计融资约 <span class="big">2.71 亿美元</span>。创始人 Jonathan Ng 还回来做了 2025 年 SHIP 的主旨演讲。</p><p style="font-size:.82rem"><a href="https://startup.genisisiq.com/iterative-health-d96aea/" target="_blank" rel="noopener">来源：Iterative Health 融资与许可</a></p></div>
+    <div class="rcard"><span class="yr">2017 · 观众选择奖（$1,000）</span><h3>Day Zero Diagnostics</h3><p>全基因组测序诊断细菌感染，把结果时间从数天缩到数小时（2016 年也曾是决赛选手）。至今运营中，以资助为主要资金来源（含 2022 年 10 月一笔 820 万美元资助）。</p><p style="font-size:.82rem"><a href="https://news.mit.edu/2017/virtual-reality-elderly-sloan-health-care-innovations-prize-0224" target="_blank" rel="noopener">来源：MIT News, 2017</a></p></div>
+    <div class="rcard"><span class="yr">其他值得记名的</span><h3>SurgiBox · nurtur · Blue Ocean 等</h3><p><b>SurgiBox</b>（2018 决赛）：便携无菌手术环境，后续获得风险融资并在低资源地区部署。<b>nurtur</b>（2025 亚军）：AI 产后抑郁检测/预防，MIT delta v 加速器出身。<b>Blue Ocean Therapeutics</b>（2021 亚军，$4,000）：局灶性皮质发育不良 II 型癫痫生物标志物。<b>Astraeus Technologies</b>（2016 观众选择奖）：呼吸肺癌芯片，同年还拿了 MIT $100K 奖项。<b>Vistapath BioSystems</b>（2020 亚军）、<b>BridgeHealthAI</b>（2024 亚军）、<b>MabLab</b>（2024 观众选择奖）、<b>Merunova</b>（2025 观众选择奖）均见于官方页面，但后续结果未在本研究中核实。</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec-head"><div class="no">05 / HOW IT WORKS</div><h2>比赛怎么运作</h2></div>
+  <div class="cols">
+    <div class="box"><h3>赛制与评审</h3><ul>
+      <li>由 MIT Sloan 医疗俱乐部学生运营，是 SHBC 年会的开场/配套活动，决赛在 MIT Media Lab / Wong Auditorium 举行。官方使命：「通过行业资深人士的反馈与人脉机会，支持早期医疗创业公司。」</li>
+      <li><b>没有分赛道</b>：每年 7–8 支决赛队伍横跨器械、诊断、疗法、数字健康与全球健康，同台竞争冠军、亚军、观众选择奖。</li>
+      <li>规模参考：2016 年 8 队从 60 份申请中选出；2019 年约 40 份申请；2024 年 80 份；2025 年 7 队决赛、申请超 100 份。</li>
+      <li>流程：申请 → 约 20 位评委三轮评审 → 线上半决赛（2–3 晚）→ 线下决赛 → 冠军次日在 SHBC 大会演讲。决赛队伍可获 MIT Venture Mentoring Service 免费咨询、教练辅导与评委社交环节。</li>
+      <li>评审标准（2018 年 MIT News 表述最清楚）：发明的新颖性、技术可行性、政府等监管障碍、是否已有客户或首笔销售。近年评委来自 Flagship Pioneering、Flare Capital、General Catalyst、Bain Capital、CVS Health Ventures、Moderna、Takeda、Mass General Brigham 等。官方未公布评分细则。</li>
+      <li>路演时长指引（2027）：短版 &lt;90 秒，长版 &lt;4 分钟，幻灯片可选。</li>
+    </ul></div>
+    <div class="box"><h3>资格与奖金</h3><ul>
+      <li>至少一名成员是<b>在读学生或毕业 3 年内的应届毕业生</b>（早期要求至少一名 MIT 或哈佛学生，后放宽至任意大学）。</li>
+      <li>团队累计融资<b>不超过 $250,000</b>。</li>
+      <li>无参赛费、无观众费。</li>
+      <li>奖金沿革：2016–2018 冠军 $25,000；2019、2021、2022 冠军 $20,000（2022 年结构：冠军 $20,000 / 亚军 $4,000 / 观众选择 $1,000）；2025 冠军回到 $25,000；2024 年起官方宣传总奖池「最高 $30,000」。2023、2024、2026 年冠军的具体金额未能核实。</li>
+      <li>历史注脚：2016 年由 Sloan 学生 Matija Dreze 与 Rosanna Lim 共同主持，Vic Lanio（Flare Capital 合伙人、Sloan MBA）共同创办首届。创办动机（MIT News 2016）：「医疗类团队在 MIT 其他路演比赛里历来不如其他科技公司能赢。」注意别混淆：SHBC 大会本身更老（2016 年是第 13 届，2027 年第 25 届），MIT News 2025 年报道里「第 23 届路演比赛」的说法对应的是大会届数，不是 SHIP。</li>
+    </ul></div>
+  </div>
+
+  <div class="apply" id="apply2027">
+    <h3>2027 届：正在报名</h3>
+    <p class="deadline">申请截止：2026 年 12 月 4 日（周五）11:59pm EST</p>
+    <ul>
+      <li>时间线：2027 年 1 月 15 日公布半决赛名单 → 2 月 1–3 日半决赛选手线上导师辅导 → <b>2 月 8、9、10 日半决赛</b>（晚 7–9 点 EST，线上）→ <b>2 月 25 日决赛</b>（晚 6–10 点 EST，MIT Media Lab 线下）→ 冠军 2 月 26 日在第 25 届 SHBC 大会演讲。</li>
+      <li>资格：至少一名成员为在读本科/硕士/博士或毕业 3 年内；团队融资 ≤ $250,000；至少一名成员能参加线上半决赛与线下决赛。无参赛费。</li>
+      <li>奖金：现金最高 $30,000（冠军 / 亚军 / 观众选择奖，具体分配未在页面公布）。评审与辅导由 MIT Venture Mentoring Service 支持。</li>
+      <li>联系：ship2027@mit.edu ｜ 地址：MIT Sloan Healthcare and BioInnovations Conference, 75 Amherst Street, Cambridge, MA 02142。</li>
+    </ul>
+    <p>官方页面：<a href="http://www.sloan-hbc.mit.edu/ship-2027-application" target="_blank" rel="noopener">SHIP 2027 申请页</a> · <a href="http://www.sloan-hbc.mit.edu/explore-ship-2027" target="_blank" rel="noopener">Explore SHIP 2027</a>（申请表链接以实时页面为准；以上信息于 2026 年 11 月 17 日在官网核实）</p>
+  </div>
+
+  <div class="box" style="margin-top:18px"><h3>给参赛者的六条结论</h3>
+  <ol class="takeaways">
+    <li><b>不必来自 MIT。</b>杜克（2020）与西北（2024）都拿过冠军——但要有学生/应届毕业生联合创始人，且融资别超过 25 万美元；融超了就不合格，掌握好申请时点。</li>
+    <li><b>带一个能演示的实物技术来，不要只带想法或药物候选。</b>每位冠军都有原型、动物/临床前数据或已在用的产品；评审标准明写技术可行性、监管障碍与早期客户验证。90 秒/4 分钟里必须让机制「看得见」：胶带封住湿组织、植入物长满心腔、2,000 美元的呼吸机。</li>
+    <li><b>先讲临床/经济错配，再讲技术。</b>冠军路演的共同结构：庞大而值得同情的患者群 → 现有方案以可量化的方式辜负他们（一半左心耳器械漏封、眼药水留不住、2 亿人不到 2,000 台呼吸机）→ 一个更简单、更便宜或更个性化的解法 → 可信的路径（已批准材料、现有影像、现有 ICU 设备）。</li>
+    <li><b>把奖金当信号，不要当资金。</b>2 万–2.5 万美元撑不起一个试验或一次许可。真正的耐用价值是 SHBC 的舞台、VC/临床评委、VMS 辅导和「SHIP 冠军」这个头衔——Kano 和 Rendever 正是把它兑换成了资助与融资。夺冠后要按「数年临床前/监管」来做预算。</li>
+    <li><b>输了不致命，甚至可能更好。</b>SHIP 历史上最大的两个结果（Strand 累计融资超 2.5 亿、Iterative Health 约 2.71 亿且已获 FDA 许可）分别来自亚军和未获奖的决赛选手。半决赛的辅导与评委反馈，没赢也要用满。</li>
+    <li><b>冲 2027 届的话：</b>同时备好 &lt;90 秒与 &lt;4 分钟两个版本，确认有人能 2 月 25 日到 Media Lab 现场，并准备好「展示」而非「宣称」可行性、监管思路与（如有）客户验证。</li>
+  </ol></div>
+</section>
+
+<footer id="sources">
+  <h3>来源与存疑说明</h3>
+  <p>本页内容整理自 2026 年 11 月 17 日的研究核查；MIT News 与 SHIP 官网为实时打开核实，其余为网络索引来源。每届档案末尾已附该届来源，此处列主要入口：</p>
+  <ul>
+    <li>SHIP 官方：<a href="http://www.sloan-hbc.mit.edu/explore-ship-2027" target="_blank" rel="noopener">Explore SHIP 2027</a> · <a href="http://www.sloan-hbc.mit.edu/ship-2027-application" target="_blank" rel="noopener">2027 申请页</a> · <a href="http://www.sloan-hbc.mit.edu/ship-home-2026" target="_blank" rel="noopener">SHIP 2026 页（仅列至 2025 冠军）</a> · <a href="http://www.sloan-hbc.mit.edu/explore-ship-2024" target="_blank" rel="noopener">SHIP 2024 页</a> · <a href="http://www.sloan-hbc.mit.edu/innovations-prize-2021" target="_blank" rel="noopener">SHIP 2021 页</a></li>
+    <li>MIT News 历届报道：2016 GoodSIRS、2017 Rendever、2018 Theraoptix、2019 Umbulizer、2021 Kano、2025 Spheric Bio（链接见各届档案）。</li>
+  </ul>
+  <p><b>未能核实 / 开放问题：</b>① 2026 冠军 Oxyverse 仅有公司官网自述，无 MIT 或 SHIP 官方公告，奖金未知；② 2020、2023、2024 三届冠军奖金金额未在可靠来源中找到（2020 年按 2021/2022 结构「可能」是 $20,000，但那是推断，本页不采用）；③ GoodSIRS 与 Theraoptix 未找到夺冠后的融资、许可或上市记录——「查不到」不等于「已关闭」；④ SHIP 各届官方页面均未见分赛道设置，如需赛道分析，那是其他比赛的属性，不是 SHIP 的。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns=document.querySelectorAll('.fbtn');
+  var cards=document.querySelectorAll('.winner');
+  var count=document.getElementById('fcount');
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      btns.forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+      var f=b.getAttribute('data-f'), n=0;
+      cards.forEach(function(c){
+        var show = f==='all' || (c.getAttribute('data-cat')||'').split(' ').indexOf(f)>-1;
+        c.classList.toggle('hidden',!show);
+        if(show)n++;
+      });
+      count.textContent = f==='all' ? '显示全部 11 届' : ('该类型共 '+n+' 届');
+    });
+  });
+})();
+</script>
+</body>
+</html>

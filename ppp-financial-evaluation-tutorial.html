@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>PPP项目财务评价实战指南教程</title>
+<style>
+:root{
+  --bg:#f4f6f5; --surface:#ffffff; --surface2:#e9efec; --ink:#16211d; --muted:#5a6b64;
+  --line:#d3ddd8; --teal:#0d5c4d; --teal2:#0a7a63; --amber:#b7791f; --amber-bg:#fdf3dd;
+  --red:#b42318; --red-bg:#fdecea; --green-bg:#e6f4ec; --blue:#1d4e6b; --blue-bg:#e8f1f6;
+  --shadow:0 2px 14px rgba(13,60,48,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101613; --surface:#1a211e; --surface2:#232d29; --ink:#e8efec; --muted:#a7b8b1;
+  --line:#33423c; --teal:#4ec9a7; --teal2:#6fd3b6; --amber:#e3a93c; --amber-bg:#332a14;
+  --red:#ff8a7a; --red-bg:#3a1d1a; --green-bg:#173326; --blue:#7db8d6; --blue-bg:#162b38;
+  --shadow:0 2px 14px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:17px;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font-family:inherit;min-height:44px}
+h1,h2,h3,h4,p,li,td,th,span,div,a,button,label,output,figcaption{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+a{color:var(--teal)}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 56px}
+header.top{padding:34px 0 8px}
+.kicker{font-size:14px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.25;margin:8px 0 10px}
+.sub{color:var(--muted);font-size:18px;margin:0 0 18px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.facts table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15.5px}
+.facts th{width:26%;text-align:left;color:var(--muted);font-weight:600;vertical-align:top;padding:5px 8px 5px 0;word-break:break-word}
+.facts td{padding:5px 0;word-break:break-word}
+.note{font-size:14.5px;color:var(--muted);margin-top:10px}
+nav.contents{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0 8px;box-shadow:var(--shadow)}
+nav.contents h2{font-size:19px;margin:0 0 8px}
+nav.contents ol{margin:0;padding-left:22px;columns:2;column-gap:36px}
+nav.contents li{margin:4px 0;break-inside:avoid}
+nav.contents a{text-decoration:none}
+nav.contents a:hover{text-decoration:underline}
+@media(max-width:640px){nav.contents ol{columns:1}}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin:20px 0;box-shadow:var(--shadow)}
+section h2{font-size:26px;line-height:1.35;margin:0 0 6px;color:var(--ink)}
+section h2 .no{color:var(--teal);margin-right:8px}
+section h3{font-size:20px;margin:22px 0 6px}
+section h4{font-size:17.5px;margin:16px 0 4px}
+.lede{color:var(--muted);margin:0 0 14px}
+figure{margin:16px 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+table.data{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;margin:12px 0}
+table.data th,table.data td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
+table.data th{background:var(--surface2);text-align:left}
+.callout{border-radius:10px;padding:13px 16px;margin:14px 0;font-size:16px}
+.callout.amber{background:var(--amber-bg)} .callout.red{background:var(--red-bg)} .callout.green{background:var(--green-bg)} .callout.blue{background:var(--blue-bg)}
+.callout strong:first-child{display:block;margin-bottom:2px}
+.formula{background:var(--surface2);border-radius:10px;padding:12px 16px;text-align:center;font-size:18px;margin:12px 0;overflow-wrap:anywhere}
+.calc{background:var(--surface2);border-radius:12px;padding:18px;margin:16px 0}
+.calc label{display:block;font-size:15px;margin:10px 0 2px;color:var(--muted)}
+.calc input[type=range]{width:100%;min-height:36px}
+.calc input[type=number]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.out .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.out .v{font-size:23px;font-weight:700;color:var(--teal)}
+.out .k{font-size:13.5px;color:var(--muted)}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:9px;padding:10px 20px;font-size:16px;cursor:pointer;min-width:44px}
+@media (prefers-color-scheme: dark){.btn{color:#0b1512}}
+.btn:active{opacity:.85}
+.verdict{font-weight:700}
+.bad{color:var(--red)} .good{color:var(--teal2)}
+dl.gloss{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;margin:0}
+dl.gloss dt{font-weight:700;color:var(--teal)}
+dl.gloss dd{margin:0}
+@media(max-width:640px){dl.gloss{grid-template-columns:1fr} dl.gloss dd{margin-bottom:8px}}
+.timeline{display:grid;gap:10px;margin:14px 0}
+.tl{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:10px;padding:12px 14px}
+.tl .badge{flex:0 0 auto;background:var(--teal);color:#fff;border-radius:8px;padding:2px 10px;font-weight:700;font-size:15px}
+@media (prefers-color-scheme: dark){.tl .badge{color:#0b1512}}
+.tl p{margin:0;font-size:15.5px}
+footer{color:var(--muted);font-size:14.5px;padding:10px 2px 30px}
+ul,ol{padding-left:22px} li{margin:3px 0}
+.small{font-size:14.5px;color:var(--muted)}
+/* ===== Vivid redo: motion, counters, playable explainer ===== */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,table,figure{max-width:100%}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+.hstat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;box-shadow:var(--shadow)}
+.hstat .num{font-size:32px;font-weight:800;color:var(--teal);line-height:1.1}
+.hstat .lab{font-size:13.5px;color:var(--muted)}
+.hero-art{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#eaf3ef,#f7faf8);margin:14px 0}
+@media (prefers-color-scheme: dark){.hero-art{background:linear-gradient(180deg,#1c2a25,#141c18)}}
+.flowdash{stroke-dasharray:7 6;animation:dashmove 1.6s linear infinite}
+@keyframes dashmove{to{stroke-dashoffset:-26}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+@keyframes growbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.dbar{transform-origin:bottom;transform-box:fill-box}
+.in .dbar{animation:growbar .9s cubic-bezier(.2,.8,.3,1) both}
+.in .dbar:nth-child(2){animation-delay:.1s}.in .dbar:nth-child(3){animation-delay:.2s}
+.sec-banner{display:flex;gap:14px;align-items:center;background:var(--surface2);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.sec-banner .ic{flex:0 0 64px;width:64px;height:64px}
+.sec-banner .ic svg{width:64px;height:64px}
+.sec-banner p{margin:0;font-size:15.5px}
+.sec-banner strong{color:var(--teal)}
+/* playable cash-flow explainer */
+.player{background:var(--surface2);border-radius:12px;padding:16px;margin:16px 0}
+.p-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.p-btn{background:var(--teal);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-size:15.5px;cursor:pointer;min-height:44px}
+@media (prefers-color-scheme: dark){.p-btn{color:#0b1512}}
+.p-btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.p-stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.p-year{font-size:30px;font-weight:800;color:var(--teal);line-height:1.1}
+.p-bars{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:2px solid var(--line);margin:12px 0 4px;padding-top:8px}
+.p-bar{flex:1 1 0;min-width:0;border-radius:4px 4px 0 0;background:#c9d6d0;position:relative;transition:height .45s ease,background .3s}
+.p-bar.neg{background:#d9a08f}.p-bar.pos{background:#7fbfa9}.p-bar.cur{background:var(--teal);outline:2px solid var(--amber);outline-offset:1px}
+.p-bar.neg.cur{background:var(--red)}
+.p-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--muted)}
+.p-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.p-read .box{background:var(--surface2);border-radius:10px;padding:10px;text-align:center}
+.p-read .v{font-size:21px;font-weight:700;color:var(--teal)}
+.p-read .k{font-size:13px;color:var(--muted)}
+.p-cum{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.p-cum i{display:block;height:100%;background:var(--teal2);width:0%;transition:width .45s ease}
+input[type=range].p-scrub{width:100%}
+/* live mini charts inside calculators */
+.livechart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:14px}
+.vfm-row{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.vfm-track{height:22px;background:var(--surface2);border-radius:6px;overflow:hidden}
+.vfm-fill{height:100%;width:0%;transition:width .6s ease}
+.pay-stack{display:flex;height:30px;border-radius:8px;overflow:hidden;margin-top:8px}
+.pay-stack div{transition:width .5s ease}
+.gauge-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1!important;transform:none!important}
+  .flowdash,.floaty,.in .dbar{animation:none!important}
+  .p-bar,.p-cum i,.vfm-fill,.pay-stack div{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">推荐选读教材 · 中级 · 第 11 / 16 本</div>
+  <h1>《PPP项目财务评价实战指南》详细教程</h1>
+  <p class="sub">一本讲“政府与社会资本合作，钱到底怎么算才敢签约”的实务书：三十年期、几十亿投资、收入靠车流量或政府付费——项目 IRR、资本金 IRR、偿债覆盖率、物有所值与财政承受能力，每一个数算错，代价都是几十年的。</p>
+  <div class="hero-stats" aria-label="本书关键数字">
+    <div class="hstat"><div class="num"><span class="countup" data-to="6">0</span> 篇</div><div class="lab">从懂交易到敢签约</div></div>
+    <div class="hstat"><div class="num"><span class="countup" data-to="20">0</span> 章</div><div class="lab">完整财务评价工作流</div></div>
+    <div class="hstat"><div class="num"><span class="countup" data-to="30">0</span> 年</div><div class="lab">典型合作期量级</div></div>
+    <div class="hstat"><div class="num"><span class="countup" data-to="2000">0</span> 次</div><div class="lab">蒙特卡洛抽样演示</div></div>
+  </div>
+  <figure class="hero-art reveal in">
+    <svg viewBox="0 0 880 230" role="img" aria-label="PPP项目全景：政府、项目公司、银行与一条三十年的现金流之路">
+      <rect x="0" y="0" width="880" height="230" fill="none"/>
+      <g font-size="14" text-anchor="middle">
+        <rect x="28" y="34" width="150" height="86" rx="10" fill="#1d4e6b"/><text x="103" y="70" fill="#fff" font-weight="700" font-size="16">政府方</text><text x="103" y="92" fill="#fff" font-size="12.5">付费 · 补贴 · 监管</text>
+        <rect x="365" y="18" width="150" height="86" rx="10" fill="#0d5c4d" class="floaty"/><text x="440" y="54" fill="#fff" font-weight="700" font-size="16">项目公司 SPV</text><text x="440" y="76" fill="#fff" font-size="12.5">建设 · 融资 · 运营</text>
+        <rect x="702" y="34" width="150" height="86" rx="10" fill="#8c3b12"/><text x="777" y="70" fill="#fff" font-weight="700" font-size="16">银行</text><text x="777" y="92" fill="#fff" font-size="12.5">贷款 · 看 DSCR</text>
+        <path d="M178 70 C 260 40, 290 50, 365 58" fill="none" stroke="#1d4e6b" stroke-width="2.5" class="flowdash"/>
+        <path d="M515 58 C 590 50, 620 40, 702 70" fill="none" stroke="#8c3b12" stroke-width="2.5" class="flowdash"/>
+        <path d="M60 190 L820 190" stroke="#5a6b64" stroke-width="3"/>
+        <g fill="#0d5c4d"><rect x="90" y="150" width="26" height="40"/><rect x="220" y="132" width="26" height="58"/><rect x="350" y="142" width="26" height="48"/><rect x="480" y="138" width="26" height="52"/><rect x="610" y="146" width="26" height="44"/><rect x="740" y="156" width="26" height="34"/></g>
+        <text x="103" y="212" fill="#5a6b64" font-size="12.5">识别</text><text x="233" y="212" fill="#5a6b64" font-size="12.5">准备</text><text x="363" y="212" fill="#5a6b64" font-size="12.5">采购</text><text x="493" y="212" fill="#5a6b64" font-size="12.5">执行（建设＋运营）</text><text x="623" y="212" fill="#5a6b64" font-size="12.5">运营</text><text x="753" y="212" fill="#5a6b64" font-size="12.5">移交</text>
+        <text x="440" y="128" fill="#0d5c4d" font-weight="700">钱在一个 SPV 里闭环流转三十年 —— 本页教你把每一年都算清楚</text>
+      </g>
+    </svg>
+    <figcaption>开篇全景：三方、一家项目公司、一条跨越三十年的现金流时间轴。下面每一节都配图、能动手算。</figcaption>
+  </figure>
+  <div class="facts">
+    <table>
+      <tr><th>书名</th><td>《PPP项目财务评价实战指南》（丛书：金融精英卓越计划系列；英文名 PPP Project Financial Analysis Application Guide）</td></tr>
+      <tr><th>作者</th><td>蒲明书、罗学富、周勤（均为清华校友、中信系统一线从业者：中国国际经济咨询有限公司等）</td></tr>
+      <tr><th>出版社</th><td>中信出版社（中信出版集团），2016 年 11 月出版</td></tr>
+      <tr><th>版次信息</th><td>ISBN 9787508667744；426 页，约 31.4 万字，16 开</td></tr>
+      <tr><th>全书结构</th><td>六篇二十章：PPP 项目投资 → 财务评价基础 → 财务评价方法 → 蒙特卡洛模拟 → 财务评价实务（“鸟巢”案例）→ 专题研究</td></tr>
+      <tr><th>定位</th><td>表格清单“中级”。适合政府实施机构、社会资本投资人、银行项目融资人员与咨询师；是工具书，不是概念读物</td></tr>
+    </table>
+    <p class="note">核实说明：作者、出版社、出版时间、ISBN、页数与六篇二十章目录均据公开书目信息（京东图书商品页转录的中信版目录）核对，见文末来源。个别小节标题在转录中略有讹误，本页只引用可确认的篇章结构，不逐字复述小节。本教程的讲解、数字与案例均为原创教学示例，不冒充书中原例（“鸟巢”案例除外，其存在与主题见目录）。</p>
+  </div>
+  <nav class="contents" aria-label="目录">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#s1">全书地图：六篇二十章怎么读</a></li>
+      <li><a href="#s2">先懂 PPP：三方、三类回报机制、五阶段流程</a></li>
+      <li><a href="#s3">地基：时间价值、折现率与指标体系</a></li>
+      <li><a href="#s4">基础数据：总投资、收入、成本与税</a></li>
+      <li><a href="#s5">三张表如何咬合：三种现金流量表</a></li>
+      <li><a href="#player">▶ 可播放演示：一个项目 30 年现金流的一生</a></li>
+      <li><a href="#s6">计算器一：项目 IRR、资本金 IRR 与 DSCR</a></li>
+      <li><a href="#s7">不确定性：盈亏平衡、敏感性与蒙特卡洛</a></li>
+      <li><a href="#s8">计算器二：物有所值（VfM）与财政可承受能力</a></li>
+      <li><a href="#s9">计算器三：可用性付费怎么定价</a></li>
+      <li><a href="#s10">实务篇：“鸟巢”案例与合同调价模型</a></li>
+      <li><a href="#s11">时代注脚：2016 年的书 vs 2023 年后的新机制</a></li>
+      <li><a href="#s12">术语表</a></li>
+      <li><a href="#app">附录：来源与使用说明</a></li>
+    </ol>
+  </nav>
+</header>
+
+<section class="reveal" id="s1">
+  <h2><span class="no">01</span>全书地图：六篇二十章怎么读</h2>
+  <p class="lede">这本书的骨架就是做一个 PPP 财务评价的完整工作流：先理解交易，再备齐数据，再建表算指标，再处理不确定性，最后落到真实投标与合同条款。</p>
+  <figure>
+    <svg viewBox="0 0 880 120" role="img" aria-label="六篇结构横向流程图">
+      <g font-size="14" text-anchor="middle">
+        <rect x="5" y="30" width="135" height="60" rx="10" fill="#0d5c4d"/><text x="72" y="56" fill="#fff" font-weight="700">第一篇</text><text x="72" y="76" fill="#fff">PPP项目投资</text>
+        <rect x="150" y="30" width="135" height="60" rx="10" fill="#14705c"/><text x="217" y="56" fill="#fff" font-weight="700">第二篇</text><text x="217" y="76" fill="#fff">财务评价基础</text>
+        <rect x="295" y="30" width="135" height="60" rx="10" fill="#1d4e6b"/><text x="362" y="56" fill="#fff" font-weight="700">第三篇</text><text x="362" y="76" fill="#fff">财务评价方法</text>
+        <rect x="440" y="30" width="135" height="60" rx="10" fill="#7a5a17"/><text x="507" y="56" fill="#fff" font-weight="700">第四篇</text><text x="507" y="76" fill="#fff">蒙特卡洛模拟</text>
+        <rect x="585" y="30" width="135" height="60" rx="10" fill="#8c3b12"/><text x="652" y="56" fill="#fff" font-weight="700">第五篇</text><text x="652" y="76" fill="#fff">实务·鸟巢案例</text>
+        <rect x="730" y="30" width="145" height="60" rx="10" fill="#4a4a52"/><text x="802" y="56" fill="#fff" font-weight="700">第六篇</text><text x="802" y="76" fill="#fff">专题：通货膨胀</text>
+        <text x="440" y="18" fill="#5a6b64">第 1–4 章 → 第 5–10 章 → 第 11–12 章 → 第 13–16 章 → 第 17–19 章 → 第 20 章</text>
+      </g>
+    </svg>
+    <figcaption>图 1：六篇的逻辑顺序——从“懂交易”到“会算账”再到“敢签约”。</figcaption>
+  </figure>
+  <div class="timeline">
+    <div class="tl"><span class="badge">第一篇</span><p><strong>PPP 项目投资（第 1–4 章）</strong>：PPP 概论与五阶段操作流程、理念与价值（平等、合作、长远；利益共享、风险共担）、项目融资概述（股权＋债权），以及一个海外 PPP 实践案例（几内亚项目）。</p></div>
+    <div class="tl"><span class="badge">第二篇</span><p><strong>财务评价基础（第 5–10 章）</strong>：基础知识（时间价值、折现率、效益指标）、总投资与资金筹措、收入与成本、税金（增值税、关税、房产税、企业所得税）、利润分配、基础数据系统及其相互关系。</p></div>
+    <div class="tl"><span class="badge">第三篇</span><p><strong>财务评价方法（第 11–12 章）</strong>：财务报表编制（利润表、三类现金流量表、资产负债表如何相互依托）与不确定性分析（盈亏平衡、敏感性、概率分析）。</p></div>
+    <div class="tl"><span class="badge">第四篇</span><p><strong>蒙特卡洛模拟（第 13–16 章）</strong>：全书最具辨识度的部分——把风险分析从“单点敏感性”升级为“概率分布”，并给出在 Excel 上搭建模拟平台的完整步骤，最后落到 PPP 项目应用举例。</p></div>
+    <div class="tl"><span class="badge">第五篇</span><p><strong>财务评价实务（第 17–19 章）</strong>：“鸟巢”PPP 项目投标财务分析全案例；特殊问题专章（物有所值、财政可承受、风险成本估算、社会投资人 IRR 模型、存量项目价值评估、涉税问题）；特许经营合同中的调整模型（造价、运维、价格、通胀、利率）。</p></div>
+    <div class="tl"><span class="badge">第六篇</span><p><strong>专题研究（第 20 章）</strong>：通货膨胀对项目评价影响的数学分析——为什么名义现金流与实际折现率混用会系统性扭曲结论。附录含基本财务报表、辅助报表与常用系数表。</p></div>
+  </div>
+  <div class="callout blue"><strong>三位作者为什么可信</strong>蒲明书参加过原国家计委《建设项目经济评价方法与参数》的编写——那是中国项目财务评价的“国标”源头；罗学富集注册会计师、咨询工程师、造价师、资产评估师、税务师五证于一身；周勤是法学博士，做 PPP 咨询服务过上百家地方政府与机构。这本书的方法论，正是从《方法与参数》的传统评价体系长出来、再嫁接到 PPP 交易结构上的。</div>
+</section>
+
+<section class="reveal" id="s2">
+  <h2><span class="no">02</span>先懂 PPP：三方、三类回报机制、五阶段流程</h2>
+  <p class="lede">财务评价算的是“交易”，不懂交易结构，模型再精细也是空中楼阁。PPP 财务评价与传统项目评价最大的不同：同一项目要站在三个立场各算一遍账。</p>
+  <figure>
+    <svg viewBox="0 0 880 210" role="img" aria-label="PPP三方关系图">
+      <g font-size="15" text-anchor="middle">
+        <rect x="330" y="10" width="220" height="52" rx="10" fill="#0d5c4d"/><text x="440" y="42" fill="#fff" font-weight="700">项目公司 SPV</text>
+        <rect x="30" y="130" width="220" height="52" rx="10" fill="#1d4e6b"/><text x="140" y="155" fill="#fff" font-weight="700">政府方</text><text x="140" y="174" fill="#fff" font-size="13">付费 / 补贴 / 监管</text>
+        <rect x="330" y="130" width="220" height="52" rx="10" fill="#7a5a17"/><text x="440" y="155" fill="#fff" font-weight="700">社会资本（股东）</text><text x="440" y="174" fill="#fff" font-size="13">出资本金 / 要股权回报</text>
+        <rect x="630" y="130" width="220" height="52" rx="10" fill="#8c3b12"/><text x="740" y="155" fill="#fff" font-weight="700">银行（债权人）</text><text x="740" y="174" fill="#fff" font-size="13">放贷款 / 看偿债覆盖</text>
+        <path d="M380 62 L200 128" stroke="#5a6b64" stroke-width="2" class="flowdash"/><path d="M440 62 L440 128" stroke="#5a6b64" stroke-width="2" class="flowdash"/><path d="M500 62 L680 128" stroke="#5a6b64" stroke-width="2" class="flowdash"/>
+        <text x="255" y="92" fill="#5a6b64" font-size="13">特许经营协议</text>
+        <text x="452" y="100" fill="#5a6b64" font-size="13">股东协议</text>
+        <text x="625" y="92" fill="#5a6b64" font-size="13">贷款协议</text>
+      </g>
+    </svg>
+    <figcaption>图 2：PPP 的钱在一个单独设立的项目公司（SPV）里闭环流转——这是“项目融资”的核心：银行主要看项目现金流，而不是股东的资产负债表。</figcaption>
+  </figure>
+  <h3>三类回报机制，决定收入预测的方法完全不同</h3>
+  <table class="data">
+    <tr><th style="width:20%">类型</th><th style="width:40%">收入来源</th><th style="width:40%">财务评价的难点</th></tr>
+    <tr><td><strong>使用者付费</strong>（经营性）</td><td>向最终用户收费：过路费、水价、电价、门票</td><td>需求量预测（车流量、客流）——全项目最大的不确定性来源</td></tr>
+    <tr><td><strong>可行性缺口补助</strong>（准经营性）</td><td>使用者收费 ＋ 政府补贴补足缺口</td><td>补贴公式的设计：补多少、与绩效如何挂钩</td></tr>
+    <tr><td><strong>政府付费</strong>（非经营性）</td><td>政府按可用性/绩效付费：可用性付费＋运维绩效付费</td><td>付费公式与调价机制（第 9、10 节详解）</td></tr>
+  </table>
+  <h3>五阶段流程中，财务评价出现三次</h3>
+  <p>书中操作流程为<strong>项目识别 → 项目准备 → 项目采购 → 项目执行 → 项目移交</strong>。财务评价在识别阶段做“物有所值＋财政承受能力”论证（政府视角），在采购阶段做投标财务模型（社会资本视角），在执行阶段做再评价与调价（双方视角）。同一套现金流，三种用途——这是贯穿全书的主线。</p>
+  <div class="callout amber"><strong>关键数字先记住</strong>PPP 合作期通常 20–30 年；项目资本金比例常见 20%–30%（其余为银行贷款）；社会资本合理的资本金 IRR 诉求通常在 6%–10% 区间（视风险而定）——暴利不行（政府不答应），低于融资成本也不行（没人投）。财务评价的本质，就是在这条窄带里把交易谈成。</div>
+</section>
+
+<section class="reveal" id="s3">
+  <h2><span class="no">03</span>地基：时间价值、折现率与指标体系</h2>
+  <p class="lede">第五章是全书的数学地基。PPP 期限长达二三十年，“钱的时间价值”不是点缀，而是决定结论的第一变量。</p>
+  <div class="formula">净现值 NPV ＝ Σ CF<sub>t</sub> / (1＋r)<sup>t</sup> ；内部收益率 IRR 是使 NPV ＝ 0 的 r</div>
+  <figure>
+    <svg viewBox="0 0 880 200" role="img" aria-label="折现示意图">
+      <g font-size="14">
+        <line x1="60" y1="160" x2="840" y2="160" stroke="#5a6b64" stroke-width="2"/>
+        <rect class="dbar" x="90" y="60" width="46" height="100" fill="#0d5c4d"/><text x="113" y="185" text-anchor="middle">第1年</text>
+        <rect class="dbar" x="230" y="78" width="46" height="82" fill="#14705c"/><text x="253" y="185" text-anchor="middle">第5年</text>
+        <rect class="dbar" x="370" y="96" width="46" height="64" fill="#1d4e6b"/><text x="393" y="185" text-anchor="middle">第10年</text>
+        <rect class="dbar" x="510" y="112" width="46" height="48" fill="#7a5a17"/><text x="533" y="185" text-anchor="middle">第15年</text>
+        <rect class="dbar" x="650" y="126" width="46" height="34" fill="#8c3b12"/><text x="673" y="185" text-anchor="middle">第20年</text>
+        <rect class="dbar" x="770" y="136" width="46" height="24" fill="#4a4a52"/><text x="793" y="185" text-anchor="middle">第25年</text>
+        <text x="440" y="30" text-anchor="middle" fill="#5a6b64">同样 100 元现金流，折现率 8% 时的现值随时间衰减：92.6 → 68.1 → 46.3 → 31.5 → 21.5 → 14.6</text>
+      </g>
+    </svg>
+    <figcaption>图 3：25 年后的 100 元，在 8% 折现率下只值今天的 14.6 元。PPP 把大量现金流放在远期，折现率差 1 个百分点，NPV 可以差出几个亿。</figcaption>
+  </figure>
+  <h3>指标体系：动态与静态，各看一件事</h3>
+  <table class="data">
+    <tr><th style="width:24%">指标</th><th style="width:38%">回答什么问题</th><th style="width:38%">谁最关心</th></tr>
+    <tr><td>项目投资 IRR / NPV</td><td>项目本身（不分钱是谁的）赚不赚钱</td><td>政府（判断项目经济合理性）、咨询机构</td></tr>
+    <tr><td>资本金 IRR</td><td>股东投进去的自有资金回报多少</td><td>社会资本——投标报价的核心锚</td></tr>
+    <tr><td>投资回收期（动态/静态）</td><td>多少年回本、资金占用多久</td><td>风险偏好保守的投资者</td></tr>
+    <tr><td>偿债覆盖率 DSCR</td><td>每年经营现金流够不够还本付息（见第 6 节）</td><td>银行——可融资性的生死线</td></tr>
+    <tr><td>资产负债率、流动比率</td><td>项目公司财务结构稳不稳</td><td>银行、审计</td></tr>
+  </table>
+  <div class="callout red"><strong>折现率选取是最常见的“操纵点”</strong>书中专节讨论折现率：它应反映资金成本与风险（可参考资本资产定价思路与行业基准收益率）。实务中把折现率从 8% 压到 6%，能把一个 NPV 为负的项目“算”成正——评审时先问折现率的依据，再看结论。第 20 章更进一步证明：通胀环境下若用名义现金流配实际折现率（或反之），结论会被系统性扭曲，两者必须同口径。</div>
+</section>
+
+<section class="reveal" id="s4">
+  <h2><span class="no">04</span>基础数据：总投资、收入、成本与税</h2>
+  <p class="lede">第二篇用六章（第 5–10 章）讲一件事：模型里的每一个输入数从哪来、口径是什么。老手与新手的差距不在公式，在基础数据。</p>
+  <figure>
+    <svg viewBox="0 0 880 190" role="img" aria-label="总投资构成图">
+      <g font-size="14.5">
+        <rect x="20" y="40" width="380" height="110" rx="8" fill="#0d5c4d"/><text x="210" y="88" text-anchor="middle" fill="#fff" font-weight="700">建设投资</text><text x="210" y="112" text-anchor="middle" fill="#fff" font-size="13.5">工程费用＋其他费用＋预备费 → 形成固定资产/无形资产</text>
+        <rect x="415" y="40" width="200" height="110" rx="8" fill="#1d4e6b"/><text x="515" y="88" text-anchor="middle" fill="#fff" font-weight="700">建设期利息</text><text x="515" y="112" text-anchor="middle" fill="#fff" font-size="13.5">借款在建设期产生的利息资本化</text>
+        <rect x="630" y="40" width="230" height="110" rx="8" fill="#7a5a17"/><text x="745" y="88" text-anchor="middle" fill="#fff" font-weight="700">流动资金</text><text x="745" y="112" text-anchor="middle" fill="#fff" font-size="13.5">运营初期垫付，期末回收</text>
+        <text x="440" y="22" text-anchor="middle" fill="#5a6b64">项目总投资 ＝ 建设投资 ＋ 建设期利息 ＋ 流动资金</text>
+      </g>
+    </svg>
+    <figcaption>图 4：总投资三分法（第六章）。注意“建设期利息”单列——PPP 建设期 2–4 年、贷款利率 4%–5% 时，它能占总投资的 5%–10%，漏算即系统性低估。</figcaption>
+  </figure>
+  <h3>成本与税：最容易算错的三处</h3>
+  <ul>
+    <li><strong>折旧与摊销</strong>：折旧不是现金流出，但影响所得税，进而影响现金流。固定资产折旧、无形资产（特许经营权）摊销的年限选择，直接改变各年利润分布与税负时点。</li>
+    <li><strong>增值税</strong>：第八章用整节讲增值税在项目评价中的地位——购进固定资产/服务的进项税抵扣时点、销项税率适用、留抵处理，是 PPP 模型的高频错误源；政府补贴收入是否纳税、政府付费的涉税定性，在第十八章作为专题再深入。</li>
+    <li><strong>企业所得税优惠</strong>：公共基础设施项目企业所得税“三免三减半”（自取得第一笔生产经营收入起，第 1–3 年免征、第 4–6 年减半）——适用条件与起算时点必须核实，模型中漏用或错用都会显著改变资本金 IRR。</li>
+  </ul>
+  <div class="callout green"><strong>第十章的提醒：基础数据是一个“系统”</strong>收入、成本、税金、折旧、贷款条件彼此咬合：改一个车流量假设，收入、增值税、所得税、DSCR、政府补贴同时变。专业模型的做法是只设一处“假设表”，所有报表从假设表取数——这也是审查他人模型的第一步：顺着公式链查每个数最终追溯到哪个假设。</div>
+</section>
+
+<section class="reveal" id="s5">
+  <h2><span class="no">05</span>三张表如何咬合：三种现金流量表</h2>
+  <p class="lede">第十一章是建模手艺的核心：同一个项目要编三套现金流量表，口径不同、结论不同，混用是初学者最典型的错误。</p>
+  <figure>
+    <svg viewBox="0 0 880 200" role="img" aria-label="三张现金流量表关系图">
+      <g font-size="14.5" text-anchor="middle">
+        <rect x="20" y="60" width="260" height="80" rx="10" fill="#0d5c4d"/><text x="150" y="92" fill="#fff" font-weight="700">项目投资现金流量表</text><text x="150" y="114" fill="#fff" font-size="13.5">不分资金来源 → 项目 IRR</text>
+        <rect x="310" y="60" width="260" height="80" rx="10" fill="#7a5a17"/><text x="440" y="92" fill="#fff" font-weight="700">资本金现金流量表</text><text x="440" y="114" fill="#fff" font-size="13.5">扣掉还本付息 → 资本金 IRR</text>
+        <rect x="600" y="60" width="260" height="80" rx="10" fill="#1d4e6b"/><text x="730" y="92" fill="#fff" font-weight="700">财务计划现金流量表</text><text x="730" y="114" fill="#fff" font-size="13.5">看各年累计盈余资金 → 会不会断链</text>
+        <text x="440" y="35" fill="#5a6b64">利润表提供税与折旧口径 · 资产负债表校验三表平衡</text>
+        <text x="440" y="170" fill="#5a6b64">同一项目 · 三个视角 · 三个结论，缺一不可</text>
+      </g>
+    </svg>
+    <figcaption>图 5：三张现金流量表的分工。另有“投资各方现金流量表”用于股东构成复杂时分别测算各方收益。</figcaption>
+  </figure>
+  <table class="data">
+    <tr><th style="width:26%">口径差异</th><th style="width:37%">项目投资表</th><th style="width:37%">资本金表</th></tr>
+    <tr><td>流出是否含借款本金利息</td><td>不含（把项目当全自有资金）</td><td>含（还本付息是股东现金流的流出）</td></tr>
+    <tr><td>所得税口径</td><td>用“调整所得税”（假定无杠杆）</td><td>用实际所得税（含利息抵税）</td></tr>
+    <tr><td>杠杆效应</td><td>无</td><td>有：贷款利率低于项目 IRR 时，资本金 IRR 被放大；反之被拖累</td></tr>
+  </table>
+  <p>杠杆效应是 PPP 财务的灵魂：总投资 10 亿、资本金 25%、贷款利率 4.5%，若项目 IRR 为 7%，资本金 IRR 可被杠杆推高到 12% 以上；但若项目 IRR 跌到 4%，资本金 IRR 会先于项目 IRR 变负——银行与股东的风险都来自这把双刃剑（与清单中《杠杆收购》一书正好互文）。下一节的计算器让你亲手感受。</p>
+</section>
+
+<section class="reveal" id="player">
+  <h2><span class="no">▶</span>可播放演示：一个项目 30 年现金流的一生</h2>
+  <p class="lede">先看一遍“电影”，再动手算账。按下播放，跟着一个总投资 10 亿元、资本金 25%、贷款 20 年的教学项目走完一生：头两年只有流出，运营后每年进钱、先还银行、剩下的才归股东，累计现金流由负转正的那一年就是回本年。随时暂停、单步、拖动进度条——三张表的口径差异，在动画里一眼看懂。</p>
+  <figure>
+    <svg viewBox="0 0 880 120" role="img" aria-label="项目生命周期三幕示意">
+      <g font-size="14.5" text-anchor="middle">
+        <rect x="10" y="28" width="270" height="62" rx="10" fill="#b42318"/><text x="145" y="56" fill="#fff" font-weight="700">第一幕 · 建设期（第 0–1 年）</text><text x="145" y="76" fill="#fff" font-size="13">只出不进：投资 −6 亿、−4 亿</text>
+        <rect x="305" y="28" width="270" height="62" rx="10" fill="#1d4e6b"/><text x="440" y="56" fill="#fff" font-weight="700">第二幕 · 还贷期（第 2–19 年）</text><text x="440" y="76" fill="#fff" font-size="13">经营现金流先还本付息</text>
+        <rect x="600" y="28" width="270" height="62" rx="10" fill="#0d5c4d"/><text x="735" y="56" fill="#fff" font-weight="700">第三幕 · 无债期（第 20–26 年）</text><text x="735" y="76" fill="#fff" font-size="13">贷款还清，现金流全归项目</text>
+      </g>
+    </svg>
+    <figcaption>三幕结构：PPP 现金流的形状先由“债”决定，再由“运营”决定。</figcaption>
+  </figure>
+  <div class="player">
+    <div class="p-controls">
+      <button class="p-btn" id="pPlay" type="button">▶ 播放 30 年</button>
+      <button class="p-btn ghost" id="pPrev" type="button">← 上一年</button>
+      <button class="p-btn ghost" id="pNext" type="button">下一年 →</button>
+      <button class="p-btn ghost" id="pReset" type="button">↺ 重播</button>
+      <label style="font-size:14.5px;color:var(--muted)">速度 <select id="pSpeed" aria-label="播放速度"><option value="1100">慢</option><option value="700" selected>中</option><option value="380">快</option></select></label>
+    </div>
+    <input type="range" class="p-scrub" id="pScrub" min="0" max="26" step="1" value="0" aria-label="年份进度">
+    <div class="p-stage">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+        <div class="p-year" id="pYear">第 0 年</div>
+        <div id="pPhase" style="font-weight:700;color:var(--teal)">建设期 · 大额投入</div>
+      </div>
+      <div class="p-bars" id="pBars" aria-hidden="true"></div>
+      <div class="p-legend"><span>■ 红＝当年净流出</span><span>■ 绿＝当年净流入</span><span>■ 高亮描边＝当前年份</span><span>柱高＝项目现金流（亿元）</span></div>
+      <div class="p-read">
+        <div class="box"><div class="v" id="pCf">−6.00 亿</div><div class="k">当年项目现金流</div></div>
+        <div class="box"><div class="v" id="pEq">−1.50 亿</div><div class="k">当年资本金现金流</div></div>
+        <div class="box"><div class="v" id="pCum">−6.00 亿</div><div class="k">累计项目现金流</div></div>
+        <div class="box"><div class="v" id="pNote">股东出资 1.50 亿，银行同步放款</div><div class="k">这一年发生了什么</div></div>
+      </div>
+      <div class="p-cum" aria-hidden="true"><i id="pProg"></i></div>
+      <p class="small" style="margin:10px 0 0" id="pStory">第 0 年：破土动工。10 亿投资先投 60%，股东按 25% 出 1.5 亿，其余靠贷款——账上只有流出，没有一分收入。</p>
+    </div>
+    <p class="small">教学口径与第 06 节计算器一致：建设期 2 年（60%/40%）、运营年净现金流 0.95 亿元、贷款利率 4.5%、等额本息 18 个运营年还清。看完动画再去拖第 06 节的滑块，你会发现：改的不是某一年，而是整条曲线的形状。</p>
+  </div>
+</section>
+
+<section class="reveal" id="s6">
+  <h2><span class="no">06</span>计算器一：项目 IRR、资本金 IRR 与 DSCR</h2>
+  <p class="lede">教学简化模型：建设期 2 年（投资按 60%/40% 投入），运营期等额净现金流。拖动参数，看杠杆如何放大收益、又如何压低偿债覆盖率。</p>
+  <div class="calc">
+    <div class="grid2">
+      <div><label>总投资（亿元）：<output id="oInv">10</output></label><input type="range" id="iInv" min="2" max="50" step="1" value="10"></div>
+      <div><label>运营期年净现金流（建设投资口径，亿元/年，税后未扣还本付息）：<output id="oCf">0.95</output></label><input type="range" id="iCf" min="0.3" max="2.5" step="0.05" value="0.95"></div>
+      <div><label>运营年限（年）：<output id="oYrs">25</output></label><input type="range" id="iYrs" min="10" max="30" step="1" value="25"></div>
+      <div><label>资本金比例（%）：<output id="oEq">25</output></label><input type="range" id="iEq" min="20" max="50" step="1" value="25"></div>
+      <div><label>贷款利率（%）：<output id="oRate">4.5</output></label><input type="range" id="iRate" min="2.5" max="7" step="0.1" value="4.5"></div>
+      <div><label>贷款期限（年，含建设期 2 年，等额本息）：<output id="oTen">20</output></label><input type="range" id="iTen" min="10" max="28" step="1" value="20"></div>
+    </div>
+    <div class="out">
+      <div class="box"><div class="v" id="rPirr">—</div><div class="k">项目 IRR</div></div>
+      <div class="box"><div class="v" id="rEirr">—</div><div class="k">资本金 IRR</div></div>
+      <div class="box"><div class="v" id="rNpv">—</div><div class="k">项目 NPV @6%（亿元）</div></div>
+      <div class="box"><div class="v" id="rDscr">—</div><div class="k">运营期年均 DSCR</div></div>
+      <div class="box"><div class="v" id="rDs">—</div><div class="k">年还本付息（亿元）</div></div>
+    </div>
+    <div class="livechart">
+      <strong>实时图：资本金现金流逐年长什么样（随滑块即时重画）</strong>
+      <svg id="c1Svg" viewBox="0 0 880 190" role="img" aria-label="资本金现金流逐年柱状图" style="width:100%;height:auto;display:block;margin-top:8px"></svg>
+      <p class="small" style="margin:4px 0 0">负柱＝建设期出资；正柱＝运营期股东净回收。贷款还清后柱子明显跳高——那一跳就是“杠杆退出”的时刻。把贷款期限拉长，跳高推迟但前期柱子变高；把年现金流拉低，前期正柱会先变负。</p>
+      <div class="gauge-wrap" style="margin-top:10px"><span style="font-weight:700">DSCR 仪表：</span><span id="dscrGauge" style="font-size:22px;font-weight:800;color:var(--teal)">—</span><span class="small" id="dscrZone">银行舒适区 ≥1.30 · 可谈区 1.10–1.30 · 危险区 &lt;1.10</span></div>
+    </div>
+    <p class="verdict" id="verdict1"></p>
+    <p class="small">口径说明：项目现金流＝建设期 −0.6I、−0.4I，运营期每年 +CF；资本金现金流＝建设期按资本金比例出资，运营期每年 CF − 年还本付息（还清后为 CF）。DSCR＝CFADS/本息，教学中以运营净现金流近似 CFADS。真实模型须逐年编表并计入税、折旧与营运资金，本计算器只演示结构关系。</p>
+  </div>
+  <div class="callout red"><strong>银行的生死线：DSCR</strong>项目融资贷款的通行要求是运营期平均 DSCR 不低于约 1.2–1.3、最低年份不低于约 1.0–1.1（具体以各行授信政策为准）。DSCR 不达标，项目 IRR 再漂亮也贷不到款——这就是“财务可行性”与“可融资性”必须分开论证的原因，也是本书反复强调的维度。</div>
+</section>
+
+<section class="reveal" id="s7">
+  <h2><span class="no">07</span>不确定性：盈亏平衡、敏感性与蒙特卡洛</h2>
+  <p class="lede">第十二章先给传统三件套，第四篇（第 13–16 章）再把概率分析升级为完整的蒙特卡洛模拟——这是本书在同类书中最超前的一步（2016 年）。</p>
+  <figure>
+    <svg viewBox="0 0 880 190" role="img" aria-label="不确定性分析三级台阶图">
+      <g font-size="15" text-anchor="middle">
+        <rect x="30" y="100" width="250" height="60" rx="9" fill="#1d4e6b"/><text x="155" y="128" fill="#fff" font-weight="700">盈亏平衡分析</text><text x="155" y="148" fill="#fff" font-size="13.5">保本点 / 关门点在哪</text>
+        <rect x="315" y="65" width="250" height="60" rx="9" fill="#14705c"/><text x="440" y="93" fill="#fff" font-weight="700">敏感性分析</text><text x="440" y="113" fill="#fff" font-size="13.5">哪个变量最要命（单因素）</text>
+        <rect x="600" y="30" width="250" height="60" rx="9" fill="#0d5c4d"/><text x="725" y="58" fill="#fff" font-weight="700">蒙特卡洛模拟</text><text x="725" y="78" fill="#fff" font-size="13.5">多变量联合分布 → IRR 概率</text>
+      </g>
+    </svg>
+    <figcaption>图 6：从“点”到“线”到“分布”——回答的问题从“保不保本”升级为“IRR 低于 6% 的概率有多大”。</figcaption>
+  </figure>
+  <h3>亲手跑一次蒙特卡洛（教学演示）</h3>
+  <p>设定：年净现金流服从正态分布（均值＝第 6 节的取值可改），总投资服从 ±15% 三角分布。点击运行 2,000 次抽样，得到项目 IRR 的分布与“IRR＜6%（基准线）”的概率——这正是书中第十六章对政府方与社会资本方分别演示的用法：政府看“补贴超支概率”，股东看“收益不达标概率”。</p>
+  <div class="calc">
+    <div class="grid2">
+      <div><label>年净现金流均值（亿元）：<output id="oMcCf">0.95</output></label><input type="range" id="iMcCf" min="0.4" max="2" step="0.05" value="0.95"></div>
+      <div><label>现金流波动（标准差/均值，%）：<output id="oMcSd">15</output></label><input type="range" id="iMcSd" min="5" max="35" step="1" value="15"></div>
+    </div>
+    <p><button class="btn" id="btnMc" type="button">运行蒙特卡洛模拟（2,000 次）</button></p>
+    <figure>
+      <svg id="mcSvg" viewBox="0 0 880 220" role="img" aria-label="蒙特卡洛IRR分布直方图"></svg>
+      <figcaption id="mcCap">图 7：运行后显示项目 IRR 的模拟分布直方图（总投资 10 亿元、运营 25 年口径）。</figcaption>
+    </figure>
+    <p class="verdict" id="mcOut">尚未运行。</p>
+    <p class="small">书中实现路径（第 14 章）：在 Excel 中用随机数函数＋分布反变换搭建模拟平台，与财务模型连接，输出后做统计处理（均值、分位数、累计概率）。本页用浏览器代码复现同一逻辑，分布假设为教学设定。</p>
+  </div>
+  <div class="callout amber"><strong>蒙特卡洛的三个坑（第 15 章专节讨论）</strong>① 分布拍脑袋：没有历史数据支撑的分布假设，输出的概率只是“精确的假象”；② 变量相关性被忽略：车流量与经济增长率高度相关，独立抽样会低估尾部风险；③ 把模拟当决策本身：模拟给出的是风险图景，决策仍需结合各方风险偏好与合同分担安排。</div>
+</section>
+
+<section class="reveal" id="s8">
+  <h2><span class="no">08</span>计算器二：物有所值（VfM）与财政可承受能力</h2>
+  <p class="lede">第十八章的两把政府尺子：VfM 回答“用 PPP 模式比政府自己干是否更值”，财政可承受回答“政府付不付得起”。两者不过关，项目在识别阶段就应出局。</p>
+  <div class="formula">VfM 量值 ＝ PSC（公共部门比较值） − PPP 值 ；VfM 指数 ＝ VfM 量值 / PSC × 100%</div>
+  <p>PSC 的构成：政府传统模式下自行建设运营的全生命周期净成本现值 ＋ 可转移风险承担成本 ＋ 竞争性中立调整（消除税制等口径差异）。PPP 值则是政府在 PPP 模式下的全部支出（付费、补贴、配套、保留风险）现值。</p>
+  <div class="calc">
+    <div class="grid2">
+      <div><label>PSC：政府自建自营全周期成本现值（亿元）：<output id="oPsc">12.0</output></label><input type="range" id="iPsc" min="5" max="30" step="0.5" value="12"></div>
+      <div><label>PPP 值：政府 PPP 模式总支出现值（亿元）：<output id="oPpp">10.8</output></label><input type="range" id="iPpp" min="4" max="30" step="0.5" value="10.8"></div>
+      <div><label>当年全部 PPP 项目财政支出责任（亿元）：<output id="oFisc">6.0</output></label><input type="range" id="iFisc" min="1" max="20" step="0.5" value="6"></div>
+      <div><label>当年一般公共预算支出（亿元）：<output id="oBud">100</output></label><input type="range" id="iBud" min="30" max="300" step="5" value="100"></div>
+    </div>
+    <div class="out">
+      <div class="box"><div class="v" id="rVfm">—</div><div class="k">VfM 量值（亿元）</div></div>
+      <div class="box"><div class="v" id="rVfmIdx">—</div><div class="k">VfM 指数</div></div>
+      <div class="box"><div class="v" id="rFisc">—</div><div class="k">财政支出责任占比</div></div>
+    </div>
+    <div class="livechart">
+      <strong>实时对比：PSC 与 PPP 值谁更长？（条越短，政府越省）</strong>
+      <div class="vfm-row"><span>PSC 自建</span><div class="vfm-track"><div class="vfm-fill" id="vfmPscBar" style="background:#8c3b12"></div></div><span id="vfmPscVal">—</span></div>
+      <div class="vfm-row"><span>PPP 值</span><div class="vfm-track"><div class="vfm-fill" id="vfmPppBar" style="background:#0d5c4d"></div></div><span id="vfmPppVal">—</span></div>
+      <div class="vfm-row"><span>财政占比</span><div class="vfm-track"><div class="vfm-fill" id="vfmRedBar" style="background:#b42318"></div></div><span id="vfmRedVal">—</span></div>
+      <p class="small" style="margin:4px 0 0">第三条是财政支出责任占比对着 10% 红线画的：条长到 100% 即触线。拖动任意滑块，三条同时伸缩——VfM 与财政承受能力必须一起看，单看一条会误判。</p>
+    </div>
+    <p class="verdict" id="verdict2"></p>
+  </div>
+  <div class="callout red"><strong>10% 红线</strong>按财政部财金〔2015〕21 号《政府和社会资本合作项目财政承受能力论证指引》确立的规则：每一年度全部 PPP 项目需要从预算中安排的支出责任，占一般公共预算支出比例应当不超过 10%。书中（第十八章第三节）对责任识别、支出测算、能力评估、信息披露四步做了完整展开，并讨论了交易结构设计如何影响政府支出曲线。注意：第 11 节会讲到 2023 年新机制对此框架的调整。</div>
+  <div class="callout amber"><strong>书中对 VfM 的“评议”值得细读</strong>第十八章第二节专门设有“关于 PPP 项目物有所值评价的评议”：VfM 高度依赖 PSC 的假设（尤其是风险量化与折现率），不同评估者可得出相反结论。它是论证工具，不是真理机器——把 PSC 的每个假设摊开审查，比盯着 VfM 指数本身重要得多。</div>
+</section>
+
+<section class="reveal" id="s9">
+  <h2><span class="no">09</span>计算器三：可用性付费怎么定价</h2>
+  <p class="lede">非经营性项目（如市政道路、学校、医院建筑）没有使用者收费，政府按“设施可用＋服务达标”付费。可用性付费的定价逻辑，就是把投资回收与合理回报年金化。</p>
+  <div class="formula">年可用性付费 ≈ 总投资 × [ r(1＋r)<sup>n</sup> / ((1＋r)<sup>n</sup> − 1) ] ＋ 年均运维成本（再按绩效考核扣减）</div>
+  <div class="calc">
+    <div class="grid2">
+      <div><label>总投资（亿元）：<output id="oAvI">8</output></label><input type="range" id="iAvI" min="2" max="30" step="0.5" value="8"></div>
+      <div><label>合理利润率/折现率（%）：<output id="oAvR">5.5</output></label><input type="range" id="iAvR" min="3" max="9" step="0.1" value="5.5"></div>
+      <div><label>付费年限（运营期，年）：<output id="oAvN">20</output></label><input type="range" id="iAvN" min="10" max="30" step="1" value="20"></div>
+      <div><label>年均运维成本（亿元）：<output id="oAvOm">0.25</output></label><input type="range" id="iAvOm" min="0" max="1" step="0.05" value="0.25"></div>
+      <div><label>绩效考核得分（%，低于 100 按比例扣减运维付费部分）：<output id="oAvK">95</output></label><input type="range" id="iAvK" min="70" max="100" step="1" value="95"></div>
+    </div>
+    <div class="out">
+      <div class="box"><div class="v" id="rAvCap">—</div><div class="k">其中：投资回收年金（亿元/年）</div></div>
+      <div class="box"><div class="v" id="rAvTot">—</div><div class="k">考核后年付费合计（亿元/年）</div></div>
+      <div class="box"><div class="v" id="rAvSum">—</div><div class="k">全周期付费总额（亿元，未折现）</div></div>
+    </div>
+    <div class="livechart">
+      <strong>实时构成：每年政府付的钱里，哪部分是“还投资”、哪部分是“买服务”？</strong>
+      <div class="pay-stack" role="img" aria-label="年付费构成堆叠条"><div id="payCap" style="background:#0d5c4d"></div><div id="payOm" style="background:#1d4e6b"></div></div>
+      <p class="small" style="margin:6px 0 0"><span id="payCapLab">—</span> · <span id="payOmLab">—</span>。绩效得分只扣右边蓝色部分：得分从 100 拉到 70，总付费只少一小截——这正是合同谈判要争的：扣减基数到底只含运维，还是也挂钩可用性部分。</p>
+    </div>
+    <p class="small">教学简化：实务公式（财金〔2015〕21 号体系下的可用性付费公式）还区分建设成本与运营绩效付费，并对投资按合理利润率与折现率分别处理；绩效扣减规则、付费上限与调价条款以具体项目合同为准。本计算器演示年金化与绩效扣减的结构。</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 880 170" role="img" aria-label="可用性付费结构图">
+      <g font-size="15" text-anchor="middle">
+        <rect x="30" y="50" width="400" height="70" rx="9" fill="#0d5c4d"/><text x="230" y="80" fill="#fff" font-weight="700">可用性付费</text><text x="230" y="102" fill="#fff" font-size="13.5">回收投资＋合理回报 · 与“设施是否可用”挂钩</text>
+        <rect x="450" y="50" width="400" height="70" rx="9" fill="#1d4e6b"/><text x="650" y="80" fill="#fff" font-weight="700">运维绩效付费</text><text x="650" y="102" fill="#fff" font-size="13.5">回收运维成本 · 与考核得分挂钩，可扣减</text>
+        <text x="440" y="30" fill="#5a6b64">政府付费 ＝ 两部分之和，扣减机制写进合同才有效</text>
+      </g>
+    </svg>
+    <figcaption>图 8：可用性付费的双层结构——资本部分求“稳”，运维部分求“罚得动”。</figcaption>
+  </figure>
+</section>
+
+<section class="reveal" id="s10">
+  <h2><span class="no">10</span>实务篇：“鸟巢”案例与合同调价模型</h2>
+  <p class="lede">第五篇是全书的“实战”二字所在：第十七章完整披露“鸟巢”（国家体育场）PPP 项目的投标财务分析模型，第十九章把三十年合同里“价格怎么随通胀与利率调整”写成可执行的公式。</p>
+  <figure>
+    <svg viewBox="0 0 880 170" role="img" aria-label="鸟巢案例从投标到运营的四步时间线">
+      <g font-size="14" text-anchor="middle">
+        <line x1="60" y1="70" x2="820" y2="70" stroke="#5a6b64" stroke-width="3"/>
+        <circle cx="130" cy="70" r="26" fill="#0d5c4d"/><text x="130" y="76" fill="#fff" font-weight="700">1</text>
+        <circle cx="350" cy="70" r="26" fill="#1d4e6b"/><text x="350" y="76" fill="#fff" font-weight="700">2</text>
+        <circle cx="570" cy="70" r="26" fill="#7a5a17"/><text x="570" y="76" fill="#fff" font-weight="700">3</text>
+        <circle cx="790" cy="70" r="26" fill="#8c3b12"/><text x="790" y="76" fill="#fff" font-weight="700">4</text>
+        <text x="130" y="122" font-weight="700">投标模型</text><text x="130" y="142" font-size="13" fill="#5a6b64">按招标条件报价测算</text>
+        <text x="350" y="122" font-weight="700">中标调整</text><text x="350" y="142" font-size="13" fill="#5a6b64">条件变了，重算股东收益率</text>
+        <text x="570" y="122" font-weight="700">建设运营</text><text x="570" y="142" font-size="13" fill="#5a6b64">收入·成本·还本付息逐年落地</text>
+        <text x="790" y="122" font-weight="700">调价执行</text><text x="790" y="142" font-size="13" fill="#5a6b64">通胀与利率按公式进合同</text>
+        <text x="440" y="26" fill="#5a6b64">“鸟巢”案例的教学主线：同一项目，投标数与中标后数是两套数</text>
+      </g>
+    </svg>
+    <figcaption>图 9：“鸟巢”案例四步——为什么老手在中标后第一件事是重开模型，而不是庆祝。</figcaption>
+  </figure>
+  <h3>“鸟巢”案例教什么</h3>
+  <p>国家体育场是 2008 年北京奥运会主体育场，以 PPP 模式招标建设运营，是中国标志性 PPP 案例之一。书中按真实投标模型的框架展开：项目概况与编制依据、计算期设定、投资估算与资金使用计划、资金筹措、收入/成本/税金测算、借款还本付息，并给出投标财务分析结果与“中标调整后的投标方股东收益率”，最后一节讨论案例启示。教学价值在于：它展示了<strong>投标模型与中标后模型是两套数</strong>——报价竞争会压缩收益预期，中标条件（特许经营安排、政府支持条件）变化后必须重算股东收益率，这正是许多 PPP 纠纷的源头。（本页只述其框架，不引用书中具体测算数字。）</p>
+  <h3>调价模型：三十年合同不能用第一年的价格</h3>
+  <table class="data">
+    <tr><th style="width:26%">调整对象（第 19 章）</th><th style="width:37%">触发因素</th><th style="width:37%">模型要点</th></tr>
+    <tr><td>工程造价调整</td><td>建设期价格波动</td><td>总投资控制与造价调整公式，区分可调/不可调部分</td></tr>
+    <tr><td>运营维护成本调整</td><td>人工、材料、能源价格变化</td><td>按成本要素权重加权指数调整</td></tr>
+    <tr><td>价格（收费/付费）调整</td><td>通货膨胀</td><td>成本加成与价格调整公式、调价系数确定</td></tr>
+    <tr><td>政府付费调整</td><td>通胀、贷款利率变化</td><td>付费公式中嵌入指数与利率联动条款</td></tr>
+  </table>
+  <div class="formula">调价公式通式：P<sub>n</sub> ＝ P<sub>0</sub> × ( a ＋ b·L<sub>n</sub>/L<sub>0</sub> ＋ c·M<sub>n</sub>/M<sub>0</sub> ＋ … )，其中 a＋b＋c＋… ＝ 1（a 为不可调固定权重）</div>
+  <div class="callout amber"><strong>实务要点</strong>调价公式谈判时争的不是公式形式，而是三样东西：固定权重 a 多大（a 越大，社会资本自担的通胀风险越多）、用哪些官方指数（人工、材料、电价）、多久调一次与涨跌幅是否设封顶。签约时省下的每一句模糊表述，运营期都会变成争议。</div>
+</section>
+
+<section class="reveal" id="s11">
+  <h2><span class="no">11</span>时代注脚：2016 年的书 vs 2023 年后的新机制</h2>
+  <p class="lede">本书出版于 2016 年 PPP 高峰期。方法论（现金流建模、IRR/DSCR、蒙特卡洛、调价模型）至今通用，但制度框架已经换代，读时必须对照。</p>
+  <figure>
+    <svg viewBox="0 0 880 150" role="img" aria-label="2016年框架与2023年新机制对照示意">
+      <g font-size="14.5" text-anchor="middle">
+        <rect x="20" y="35" width="400" height="80" rx="10" fill="#7a5a17"/><text x="220" y="68" fill="#fff" font-weight="700">2016 · 推广期框架</text><text x="220" y="90" fill="#fff" font-size="13.5">政府付费常见 · “两评”入库 · 20–30 年</text>
+        <rect x="460" y="35" width="400" height="80" rx="10" fill="#0d5c4d"/><text x="660" y="68" fill="#fff" font-weight="700">2023 · 新机制（国办函〔2023〕115 号）</text><text x="660" y="90" fill="#fff" font-size="13.5">聚焦使用者付费 · 全面特许经营 · ≤40 年</text>
+        <text x="440" y="20" fill="#5a6b64">手艺不变，规则换代 —— 左边学方法，右边查现行口径</text>
+      </g>
+    </svg>
+    <figcaption>图 10：一页对照先立住，再看下表逐项核对，避免把旧规则套到新项目上。</figcaption>
+  </figure>
+  <table class="data">
+    <tr><th style="width:30%">维度</th><th style="width:35%">书中时代（2014–2019）</th><th style="width:35%">2023 年新机制后</th></tr>
+    <tr><td>政策框架</td><td>财金〔2015〕21 号等文件下的推广期，政府付费类项目大量上马</td><td>国办函〔2023〕115 号《关于规范实施政府和社会资本合作新机制的指导意见》：聚焦使用者付费、全部采取特许经营模式、优先民营企业参与</td></tr>
+    <tr><td>政府付费</td><td>可用性付费类项目常见（第 9 节模型即源于此）</td><td>新机制下政府付费只能按规定补贴运营、不得补贴建设成本；纯政府付费项目空间大幅收窄</td></tr>
+    <tr><td>论证要求</td><td>VfM＋财政承受能力“两评”</td><td>特许经营方案与实施审查强化，存量项目另行规范处置；具体口径以现行文件为准</td></tr>
+    <tr><td>期限</td><td>常见 20–30 年</td><td>特许经营期限原则上不超过 40 年</td></tr>
+  </table>
+  <div class="callout blue"><strong>怎么用这本书（2026 年读法）</strong>把第二、三、四篇当“手艺”学（建模与风险分析不过时），把第一、五篇的制度与案例当“历史与结构”读，凡涉及现行政策口径（付费规则、论证程序、期限）一律以国办函〔2023〕115 号及后续配套文件为准，不要直接把 2016 年的规则套到新项目上。</div>
+</section>
+
+<section class="reveal" id="s12">
+  <h2><span class="no">12</span>术语表</h2>
+  <div class="sec-banner"><div class="ic"><svg viewBox="0 0 64 64" role="img" aria-label="术语表图标"><rect x="6" y="6" width="52" height="52" rx="8" fill="#0d5c4d"/><text x="32" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">IRR</text><text x="32" y="47" text-anchor="middle" fill="#fff" font-size="11">DSCR · VfM</text></svg></div><p><strong>查词方法：</strong>先看中文全称，再看它“归谁管”——IRR 归股东与政府判断收益，DSCR 归银行判断能不能贷，VfM 与财政承受能力归政府判断该不该用 PPP。十五个词，按这三组记最快。</p></div>
+  <dl class="gloss">
+    <dt>PPP</dt><dd>Public-Private Partnership，政府和社会资本合作：政府与社会资本以长期合同分工提供公共产品/服务。</dd>
+    <dt>SPV / 项目公司</dt><dd>为单个 PPP 项目专门设立的公司，承接特许经营权、融资与运营，风险与母公司隔离。</dd>
+    <dt>项目融资</dt><dd>以项目自身现金流与资产为主要还款来源与担保的融资方式，债权人追索权有限。</dd>
+    <dt>项目 IRR</dt><dd>项目投资现金流量（不分资金来源）对应的内部收益率，衡量项目本身盈利能力。</dd>
+    <dt>资本金 IRR</dt><dd>资本金现金流量（扣除还本付息后）对应的内部收益率，衡量股东回报。</dd>
+    <dt>DSCR</dt><dd>Debt Service Coverage Ratio，偿债覆盖率＝可用于偿债的现金流（CFADS）/ 当期还本付息额。</dd>
+    <dt>CFADS</dt><dd>Cash Flow Available for Debt Service，可用于偿债的现金流，通常为经营现金流扣除税费与必要营运支出后口径。</dd>
+    <dt>PSC</dt><dd>Public Sector Comparator，公共部门比较值：政府传统模式自建自营的全生命周期成本现值基准。</dd>
+    <dt>VfM</dt><dd>Value for Money，物有所值：PSC 与 PPP 值的差额，衡量采用 PPP 模式是否比传统模式更划算。</dd>
+    <dt>财政可承受能力</dt><dd>全部 PPP 项目年度财政支出责任占一般公共预算支出的比例（论证红线 10%）等评估。</dd>
+    <dt>可行性缺口补助</dt><dd>使用者付费不足以覆盖成本与合理回报时，政府给予的补贴安排。</dd>
+    <dt>可用性付费</dt><dd>政府依据设施可用性与服务绩效向项目公司支付的费用，含投资回收与运维绩效两部分。</dd>
+    <dt>蒙特卡洛模拟</dt><dd>对关键变量设定概率分布并大量随机抽样，得到结果指标概率分布的风险分析方法。</dd>
+    <dt>特许经营</dt><dd>政府授予社会资本在一定期限内投资建设运营特定基础设施并获得收益的权利安排。</dd>
+    <dt>调价公式</dt><dd>合同中约定的价格/付费随通胀、要素价格、利率变化调整的加权指数公式。</dd>
+  </dl>
+</section>
+
+<section class="reveal" id="app">
+  <h2>附录：来源与使用说明</h2>
+  <h3>一手与书目来源</h3>
+  <ul>
+    <li>书目信息（作者、出版社、2016 年 11 月、ISBN 9787508667744、426 页、约 31.4 万字）与六篇二十章目录、内容简介、作者简介：京东图书商品页转录，经公开书目页面核对：<a href="https://book.tinynews.org/books/12058286" target="_blank" rel="noopener">书目与目录转录页</a>（原京东商品编码 11043323539）。</li>
+    <li>财政承受能力 10% 规则：《政府和社会资本合作项目财政承受能力论证指引》（财金〔2015〕21 号）确立的通行规则。</li>
+    <li>新机制框架：《关于规范实施政府和社会资本合作新机制的指导意见》（国办函〔2023〕115 号）——聚焦使用者付费、特许经营模式等要点。</li>
+    <li>企业所得税“三免三减半”：公共基础设施项目企业所得税优惠的通行规定，适用条件以现行税法与项目认定为准。</li>
+  </ul>
+  <h3>本页口径</h3>
+  <ul>
+    <li>本页为原创教学讲解：所有计算器数字、蒙特卡洛参数与示例均为教学设定，不是书中原例数据；“鸟巢”案例仅述其在书中披露的分析框架，未引用其具体测算数字。</li>
+    <li>书中个别小节标题在公开转录中存在讹误（如操作流程小节的重复字样），本页只引用可确认的篇、章结构。</li>
+    <li>DSCR 门槛、资本金 IRR 区间等为行业通行经验值，实际项目以授信政策与合同为准。</li>
+  </ul>
+</section>
+<footer>《PPP项目财务评价实战指南》教程 · 推荐选读教材（中级）第 11 本 · 本页为独立编写的教学材料，与原书作者及出版社无隶属关系。</footer>
+</div>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function irr(cfs){
+  function npv(r){var s=0;for(var t=0;t<cfs.length;t++){s+=cfs[t]/Math.pow(1+r,t);}return s;}
+  var lo=-0.9,hi=2.0,flo=npv(lo),fhi=npv(hi);
+  if(flo*fhi>0)return null;
+  for(var i=0;i<200;i++){var mid=(lo+hi)/2,fm=npv(mid);if(Math.abs(fm)<1e-10)return mid;if(flo*fm<0){hi=mid;fhi=fm;}else{lo=mid;flo=fm;}}
+  return (lo+hi)/2;
+}
+function npvAt(cfs,r){var s=0;for(var t=0;t<cfs.length;t++){s+=cfs[t]/Math.pow(1+r,t);}return s;}
+function fmt(x,d){return (x*100).toFixed(d===undefined?1:d)+"%";}
+
+/* Calculator 1 */
+var inv=$("iInv"),cf=$("iCf"),yrs=$("iYrs"),eq=$("iEq"),rate=$("iRate"),ten=$("iTen");
+function calc1(){
+  $("oInv").textContent=inv.value; $("oCf").textContent=(+cf.value).toFixed(2); $("oYrs").textContent=yrs.value;
+  $("oEq").textContent=eq.value; $("oRate").textContent=(+rate.value).toFixed(1); $("oTen").textContent=ten.value;
+  var I=+inv.value, CF=+cf.value, N=+yrs.value, eqr=+eq.value/100, r=+rate.value/100, T=+ten.value;
+  var debt=I*(1-eqr), opYears=Math.max(1,T-2);
+  var ds = r>0 ? debt*r/(1-Math.pow(1+r,-opYears)) : debt/opYears;
+  var pcf=[-0.6*I,-0.4*I], ecf=[-0.6*I*eqr,-0.4*I*eqr];
+  for(var y=0;y<N;y++){pcf.push(CF); ecf.push(y<opYears? CF-ds : CF);}
+  var pirr=irr(pcf), eirr=irr(ecf), npv=npvAt(pcf,0.06);
+  var dscr = ds>0 ? CF/ds : Infinity;
+  $("rPirr").textContent=pirr===null?"无解":fmt(pirr);
+  $("rEirr").textContent=eirr===null?"无解":fmt(eirr);
+  $("rNpv").textContent=npv.toFixed(2);
+  $("rDscr").textContent=isFinite(dscr)?dscr.toFixed(2):"—";
+  $("rDs").textContent=ds.toFixed(2);
+  var v=$("verdict1"),msgs=[];
+  if(pirr!==null&&eirr!==null){
+    if(eirr>pirr+0.005)msgs.push("杠杆为正效应：贷款利率低于项目回报，资本金 IRR 被放大到项目 IRR 之上。");
+    else if(eirr<pirr-0.005)msgs.push("杠杆为负效应：项目回报低于融资成本，借钱越多股东亏得越快——先修项目本身，别先谈融资结构。");
+  }
+  if(isFinite(dscr)){msgs.push(dscr>=1.3?"DSCR 达到银行舒适区（≥1.3），可融资性较好。":(dscr>=1.1?"DSCR 处于可谈区（1.1–1.3），银行可能要求增信、拉长贷款期或提高资本金比例。":"DSCR 低于 1.1，银行大概率拒贷：需要提价、补补贴、降投资或增资本金。"));}
+  v.textContent=msgs.join(" ");
+  v.className="verdict "+(isFinite(dscr)&&dscr<1.1?"bad":"good");
+}
+[inv,cf,yrs,eq,rate,ten].forEach(function(el){el.addEventListener("input",calc1);});
+calc1();
+
+/* Monte Carlo */
+function randn(){var u=0,v=0;while(u===0)u=Math.random();while(v===0)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+$("btnMc").addEventListener("click",function(){
+  var mean=+$("iMcCf").value, sdPct=+$("iMcSd").value/100, I0=10, N=25, runs=2000, res=[];
+  for(var k=0;k<runs;k++){
+    var cfv=Math.max(0.05, mean*(1+randn()*sdPct));
+    var iv=I0*(0.85+ (Math.random()+Math.random())/2*0.30); /* triangular-ish 0.85–1.15 */
+    var cfs=[-0.6*iv,-0.4*iv]; for(var y=0;y<N;y++)cfs.push(cfv);
+    var r=irr(cfs); if(r!==null)res.push(r);
+  }
+  res.sort(function(a,b){return a-b;});
+  var below=0; res.forEach(function(r){if(r<0.06)below++;});
+  var med=res[Math.floor(res.length/2)], p10=res[Math.floor(res.length*0.1)], p90=res[Math.floor(res.length*0.9)];
+  var min=-0.02,max=0.22,bins=22,counts=new Array(bins).fill(0);
+  res.forEach(function(r){var b=Math.floor((r-min)/(max-min)*bins); if(b<0)b=0; if(b>=bins)b=bins-1; counts[b]++;});
+  var cmax=Math.max.apply(null,counts), svg=$("mcSvg"), W=880,H=220,bw=W/bins, parts=[];
+  for(var b2=0;b2<bins;b2++){var h=counts[b2]/cmax*150; var x0=b2/(max-min); var irrVal=min+b2*(max-min)/bins; var col=irrVal<0.06?"#b42318":"#0d5c4d"; parts.push('<rect x="'+(b2*bw+2).toFixed(1)+'" y="'+(190-h).toFixed(1)+'" width="'+(bw-4).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+col+'"/>');}
+  var sixX=(0.06-min)/(max-min)*W;
+  parts.push('<line x1="'+sixX+'" y1="20" x2="'+sixX+'" y2="190" stroke="#b7791f" stroke-width="2.5"/>');
+  parts.push('<text x="'+Math.min(sixX+8,W-150)+'" y="34" font-size="14" fill="#b7791f">基准线 6%</text>');
+  parts.push('<text x="6" y="212" font-size="13" fill="#5a6b64">-2%</text><text x="'+(W/2-14)+'" y="212" font-size="13" fill="#5a6b64">10%</text><text x="'+(W-40)+'" y="212" font-size="13" fill="#5a6b64">22%</text>');
+  svg.innerHTML=parts.join("");
+  $("mcOut").textContent="模拟 "+res.length+" 次：项目 IRR 中位数 "+fmt(med)+"，P10 "+fmt(p10)+"，P90 "+fmt(p90)+"；IRR 低于 6% 的概率约 "+(below/res.length*100).toFixed(0)+"%（红色柱）。这就是敏感性分析给不了的答案：不是“会不会变差”，而是“变差到不可接受的概率有多大”。";
+});
+$("iMcCf").addEventListener("input",function(){$("oMcCf").textContent=(+$("iMcCf").value).toFixed(2);});
+$("iMcSd").addEventListener("input",function(){$("oMcSd").textContent=$("iMcSd").value;});
+
+/* Calculator 2: VfM */
+var psc=$("iPsc"),ppp=$("iPpp"),fisc=$("iFisc"),bud=$("iBud");
+function calc2(){
+  $("oPsc").textContent=(+psc.value).toFixed(1); $("oPpp").textContent=(+ppp.value).toFixed(1);
+  $("oFisc").textContent=(+fisc.value).toFixed(1); $("oBud").textContent=bud.value;
+  var vfm=+psc.value-+ppp.value, idx=vfm/+psc.value, ratio=+fisc.value/+bud.value;
+  $("rVfm").textContent=vfm.toFixed(2);
+  $("rVfmIdx").textContent=fmt(idx);
+  $("rFisc").textContent=fmt(ratio,2);
+  var v=$("verdict2");
+  var m1=vfm>0?("VfM 为正：PPP 模式比政府自建便宜 "+vfm.toFixed(2)+" 亿元（现值），定量评价通过——但请先审查 PSC 的风险量化与折现率假设。"):("VfM 为负或零：按现假设 PPP 不比政府自建划算，识别阶段应重新设计交易结构或放弃 PPP 模式。");
+  var m2=ratio<=0.10?("财政支出责任占比 "+fmt(ratio,2)+"，在 10% 红线之内。"):("财政支出责任占比 "+fmt(ratio,2)+"，已突破 10% 红线：当年不得再安排新的政府付费/补助类项目入库。");
+  v.textContent=m1+" "+m2; v.className="verdict "+((vfm>0&&ratio<=0.10)?"good":"bad");
+}
+[psc,ppp,fisc,bud].forEach(function(el){el.addEventListener("input",calc2);});
+calc2();
+
+/* Calculator 3: availability payment */
+var aI=$("iAvI"),aR=$("iAvR"),aN=$("iAvN"),aOm=$("iAvOm"),aK=$("iAvK");
+function calc3(){
+  $("oAvI").textContent=(+aI.value).toFixed(1); $("oAvR").textContent=(+aR.value).toFixed(1);
+  $("oAvN").textContent=aN.value; $("oAvOm").textContent=(+aOm.value).toFixed(2); $("oAvK").textContent=aK.value;
+  var I=+aI.value,r=+aR.value/100,n=+aN.value,om=+aOm.value,k=+aK.value/100;
+  var cap=I*r/(1-Math.pow(1+r,-n));
+  var tot=cap+om*k;
+  $("rAvCap").textContent=cap.toFixed(3);
+  $("rAvTot").textContent=tot.toFixed(3);
+  $("rAvSum").textContent=(tot*n).toFixed(1);
+}
+[aI,aR,aN,aOm,aK].forEach(function(el){el.addEventListener("input",calc3);});
+calc3();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(id){return document.getElementById(id);}
+/* ---- scroll reveals ---- */
+var revs = document.querySelectorAll(".reveal");
+if(reduced || !("IntersectionObserver" in window)){ revs.forEach(function(el){el.classList.add("in");}); }
+else{
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); },{threshold:0.08});
+  revs.forEach(function(el){ io.observe(el); });
+}
+/* ---- count-ups ---- */
+function countUp(el){
+  var to = parseFloat(el.getAttribute("data-to")), t0 = null;
+  if(reduced){ el.textContent = to.toLocaleString("zh-CN"); return; }
+  function tick(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/950); var v=Math.round(to*(1-Math.pow(1-k,3))); el.textContent=v.toLocaleString("zh-CN"); if(k<1)requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll(".countup").forEach(countUp);
+
+/* ---- playable 30-year cash-flow explainer ---- */
+var I=10, CF=0.95, eqr=0.25, rate=0.045, debt=I*(1-eqr), opY=18;
+var ds = debt*rate/(1-Math.pow(1+rate,-opY));
+var pCF=[-6,-4], eCF=[-1.5,-1.0];
+for(var y=0;y<25;y++){ pCF.push(CF); eCF.push(y<opY? CF-ds : CF); }
+var cum=[], s=0; pCF.forEach(function(v){ s+=v; cum.push(s); });
+var cur=0, timer=null, barsEl=$("pBars");
+if(barsEl){
+  var maxA=6, html="";
+  pCF.forEach(function(v,i){ var h=Math.max(6, Math.abs(v)/maxA*100); html+='<div class="p-bar '+(v<0?"neg":"pos")+'" data-i="'+i+'" style="height:'+h+'%" title="第'+i+'年 '+v.toFixed(2)+'亿"></div>'; });
+  barsEl.innerHTML=html;
+}
+function story(i){
+  if(i===0) return "第 0 年：破土动工。10 亿投资先投 60%，股东按 25% 出 1.5 亿，其余靠贷款——账上只有流出，没有一分收入。";
+  if(i===1) return "第 1 年：建设收尾，再投 40%。累计项目现金流探底到 −10 亿，这正是三张表里“项目投资现金流”最深的谷底。";
+  if(i<2+opY) return "第 "+i+" 年：已运营。每年经营净现金流 0.95 亿，先拿 "+ds.toFixed(2)+" 亿还银行本息，股东当年只剩 "+eCF[i].toFixed(2)+" 亿——DSCR＝0.95÷"+ds.toFixed(2)+"≈"+(CF/ds).toFixed(2)+"，银行盯的就是这个比值。";
+  if(i===2+opY) return "第 "+i+" 年：贷款全部还清！从这一年起 0.95 亿全归项目，资本金柱子明显跳高——对比第 06 节实时图里的同一跳。";
+  return "第 "+i+" 年：无债运营期。累计项目现金流 "+cum[i].toFixed(2)+" 亿，早已转正；剩下的年份都在为 IRR 的“远期权重”投票——这也是折现率如此关键的原因。";
+}
+function renderPlayer(){
+  if(!$("pYear"))return;
+  $("pYear").textContent="第 "+cur+" 年";
+  $("pPhase").textContent = cur<2 ? "建设期 · 大额投入" : (cur<2+opY ? "运营＋还贷期 · 先还银行" : "无债运营期 · 现金流全归项目");
+  $("pCf").textContent=(pCF[cur]>=0?"+":"")+pCF[cur].toFixed(2)+" 亿";
+  $("pEq").textContent=(eCF[cur]>=0?"+":"")+eCF[cur].toFixed(2)+" 亿";
+  $("pCum").textContent=(cum[cur]>=0?"+":"")+cum[cur].toFixed(2)+" 亿";
+  $("pNote").textContent = cur<2 ? "股东出资 "+Math.abs(eCF[cur]).toFixed(2)+" 亿，银行同步放款" : (cur<2+opY ? "先还本息 "+ds.toFixed(2)+" 亿，股东剩 "+eCF[cur].toFixed(2)+" 亿" : "无还本付息，全额留存");
+  $("pStory").textContent=story(cur);
+  $("pScrub").value=cur;
+  $("pProg").style.width=(cur/(pCF.length-1)*100)+"%";
+  barsEl.querySelectorAll(".p-bar").forEach(function(b){ b.classList.toggle("cur", +b.getAttribute("data-i")===cur); });
+}
+function stopPlay(){ if(timer){clearInterval(timer); timer=null; $("pPlay").textContent="▶ 播放 30 年";} }
+if($("pPlay")){
+  renderPlayer();
+  $("pPlay").addEventListener("click",function(){
+    if(timer){ stopPlay(); return; }
+    if(cur>=pCF.length-1) cur=0;
+    $("pPlay").textContent="⏸ 暂停";
+    timer=setInterval(function(){ if(cur>=pCF.length-1){ stopPlay(); return; } cur++; renderPlayer(); }, +$("pSpeed").value);
+  });
+  $("pSpeed").addEventListener("change",function(){ if(timer){ stopPlay(); $("pPlay").click(); } });
+  $("pPrev").addEventListener("click",function(){ stopPlay(); cur=Math.max(0,cur-1); renderPlayer(); });
+  $("pNext").addEventListener("click",function(){ stopPlay(); cur=Math.min(pCF.length-1,cur+1); renderPlayer(); });
+  $("pReset").addEventListener("click",function(){ stopPlay(); cur=0; renderPlayer(); });
+  $("pScrub").addEventListener("input",function(){ stopPlay(); cur=+$("pScrub").value; renderPlayer(); });
+  barsEl.addEventListener("click",function(e){ var b=e.target.closest(".p-bar"); if(b){ stopPlay(); cur=+b.getAttribute("data-i"); renderPlayer(); } });
+}
+
+/* ---- Calc 1 live SVG chart + gauge ---- */
+function irr2(cfs){ function npv(r){var s2=0;for(var t=0;t<cfs.length;t++)s2+=cfs[t]/Math.pow(1+r,t);return s2;} var lo=-0.9,hi=2,flo=npv(lo); if(flo*npv(hi)>0)return null; for(var i=0;i<120;i++){var m=(lo+hi)/2,fm=npv(m); if(flo*fm<0)hi=m; else {lo=m;flo=fm;}} return (lo+hi)/2; }
+function drawC1(){
+  var svg=$("c1Svg"); if(!svg)return;
+  var Iv=+$("iInv").value, cfv=+$("iCf").value, N=+$("iYrs").value, eq=+$("iEq").value/100, r=+$("iRate").value/100, T=+$("iTen").value;
+  var d=Iv*(1-eq), oy=Math.max(1,T-2), dsv=r>0? d*r/(1-Math.pow(1+r,-oy)) : d/oy;
+  var arr=[-0.6*Iv*eq,-0.4*Iv*eq]; for(var k=0;k<N;k++)arr.push(k<oy? cfv-dsv : cfv);
+  var W=880,H=190,base=130,bw=W/arr.length,mx=Math.max.apply(null,arr.map(Math.abs).concat([0.5]));
+  var parts=['<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="#5a6b64" stroke-width="1.5"/>'];
+  arr.forEach(function(v,i){ var h=Math.abs(v)/mx*95, x=i*bw+3, y=v>=0? base-h : base; parts.push('<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-6).toFixed(1)+'" height="'+Math.max(2,h).toFixed(1)+'" rx="3" fill="'+(v<0?"#b42318":"#0d5c4d")+'"><title>第'+i+'年 '+(v>=0?"+":"")+v.toFixed(2)+'亿</title></rect>'); });
+  parts.push('<text x="6" y="18" font-size="13" fill="#5a6b64">红＝出资年 · 绿＝回收年 · 悬停看每年金额</text>');
+  svg.innerHTML=parts.join("");
+  var dscr = dsv>0? cfv/dsv : 0;
+  var g=$("dscrGauge"); g.textContent=dscr.toFixed(2); g.style.color = dscr>=1.3? "var(--teal)" : (dscr>=1.1? "var(--amber)" : "var(--red)");
+}
+["iInv","iCf","iYrs","iEq","iRate","iTen"].forEach(function(id){ var el=$(id); if(el)el.addEventListener("input",drawC1); });
+drawC1();
+
+/* ---- Calc 2 VfM bars ---- */
+function drawVfm(){
+  if(!$("vfmPscBar"))return;
+  var psc=+$("iPsc").value, ppp=+$("iPpp").value, ratio=+$("iFisc").value/+$("iBud").value, mx=Math.max(psc,ppp);
+  $("vfmPscBar").style.width=(psc/mx*100)+"%"; $("vfmPppBar").style.width=(ppp/mx*100)+"%";
+  $("vfmRedBar").style.width=Math.min(100, ratio/0.10*100)+"%";
+  $("vfmPscVal").textContent=psc.toFixed(1)+" 亿"; $("vfmPppVal").textContent=ppp.toFixed(1)+" 亿"; $("vfmRedVal").textContent=(ratio*100).toFixed(2)+"% / 10%";
+}
+["iPsc","iPpp","iFisc","iBud"].forEach(function(id){ var el=$(id); if(el)el.addEventListener("input",drawVfm); });
+drawVfm();
+
+/* ---- Calc 3 pay stack ---- */
+function drawPay(){
+  if(!$("payCap"))return;
+  var cap=parseFloat($("rAvCap").textContent)||0, tot=parseFloat($("rAvTot").textContent)||0, om=Math.max(0,tot-cap);
+  var sum=Math.max(0.0001,cap+om);
+  $("payCap").style.width=(cap/sum*100)+"%"; $("payOm").style.width=(om/sum*100)+"%";
+  $("payCapLab").textContent="投资回收年金 "+cap.toFixed(3)+" 亿/年（绿）";
+  $("payOmLab").textContent="考核后运维付费 "+om.toFixed(3)+" 亿/年（蓝）";
+}
+["iAvI","iAvR","iAvN","iAvOm","iAvK"].forEach(function(id){ var el=$(id); if(el)el.addEventListener("input",function(){ setTimeout(drawPay,0); }); });
+drawPay();
+})();
+</script>
+</body>
+</html>

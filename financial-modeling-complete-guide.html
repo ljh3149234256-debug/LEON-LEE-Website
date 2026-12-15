@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>《财务建模：设计、构建及应用的完整指南》第3版 · 详细教程</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#edf1f4; --ink:#17233a; --ink2:#43536e;
+    --line:#d5dce4; --teal:#0e7c7b; --teal-soft:#e0f0ef; --amber:#b57e14; --amber-soft:#faf0da;
+    --blue:#2456c8; --blue-soft:#e3ebfc; --red:#b3372e; --red-soft:#fae7e4; --green:#2e7d46; --green-soft:#e4f2e8;
+    --shadow:0 2px 14px rgba(23,35,58,.08);
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e131c; --surface:#171f2d; --surface2:#1e2939; --ink:#e9edf4; --ink2:#a9b6c9;
+      --line:#2c3a4f; --teal:#45bcb8; --teal-soft:#17393a; --amber:#e2ab3e; --amber-soft:#3a2f14;
+      --blue:#8fb0f5; --blue-soft:#1d2c52; --red:#ef9a92; --red-soft:#452220; --green:#7cc793; --green-soft:#1c3524;
+      --shadow:0 2px 14px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman", Times, "STKaiti", "华文楷体", KaiTi, serif;
+    font-size:17px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;}
+  #progress{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--teal); z-index:60;}
+  .wrap{max-width:1060px; margin:0 auto; padding:0 18px 64px;}
+  h1,h2,h3,h4,p,li,td,th,span,div,a,label,button,input,select,option,figcaption,strong,em,code{
+    font-family:"Times New Roman", Times, "STKaiti", "华文楷体", KaiTi, serif;
+  }
+  /* ---------- 头部 ---------- */
+  header.hero{padding:40px 0 8px;}
+  .level-tag{display:inline-block; border:1.5px solid var(--teal); color:var(--teal); border-radius:999px; padding:2px 14px; font-size:15px; letter-spacing:.06em; margin-bottom:14px;}
+  h1{font-size:clamp(27px,5.4vw,42px); line-height:1.3; margin:0 0 10px; font-weight:700;}
+  h1 .en{display:block; font-size:clamp(15px,2.6vw,20px); color:var(--ink2); font-weight:400; margin-top:8px; line-height:1.45;}
+  .hero-sub{color:var(--ink2); font-size:17px; max-width:46em; margin:6px 0 0;}
+  .basis{background:var(--teal-soft); border-radius:10px; padding:12px 16px; margin:18px 0 0; font-size:15.5px; line-height:1.7;}
+  .basis strong{color:var(--teal);}
+  /* ---------- 关键数字 ---------- */
+  .keynums{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 6px;}
+  .keynum{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 10px 12px; text-align:center; box-shadow:var(--shadow);}
+  .keynum .n{font-size:clamp(26px,5vw,38px); font-weight:700; color:var(--teal); line-height:1.15;}
+  .keynum .n small{font-size:.55em; font-weight:400; color:var(--ink2);}
+  .keynum .t{font-size:14.5px; color:var(--ink2); margin-top:4px; line-height:1.5;}
+  /* ---------- 目录 ---------- */
+  nav.contents{background:var(--surface); border:1px solid var(--line); border-top:4px solid var(--teal); border-radius:12px; padding:20px 22px 10px; margin:26px 0 8px; box-shadow:var(--shadow);}
+  nav.contents h2{margin:0 0 6px; font-size:21px;}
+  nav.contents ol{list-style:none; margin:0; padding:0;}
+  nav.contents li{border-top:1px solid var(--line);}
+  nav.contents li:first-of-type{border-top:none;}
+  nav.contents a{display:flex; gap:12px; align-items:baseline; padding:10px 4px; color:var(--ink); text-decoration:none; min-height:44px;}
+  nav.contents a:hover{color:var(--teal);}
+  nav.contents .no{color:var(--teal); font-weight:700; min-width:2.2em; text-align:right;}
+  nav.contents .ct{font-weight:700;}
+  nav.contents .cd{color:var(--ink2); font-size:15px; font-weight:400;}
+  /* ---------- 章节 ---------- */
+  section{margin-top:44px;}
+  section > h2{font-size:clamp(22px,4vw,29px); line-height:1.35; margin:0 0 6px; padding-bottom:8px; border-bottom:2.5px solid var(--teal);}
+  section > h2 .secno{color:var(--teal); margin-right:.4em;}
+  section > .lede{color:var(--ink2); margin:8px 0 14px; max-width:48em;}
+  h3{font-size:20px; margin:26px 0 8px;}
+  p{margin:10px 0;}
+  ul.tight, ol.tight{margin:8px 0; padding-left:1.4em;}
+  ul.tight li, ol.tight li{margin:5px 0;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; box-shadow:var(--shadow);}
+  .card h3:first-child, .card h4:first-child{margin-top:0;}
+  .note{background:var(--amber-soft); border-radius:10px; padding:12px 16px; margin:14px 0; font-size:15.5px;}
+  .note strong{color:var(--amber);}
+  .warn{background:var(--red-soft); border-radius:10px; padding:12px 16px; margin:14px 0; font-size:15.5px;}
+  .warn strong{color:var(--red);}
+  .okbox{background:var(--green-soft); border-radius:10px; padding:12px 16px; margin:14px 0; font-size:15.5px;}
+  .okbox strong{color:var(--green);}
+  figure{margin:18px 0;}
+  figure svg{width:100%; height:auto; display:block;}
+  figcaption{color:var(--ink2); font-size:14.5px; text-align:center; margin-top:8px; line-height:1.6;}
+  code{background:var(--surface2); border-radius:5px; padding:1px 6px; font-size:.92em;}
+  /* ---------- 表格 ---------- */
+  .tblwrap{overflow:hidden; border:1px solid var(--line); border-radius:12px; margin:16px 0; background:var(--surface); box-shadow:var(--shadow);}
+  table{width:100%; border-collapse:collapse; table-layout:fixed; font-size:15.5px; line-height:1.55;}
+  th, td{padding:9px 12px; border-top:1px solid var(--line); vertical-align:top; word-wrap:break-word; overflow-wrap:anywhere;}
+  thead th{border-top:none; background:var(--surface2); text-align:left; font-size:15px;}
+  td.num, th.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  td.c, th.c{text-align:center;}
+  tr.hl td{background:var(--teal-soft); font-weight:700;}
+  tr.sub td{background:var(--surface2);}
+  /* ---------- 交互通用 ---------- */
+  .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 20px; margin:6px 0 14px;}
+  .ctl label{display:block; font-size:15px; color:var(--ink2); margin-bottom:2px;}
+  .ctl .row{display:flex; align-items:center; gap:10px;}
+  .ctl input[type="range"]{flex:1; min-height:2.25rem; accent-color:var(--teal);}
+  .ctl input[type="number"]{width:96px; padding:4px 8px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:16px; text-align:right;}
+  .ctl .val{font-weight:700; color:var(--teal); min-width:4.2em; text-align:right; font-variant-numeric:tabular-nums;}
+  .btn{background:var(--teal); color:#fff; border:none; border-radius:9px; padding:8px 20px; font-size:16px; cursor:pointer; min-height:44px;}
+  .btn:hover{opacity:.88;}
+  .badge{display:inline-block; border-radius:999px; padding:2px 14px; font-size:15px; font-weight:700;}
+  .badge.ok{background:var(--green-soft); color:var(--green);}
+  .badge.bad{background:var(--red-soft); color:var(--red);}
+  /* 章节浏览器 */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0;}
+  .chip{border:1.5px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:6px 14px; font-size:15px; cursor:pointer; min-height:40px;}
+  .chip:hover{border-color:var(--teal);}
+  .chip.on{background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700;}
+  .ch-detail{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; box-shadow:var(--shadow);}
+  .ch-detail .meta{color:var(--ink2); font-size:15px;}
+  .phasebar{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0 4px;}
+  .phase{background:var(--surface2); border-radius:10px; padding:10px 12px; font-size:14.5px; line-height:1.55;}
+  .phase b{display:block; color:var(--teal); font-size:15.5px;}
+  /* 颜色规范演示 */
+  .celldemo{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:12px 0;}
+  .celldemo .cd{border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface); font-size:15px;}
+  .celldemo .sample{font-size:21px; font-weight:700; text-align:right; font-variant-numeric:tabular-nums;}
+  .inp-blue{color:var(--blue);} .fml-ink{color:var(--ink);} .lnk-green{color:var(--green);}
+  /* 敏感性热力 */
+  table.sens td{font-variant-numeric:tabular-nums;}
+  /* 术语表 */
+  dl.gloss{margin:0;}
+  dl.gloss dt{font-weight:700; margin-top:14px;}
+  dl.gloss dt .en{color:var(--ink2); font-weight:400; font-size:15px;}
+  dl.gloss dd{margin:2px 0 0; color:var(--ink2); font-size:15.5px;}
+  footer{margin-top:56px; border-top:1px solid var(--line); padding-top:16px; color:var(--ink2); font-size:14.5px; line-height:1.7;}
+  a{color:var(--teal);}
+  /* 动效 - 生动版 */
+  .rv{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
+  .rv.in{opacity:1; transform:none;}
+  .bar{transition:height .9s cubic-bezier(.2,.8,.2,1), width .8s ease, y .9s ease;}
+  /* Hero 视觉舞台 */
+  .hero-stage{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 18px 10px; margin:18px 0 4px; box-shadow:var(--shadow); overflow:hidden;}
+  .hero-stage h3{margin:0 0 4px; font-size:17px;}
+  .hero-stage p{margin:0; font-size:14.5px; color:var(--ink2);}
+  @keyframes dashmove{to{stroke-dashoffset:-28;}}
+  @keyframes pulseDot{0%,100%{opacity:1; r:6}50%{opacity:.45; r:9}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  @keyframes growBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .flowdash{stroke-dasharray:7 7; animation:dashmove 1.2s linear infinite;}
+  .pulse-dot{animation:pulseDot 1.8s ease-in-out infinite;}
+  .floaty{animation:floaty 3.2s ease-in-out infinite;}
+  /* 章节视觉横幅 */
+  .viz-banner{display:flex; gap:14px; align-items:stretch; margin:16px 0; }
+  .viz-banner .viz-icon{flex:0 0 86px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:34px; line-height:1;}
+  .viz-banner .viz-text{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px;}
+  .viz-banner .viz-text strong{display:block; font-size:16.5px;}
+  .viz-banner .viz-text span{font-size:14.5px; color:var(--ink2); line-height:1.55; display:block;}
+  /* 播放器 */
+  .player{background:var(--ink); color:#fff; border-radius:16px; padding:18px; margin:18px 0; overflow:hidden;}
+  .player h3{color:#fff; margin:0 0 2px;}
+  .player p{color:#cbd5e1;}
+  .player-bar{height:8px; background:rgba(255,255,255,.18); border-radius:99px; overflow:hidden; margin:14px 0;}
+  .player-fill{height:100%; background:var(--teal); width:0%; transition:width .6s ease; border-radius:99px;}
+  .player-controls{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px;}
+  .pbtn{background:#fff; color:var(--ink); border:none; border-radius:999px; padding:9px 18px; font-weight:700; cursor:pointer; min-height:44px;}
+  .pbtn.secondary{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35);}
+  .pbtn:disabled{opacity:.45;}
+  .step-dots{display:flex; gap:6px; flex-wrap:wrap; margin:10px 0;}
+  .sdot{width:36px; height:36px; border-radius:50%; border:2px solid rgba(255,255,255,.35); background:transparent; color:#fff; font-weight:700; cursor:pointer;}
+  .sdot.on{background:var(--teal); border-color:var(--teal);}
+  .sdot.done{background:#fff; color:var(--ink); border-color:#fff;}
+  .mini-sheet{background:#fff; color:var(--ink); border-radius:12px; padding:14px; margin-top:14px;}
+  .mini-row{display:flex; justify-content:space-between; gap:8px; padding:7px 8px; border-bottom:1px dashed var(--line); font-size:14.5px; transition:background .4s, opacity .4s; opacity:.28;}
+  .mini-row.show{opacity:1; background:var(--teal-soft);}
+  .mini-row b{white-space:nowrap;}
+  /* 插图卡 */
+  .illo-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0;}
+  .illo-card{border-radius:14px; padding:16px; border:1px solid var(--line); background:var(--surface);}
+  .illo-card .big{font-size:28px; line-height:1; margin-bottom:6px;}
+  .illo-card strong{display:block; font-size:16px;}
+  .illo-card p{font-size:14.5px; color:var(--ink2); margin:4px 0 0; line-height:1.6;}
+  .ticker{display:flex; gap:8px; overflow:hidden; flex-wrap:wrap; margin:10px 0;}
+  .ticker span{background:var(--surface2); border-radius:999px; padding:4px 12px; font-size:13.5px; white-space:nowrap;}
+  /* 数字大字报 */
+  .big-stat{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0;}
+  .big-stat div{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:14px 10px; text-align:center;}
+  .big-stat .v{font-size:26px; font-weight:800; color:var(--teal); line-height:1.1;}
+  .big-stat .l{font-size:13.5px; color:var(--ink2);}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .rv{opacity:1; transform:none; transition:none;}
+    .bar{transition:none;}
+    *{animation:none !important; transition:none !important;}
+  }
+  @media (max-width:640px){
+    .illo-grid{grid-template-columns:1fr;}
+    .viz-banner{flex-direction:column;}
+    .viz-banner .viz-icon{flex:none; padding:14px;}
+    .big-stat{grid-template-columns:1fr 1fr 1fr; gap:6px;}
+    .big-stat .v{font-size:20px;}
+  }
+  @media (max-width:640px){
+    .keynums{grid-template-columns:repeat(2,1fr);}
+    .phasebar{grid-template-columns:repeat(2,1fr);}
+    .celldemo{grid-template-columns:1fr;}
+    body{font-size:16px;}
+    th, td{padding:8px 6px; font-size:14.5px;}
+    nav.contents a{flex-wrap:wrap; gap:2px 10px;}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="wrap">
+
+<header class="hero">
+  <span class="level-tag">初级 · 推荐选读教材 第 3 本 / 共 16 本</span>
+  <h1>《财务建模：设计、构建及应用的完整指南》第 3 版
+    <span class="en">Building Financial Models, Third Edition — The Complete Guide to Designing, Building, and Applying Projection Models · John S. Tjia 著 · 机械工业出版社</span>
+  </h1>
+  <p class="hero-sub">这本书教的不是“把数字填进 Excel”，而是一门手艺：先懂会计与建模规范，再从一个最简单的试点模型出发，一层层加上循环引用、配平、现金清扫、情景分析，最后落到 DCF 估值——亲手建成一个三表联动、资产负债表永远配平的完整预测模型。本页把全书 16 章的逻辑拆开讲透，并配上可以亲手拨动的三表联动模型、现金清扫模拟器和 DCF 敏感性表。</p>
+  <div class="basis"><strong>版本与依据：</strong>本页内容依据原书第 3 版的公开出版信息核实——英文原版由 McGraw-Hill Education 于 2018 年出版（ISBN 978-1-26-010882-8，正文 414 页）；中文版由机械工业出版社出版（ISBN 9787111639961）。全书目录（16 章标题与起始页码）照出版社与原书目录页核对后列出；正文讲解为本页原创归纳，不摘抄原书文字。书中数值案例均为本页为教学自设的示例数字，不是原书数据。</div>
+
+  <div class="keynums" role="list" aria-label="关键数字">
+    <div class="keynum" role="listitem"><div class="n"><span class="cnt" data-to="16">0</span><small> 章</small></div><div class="t">全书章节：从预测模型总览到 VBA 配平</div></div>
+    <div class="keynum" role="listitem"><div class="n"><span class="cnt" data-to="414">0</span><small> 页</small></div><div class="t">英文原版正文页数（另有前置页 xiv 页）</div></div>
+    <div class="keynum" role="listitem"><div class="n"><span class="cnt" data-to="25">0</span><small> 年+</small></div><div class="t">作者 John S. Tjia 的建模开发与培训经验</div></div>
+    <div class="keynum" role="listitem"><div class="n"><span class="cnt" data-to="3">0</span><small> 张表</small></div><div class="t">利润表、资产负债表、现金流量表全程联动</div></div>
+  </div>
+
+  <div class="hero-stage" aria-label="三表联动动态示意">
+    <h3>▶ 先看模型活起来：改一个假设，三张表一起动</h3>
+    <p>下方虚线是资金与利润的流动方向，圆点一直在走 —— 这就是“联动”。本页每个计算器都是这个闭环的一小块，你拖动任何滑杆，都在重演这张图。</p>
+    <svg viewBox="0 0 720 190" role="img" aria-label="动态三表联动图，虚线流动" style="width:100%;height:auto;display:block;margin-top:8px;">
+      <rect x="10" y="55" width="170" height="80" rx="12" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>
+      <text x="95" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">假设输入</text><text x="95" y="110" text-anchor="middle" font-size="13" fill="var(--ink)">增长率 · 毛利率 · 天数</text>
+      <rect x="275" y="30" width="170" height="52" rx="10" fill="var(--teal)"/><text x="360" y="62" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">利润表 → 净利润</text>
+      <rect x="275" y="108" width="170" height="52" rx="10" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/><text x="360" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="var(--amber)">现金流量表</text>
+      <rect x="540" y="55" width="170" height="80" rx="12" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5"/>
+      <text x="625" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)">资产负债表</text><text x="625" y="110" text-anchor="middle" font-size="13" fill="var(--ink)">永远配平 ✓ 检查 = 0</text>
+      <path class="flowdash" d="M184 85 H268" stroke="var(--teal)" stroke-width="2.5" fill="none"/><path class="flowdash" d="M360 84 V104" stroke="var(--amber)" stroke-width="2.5" fill="none"/><path class="flowdash" d="M448 95 H532" stroke="var(--green)" stroke-width="2.5" fill="none"/>
+      <circle class="pulse-dot" cx="360" cy="95" r="6" fill="var(--teal)"/><circle class="pulse-dot" cx="226" cy="85" r="5" fill="var(--blue)"/><circle class="pulse-dot" cx="490" cy="95" r="5" fill="var(--green)"/>
+      <g class="floaty"><text x="360" y="182" text-anchor="middle" font-size="13.5" fill="var(--ink2)">假设 → 利润 → 现金 → 配平 · 循环往复，一处改动，全表重算</text></g>
+    </svg>
+    <div class="ticker" aria-hidden="true"><span>假设与公式分离</span><span>配平检查 = 0</span><span>现金清扫</span><span>情景一键切换</span><span>DCF 估值</span><span>颜色纪律：蓝输入 · 黑公式 · 绿链接</span></div>
+  </div>
+</header>
+
+<nav class="contents" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1"><span class="no">01</span><span><span class="ct">这本书是什么</span> <span class="cd">——定位、作者、版本与适合人群，先把书的身份说清</span></span></a></li>
+    <li><a href="#s2"><span class="no">02</span><span><span class="ct">全书地图：16 章结构</span> <span class="cd">——四阶段搭建路线 + 可点按的逐章浏览器（标题与页码经核实）</span></span></a></li>
+    <li><a href="#s3"><span class="no">03</span><span><span class="ct">核心思想：什么是财务预测模型</span> <span class="cd">——假设、模型、输出三层关系，以及“好模型”的判据</span></span></a></li>
+    <li><a href="#s4"><span class="no">04</span><span><span class="ct">最佳实践与版式规范</span> <span class="cd">——输入/公式/链接的颜色纪律、结构与审计友好设计</span></span></a></li>
+    <li><a href="#s5"><span class="no">05</span><span><span class="ct">Excel 工具箱</span> <span class="cd">——功能键、名称区域与建模真正用得上的函数清单</span></span></a></li>
+    <li><a href="#s6"><span class="no">06</span><span><span class="ct">建模用的会计：三表如何咬合</span> <span class="cd">——联动图 + 可拨动的三表联动实验台，亲手验证配平</span></span></a></li>
+    <li><a href="#s7"><span class="no">07</span><span><span class="ct">从试点模型到完整模型</span> <span class="cd">——先搭最小可用模型，再逐层加功能的搭建顺序</span></span></a></li>
+    <li><a href="#s8"><span class="no">08</span><span><span class="ct">循环引用、配平与现金清扫</span> <span class="cd">——利息循环的成因与解法 + 现金清扫模拟器</span></span></a></li>
+    <li><a href="#s9"><span class="no">09</span><span><span class="ct">情景分析与敏感性</span> <span class="cd">——情景开关、数据表（Data Table）的原理与读法</span></span></a></li>
+    <li><a href="#s10"><span class="no">10</span><span><span class="ct">比率、预测准则与 DCF 估值</span> <span class="cd">——模型建成之后怎么用：DCF 计算器 + 双变量敏感性热力表</span></span></a></li>
+    <li><a href="#s11"><span class="no">11</span><span><span class="ct">VBA 配平与模型的边界</span> <span class="cd">——自动化配平的取舍、这本书不覆盖什么、常见误区</span></span></a></li>
+    <li><a href="#appA"><span class="no">附录 A</span><span><span class="ct">术语表</span> <span class="cd">——全书高频术语的中英文对照与一句话解释</span></span></a></li>
+    <li><a href="#appB"><span class="no">附录 B</span><span><span class="ct">来源与版本依据</span> <span class="cd">——出版社页面与馆藏记录等一手出处链接</span></span></a></li>
+  </ol>
+</nav>
+
+<!-- ================= 01 ================= -->
+<section id="s1" class="rv">
+  <h2><span class="secno">01</span>这本书是什么</h2>
+  <p class="lede">在 16 本推荐教材里，这本是“动手第一本”：它不讲估值理论的来龙去脉，而是带你从一张空白工作表开始，把预测模型一行一行搭出来。</p>
+
+  <div class="tblwrap"><table aria-label="版本信息">
+    <colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+    <thead><tr><th>项目</th><th>经核实的信息</th></tr></thead>
+    <tbody>
+      <tr><td>中文书名</td><td>《财务建模：设计、构建及应用的完整指南》（原书第 3 版）</td></tr>
+      <tr><td>英文原名</td><td>Building Financial Models, Third Edition: The Complete Guide to Designing, Building, and Applying Projection Models</td></tr>
+      <tr><td>作者</td><td>John S. Tjia（约翰·S. 提亚），25 年以上财务模型开发与培训经验；曾在摩根大通纽约与香港从事投资银行工作，后在安永交易咨询部门任估值与商业建模业务执行董事约 12 年，为建模团队设立内部培训课程</td></tr>
+      <tr><td>中文版</td><td>机械工业出版社，ISBN 9787111639961（2019 年出版，馆藏记录亦见 2020 年印次）</td></tr>
+      <tr><td>英文原版</td><td>McGraw-Hill Education，2018 年，ISBN 978-1-26-010882-8（纸版）/ 978-1-26-010883-5（电子版），xiv + 414 页</td></tr>
+      <tr><td>第 3 版新增</td><td>更新的 Excel 快捷键、函数与建模技巧；独立的会计专章；估值分析的新增材料；用数据表（Data Table）做情景与敏感性分析的专节；全新配套练习文件（出版社页面说明）</td></tr>
+      <tr><td>适用对象</td><td>工业/制造类企业的三表预测模型；银行与保险公司的报表结构不同，原书明确不在覆盖范围内</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="viz-banner"><div class="viz-icon" style="background:var(--teal-soft)">🧭</div><div class="viz-text"><strong>一句话定位：先造发动机，再谈开什么车</strong><span>估值、LBO、并购、信用分析都是应用；这本书只练一件事——把三表核心模型造对、造稳、造到别人敢接手。作者 25 年+ 的投行与安永建模经验，全部压进这条主线。</span></div></div>
+  <div class="big-stat" role="list" aria-label="作者与版本速览"><div role="listitem"><div class="v"><span class="cnt" data-to="12">0</span> 年</div><div class="l">作者在安永做估值与商业建模</div></div><div role="listitem"><div class="v">JPM</div><div class="l">曾在摩根大通纽约与香港投行</div></div><div role="listitem"><div class="v">2018</div><div class="l">英文第 3 版出版 · 中文版随后</div></div></div>
+  <h3>它在书单里的位置</h3>
+  <p>书单把这本放在<strong>初级</strong>，但“初级”指的是入门路径的起点，不是内容浅。它的定位是<strong>核心模型（core model）</strong>训练：先建成一个能改假设、能配平、能出估值的三表模型，这套骨架之后可以嫁接到 LBO、并购、估值与信用分析等各种场景。换句话说，后面中级、高级的书教你“用模型做什么决策”，这本书教你“模型本身怎么造得对、造得稳”。</p>
+  <figure>
+    <svg viewBox="0 0 720 150" role="img" aria-label="本书定位示意图：核心模型向外延伸到四类应用">
+      <rect x="285" y="45" width="150" height="60" rx="10" fill="var(--teal)"/>
+      <text x="360" y="72" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">三表核心模型</text>
+      <text x="360" y="94" text-anchor="middle" fill="#fff" font-size="13">本书训练的主体</text>
+      <g font-size="14" fill="var(--ink)">
+        <rect x="10" y="52" width="120" height="46" rx="8" fill="var(--surface2)"/><text x="70" y="80" text-anchor="middle">公司估值</text>
+        <rect x="150" y="52" width="120" height="46" rx="8" fill="var(--surface2)"/><text x="210" y="80" text-anchor="middle">LBO 模型</text>
+        <rect x="450" y="52" width="120" height="46" rx="8" fill="var(--surface2)"/><text x="510" y="80" text-anchor="middle">并购模型</text>
+        <rect x="590" y="52" width="120" height="46" rx="8" fill="var(--surface2)"/><text x="650" y="80" text-anchor="middle">信用承销</text>
+      </g>
+      <g stroke="var(--teal)" stroke-width="1.6">
+        <line x1="130" y1="75" x2="283" y2="75"/><line x1="270" y1="75" x2="283" y2="75"/>
+        <line x1="437" y1="75" x2="448" y2="75"/><line x1="437" y1="75" x2="588" y2="75" stroke-dasharray="4 3"/>
+      </g>
+    </svg>
+    <figcaption>图 1：本书先造“核心模型”这台发动机，估值、LBO、并购、信用分析都是装在它上面的应用——这是出版社对本书适用场景的概括。</figcaption>
+  </figure>
+  <div class="note"><strong>读法建议：</strong>这是一本“手跟书走”的书——原书的设计就是每章在电脑上同步操作、文件只作对照。如果只读文字不打开 Excel，学到的大约只有三成；真正的收获来自亲手把试点模型搭出来、把配平调通的那一刻。</div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section id="s2" class="rv">
+  <h2><span class="secno">02</span>全书地图：16 章结构</h2>
+  <p class="lede">全书是一条单向的搭建流水线：前面每一章都是后面章节的地基。16 章可以分成四个阶段——立规矩、备工具、先搭试点、再长成完整模型并做估值。下表页码为英文原版起始页，章名中英文对照经原书目录页核对。</p>
+
+  <div class="phasebar" aria-label="四阶段路线">
+    <div class="phase"><b>阶段一 · 立规矩</b>第 1–3 章：认识预测模型、最佳实践、版式与结构准备</div>
+    <div class="phase"><b>阶段二 · 备工具</b>第 4–6 章：功能键与区域、函数工具箱、建模会计</div>
+    <div class="phase"><b>阶段三 · 搭主体</b>第 7–11 章：试点模型、循环引用、配平、现金清扫、重组</div>
+    <div class="phase"><b>阶段四 · 做应用</b>第 12–16 章：情景、比率、预测准则、DCF 估值、VBA 配平</div>
+  </div>
+
+  <div class="chips" id="chChips" role="group" aria-label="选择章节"></div>
+  <div class="ch-detail" id="chDetail" aria-live="polite"></div>
+
+  <div class="tblwrap"><table aria-label="全书目录">
+    <colgroup><col style="width:9%"><col style="width:42%"><col style="width:33%"><col style="width:16%"></colgroup>
+    <thead><tr><th class="c">章</th><th>英文章名（原书）</th><th>中文译名</th><th class="num">起始页</th></tr></thead>
+    <tbody id="tocBody"></tbody>
+  </table></div>
+  <p style="color:var(--ink2); font-size:15px;">另有导论（Introduction, p. ix）、致谢（p. xiii）、附录（Appendix, p. 395）与索引（Index, p. 397）。中文版章名以中译本为准，可能与上表译法略有出入。</p>
+</section>
+
+<!-- ================= 03 ================= -->
+<section id="s3" class="rv">
+  <h2><span class="secno">03</span>核心思想：什么是财务预测模型</h2>
+  <p class="lede">全书的第一课是把三个词分清：电子表格 ≠ 模型；模型 ≠ 预测模型。一张表只有数字没有关系，只是台账；有了数据、公式和变量之间的关系，才成为模型；再把经营、投资、融资变量按会计原则组织起来并代入对未来的假设，才是财务预测模型。</p>
+  <figure>
+    <svg viewBox="0 0 720 210" role="img" aria-label="假设经模型转化为输出的流程图">
+      <rect x="8" y="60" width="180" height="92" rx="10" fill="var(--blue-soft)" stroke="var(--blue)"/>
+      <text x="98" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="var(--blue)">假设（输入）</text>
+      <text x="98" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink)">收入增长率 · 毛利率</text>
+      <text x="98" y="132" text-anchor="middle" font-size="13.5" fill="var(--ink)">营运资本天数 · 资本开支</text>
+      <rect x="270" y="60" width="180" height="92" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/>
+      <text x="360" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="var(--teal)">模型（关系）</text>
+      <text x="360" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink)">三表勾稽 · 债务计划表</text>
+      <text x="360" y="132" text-anchor="middle" font-size="13.5" fill="var(--ink)">现金清扫 · 配平机制</text>
+      <rect x="532" y="60" width="180" height="92" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/>
+      <text x="622" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="var(--amber)">输出（信息）</text>
+      <text x="622" y="112" text-anchor="middle" font-size="13.5" fill="var(--ink)">预测报表 · 比率</text>
+      <text x="622" y="132" text-anchor="middle" font-size="13.5" fill="var(--ink)">DCF 估值 · 情景对比</text>
+      <g stroke="var(--ink2)" stroke-width="2" fill="none">
+        <path d="M192 106 H262"/><path d="M254 98 L264 106 L254 114"/>
+        <path d="M454 106 H524"/><path d="M516 98 L526 106 L516 114"/>
+      </g>
+      <text x="360" y="36" text-anchor="middle" font-size="14" fill="var(--ink2)">改一个假设，全部输出随之重算——这才是“模型”，不是静态报表</text>
+      <text x="360" y="186" text-anchor="middle" font-size="14" fill="var(--ink2)">两项基本功：对建模所用会计的扎实理解 ＋ 熟练运用手边的工具</text>
+    </svg>
+    <figcaption>图 2：预测模型的三层结构。原书反复强调，做出“有效又好用”的模型靠两件事：会计概念过关、工具用得熟练——全书正是按这两条线展开。</figcaption>
+  </figure>
+  <h3>“好模型”的四条判据</h3>
+  <ul class="tight">
+    <li><strong>配平且勾稽：</strong>资产负债表恒等（资产 = 负债 + 所有者权益），现金流量表的现金变动与资产负债表上的现金变动分毫不差。</li>
+    <li><strong>假设与公式分离：</strong>所有可变假设集中在输入区，报表区只放公式；改假设不用改公式。</li>
+    <li><strong>别人能接手：</strong>结构清楚、标注完整，没参与搭建的人也能读懂、敢用——模型是团队资产，不是个人草稿。</li>
+    <li><strong>为决策服务：</strong>能快速回答“如果……会怎样”：换一组假设、切一个情景，结论立刻可见。</li>
+  </ul>
+  <div class="warn"><strong>新手最常见的误解：</strong>把历史报表誊进 Excel、把预测年份的数字逐个手填进去，就以为建了模型。那只是“电子版报表”——数字之间没有关系，改一个数，其余纹丝不动，配平靠手工凑。本书从第一章起就反对这种做法。</div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section id="s4" class="rv">
+  <h2><span class="secno">04</span>最佳实践与版式规范</h2>
+  <p class="lede">第 2–3 章讲的是手艺人的规矩：模型还没算，先立版式。核心是一套全行业通用的“颜色纪律”——用字体颜色区分单元格的身份，让任何人一眼看出哪里能改、哪里不能碰。</p>
+  <div class="celldemo" aria-label="颜色规范演示">
+    <div class="cd"><div class="sample inp-blue">5.0%</div><strong style="color:var(--blue)">蓝色 = 输入/硬编码</strong><br>假设与历史实际数。只有这类格子允许手敲数字。</div>
+    <div class="cd"><div class="sample fml-ink">1,260</div><strong>黑色 = 本表公式</strong><br>由本工作表内其他单元格算出。看到黑字格里被敲了数字，就是事故现场。</div>
+    <div class="cd"><div class="sample lnk-green">1,260</div><strong style="color:var(--green)">绿色 = 跨表链接</strong><br>数值来自其他工作表。追溯来源时顺着绿色走。</div>
+  </div>
+  <div class="illo-grid">
+    <div class="illo-card"><div class="big">🎨</div><strong>看颜色就知能不能碰</strong><p>蓝 = 输入可改 · 黑 = 公式勿动 · 绿 = 跨表链接。审计时先扫颜色：黑格里出现手敲数字，就是事故。</p></div>
+    <div class="illo-card"><div class="big">🚨</div><strong>检查行是仪表盘</strong><p>配平检查与现金勾稽两行常驻表底，非零立刻变红报警。不等交付才发现错，从建模第一天就盯着它。</p></div>
+  </div>
+  <h3>版式与结构的几条硬规矩</h3>
+  <ul class="tight">
+    <li><strong>一行一义、列对齐年份：</strong>同一行在所有年份用同一条公式（首列公式横拉到底），避免逐年改公式埋下不一致。</li>
+    <li><strong>输入、计算、输出分区：</strong>假设集中放，不要把硬编码数字藏进公式中间（如 <code>=A1*1.05</code> 里的 1.05 应改为引用假设格）。</li>
+    <li><strong>单位与口径标注：</strong>每个区块标明币种、单位（千/百万）、正负号约定；现金流出用负数还是括号，全模型统一。</li>
+    <li><strong>留检查行：</strong>资产负债表下设“配平检查”行，现金流下设“现金勾稽检查”行，非零即报警——检查行是模型的仪表盘。</li>
+    <li><strong>打印友好：</strong>设好打印区域、标题行与页眉，让报表能一键输出成可交付的样子（原书把“快速无痛打印”列为成品模型的特征之一）。</li>
+  </ul>
+  <figure>
+    <svg viewBox="0 0 720 168" role="img" aria-label="模型工作表分区示意">
+      <rect x="8" y="14" width="704" height="140" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+      <rect x="24" y="30" width="200" height="108" rx="8" fill="var(--blue-soft)"/>
+      <text x="124" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue)">输入区</text>
+      <text x="124" y="86" text-anchor="middle" font-size="13" fill="var(--ink)">历史数据 · 假设</text>
+      <text x="124" y="106" text-anchor="middle" font-size="13" fill="var(--ink)">（蓝色字体）</text>
+      <rect x="248" y="30" width="224" height="108" rx="8" fill="var(--teal-soft)"/>
+      <text x="360" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">计算区</text>
+      <text x="360" y="86" text-anchor="middle" font-size="13" fill="var(--ink)">三表 · 计划表 · 检查行</text>
+      <text x="360" y="106" text-anchor="middle" font-size="13" fill="var(--ink)">（黑色/绿色字体）</text>
+      <rect x="496" y="30" width="200" height="108" rx="8" fill="var(--amber-soft)"/>
+      <text x="596" y="62" text-anchor="middle" font-size="15" font-weight="700" fill="var(--amber)">输出区</text>
+      <text x="596" y="86" text-anchor="middle" font-size="13" fill="var(--ink)">报表 · 比率 · 估值</text>
+      <text x="596" y="106" text-anchor="middle" font-size="13" fill="var(--ink)">（格式化呈现）</text>
+    </svg>
+    <figcaption>图 3：三分区版式。读者永远先看输出、改动只发生在输入、计算区只读——权限边界靠版式实现，而不是靠口头约定。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= 05 ================= -->
+<section id="s5" class="rv">
+  <h2><span class="secno">05</span>Excel 工具箱</h2>
+  <p class="lede">第 4–5 章是全书的“兵器谱”：功能键、名称区域（ranges）和一批建模高频函数。重点不在函数多，而在于每个工具解决哪类建模问题。下表按用途归类（函数为通用 Excel 知识，本页自行归纳）。</p>
+  <div class="tblwrap"><table aria-label="建模高频函数">
+    <colgroup><col style="width:24%"><col style="width:30%"><col style="width:46%"></colgroup>
+    <thead><tr><th>函数 / 工具</th><th>类别</th><th>在模型中的典型用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>SUM / SUMPRODUCT</code></td><td>汇总</td><td>分项合计；加权计算（如分产品收入、分年现金流加权）</td></tr>
+      <tr><td><code>IF / IFS / IFERROR</code></td><td>逻辑</td><td>情景开关、上下限截断、除零保护；写公式时避免嵌套过深</td></tr>
+      <tr><td><code>MAX / MIN</code></td><td>逻辑</td><td>现金清扫的还债额 =MIN(期初债务, 可用现金)；现金余额不低于下限 =MAX(…)</td></tr>
+      <tr><td><code>INDEX + MATCH</code></td><td>查找</td><td>按情景编号取假设、按年份取利率曲线，比 VLOOKUP 更稳健</td></tr>
+      <tr><td><code>OFFSET / EOMONTH / EDATE</code></td><td>引用与日期</td><td>滚动窗口、按月/季时间轴、到期日推算（项目与债务计划表常用）</td></tr>
+      <tr><td><code>NPV / XNPV / IRR / XIRR</code></td><td>财务</td><td>估值与回报测算；注意 NPV 的时点约定（期初/期末）这一经典坑</td></tr>
+      <tr><td><code>ROUND</code></td><td>数值</td><td>报表列示取整；注意“显示取整”与“计算取整”的区别，别让尾差破坏配平</td></tr>
+      <tr><td>名称区域（Name Manager）</td><td>结构</td><td>给关键假设起名（如 <code>WACC</code>、<code>TaxRate</code>），公式可读性大增</td></tr>
+      <tr><td>数据表（Data Table）</td><td>分析</td><td>一键生成双变量敏感性表（第 12 章与本页 §10 的引擎）</td></tr>
+      <tr><td>F 键与定位（Go To Special）</td><td>效率/审计</td><td>F2/F4 编辑与切换引用；“定位条件”一次选出全部常量格，审计硬编码</td></tr>
+    </tbody>
+  </table></div>
+  <div class="illo-grid">
+    <div class="illo-card"><div class="big">⌨️</div><strong>双手不离键盘</strong><p>F2 编辑、F4 切换引用、定位条件一次选出全部常量格——速度来自快捷键，审计也靠它揪硬编码。</p></div>
+    <div class="illo-card"><div class="big">🏷️</div><strong>给假设起名字</strong><p>把 WACC、TaxRate 定义为名称区域，公式从 <code>=B27*(1-B31)</code> 变成 <code>=EBIT*(1-TaxRate)</code>，自己会说话。</p></div>
+    <div class="illo-card"><div class="big">🛡️</div><strong>MIN / MAX 是护栏</strong><p>清扫额、现金下限、除零保护全靠它们截断。没有护栏的模型，极端假设一进来就翻车。</p></div>
+    <div class="illo-card"><div class="big">🔍</div><strong>INDEX + MATCH 取数</strong><p>按情景编号取假设、按年份取利率——比 VLOOKUP 稳，插列删行都不怕错位。</p></div>
+  </div>
+  <div class="note"><strong>工具观：</strong>原书用整整两章讲工具，但立场很克制——函数是为结构服务的。公式越短、越能横拉复制、越少硬编码，模型越可靠；炫技式的超长嵌套公式是可维护性的敌人。</div>
+</section>
+
+<!-- ================= 06 ================= -->
+<section id="s6" class="rv">
+  <h2><span class="secno">06</span>建模用的会计：三表如何咬合</h2>
+  <p class="lede">第 6 章是全书的地基：一整章只讲一件事——为建模而学的会计。不背准则条文，只追踪每个科目在三张表之间的“旅行路线”：净利润去哪了、折旧为什么加回、应收账款增加为什么吃掉现金。</p>
+  <figure>
+    <svg viewBox="0 0 720 240" role="img" aria-label="三表联动关系图">
+      <rect x="230" y="8" width="260" height="52" rx="9" fill="var(--teal)"/>
+      <text x="360" y="40" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">利润表 → 净利润</text>
+      <rect x="20" y="120" width="300" height="86" rx="9" fill="var(--surface)" stroke="var(--teal)"/>
+      <text x="170" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="var(--teal)">资产负债表</text>
+      <text x="170" y="172" text-anchor="middle" font-size="13.5" fill="var(--ink)">留存收益 += 净利润 − 分红</text>
+      <text x="170" y="192" text-anchor="middle" font-size="13.5" fill="var(--ink)">现金 = 现金流量表的期末现金</text>
+      <rect x="400" y="120" width="300" height="86" rx="9" fill="var(--surface)" stroke="var(--amber)"/>
+      <text x="550" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="var(--amber)">现金流量表</text>
+      <text x="550" y="172" text-anchor="middle" font-size="13.5" fill="var(--ink)">起点 = 净利润，加回折旧摊销</text>
+      <text x="550" y="192" text-anchor="middle" font-size="13.5" fill="var(--ink)">∓ 营运资本变动 − 资本开支 ± 融资</text>
+      <g stroke="var(--ink2)" stroke-width="1.8" fill="none">
+        <path d="M310 62 C 260 88, 220 96, 185 116"/><path d="M193 106 L182 119 L172 105"/>
+        <path d="M410 62 C 460 88, 500 96, 535 116"/><path d="M527 105 L538 119 L548 106"/>
+        <path d="M322 163 H394"/><path d="M386 155 L398 163 L386 171"/>
+      </g>
+      <text x="360" y="232" text-anchor="middle" font-size="13.5" fill="var(--ink2)">三表是一个闭环：任意一表改动，必然在另两表留下等额痕迹——配平检查就是查这个闭环有没有破</text>
+    </svg>
+    <figcaption>图 4：三表联动闭环。建模的全部难点，本质上是把这张图里的每条箭头都写成公式。</figcaption>
+  </figure>
+
+  <h3>实验台：拨动假设，看三表联动</h3>
+  <p>下面是一个简化到一年的三表模型（金额单位：百万元，本页自设示例）。期初：现金 100、固定资产净值 400、债务 200、股本及留存收益 300（资产 500 = 负债与权益 500，配平）。拖动滑杆改假设，利润表、现金流量表、资产负债表会同时重算——重点观察：<strong>净利润如何流进留存收益、现金变动如何与现金流量表对上、配平检查是否始终为零</strong>。</p>
+  <div class="card">
+    <div class="controls">
+      <div class="ctl"><label for="tsRev">本年销售收入</label><div class="row"><input type="range" id="tsRev" min="600" max="1600" step="20" value="1000"><span class="val" id="tsRevV"></span></div></div>
+      <div class="ctl"><label for="tsCogs">营业成本占收入比</label><div class="row"><input type="range" id="tsCogs" min="40" max="80" step="1" value="60"><span class="val" id="tsCogsV"></span></div></div>
+      <div class="ctl"><label for="tsSga">销售及管理费用</label><div class="row"><input type="range" id="tsSga" min="50" max="300" step="10" value="150"><span class="val" id="tsSgaV"></span></div></div>
+      <div class="ctl"><label for="tsCapex">资本开支（CapEx）</label><div class="row"><input type="range" id="tsCapex" min="0" max="200" step="10" value="80"><span class="val" id="tsCapexV"></span></div></div>
+      <div class="ctl"><label for="tsWc">营运资本增加（占用现金）</label><div class="row"><input type="range" id="tsWc" min="-60" max="160" step="10" value="40"><span class="val" id="tsWcV"></span></div></div>
+      <div class="ctl"><label for="tsDiv">现金分红</label><div class="row"><input type="range" id="tsDiv" min="0" max="120" step="10" value="30"><span class="val" id="tsDivV"></span></div></div>
+    </div>
+    <p style="font-size:15px; color:var(--ink2); margin:4px 0 10px;">固定参数：折旧 40（已含在营业成本之外单列）、债务利率 5%（按期初债务 200 计息 = 10）、所得税率 25%、本年不新增不偿还债务。</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px;">
+      <div class="tblwrap" style="margin:0;"><table aria-label="利润表">
+        <colgroup><col style="width:62%"><col style="width:38%"></colgroup>
+        <thead><tr><th>利润表</th><th class="num">金额</th></tr></thead>
+        <tbody>
+          <tr><td>销售收入</td><td class="num" id="isRev"></td></tr>
+          <tr><td>营业成本</td><td class="num" id="isCogs"></td></tr>
+          <tr class="sub"><td>毛利</td><td class="num" id="isGp"></td></tr>
+          <tr><td>销售及管理费用</td><td class="num" id="isSga"></td></tr>
+          <tr><td>折旧</td><td class="num" id="isDa"></td></tr>
+          <tr class="sub"><td>息税前利润 EBIT</td><td class="num" id="isEbit"></td></tr>
+          <tr><td>利息费用</td><td class="num" id="isInt"></td></tr>
+          <tr><td>所得税（25%）</td><td class="num" id="isTax"></td></tr>
+          <tr class="hl"><td>净利润</td><td class="num" id="isNi"></td></tr>
+        </tbody></table></div>
+      <div class="tblwrap" style="margin:0;"><table aria-label="现金流量表">
+        <colgroup><col style="width:62%"><col style="width:38%"></colgroup>
+        <thead><tr><th>现金流量表</th><th class="num">金额</th></tr></thead>
+        <tbody>
+          <tr><td>净利润</td><td class="num" id="cfNi"></td></tr>
+          <tr><td>加：折旧（非现金）</td><td class="num" id="cfDa"></td></tr>
+          <tr><td>减：营运资本增加</td><td class="num" id="cfWc"></td></tr>
+          <tr class="sub"><td>经营现金流 CFO</td><td class="num" id="cfCfo"></td></tr>
+          <tr><td>资本开支 CFI</td><td class="num" id="cfCapex"></td></tr>
+          <tr><td>分红 CFF</td><td class="num" id="cfDiv"></td></tr>
+          <tr class="hl"><td>现金净变动</td><td class="num" id="cfNet"></td></tr>
+          <tr><td>期末现金（期初 100）</td><td class="num" id="cfCash"></td></tr>
+        </tbody></table></div>
+      <div class="tblwrap" style="margin:0;"><table aria-label="资产负债表">
+        <colgroup><col style="width:62%"><col style="width:38%"></colgroup>
+        <thead><tr><th>资产负债表（期末）</th><th class="num">金额</th></tr></thead>
+        <tbody>
+          <tr><td>现金</td><td class="num" id="bsCash"></td></tr>
+          <tr><td>营运资本（净额）</td><td class="num" id="bsWc"></td></tr>
+          <tr><td>固定资产净值（400 + CapEx − 折旧）</td><td class="num" id="bsPpe"></td></tr>
+          <tr class="sub"><td>资产总计</td><td class="num" id="bsA"></td></tr>
+          <tr><td>债务</td><td class="num" id="bsDebt"></td></tr>
+          <tr><td>权益（300 + 净利润 − 分红）</td><td class="num" id="bsEq"></td></tr>
+          <tr class="sub"><td>负债与权益总计</td><td class="num" id="bsLE"></td></tr>
+          <tr class="hl"><td>配平检查（应为 0）</td><td class="num" id="bsChk"></td></tr>
+        </tbody></table></div>
+    </div>
+    <p style="margin:12px 0 0;">配平状态：<span class="badge ok" id="bsBadge">✓ 已配平</span> <span style="color:var(--ink2); font-size:15px;">期初营运资本净额设为 0 以便聚焦主线；无论怎样拖滑杆，只要公式关系不被破坏，检查值恒为 0——这正是“用公式配平”与“用数字凑平”的区别。</span></p>
+  </div>
+  <div class="note"><strong>本节最重要的一句话：</strong>资产负债表不是“算”出来的，是被利润表和现金流量表“推”出来的。建模时先写利润表，再写现金流量表，资产负债表各科目逐项取自前两表与计划表——最后配平检查只是验收，不是手段。</div>
+</section>
+
+<!-- ================= 07 ================= -->
+<section id="s7" class="rv">
+  <h2><span class="secno">07</span>从试点模型到完整模型</h2>
+  <p class="lede">第 7 章的方法论是全书的签名动作：不追求一次到位，先搭一个只有骨架的<strong>试点模型（pilot model）</strong>——三表能通、能配平，哪怕假设粗糙；然后按章逐层加装功能，每加一层就重新验收配平。</p>
+
+  <div class="player" id="buildPlayer" aria-label="可播放的建模搭建流程">
+    <h3>▶ 可播放演示：五步把模型一层层搭出来</h3>
+    <p style="margin:2px 0 0; font-size:15px;">点「播放」自动步进，或点任意圆点跳步。下方小表会随步骤逐行亮起——这正是原书的增量搭建法：每加一层，立刻验一次配平。</p>
+    <div class="player-bar"><div class="player-fill" id="bpFill"></div></div>
+    <div class="step-dots" id="bpDots" role="group" aria-label="搭建步骤"></div>
+    <div id="bpTitle" style="font-size:19px; font-weight:700;"></div>
+    <p id="bpDesc" style="margin:4px 0 0; font-size:15px; min-height:3.2em;"></p>
+    <div class="mini-sheet" id="bpSheet" aria-live="polite"></div>
+    <div class="player-controls">
+      <button type="button" class="pbtn" id="bpPlay">▶ 播放搭建过程</button>
+      <button type="button" class="pbtn secondary" id="bpPrev">← 上一步</button>
+      <button type="button" class="pbtn secondary" id="bpNext">下一步 →</button>
+      <span id="bpCount" style="font-size:14.5px; color:#cbd5e1;"></span>
+    </div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 720 120" role="img" aria-label="搭建顺序五步">
+      <g font-size="14.5">
+        <rect x="4" y="34" width="132" height="52" rx="9" fill="var(--teal)"/><text x="70" y="58" text-anchor="middle" fill="#fff" font-weight="700">1 试点模型</text><text x="70" y="77" text-anchor="middle" fill="#fff" font-size="12.5">三表打通</text>
+        <rect x="150" y="34" width="132" height="52" rx="9" fill="var(--surface2)"/><text x="216" y="58" text-anchor="middle" fill="var(--ink)" font-weight="700">2 处理循环</text><text x="216" y="77" text-anchor="middle" fill="var(--ink2)" font-size="12.5">利息 ↔ 现金</text>
+        <rect x="296" y="34" width="132" height="52" rx="9" fill="var(--surface2)"/><text x="362" y="58" text-anchor="middle" fill="var(--ink)" font-weight="700">3 配平机制</text><text x="362" y="77" text-anchor="middle" fill="var(--ink2)" font-size="12.5">插值科目落地</text>
+        <rect x="442" y="34" width="132" height="52" rx="9" fill="var(--surface2)"/><text x="508" y="58" text-anchor="middle" fill="var(--ink)" font-weight="700">4 现金清扫</text><text x="508" y="77" text-anchor="middle" fill="var(--ink2)" font-size="12.5">自动提前还债</text>
+        <rect x="588" y="34" width="128" height="52" rx="9" fill="var(--surface2)"/><text x="652" y="58" text-anchor="middle" fill="var(--ink)" font-weight="700">5 重组定型</text><text x="652" y="77" text-anchor="middle" fill="var(--ink2)" font-size="12.5">版式 · 打印 · 情景</text>
+      </g>
+      <g stroke="var(--ink2)" stroke-width="1.8"><path d="M138 60 h9"/><path d="M284 60 h9"/><path d="M430 60 h9"/><path d="M576 60 h9"/></g>
+      <text x="360" y="110" text-anchor="middle" font-size="13.5" fill="var(--ink2)">每一步结束都跑一遍配平检查——错误在引入的那一层被抓住，而不是在成品里大海捞针</text>
+    </svg>
+    <figcaption>图 5：增量搭建法。对应原书第 7–11 章的推进顺序。</figcaption>
+  </figure>
+  <h3>为什么不一步到位</h3>
+  <ul class="tight">
+    <li><strong>错误定位成本：</strong>500 行公式的成品里找一个配平错误，可能要半天；在只有 50 行的试点模型里加一层验一层，错误永远只可能出在刚加的那一层。</li>
+    <li><strong>先验证逻辑、再打磨精度：</strong>科目之间的关系对不对，比假设精确到小数点后两位重要得多。</li>
+    <li><strong>随时有可交付版本：</strong>每一层完成，模型都是完整可用的——项目中断也不会只剩半成品。</li>
+  </ul>
+</section>
+
+<!-- ================= 08 ================= -->
+<section id="s8" class="rv">
+  <h2><span class="secno">08</span>循环引用、配平与现金清扫</h2>
+  <p class="lede">第 8–10 章是全书技术含量最高的一段，处理三表模型绕不开的三角关系：利息取决于债务与现金，现金又取决于扣掉利息后的净利润——公式互相引用，Excel 报“循环引用”。</p>
+  <figure>
+    <svg viewBox="0 0 720 190" role="img" aria-label="利息循环引用示意">
+      <rect x="60" y="66" width="150" height="56" rx="9" fill="var(--surface)" stroke="var(--red)"/>
+      <text x="135" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">利息费用</text>
+      <text x="135" y="110" text-anchor="middle" font-size="12.5" fill="var(--ink)">= 平均债务 × 利率</text>
+      <rect x="290" y="66" width="150" height="56" rx="9" fill="var(--surface)" stroke="var(--red)"/>
+      <text x="365" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">净利润</text>
+      <text x="365" y="110" text-anchor="middle" font-size="12.5" fill="var(--ink)">= EBIT − 利息 − 税</text>
+      <rect x="520" y="66" width="150" height="56" rx="9" fill="var(--surface)" stroke="var(--red)"/>
+      <text x="595" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="var(--red)">现金 / 还债额</text>
+      <text x="595" y="110" text-anchor="middle" font-size="12.5" fill="var(--ink)">来自含净利润的现金流</text>
+      <g stroke="var(--red)" stroke-width="1.8" fill="none">
+        <path d="M212 94 H282"/><path d="M274 86 L286 94 L274 102"/>
+        <path d="M442 94 H512"/><path d="M504 86 L516 94 L504 102"/>
+        <path d="M595 124 C 595 168, 135 168, 135 126"/><path d="M127 136 L135 122 L143 136"/>
+      </g>
+      <text x="360" y="186" text-anchor="middle" font-size="13.5" fill="var(--ink2)">现金清扫改变债务余额 → 改变利息 → 改变净利润 → 又改变可清扫的现金：闭环成立，循环引用出现</text>
+      <text x="360" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">循环不是错误，是这类模型的真实结构——问题只在于用什么方法解它</text>
+    </svg>
+    <figcaption>图 6：利息—现金循环的成因。没有债务清扫时，用期初余额计息即可避开循环；一旦加入“多余现金自动还债”，循环必然出现。</figcaption>
+  </figure>
+  <h3>四种解法（第 8–9 章、第 16 章的主线）</h3>
+  <div class="tblwrap"><table aria-label="循环引用解法对比">
+    <colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+    <thead><tr><th>解法</th><th>做法</th><th>取舍</th></tr></thead>
+    <tbody>
+      <tr><td>期初余额计息</td><td>利息只按期初债务/现金余额计算，不引用本期结果</td><td>最简单、无循环；精度略低，年模型中误差通常可接受</td></tr>
+      <tr><td>迭代计算</td><td>打开 Excel 迭代设置，让循环公式反复重算至收敛</td><td>精度高；但设置藏在选项里，换台电脑可能失效，且真错误也会被“迭代掉”而难察觉</td></tr>
+      <tr><td>代数法改写</td><td>把利息公式代数求解，改写成不自引用的封闭式</td><td>无循环且精确；公式变复杂，多层债务时推导繁琐</td></tr>
+      <tr><td>断路器 + VBA</td><td>设“断路开关”格手动切断循环调试，定型后用 VBA 宏迭代求解配平（第 16 章）</td><td>可控性强；依赖宏，交付时要交代运行环境</td></tr>
+    </tbody>
+  </table></div>
+  <h3>什么是配平（balancing）与“插值”</h3>
+  <p>预测期里，资产与负债权益两侧不会自动相等，差额需要一个<strong>配平科目（plug）</strong>来吸收：常见做法是以现金（资产方）或循环信贷额度（负债方）作插值——现金为正说明钱多到需要找地方放，需要借款说明缺口由信贷补上。原书第 9 章比较了不同插值安排的变通做法；原则只有一条：<strong>插值科目必须有明确的经济含义</strong>，不能设一个无名“其他”把差额藏起来。</p>
+
+  <h3>模拟器：现金清扫（cash sweep）如何逐年啃掉债务</h3>
+  <p>规则：每年经营产生的自由现金先留足最低现金余额，其余自动提前偿还债务，直到还清。拖动滑杆，看债务余额的下降轨迹与利息节省。</p>
+  <div class="card">
+    <div class="controls">
+      <div class="ctl"><label for="swDebt">期初债务（百万元）</label><div class="row"><input type="range" id="swDebt" min="100" max="800" step="50" value="500"><span class="val" id="swDebtV"></span></div></div>
+      <div class="ctl"><label for="swFcf">每年可清扫现金（百万元）</label><div class="row"><input type="range" id="swFcf" min="20" max="300" step="10" value="120"><span class="val" id="swFcfV"></span></div></div>
+      <div class="ctl"><label for="swRate">债务利率</label><div class="row"><input type="range" id="swRate" min="2" max="10" step="0.5" value="6"><span class="val" id="swRateV"></span></div></div>
+    </div>
+    <svg id="swChart" viewBox="0 0 720 230" role="img" aria-label="现金清扫下债务余额逐年下降柱状图" style="width:100%; height:auto;"></svg>
+    <div class="tblwrap" style="margin-bottom:6px;"><table aria-label="现金清扫逐年表">
+      <colgroup><col style="width:16%"><col style="width:21%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup>
+      <thead><tr><th class="c">年份</th><th class="num">期初债务</th><th class="num">当年利息</th><th class="num">清扫还本</th><th class="num">期末债务</th></tr></thead>
+      <tbody id="swBody"></tbody>
+    </table></div>
+    <p id="swSummary" style="margin:8px 0 0; font-size:15.5px;"></p>
+  </div>
+  <div class="note"><strong>细节决定成败：</strong>真实模型里清扫额要写成 <code>=MIN(期初债务, MAX(可用现金−最低现金, 0))</code> 的形态——MIN 保证不还过头（债务不为负），MAX 保证现金不足时不“负清扫”。利息按期初还是平均余额计，又回到上面的循环取舍。</div>
+</section>
+
+<!-- ================= 09 ================= -->
+<section id="s9" class="rv">
+  <h2><span class="secno">09</span>情景分析与敏感性</h2>
+  <p class="lede">第 11 章重组定型之后，第 12 章给模型装上“驾驶舱”：情景开关与数据表。模型建成的标志不是算出一组数，而是能立刻回答一组问题。</p>
+  <figure>
+    <svg viewBox="0 0 720 170" role="img" aria-label="情景开关原理图">
+      <g font-size="14.5">
+        <rect x="10" y="52" width="150" height="66" rx="9" fill="var(--blue-soft)" stroke="var(--blue)"/>
+        <text x="85" y="80" text-anchor="middle" font-weight="700" fill="var(--blue)">情景开关</text>
+        <text x="85" y="102" text-anchor="middle" font-size="13" fill="var(--ink)">1=乐观 2=基准 3=悲观</text>
+        <rect x="220" y="14" width="180" height="40" rx="8" fill="var(--surface2)"/><text x="310" y="39" text-anchor="middle">乐观组假设</text>
+        <rect x="220" y="65" width="180" height="40" rx="8" fill="var(--teal-soft)"/><text x="310" y="90" text-anchor="middle">基准组假设（当前）</text>
+        <rect x="220" y="116" width="180" height="40" rx="8" fill="var(--surface2)"/><text x="310" y="141" text-anchor="middle">悲观组假设</text>
+        <rect x="470" y="52" width="240" height="66" rx="9" fill="var(--amber-soft)" stroke="var(--amber)"/>
+        <text x="590" y="80" text-anchor="middle" font-weight="700" fill="var(--amber)">活动假设区</text>
+        <text x="590" y="102" text-anchor="middle" font-size="13" fill="var(--ink)">=INDEX(三组假设, 情景开关)</text>
+      </g>
+      <g stroke="var(--ink2)" stroke-width="1.8" fill="none">
+        <path d="M164 85 H212"/><path d="M404 85 H462"/><path d="M454 77 L466 85 L454 93"/>
+      </g>
+    </svg>
+    <figcaption>图 7：情景开关的实现方式——三组假设并排存放，活动假设用 INDEX 按开关取值，模型其余部分只引用活动假设。切情景 = 改一个数字。</figcaption>
+  </figure>
+  <div class="card" aria-label="情景切换演示">
+    <h3 style="margin-top:0;">动手试：情景切换演示（教学自设数字）</h3>
+    <p style="margin:4px 0 10px; font-size:15.5px;">点下面三个情景，观察整套假设与结果如何成套变化——这就是 INDEX 开关在模型里做的事：只改一个编号，全表换一套世界。</p>
+    <div class="chips" role="group" aria-label="选择情景">
+      <button type="button" class="chip scen-btn" data-scen="0">🌤️ 乐观</button>
+      <button type="button" class="chip scen-btn on" data-scen="1">⚖️ 基准</button>
+      <button type="button" class="chip scen-btn" data-scen="2">🌧️ 悲观</button>
+    </div>
+    <div class="big-stat"><div><div class="v" id="scG">8.0%</div><div class="l">收入增长率</div></div><div><div class="v" id="scM">18.0%</div><div class="l">EBIT 利润率</div></div><div><div class="v" id="scNi">—</div><div class="l">示例净利润（收入 1000）</div></div></div>
+    <p id="scNote" style="margin:6px 0 0; font-size:15px; color:var(--ink2);"></p>
+  </div>
+  <ul class="tight">
+    <li><strong>情景（scenario）</strong>是成套的假设组合：乐观不是只调高增长率，而是增长、毛利、回款天数一起动——变量之间的现实关联要成套设计。</li>
+    <li><strong>敏感性（sensitivity）</strong>回答单变量问题：其他不变，WACC 每高 1%，估值掉多少？工具是 Excel 的<strong>数据表（Data Table）</strong>：把输入格的取值排成行与列，输出格放在角上，一次重算出整张矩阵——下一节的热力表就是它的网页版复刻。</li>
+    <li><strong>纪律：</strong>情景假设也要进输入区、也要有颜色纪律；临时在公式里改数字试情景，试完忘改回来，是模型事故的头号来源。</li>
+  </ul>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s10" class="rv">
+  <h2><span class="secno">10</span>比率、预测准则与 DCF 估值</h2>
+  <p class="lede">最后三章把模型“用起来”：第 13 章用比率体检预测结果是否合理；第 14 章给预测假设立规矩（增长率如何衰减、利润率向什么水平回归）；第 15 章把预测现金流折现成企业价值——模型与估值在这里合流。</p>
+  <figure>
+    <svg viewBox="0 0 720 120" role="img" aria-label="DCF估值结构图">
+      <g font-size="14.5">
+        <rect x="6" y="34" width="160" height="52" rx="9" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="86" y="58" text-anchor="middle" font-weight="700" fill="var(--teal)">预测期 FCF</text><text x="86" y="77" text-anchor="middle" font-size="12.5" fill="var(--ink)">5 年自由现金流折现</text>
+        <rect x="196" y="34" width="160" height="52" rx="9" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="276" y="58" text-anchor="middle" font-weight="700" fill="var(--teal)">终值</text><text x="276" y="77" text-anchor="middle" font-size="12.5" fill="var(--ink)">永续增长法 FCF×(1+g)/(WACC−g)</text>
+        <rect x="386" y="34" width="150" height="52" rx="9" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="461" y="58" text-anchor="middle" font-weight="700" fill="var(--amber)">企业价值 EV</text><text x="461" y="77" text-anchor="middle" font-size="12.5" fill="var(--ink)">两部分现值之和</text>
+        <rect x="566" y="34" width="148" height="52" rx="9" fill="var(--surface2)"/><text x="640" y="58" text-anchor="middle" font-weight="700">股权价值</text><text x="640" y="77" text-anchor="middle" font-size="12.5" fill="var(--ink2)">= EV − 净债务</text>
+      </g>
+      <g stroke="var(--ink2)" stroke-width="1.8"><path d="M168 60 h24"/><path d="M358 60 h24"/><path d="M538 60 h24"/></g>
+      <text x="360" y="110" text-anchor="middle" font-size="13.5" fill="var(--ink2)">FCF = EBIT×(1−税率) + 折旧 − 资本开支 − 营运资本增加；终值通常占 EV 的大头，所以必须配敏感性表一起看</text>
+    </svg>
+    <figcaption>图 8：DCF 的结构。第 15 章的估值模块直接由前面建成的三表模型驱动——估值不是另起炉灶，而是模型的输出端。</figcaption>
+  </figure>
+
+  <h3>计算器：DCF 估值 + 双变量敏感性表</h3>
+  <p>输入一家示例公司的参数（本页自设数字），实时算出企业价值与股权价值；下方热力表是数据表的复刻：行 = FCF 增长率，列 = WACC，格子 = 企业价值。改任意输入，整张表重算。</p>
+  <div class="card">
+    <div class="controls">
+      <div class="ctl"><label for="dcFcf">第 1 年自由现金流 FCF（百万元）</label><div class="row"><input type="number" id="dcFcf" value="120" min="1" step="5"></div></div>
+      <div class="ctl"><label for="dcG">预测期 FCF 年增长率</label><div class="row"><input type="range" id="dcG" min="0" max="20" step="0.5" value="8"><span class="val" id="dcGV"></span></div></div>
+      <div class="ctl"><label for="dcWacc">WACC（折现率）</label><div class="row"><input type="range" id="dcWacc" min="5" max="16" step="0.25" value="9.5"><span class="val" id="dcWaccV"></span></div></div>
+      <div class="ctl"><label for="dcTg">终值永续增长率</label><div class="row"><input type="range" id="dcTg" min="0" max="5" step="0.25" value="2.5"><span class="val" id="dcTgV"></span></div></div>
+      <div class="ctl"><label for="dcDebt">净债务（百万元，可为负）</label><div class="row"><input type="number" id="dcDebt" value="300" step="10"></div></div>
+      <div class="ctl"><label for="dcShares">总股本（百万股）</label><div class="row"><input type="number" id="dcShares" value="100" min="1" step="5"></div></div>
+    </div>
+    <div class="tblwrap" style="margin-top:4px;"><table aria-label="DCF估值结果">
+      <colgroup><col style="width:34%"><col style="width:22%"><col style="width:22%"><col style="width:22%"></colgroup>
+      <thead><tr><th class="num">预测期 FCF 现值</th><th class="num">终值现值</th><th class="num">企业价值 EV</th><th class="num">每股价值</th></tr></thead>
+      <tbody><tr class="hl"><td class="num" id="dcPvFcf"></td><td class="num" id="dcPvTv"></td><td class="num" id="dcEv"></td><td class="num" id="dcPps"></td></tr></tbody>
+    </table></div>
+    <p id="dcTvShare" style="font-size:15px; color:var(--ink2); margin:6px 0 14px;"></p>
+    <svg id="dcBars" viewBox="0 0 720 120" role="img" aria-label="企业价值构成动态条形图" style="width:100%;height:auto;display:block;margin:6px 0 10px;">
+      <text x="8" y="22" font-size="14" fill="var(--ink)">预测期现值</text><rect id="dcBar1" x="8" y="28" height="22" rx="6" fill="var(--teal)" width="200" style="transition:width .7s ease;"/>
+      <text x="8" y="72" font-size="14" fill="var(--ink)">终值现值（常占大头）</text><rect id="dcBar2" x="8" y="78" height="22" rx="6" fill="var(--amber)" width="400" style="transition:width .7s ease;"/>
+    </svg>
+    <p style="font-size:14.5px; color:var(--ink2); margin:0 0 8px;">👆 两条的长度随上方输入实时伸缩：琥珀色越长，估值越依赖终值假设，越要看下方敏感性表。</p>
+    <h4 style="margin:10px 0 6px;">敏感性表：企业价值 EV（百万元） — 行：FCF 增长率 ｜ 列：WACC</h4>
+    <div class="tblwrap" style="margin-top:6px;"><table class="sens" aria-label="DCF敏感性表">
+      <colgroup><col style="width:16%"><col style="width:16.8%"><col style="width:16.8%"><col style="width:16.8%"><col style="width:16.8%"><col style="width:16.8%"></colgroup>
+      <thead><tr><th class="c">g ╲ WACC</th><th class="num" id="sh0"></th><th class="num" id="sh1"></th><th class="num" id="sh2"></th><th class="num" id="sh3"></th><th class="num" id="sh4"></th></tr></thead>
+      <tbody id="sensBody"></tbody>
+    </table></div>
+    <p style="font-size:15px; color:var(--ink2); margin:6px 0 0;">读法：基准情景位于表中（增长率与 WACC 取当前输入值附近一格以深色标出）。横向看是折现率风险，纵向看是成长风险；若估值结论在相邻格子间就翻转，说明结论对该假设高度敏感，报告中必须明示。</p>
+  </div>
+  <div class="warn"><strong>比率体检（第 13 章）别跳过：</strong>DCF 之前先用比率回望预测——预测期毛利率是否脱离历史区间？应收天数是否悄悄缩短来“做”现金流？资本开支/折旧是否长期小于 1（等于在透支产能）？估值的可信度，一半来自预测假设的可信度。</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s11" class="rv">
+  <h2><span class="secno">11</span>VBA 配平与模型的边界</h2>
+  <p class="lede">第 16 章把 VBA 作为配平的最后手段：当公式法与迭代法都不顺手时，用宏按“猜测—检查—修正”的循环自动求解配平点，附录则收束全书的工具参考。</p>
+  <figure>
+    <svg viewBox="0 0 720 150" role="img" aria-label="VBA配平迭代循环图" style="width:100%;height:auto;display:block;">
+      <g font-size="14.5"><rect x="8" y="45" width="150" height="56" rx="10" fill="var(--blue-soft)" stroke="var(--blue)"/><text x="83" y="70" text-anchor="middle" font-weight="700" fill="var(--blue)">① 猜一个值</text><text x="83" y="90" text-anchor="middle" font-size="12.5" fill="var(--ink)">给配平科目试值</text>
+      <rect x="198" y="45" width="150" height="56" rx="10" fill="var(--teal-soft)" stroke="var(--teal)"/><text x="273" y="70" text-anchor="middle" font-weight="700" fill="var(--teal)">② 全表重算</text><text x="273" y="90" text-anchor="middle" font-size="12.5" fill="var(--ink)">三表联动跑一遍</text>
+      <rect x="388" y="45" width="150" height="56" rx="10" fill="var(--amber-soft)" stroke="var(--amber)"/><text x="463" y="70" text-anchor="middle" font-weight="700" fill="var(--amber)">③ 看差额</text><text x="463" y="90" text-anchor="middle" font-size="12.5" fill="var(--ink)">检查行是否为 0</text>
+      <rect x="578" y="45" width="134" height="56" rx="10" fill="var(--green-soft)" stroke="var(--green)"/><text x="645" y="70" text-anchor="middle" font-weight="700" fill="var(--green)">④ =0 停</text><text x="645" y="90" text-anchor="middle" font-size="12.5" fill="var(--ink)">≠0 回到 ① 修正</text></g>
+      <path class="flowdash" d="M645 104 C 645 132, 83 132, 83 105" stroke="var(--ink2)" stroke-width="2" fill="none"/>
+      <text x="360" y="24" text-anchor="middle" font-size="14" fill="var(--ink2)">VBA 做的就是把这个循环自动化——逻辑必须看得见，宏只负责跑腿</text>
+    </svg>
+    <figcaption>图 9：VBA 配平的迭代逻辑。能用公式解决的不要用宏；用了宏，也要把逻辑留在表里可审计。</figcaption>
+  </figure>
+  <div class="illo-grid">
+    <div class="illo-card"><div class="big">🧱</div><strong>学完的下一站</strong><p>核心模型当底座 → 接 LBO / 并购 / 项目融资。书单中级的并购重组与高级的财务模型，正是这条路的下一段。</p></div>
+    <div class="illo-card"><div class="big">🚧</div><strong>本书明确不覆盖</strong><p>银行保险特殊报表、蒙特卡洛随机模拟、Python 编程化建模——深而不广，是有意的取舍。</p></div>
+  </div>
+  <ul class="tight">
+    <li><strong>VBA 的位置：</strong>它是备选方案而非默认方案——宏会降低模型的可移植性（安全设置、跨平台），能用公式解决的不要用宏。</li>
+    <li><strong>自动化的边界：</strong>VBA 适合重复性动作（配平迭代、批量情景运行、报表输出），不适合藏匿业务逻辑；看不见逻辑的模型没人敢审计。</li>
+    <li><strong>这本书不覆盖什么：</strong>银行、保险等金融机构的特殊报表结构；蒙特卡洛等随机模拟；数据库与编程化建模（如 Python）——它是一本 Excel 三表模型的专书，深而不广。</li>
+    <li><strong>学完之后往哪走：</strong>把核心模型当底座，再按需求接 LBO、并购或项目融资结构；书单中级里的《并购、剥离与资产重组》和高级的《财务模型：公司估值、兼并与收购、项目融资》正是这条路的下一段。</li>
+  </ul>
+  <div class="okbox"><strong>结业标准（本页建议）：</strong>不看书，从空白工作表出发，独立搭出一个带现金清扫、能配平、能切情景、能出 DCF 的三表模型，并让配平检查在任意情景下都为零——做到这一步，这本书才算真正读完。</div>
+</section>
+
+<!-- ================= 附录 A ================= -->
+<section id="appA" class="rv">
+  <h2><span class="secno">附录 A</span>术语表</h2>
+  <div class="viz-banner"><div class="viz-icon" style="background:var(--blue-soft)">📖</div><div class="viz-text"><strong>术语不是背的，是在模型里遇到的</strong><span>每个词都对应前面一节的图或计算器：配平看 §06 实验台，清扫玩 §08 模拟器，终值拖 §10 计算器——回头对照，记得最牢。</span></div></div>
+  <dl class="gloss">
+    <dt>财务预测模型 <span class="en">Financial Projection Model</span></dt><dd>以对未来经营的假设为输入、按会计关系联动三张报表、输出预测财务状况的电子表格模型（原书第 1 章的核心定义）。</dd>
+    <dt>试点模型 <span class="en">Pilot Model</span></dt><dd>先行搭建的最小可用模型：三表打通、能够配平，功能与精度留待后续逐层加装（第 7 章）。</dd>
+    <dt>三表联动 <span class="en">Integrated Three-Statement Model</span></dt><dd>利润表、资产负债表、现金流量表通过净利润、现金等科目互相勾稽、同步重算的模型结构。</dd>
+    <dt>配平 / 插值 <span class="en">Balancing / Plug</span></dt><dd>使资产负债表两侧相等的机制；吸收差额的科目称插值，常用现金或循环信贷额度担任，且必须有经济含义。</dd>
+    <dt>循环引用 <span class="en">Circular Reference</span></dt><dd>公式直接或间接引用自身所在单元格；利息—现金关系是三表模型中最典型的循环来源。</dd>
+    <dt>迭代计算 <span class="en">Iterative Calculation</span></dt><dd>Excel 的选项设置：允许循环公式反复重算直至变化小于阈值，从而数值收敛。</dd>
+    <dt>现金清扫 <span class="en">Cash Sweep</span></dt><dd>将超过最低保留额的闲置现金自动用于提前偿还债务的机制，常见于 LBO 与项目融资结构。</dd>
+    <dt>债务计划表 <span class="en">Debt Schedule</span></dt><dd>逐年列示债务期初余额、借入、偿还、利息与期末余额的辅助表，是三表与利息计算之间的桥梁。</dd>
+    <dt>营运资本 <span class="en">Working Capital</span></dt><dd>应收、存货、应付等经营性流动资产与负债的净额；其增加会占用现金，减少则释放现金。</dd>
+    <dt>情景分析 <span class="en">Scenario Analysis</span></dt><dd>以成套假设组合（乐观/基准/悲观）切换模型输入、比较输出差异的分析方法。</dd>
+    <dt>敏感性分析 / 数据表 <span class="en">Sensitivity Analysis / Data Table</span></dt><dd>系统改变一至两个输入变量、批量重算输出并排成矩阵；Excel 的“数据表”功能是其标准实现。</dd>
+    <dt>自由现金流 <span class="en">Free Cash Flow, FCF</span></dt><dd>企业经营产生、可供全部资本提供者分配的现金：EBIT×(1−税率) + 折旧摊销 − 资本开支 − 营运资本增加。</dd>
+    <dt>加权平均资本成本 <span class="en">WACC</span></dt><dd>债务与股权资本按市值权重加权的平均成本，DCF 中用作折现率。</dd>
+    <dt>终值 <span class="en">Terminal Value</span></dt><dd>预测期之后全部现金流的价值，常用永续增长公式 FCF×(1+g)/(WACC−g) 估计，通常占 EV 的大半。</dd>
+    <dt>硬编码 <span class="en">Hard-coding</span></dt><dd>把数字直接写进公式或报表单元格的做法；规范模型只允许输入区出现硬编码数字。</dd>
+  </dl>
+</section>
+
+<!-- ================= 附录 B ================= -->
+<section id="appB" class="rv">
+  <h2><span class="secno">附录 B</span>来源与版本依据</h2>
+  <ul class="tight">
+    <li>出版社原版页面（McGraw-Hill Education）：书名、副标题、第 3 版新增内容与全书定位——<a href="https://www.mheducation.com/highered/mhp/product/building-financial-models-third-edition-complete-guide-designing-building-applying-projection-models.html" target="_blank" rel="noopener">Building Financial Models, Third Edition（出版社页面）</a></li>
+    <li>原书目录页（16 章标题与起始页码、ISBN、版权年 2018）经原书电子版目录核对：<a href="https://www.scribd.com/document/614706143/John-S-Tjia-Building-Financial-Models-Third-Edition-The-Complete-Guide-to-Designing-Building-and-Applying-Projection-Models" target="_blank" rel="noopener">Scribd 上的原书全文（含目录页）</a></li>
+    <li>中文版馆藏记录（作者、机械工业出版社、出版年）：<a href="https://opac.hnu.edu.cn/opac/search?searchType=standard&isFacet=true&view=standard&searchWay=author&rows=10&sortWay=score&sortOrder=desc&curlibcode=HNU&f_subject=%E5%BA%94%E7%94%A8&f_pubdate=2020&f_class1=f&searchWay0=marc&logical0=AND&f_subject=%E8%A1%A8%E5%A4%84%E7%90%86%E8%BD%AF%E4%BB%B6" target="_blank" rel="noopener">湖南大学图书馆 OPAC 检索记录</a></li>
+    <li>中文版 ISBN 9787111639961 与作者简介（摩根大通、安永经历）见图书销售页所载版目信息：<a href="https://www.xiazainiu.com/Wd1qk_5_42726.html" target="_blank" rel="noopener">《财务建模（原书第3版）》版本信息页</a></li>
+    <li>英文原版馆藏记录（xiv, 414 页；McGraw Hill，2018）：<a href="https://openlibrary.telkomuniversity.ac.id/home/catalog/id/173945/slug/building-financial-models-the-complete-guide-to-designing-building-and-applying-projection-models-3-e-.html" target="_blank" rel="noopener">Telkom University Open Library 馆藏条目</a></li>
+  </ul>
+  <p style="color:var(--ink2); font-size:15px;">说明：本页为读书教程，讲解文字与示例数字均为原创；原书章节标题与页码属书目事实信息。书中配套练习文件由原书配套网站提供，请以正版图书内的指引为准。</p>
+</section>
+
+<footer>
+  《财务建模：设计、构建及应用的完整指南》第 3 版 · 详细教程 ｜ 推荐选读教材（初级）第 3 本 ｜ 本页所有计算器均为教学示例，不构成投资建议。
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fmt = function(n){ return Math.round(n).toLocaleString("en-US"); };
+  var fmt1 = function(n){ return (Math.round(n*10)/10).toLocaleString("en-US",{minimumFractionDigits:1}); };
+
+  /* 阅读进度条 */
+  var prog = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  document.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* 滚动显现 */
+  if ("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold: 0.06});
+    document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* 关键数字计数 */
+  function countUp(el){
+    var to = parseFloat(el.getAttribute("data-to"));
+    if (reduce){ el.textContent = fmt(to); return; }
+    var t0 = null, dur = 1100;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if ("IntersectionObserver" in window){
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ countUp(e.target); io2.unobserve(e.target); } });
+    }, {threshold: 0.4});
+    document.querySelectorAll(".cnt").forEach(function(el){ io2.observe(el); });
+  } else {
+    document.querySelectorAll(".cnt").forEach(countUp);
+  }
+
+  /* ---------- 章节浏览器 ---------- */
+  var CH = [
+    {n:1, en:"A Financial Projection Model", zh:"财务预测模型", p:1, ph:"阶段一 · 立规矩", d:"先看成品长什么样：一个合格的预测模型应具备的特征——历史与预测并列、三表联动、永远配平、现金勾稽、带现金清扫、驱动 DCF 估值、能一键打印。本章是全书的“验收标准”。"},
+    {n:2, en:"Best Practices", zh:"最佳实践", p:9, ph:"阶段一 · 立规矩", d:"建模的职业规范：假设与公式分离、颜色纪律、一行一公式、留检查行。这一章决定你日后所有模型的“品相”，也是审计者判断模型可信度的第一眼。"},
+    {n:3, en:"Setting the Stage", zh:"搭台：结构与版式准备", p:23, ph:"阶段一 · 立规矩", d:"动手前的准备工作：时间轴怎么排、单位与符号约定、输入/计算/输出如何分区、工作表如何组织。台搭得正，后面 13 章才立得稳。"},
+    {n:4, en:"The Model Building Toolbox: F Keys and Ranges", zh:"工具箱（一）：功能键与区域", p:47, ph:"阶段二 · 备工具", d:"功能键导航与编辑、名称区域的定义与使用。目标是让双手不离键盘就能完成大部分建模动作，并用命名让公式自带注释。"},
+    {n:5, en:"The Toolbox", zh:"工具箱（二）：函数", p:71, ph:"阶段二 · 备工具", d:"建模高频函数的系统梳理：逻辑、查找、日期、财务函数各自的适用场景与典型坑（如 NPV 的时点约定）。"},
+    {n:6, en:"Accounting in Modeling", zh:"建模中的会计", p:123, ph:"阶段二 · 备工具", d:"全书地基：只讲建模用得上的会计——每个科目如何在三表间流动、折旧与营运资本的现金含义。会计不过关，后面所有技巧都是空中楼阁。"},
+    {n:7, en:"Building a Pilot Model", zh:"构建试点模型", p:147, ph:"阶段三 · 搭主体", d:"全书的签名章：从零搭出一个最小三表模型并让它配平。先通逻辑、再谈精度——成品模型的每一行，都能在这里找到它的雏形。"},
+    {n:8, en:"Circular References and Iterative Calculations", zh:"循环引用与迭代计算", p:191, ph:"阶段三 · 搭主体", d:"正面处理利息—现金循环：循环从何而来、迭代计算如何收敛、什么时候应该改用非循环写法。"},
+    {n:9, en:"Variations on Balancing", zh:"配平的几种变通方法", p:211, ph:"阶段三 · 搭主体", d:"比较不同插值科目的安排：以现金配平、以信贷配平、组合安排各自的适用场景与副作用。"},
+    {n:10, en:"The Cash Sweep and Interest Calculations", zh:"现金清扫与利息计算", p:223, ph:"阶段三 · 搭主体", d:"把现金清扫机制装进模型：MIN/MAX 截断、利息按期初或平均余额计的取舍、债务计划表的完整形态。这是 LBO 模型的预演。"},
+    {n:11, en:"Reorganizing the Model", zh:"重组模型", p:259, ph:"阶段三 · 搭主体", d:"把能用的模型整理成好用的模型：版式重排、区块标注、打印设置、交付前的整理清单。"},
+    {n:12, en:"Scenarios and Other Tips", zh:"情景分析与其他技巧", p:295, ph:"阶段四 · 做应用", d:"情景开关与数据表：成套假设一键切换、双变量敏感性一次算满。本页 §09 与 §10 的热力表即源于此章的方法。"},
+    {n:13, en:"Ratios", zh:"财务比率", p:323, ph:"阶段四 · 做应用", d:"用比率给预测做体检：盈利、周转、杠杆、覆盖倍数——预测值偏离历史与同业区间时，模型要能自己“报警”。"},
+    {n:14, en:"Forecasting Guidelines", zh:"预测准则", p:337, ph:"阶段四 · 做应用", d:"假设的纪律：增长率的衰减路径、利润率的均值回归、资本开支与折旧的匹配——防止预测写成许愿。"},
+    {n:15, en:"Discounted Cash Flow Valuation", zh:"折现现金流估值", p:347, ph:"阶段四 · 做应用", d:"模型的应用高潮：由三表导出 FCF、确定 WACC 与终值、算出企业价值与股权价值，并用敏感性表呈现结论的稳健程度。"},
+    {n:16, en:"Using VBA for Balancing", zh:"用 VBA 配平", p:375, ph:"阶段四 · 做应用", d:"最后的手段：用宏自动迭代求解配平。学的是取舍——何时值得引入宏、何时应该坚持纯公式。"}
+  ];
+  var chips = document.getElementById("chChips"), detail = document.getElementById("chDetail");
+  var tocBody = document.getElementById("tocBody");
+  CH.forEach(function(c){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td class='c'>" + c.n + "</td><td>" + c.en + "</td><td>" + c.zh + "</td><td class='num'>" + c.p + "</td>";
+    tocBody.appendChild(tr);
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = "第 " + c.n + " 章";
+    b.setAttribute("aria-label", "查看第 " + c.n + " 章：" + c.zh);
+    b.addEventListener("click", function(){
+      chips.querySelectorAll(".chip").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); showCh(c);
+    });
+    chips.appendChild(b);
+  });
+  function showCh(c){
+    detail.innerHTML = "<h3 style='margin:0 0 4px;'>第 " + c.n + " 章 · " + c.zh + "</h3>" +
+      "<p class='meta' style='margin:0 0 8px;'>" + c.en + " ｜ 英文原版起始页 p." + c.p + " ｜ " + c.ph + "</p><p style='margin:0;'>" + c.d + "</p>";
+  }
+  chips.children[6].classList.add("on"); showCh(CH[6]);
+
+  /* ---------- 三表联动实验台 ---------- */
+  var TS = {};
+  ["Rev","Cogs","Sga","Capex","Wc","Div"].forEach(function(k){ TS[k] = document.getElementById("ts" + k); });
+  function setTxt(id, v){ document.getElementById(id).textContent = fmt(v); }
+  function calcTS(){
+    var rev = +TS.Rev.value, cogsP = +TS.Cogs.value, sga = +TS.Sga.value,
+        capex = +TS.Capex.value, wc = +TS.Wc.value, div = +TS.Div.value;
+    document.getElementById("tsRevV").textContent = fmt(rev);
+    document.getElementById("tsCogsV").textContent = cogsP + "%";
+    document.getElementById("tsSgaV").textContent = fmt(sga);
+    document.getElementById("tsCapexV").textContent = fmt(capex);
+    document.getElementById("tsWcV").textContent = fmt(wc);
+    document.getElementById("tsDivV").textContent = fmt(div);
+    var cogs = rev * cogsP / 100, gp = rev - cogs, da = 40, interest = 200 * 0.05;
+    var ebit = gp - sga - da, ebt = ebit - interest;
+    var tax = ebt > 0 ? ebt * 0.25 : 0, ni = ebt - tax;
+    var cfo = ni + da - wc, cfi = -capex, cff = -div, net = cfo + cfi + cff;
+    var cash = 100 + net, ppe = 400 + capex - da, wcBal = wc;
+    var assets = cash + ppe + wcBal, eq = 300 + ni - div, le = 200 + eq, chk = assets - le;
+    setTxt("isRev", rev); setTxt("isCogs", -cogs); setTxt("isGp", gp); setTxt("isSga", -sga);
+    setTxt("isDa", -da); setTxt("isEbit", ebit); setTxt("isInt", -interest); setTxt("isTax", -tax); setTxt("isNi", ni);
+    setTxt("cfNi", ni); setTxt("cfDa", da); setTxt("cfWc", -wc); setTxt("cfCfo", cfo);
+    setTxt("cfCapex", cfi); setTxt("cfDiv", cff); setTxt("cfNet", net); setTxt("cfCash", cash);
+    setTxt("bsCash", cash); setTxt("bsWc", wcBal); setTxt("bsPpe", ppe); setTxt("bsA", assets);
+    setTxt("bsDebt", 200); setTxt("bsEq", eq); setTxt("bsLE", le); setTxt("bsChk", chk);
+    var badge = document.getElementById("bsBadge");
+    if (Math.abs(chk) < 0.001){ badge.className = "badge ok"; badge.textContent = "✓ 已配平"; }
+    else { badge.className = "badge bad"; badge.textContent = "✗ 差额 " + fmt(chk); }
+  }
+  Object.keys(TS).forEach(function(k){ TS[k].addEventListener("input", calcTS); });
+  calcTS();
+
+  /* ---------- 现金清扫模拟器 ---------- */
+  var swD = document.getElementById("swDebt"), swF = document.getElementById("swFcf"), swR = document.getElementById("swRate");
+  function calcSweep(){
+    var debt = +swD.value, fcf = +swF.value, rate = +swR.value / 100;
+    document.getElementById("swDebtV").textContent = fmt(debt);
+    document.getElementById("swFcfV").textContent = fmt(fcf);
+    document.getElementById("swRateV").textContent = (+swR.value).toFixed(1) + "%";
+    var rows = [], d = debt, totInt = 0, totIntNo = 0, payoffYear = null, maxD = debt;
+    for (var y = 1; y <= 8; y++){
+      var open = d, intr = open * rate;
+      var repay = Math.min(open, fcf);
+      d = open - repay; totInt += intr; totIntNo += debt * rate;
+      rows.push({y:y, open:open, intr:intr, repay:repay, close:d});
+      if (d <= 0 && payoffYear === null) payoffYear = y;
+      if (d <= 0 && y >= (payoffYear || y) && y > (payoffYear || 0)) { /* keep rows */ }
+    }
+    var body = document.getElementById("swBody"); body.innerHTML = "";
+    var shown = payoffYear ? Math.min(payoffYear + 1, 8) : 8;
+    for (var i = 0; i < shown; i++){
+      var r = rows[i], tr = document.createElement("tr");
+      tr.innerHTML = "<td class='c'>第 " + r.y + " 年</td><td class='num'>" + fmt(r.open) + "</td><td class='num'>" + fmt1(r.intr) + "</td><td class='num'>" + fmt(r.repay) + "</td><td class='num'>" + fmt(r.close) + "</td>";
+      body.appendChild(tr);
+    }
+    /* 柱状图：期末债务 */
+    var svg = document.getElementById("swChart"), W = 720, H = 230, base = 195, bw = 56, gap = (W - 80) / 8;
+    var s = "<line x1='40' y1='" + base + "' x2='700' y2='" + base + "' stroke='var(--line)' stroke-width='1.5'/>";
+    for (var j = 0; j < shown; j++){
+      var rr = rows[j], hgt = maxD > 0 ? (rr.close / maxD) * 150 : 0;
+      var x = 52 + j * gap;
+      s += "<rect class='bar' x='" + x + "' y='" + (base - hgt) + "' width='" + bw + "' height='" + Math.max(hgt, 1.5) + "' rx='4' fill='" + (rr.close <= 0 ? "var(--green)" : "var(--teal)") + "'/>";
+      s += "<text x='" + (x + bw / 2) + "' y='" + (base - hgt - 8) + "' text-anchor='middle' font-size='13.5' fill='var(--ink)'>" + fmt(rr.close) + "</text>";
+      s += "<text x='" + (x + bw / 2) + "' y='" + (base + 22) + "' text-anchor='middle' font-size='13' fill='var(--ink2)'>第" + rr.y + "年</text>";
+    }
+    s += "<text x='40' y='24' font-size='14' fill='var(--ink2)'>期末债务余额（百万元）</text>";
+    svg.innerHTML = s;
+    var sum = document.getElementById("swSummary");
+    if (payoffYear){
+      sum.innerHTML = "债务在<strong>第 " + payoffYear + " 年</strong>清偿完毕；" + payoffYear + " 年累计利息约 <strong>" + fmt(totInt) + "</strong> 百万元。若完全不清扫、债务常年挂账，同口径 8 年利息约 <strong>" + fmt(totIntNo) + "</strong> 百万元——清扫的价值不只是省利息，更是逐年降低杠杆与再融资风险。";
+    } else {
+      sum.innerHTML = "按当前速度，8 年后仍余债务 <strong>" + fmt(d) + "</strong> 百万元；累计利息约 <strong>" + fmt(totInt) + "</strong> 百万元。可以试着调高每年可清扫现金，或调低期初债务，看还清年份如何提前。";
+    }
+  }
+  [swD, swF, swR].forEach(function(el){ el.addEventListener("input", calcSweep); });
+  calcSweep();
+
+  /* ---------- DCF + 敏感性 ---------- */
+  var dcFcf = document.getElementById("dcFcf"), dcG = document.getElementById("dcG"),
+      dcW = document.getElementById("dcWacc"), dcT = document.getElementById("dcTg"),
+      dcDebt = document.getElementById("dcDebt"), dcSh = document.getElementById("dcShares");
+  function dcfEV(fcf0, g, wacc, tg){
+    var pv = 0, f = fcf0;
+    for (var t = 1; t <= 5; t++){
+      if (t > 1) f = f * (1 + g);
+      pv += f / Math.pow(1 + wacc, t);
+    }
+    var fcf5 = fcf0 * Math.pow(1 + g, 4);
+    var tv = fcf5 * (1 + tg) / (wacc - tg);
+    var pvTv = tv / Math.pow(1 + wacc, 5);
+    return {pvFcf: pv, pvTv: pvTv, ev: pv + pvTv};
+  }
+  function calcDCF(){
+    var fcf0 = Math.max(+dcFcf.value || 0, 0), g = +dcG.value / 100,
+        wacc = +dcW.value / 100, tg = +dcT.value / 100,
+        debt = +dcDebt.value || 0, sh = Math.max(+dcSh.value || 1, 1);
+    document.getElementById("dcGV").textContent = (+dcG.value).toFixed(1) + "%";
+    document.getElementById("dcWaccV").textContent = (+dcW.value).toFixed(2) + "%";
+    document.getElementById("dcTgV").textContent = (+dcT.value).toFixed(2) + "%";
+    var r = dcfEV(fcf0, g, wacc, tg);
+    document.getElementById("dcPvFcf").textContent = fmt(r.pvFcf);
+    document.getElementById("dcPvTv").textContent = fmt(r.pvTv);
+    document.getElementById("dcEv").textContent = fmt(r.ev);
+    document.getElementById("dcPps").textContent = fmt1((r.ev - debt) / sh) + " 元";
+    var share = r.ev > 0 ? (r.pvTv / r.ev * 100) : 0;
+    document.getElementById("dcTvShare").textContent = "终值占企业价值的 " + share.toFixed(1) + "%。" + (share > 70 ? "占比超过七成：估值结论主要由终值假设（永续增长率与 WACC 之差）决定，务必结合下方敏感性表审慎使用。" : "预测期现金流与终值相对均衡，结论对单一假设的依赖相对温和。");
+    /* 敏感性表 */
+    var waccs = [], gs = [], i;
+    for (i = -2; i <= 2; i++){ waccs.push(wacc + i * 0.01); gs.push(g + i * 0.02); }
+    for (i = 0; i < 5; i++){ document.getElementById("sh" + i).textContent = (waccs[i] * 100).toFixed(2) + "%"; }
+    var body = document.getElementById("sensBody"); body.innerHTML = "";
+    var baseEv = r.ev;
+    gs.forEach(function(gg, ri){
+      var tr = document.createElement("tr");
+      var cells = "<th class='c'>" + (gg * 100).toFixed(1) + "%</th>";
+      waccs.forEach(function(ww, ci){
+        var ev = dcfEV(fcf0, gg, ww, tg).ev;
+        var ratio = baseEv > 0 ? ev / baseEv : 1;
+        var bg = "";
+        if (ri === 2 && ci === 2){ bg = "background:var(--teal); color:#fff; font-weight:700;"; }
+        else if (ratio >= 1.15){ bg = "background:var(--green-soft);"; }
+        else if (ratio >= 1.0){ bg = "background:var(--surface2);"; }
+        else if (ratio >= 0.85){ bg = "background:var(--amber-soft);"; }
+        else { bg = "background:var(--red-soft);"; }
+        cells += "<td class='num' style='" + bg + "'>" + fmt(ev) + "</td>";
+      });
+      tr.innerHTML = cells;
+      body.appendChild(tr);
+    });
+  }
+  [dcFcf, dcG, dcW, dcT, dcDebt, dcSh].forEach(function(el){ el.addEventListener("input", calcDCF); });
+  /* DCF 条形图联动（包裹原 calcDCF 的渲染后同步宽度） */
+  var _origCalcDCF = calcDCF;
+  calcDCF = function(){
+    _origCalcDCF();
+    try{
+      var fcf0b = Math.max(+dcFcf.value || 0, 0), gb = +dcG.value/100, wb = +dcW.value/100, tb = +dcT.value/100;
+      var rr = dcfEV(fcf0b, gb, wb, tb); var mx = Math.max(rr.pvFcf, rr.pvTv, 1);
+      var b1 = document.getElementById("dcBar1"), b2 = document.getElementById("dcBar2");
+      if (b1) b1.setAttribute("width", Math.max(rr.pvFcf/mx*680, 4));
+      if (b2) b2.setAttribute("width", Math.max(rr.pvTv/mx*680, 4));
+    }catch(e){}
+  };
+  [dcFcf, dcG, dcW, dcT, dcDebt, dcSh].forEach(function(el){ el.addEventListener("input", calcDCF); });
+  calcDCF();
+
+  /* ---------- 五步搭建播放器 ---------- */
+  var STEPS = [
+    {t:"第 1 步 · 试点模型：三表先打通", d:"只放最粗的假设：收入、成本、折旧、利息。目标只有一个——利润表算出净利润，现金流量表对上现金，资产负债表配平。精度不重要，闭环最重要。", rows:[["销售收入","1,000"],["净利润 → 留存收益","✓ 已流入"],["期末现金","✓ 已勾稽"],["配平检查","0 ✓"]]},
+    {t:"第 2 步 · 处理循环：利息 ↔ 现金", d:"利息按期初余额计，先绕开循环引用让模型跑通；需要更高精度时再选迭代或代数改写。先能跑，再求精。", rows:[["销售收入","1,000"],["利息（期初余额计）","10"],["净利润 → 留存收益","✓ 已流入"],["配平检查","0 ✓"]]},
+    {t:"第 3 步 · 配平机制：插值科目落地", d:"指定现金（或循环信贷）为插值科目吸收差额，经济含义写清楚：钱多放现金，钱缺动信贷。绝不用无名“其他”藏差额。", rows:[["销售收入","1,000"],["插值科目 = 现金 / 信贷","✓ 已指定"],["净利润 → 留存收益","✓ 已流入"],["配平检查","0 ✓"]]},
+    {t:"第 4 步 · 现金清扫：多余现金自动还债", d:"装上 =MIN(期初债务, MAX(可用现金−最低现金,0))：不还过头、现金不足不负清扫。债务逐年下降，利息随之节省——去 §08 模拟器亲手验证。", rows:[["销售收入","1,000"],["现金清扫还本","✓ 已启用"],["债务余额","逐年 ↓"],["配平检查","0 ✓"]]},
+    {t:"第 5 步 · 重组定型：版式 · 情景 · 估值", d:"重排版式、补标注与打印设置，装上情景开关与 DCF 输出端。到这一步，模型从“能用”变成“好用、敢交付”——任意情景下配平检查都为零。", rows:[["情景开关 1/2/3","✓ 可切换"],["DCF 企业价值","✓ 已输出"],["打印版式","✓ 已定型"],["配平检查（任意情景）","0 ✓"]]}
+  ];
+  var bpIdx = 0, bpTimer = null;
+  var bpDots = document.getElementById("bpDots"), bpFill = document.getElementById("bpFill"),
+      bpTitle = document.getElementById("bpTitle"), bpDesc = document.getElementById("bpDesc"),
+      bpSheet = document.getElementById("bpSheet"), bpCount = document.getElementById("bpCount"),
+      bpPlay = document.getElementById("bpPlay");
+  if (bpDots){
+    STEPS.forEach(function(s, i){
+      var d = document.createElement("button"); d.type="button"; d.className="sdot"; d.textContent=(i+1);
+      d.setAttribute("aria-label","跳到"+s.t);
+      d.addEventListener("click", function(){ stopPlay(); showStep(i); });
+      bpDots.appendChild(d);
+    });
+  }
+  function showStep(i){
+    bpIdx = Math.max(0, Math.min(STEPS.length-1, i));
+    var s = STEPS[bpIdx];
+    if (bpTitle) bpTitle.textContent = s.t;
+    if (bpDesc) bpDesc.textContent = s.d;
+    if (bpFill) bpFill.style.width = ((bpIdx+1)/STEPS.length*100)+"%";
+    if (bpCount) bpCount.textContent = "第 "+(bpIdx+1)+" / "+STEPS.length+" 步";
+    if (bpSheet) bpSheet.innerHTML = s.rows.map(function(r, ri){
+      return "<div class='mini-row"+(ri<=bpIdx+1?" show":"")+"'><span>"+r[0]+"</span><b>"+r[1]+"</b></div>";
+    }).join("") + "<div style='font-size:13.5px;color:var(--ink2);padding-top:8px;'>每一步结束都验配平 —— 错误只可能出在刚加的这一层，定位成本最低。</div>";
+    if (bpDots) Array.prototype.forEach.call(bpDots.children, function(d, di){
+      d.className = "sdot" + (di===bpIdx ? " on" : (di<bpIdx ? " done" : ""));
+    });
+    var prev = document.getElementById("bpPrev"), next = document.getElementById("bpNext");
+    if (prev) prev.disabled = bpIdx===0;
+    if (next) next.disabled = bpIdx===STEPS.length-1;
+  }
+  function stopPlay(){ if (bpTimer){ clearInterval(bpTimer); bpTimer=null; } if (bpPlay) bpPlay.textContent="▶ 播放搭建过程"; }
+  if (bpPlay) bpPlay.addEventListener("click", function(){
+    if (bpTimer){ stopPlay(); return; }
+    if (bpIdx>=STEPS.length-1) showStep(0);
+    bpPlay.textContent="⏸ 暂停";
+    bpTimer = setInterval(function(){
+      if (bpIdx>=STEPS.length-1){ stopPlay(); return; }
+      showStep(bpIdx+1);
+    }, reduce ? 4000 : 2200);
+  });
+  var bpPrev = document.getElementById("bpPrev"), bpNext = document.getElementById("bpNext");
+  if (bpPrev) bpPrev.addEventListener("click", function(){ stopPlay(); showStep(bpIdx-1); });
+  if (bpNext) bpNext.addEventListener("click", function(){ stopPlay(); showStep(bpIdx+1); });
+  showStep(0);
+
+  /* ---------- 情景切换演示 ---------- */
+  var SCEN = [
+    {g:"12.0%", m:"22.0%", ni:165, note:"乐观：增长、利润率、回款一起改善——成套变好，不是只调一个数。示例净利润按收入 1000、税率约 25% 粗算，仅示意联动方向。"},
+    {g:"8.0%", m:"18.0%", ni:135, note:"基准：沿历史趋势外推，利润率温和。多数模型的默认世界，敏感性表就围绕它展开。"},
+    {g:"3.0%", m:"12.0%", ni:90, note:"悲观：增长放缓且利润率被成本挤压——成套变差。看配平与现金在压力下是否仍成立，才是情景分析的价值。"}
+  ];
+  var scenBtns = document.querySelectorAll(".scen-btn");
+  function showScen(i){
+    scenBtns.forEach(function(b){ b.classList.toggle("on", +b.getAttribute("data-scen")===i); });
+    var s = SCEN[i];
+    var gEl=document.getElementById("scG"), mEl=document.getElementById("scM"), nEl=document.getElementById("scNi"), noteEl=document.getElementById("scNote");
+    if (gEl) gEl.textContent=s.g; if (mEl) mEl.textContent=s.m; if (nEl) nEl.textContent=s.ni; if (noteEl) noteEl.textContent=s.note;
+  }
+  scenBtns.forEach(function(b){ b.addEventListener("click", function(){ showScen(+b.getAttribute("data-scen")); }); });
+  if (scenBtns.length) showScen(1);
+})();
+</script>
+</body>
+</html>

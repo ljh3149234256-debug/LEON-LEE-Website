@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>杠杆收购教程 · 《杠杆收购：私募股权债务杠杆双刃剑》详解</title>
+<style>
+:root{
+  --bg:#f6f7f9; --paper:#ffffff; --ink:#17233b; --ink2:#46536b; --line:#d8dde6;
+  --navy:#1f3864; --navy2:#2f5597; --gold:#b8860b; --goldbg:#fdf6e0;
+  --red:#b03a2e; --redbg:#fdeeec; --green:#1e7a4c; --greenbg:#eaf6ef;
+  --amber:#9a6a00; --amberbg:#fdf3d7; --chip:#eef1f6; --shadow:0 1px 3px rgba(23,35,59,.08);
+  --bottom-padding:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141c; --paper:#171d29; --ink:#e8ecf3; --ink2:#a9b4c6; --line:#2c3648;
+    --navy:#8fb0e8; --navy2:#a9c3ef; --gold:#e3b93e; --goldbg:#2a2410;
+    --red:#ff9a8a; --redbg:#331d1a; --green:#6fd598; --greenbg:#12291d;
+    --amber:#eec25e; --amberbg:#2c2410; --chip:#202839; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation:none!important;transition:none!important;}
+}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.75;font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem;}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 64px;}
+h1,h2,h3,h4{line-height:1.35;color:var(--ink);}
+h2{font-size:1.55rem;margin:0 0 6px;padding-top:8px;}
+h3{font-size:1.18rem;margin:22px 0 6px;}
+p{margin:8px 0;}
+a{color:var(--navy2);word-break:break-all;}
+.small{font-size:.88rem;color:var(--ink2);}
+.num{font-variant-numeric:tabular-nums;}
+
+/* ---------- Title block ---------- */
+.titleblock{background:var(--navy);color:#fff;margin:0 -16px;padding:34px 20px 26px;}
+@media (prefers-color-scheme: dark){.titleblock{background:#0d1526;}}
+.titleblock .series{font-size:.92rem;letter-spacing:.12em;opacity:.85;}
+.titleblock h1{color:#fff;font-size:2rem;margin:10px 0 6px;}
+.titleblock .sub{font-size:1.08rem;opacity:.92;margin:0;}
+.titleblock .orig{font-size:.95rem;opacity:.75;font-style:italic;margin-top:8px;}
+.bookcard{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);
+  padding:18px 20px;margin-top:-14px;position:relative;}
+.bookcard h2{font-size:1.15rem;}
+table{width:100%;table-layout:fixed;border-collapse:collapse;margin:12px 0;font-size:.95rem;}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere;}
+th{background:var(--chip);text-align:left;font-weight:700;}
+td.k{width:26%;background:var(--chip);font-weight:700;}
+.badge{display:inline-block;background:var(--goldbg);color:var(--amber);border:1px solid var(--gold);
+  border-radius:999px;padding:1px 10px;font-size:.82rem;margin-left:6px;vertical-align:middle;}
+.note{background:var(--goldbg);border:1px solid var(--gold);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem;}
+.warn{background:var(--redbg);border:1px solid var(--red);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem;}
+.good{background:var(--greenbg);border:1px solid var(--green);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:.95rem;}
+.note p,.warn p,.good p{margin:4px 0;}
+
+/* ---------- Contents (under title, non-sticky) ---------- */
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px 20px;margin:20px 0 8px;}
+.toc h2{font-size:1.1rem;margin-bottom:8px;}
+.toc ol{margin:0;padding-left:1.4em;}
+.toc li{margin:5px 0;}
+.toc a{text-decoration:none;color:var(--ink);}
+.toc a:hover{text-decoration:underline;color:var(--navy2);}
+
+section{margin-top:44px;}
+.sec-head{border-bottom:3px solid var(--navy);padding-bottom:6px;margin-bottom:14px;}
+.sec-head .no{color:var(--gold);font-size:.95rem;letter-spacing:.15em;}
+figure{margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;box-shadow:var(--shadow);}
+figure svg{width:100%;height:auto;display:block;}
+figcaption{font-size:.88rem;color:var(--ink2);margin-top:8px;text-align:center;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media (max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);}
+.card h3,.card h4{margin-top:0;}
+.card h4{font-size:1.05rem;margin-bottom:4px;}
+.kpi{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;}
+.kpi .box{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:10px 14px;box-shadow:var(--shadow);}
+.kpi .v{font-size:1.5rem;font-weight:700;color:var(--navy);}
+.kpi .l{font-size:.85rem;color:var(--ink2);}
+ul.tight li{margin:4px 0;}
+.checklist{list-style:none;padding-left:0;}
+.checklist li{padding:8px 10px 8px 34px;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin:8px 0;}
+.checklist li::before{content:"✓";position:absolute;left:10px;top:8px;color:var(--green);font-weight:700;}
+.tag{display:inline-block;background:var(--chip);border-radius:4px;padding:0 8px;font-size:.8rem;margin-right:4px;color:var(--ink2);}
+.tag.bad{background:var(--redbg);color:var(--red);}
+.tag.good{background:var(--greenbg);color:var(--green);}
+
+/* ---------- Interactives ---------- */
+.tool{background:var(--paper);border:2px solid var(--navy);border-radius:12px;padding:18px;margin:18px 0;box-shadow:var(--shadow);}
+.tool h3{margin-top:0;color:var(--navy);}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;}
+@media (max-width:640px){.controls{grid-template-columns:1fr;}}
+.ctl label{display:flex;justify-content:space-between;font-size:.93rem;margin-bottom:2px;}
+.ctl label output{font-weight:700;color:var(--navy);}
+.ctl input[type=range]{width:100%;min-height:36px;accent-color:var(--navy2);}
+.results{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
+.results .r{flex:1 1 130px;background:var(--chip);border-radius:8px;padding:10px 12px;text-align:center;}
+.results .r .v{font-size:1.45rem;font-weight:700;color:var(--navy);}
+.results .r .l{font-size:.82rem;color:var(--ink2);}
+.results .r.hot .v{color:var(--red);}
+.scrollx{overflow-x:auto;}
+.scrollx table{min-width:0;}
+td.neg{color:var(--red);font-weight:700;}
+td.pos{color:var(--green);font-weight:700;}
+.legend{font-size:.85rem;color:var(--ink2);margin-top:6px;}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:.9rem;color:var(--ink2);}
+/* ===== VIVID REDO ===== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.hero-vis{background:linear-gradient(135deg,#1f3864,#2f5597);border-radius:12px;padding:18px 16px 10px;margin:18px 0;color:#fff;overflow:hidden}
+.hero-vis svg{width:100%;height:auto;display:block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes growbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pulse-dot{0%,100%{r:6}50%{r:9}}
+.floaty{animation:floaty 3.2s ease-in-out infinite;transform-origin:center}
+.pulse-dot{animation:pulse-dot 1.8s ease-in-out infinite}
+.playbox{background:var(--paper);border:2px solid var(--gold);border-radius:14px;padding:18px;margin:20px 0;box-shadow:var(--shadow)}
+.playbox h3{margin-top:0;color:var(--navy)}
+.play-stage{background:var(--chip);border-radius:10px;padding:14px;min-height:210px}
+.play-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.play-controls button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:.95rem;cursor:pointer;min-height:40px}
+.play-controls button.sec{background:var(--paper);color:var(--navy);border:1.5px solid var(--navy)}
+.play-step{font-weight:700;color:var(--navy)}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--gold);transform:scale(1.3)}
+.bigbar{height:26px;border-radius:6px;overflow:hidden;background:var(--line);display:flex;margin:8px 0}
+.bigbar div{transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:640px){.mini-grid{grid-template-columns:1fr}}
+.stat-anim{font-size:1.9rem;font-weight:800;color:var(--navy);line-height:1}
+.illus-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.illus-strip{grid-template-columns:1fr}}
+.illus-strip .ic{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.illus-strip .ic .emo{font-size:2rem;line-height:1}
+.seesaw-wrap{margin:10px 0}
+input[type=range]{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= TITLE ================= -->
+<header class="titleblock">
+  <div class="series">推荐选读书目 · 中级 12 / 16</div>
+  <h1>杠杆收购：私募股权债务杠杆双刃剑</h1>
+  <p class="sub">详细教程 —— 债务如何放大私募股权的收益，也如何反噬被收购的公司</p>
+  <p class="orig">原著：The Debt Trap: How Leverage Impacts Private-Equity Performance（Harriman House，2016）</p>
+</header>
+
+<div class="bookcard">
+  <h2>书籍信息 <span class="badge">已核实</span></h2>
+  <table>
+    <tr><td class="k">书名</td><td>《杠杆收购：私募股权债务杠杆双刃剑》</td></tr>
+    <tr><td class="k">作者</td><td>[英] 塞巴斯蒂安·坎德里（Sebastien Canderle）著</td></tr>
+    <tr><td class="k">译者</td><td>刘寅龙 译</td></tr>
+    <tr><td class="k">出版社</td><td>清华大学出版社（丛书：全球金融与投资佳作精选）</td></tr>
+    <tr><td class="k">版次 / 印次</td><td>2021 年 5 月第 1 版；印次 1-2（2023 年 12 月印刷）</td></tr>
+    <tr><td class="k">ISBN</td><td>9787302554899</td></tr>
+    <tr><td class="k">定价</td><td>168 元</td></tr>
+    <tr><td class="k">英文原著</td><td><i>The Debt Trap: How Leverage Impacts Private-Equity Performance</i>，Harriman House 2016 年 9 月出版，540 页，ISBN 9780857195401</td></tr>
+    <tr><td class="k">内容构成</td><td>第一章「交易秘籍」+ 九大部分、第二至第十五章共 14 个案例 + 后记「治安官和牛仔」（章节与页码见 §6，据清华大学出版社官网目录）</td></tr>
+  </table>
+  <div class="note"><p><strong>核实说明：</strong>以上书目信息、完整目录与案例清单均取自清华大学出版社官网该书详情页，并与英文原著（Harriman House / Pan Macmillan 书目页）的目录逐项对照一致。本页的讲解、数字算例与图示均为本教程原创；涉及具体交易的公开数字（如得州电力 450 亿美元、百代唱片 42 亿英镑）在文中标注来源口径，均为约数。</p></div>
+</div>
+
+<div class="hero-vis reveal" aria-label="杠杆跷跷板示意">
+<svg viewBox="0 0 860 170" role="img" aria-label="杠杆跷跷板：小股权撬动大企业">
+<g><text x="430" y="26" text-anchor="middle" fill="#fff" font-size="17" font-weight="bold">杠杆的本质：一小块股权，撬动一整家公司</text>
+<g class="floaty"><rect x="70" y="55" width="150" height="52" rx="8" fill="#e3b93e"/><text x="145" y="78" text-anchor="middle" font-size="14" font-weight="bold" fill="#17233b">股权 3.6 亿</text><text x="145" y="97" text-anchor="middle" font-size="12" fill="#17233b">基金真金白银</text></g>
+<rect x="620" y="42" width="170" height="78" rx="8" fill="#fff" opacity=".95"/><text x="705" y="70" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f3864">企业价值 10 亿</text><text x="705" y="92" text-anchor="middle" font-size="12" fill="#46536b">债务 6 亿 + 股权 4 亿</text>
+<polygon points="430,105 380,135 480,135" fill="#e3b93e"/><rect x="90" y="102" width="680" height="10" rx="5" fill="#fff" opacity=".9" transform="rotate(-3 430 107)"/>
+<circle class="pulse-dot" cx="430" cy="100" r="6" fill="#ff9a8a"/>
+<text x="430" y="158" text-anchor="middle" fill="#dbe6ff" font-size="13">支点就是目标公司自己的现金流 —— 它既要养活经营，也要偿还买下自己的债</text></g>
+</svg>
+</div>
+<div class="illus-strip">
+<div class="ic reveal"><div class="emo" aria-hidden="true">🏭</div><strong>买的是现金流</strong><p class="small" style="margin:4px 0 0">不是故事，不是增速 —— 是每年雷打不动的 EBITDA</p></div>
+<div class="ic reveal"><div class="emo" aria-hidden="true">⚖️</div><strong>债先吃，股后吃</strong><p class="small" style="margin:4px 0 0">现金瀑布顺序写死在契约里，分红永远排最后</p></div>
+<div class="ic reveal"><div class="emo" aria-hidden="true">🎢</div><strong>放大是双向的</strong><p class="small" style="margin:4px 0 0">涨 10% 股权翻倍，跌 10% 股权清零 —— 同一根杠杆</p></div>
+</div>
+<!-- ================= CONTENTS ================= -->
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">这本书讲什么：用 14 个案例审判一种金融技术</a></li>
+    <li><a href="#s2">先懂交易：一笔 LBO 如何运作（资金来源与用途）</a></li>
+    <li><a href="#s3">债务金字塔：资本结构与风险的传导顺序</a></li>
+    <li><a href="#play">▶ 可播放演示：五步看懂一笔 LBO</a></li>
+    <li><a href="#s4">交互 · 收益桥：IRR 和 MOIC 到底从哪来</a></li>
+    <li><a href="#s5">交互 · 债务偿还表：现金流够不够还债</a></li>
+    <li><a href="#s6">全书导读：九大部分 · 十五章 · 十四个案例</a></li>
+    <li><a href="#s7">三个标志性案例深读：得州电力、百代唱片、凯撒娱乐</a></li>
+    <li><a href="#s8">双刃剑的两面：价值创造 vs 价值攫取</a></li>
+    <li><a href="#s9">实务清单：判断一笔 LBO 好坏的十个问题</a></li>
+    <li><a href="#s10">术语表</a></li>
+    <li><a href="#src">来源与核实说明</a></li>
+  </ol>
+</nav>
+
+<!-- ================= S1 ================= -->
+<section id="s1">
+  <div class="sec-head"><div class="no">§ 01</div><h2>这本书讲什么：用 14 个案例审判一种金融技术</h2></div>
+  <p>过去四十年，杠杆收购（Leveraged Buyout, LBO）基金管理人已经证明：为自己和投资人赚钱，是他们无与伦比的强项。但坎德里追问的是另一面——透过这些交易的结构细看，它们偶尔也会出<strong>严重的闪失</strong>，而代价往往由被收购的公司、员工和债权人承担。这正是中文书名「双刃剑」的由来。</p>
+  <p>全书的案例都来自同一个时代背景：<strong>2000 年代的信用泡沫（credit bubble）</strong>。钱太便宜、太容易借，交易规模一路膨胀，直到 2007–2008 年金融危机把潮水抽走。书中 14 个案例横跨博彩、租车、化工、电力、音乐、百货、黄页出版、房地产经纪、快递与在线旅游——行业各异，死法却高度相似：<strong>债务到期集中到来时，高杠杆公司往往无法适应市场的调整</strong>。</p>
+  <figure>
+    <svg viewBox="0 0 860 240" role="img" aria-label="信用泡沫时间线">
+      <line x1="50" y1="180" x2="830" y2="180" stroke="var(--ink2)" stroke-width="2"/>
+      <g font-size="14" fill="var(--ink)">
+        <circle cx="110" cy="180" r="6" fill="var(--navy2)"/><text x="110" y="160" text-anchor="middle">2003–04</text>
+        <text x="110" y="205" text-anchor="middle" fill="var(--ink2)">低利率、信贷宽松</text>
+        <text x="110" y="222" text-anchor="middle" fill="var(--ink2)">塞拉尼斯等交易</text>
+        <circle cx="300" cy="180" r="6" fill="var(--navy2)"/><text x="300" y="160" text-anchor="middle">2005–06</text>
+        <text x="300" y="205" text-anchor="middle" fill="var(--ink2)">赫兹快速转手</text>
+        <text x="300" y="222" text-anchor="middle" fill="var(--ink2)">德本汉姆再上市</text>
+        <circle cx="500" cy="180" r="7" fill="var(--red)"/><text x="500" y="160" text-anchor="middle" font-weight="bold">2007 泡沫顶点</text>
+        <text x="500" y="205" text-anchor="middle" fill="var(--ink2)">得州电力 450 亿美元</text>
+        <text x="500" y="222" text-anchor="middle" fill="var(--ink2)">百代唱片 42 亿英镑</text>
+        <circle cx="660" cy="180" r="6" fill="var(--red)"/><text x="660" y="160" text-anchor="middle">2008</text>
+        <text x="660" y="205" text-anchor="middle" fill="var(--ink2)">金融危机</text>
+        <text x="660" y="222" text-anchor="middle" fill="var(--ink2)">凯撒娱乐成交</text>
+        <circle cx="790" cy="180" r="6" fill="var(--red)"/><text x="790" y="160" text-anchor="middle">2011–15</text>
+        <text x="790" y="205" text-anchor="middle" fill="var(--ink2)">百代被花旗接管(2011)</text>
+        <text x="790" y="222" text-anchor="middle" fill="var(--ink2)">得州电力(2014)、凯撒(2015)破产</text>
+      </g>
+      <path d="M60 120 Q 300 40 500 55 T 820 130" fill="none" stroke="var(--gold)" stroke-width="3"/>
+      <text x="330" y="42" font-size="14" fill="var(--gold)" font-weight="bold">可用杠杆倍数一路攀升</text>
+    </svg>
+    <figcaption>图 1 · 本书案例的共同背景：2000 年代信用泡沫。便宜的债务让交易规模失控，危机后到期墙（maturity wall）集中到来。</figcaption>
+  </figure>
+  <div class="kpi">
+    <div class="box"><div class="v num">14</div><div class="l">深度案例（第二至第十五章）</div></div>
+    <div class="box"><div class="v num">9</div><div class="l">大部分，按交易手法分类</div></div>
+    <div class="box"><div class="v num">40 年</div><div class="l">作者回望的 LBO 行业发展史</div></div>
+    <div class="box"><div class="v num">2000s</div><div class="l">案例集中年代：信用泡沫时期</div></div>
+  </div>
+  <h3>作者的立场：不是控诉书，而是解剖报告</h3>
+  <p>坎德里本人有私募股权与投行从业背景（出版社介绍称其为沃顿商学院背景的业内人士）。全书的方法不是道德批判，而是把每笔交易的<strong>手法</strong>拆开：快速变现（quick flip）、反复的股息资本重组（dividend recap）、削减成本、资产剥离（asset stripping）、卖后回租、二级收购（secondary buyout）……然后追问一个可检验的问题：<em>这些手法创造的价值，是来自企业经营变好，还是仅仅来自债务与会计安排？</em>本教程 §8 会把这条分界线讲透。</p>
+  <div class="good"><p><strong>读法建议：</strong>先读第一章「交易秘籍」建立工具箱（本教程 §2–§5 就是这一章的展开），再按九大部分挑案例读——每个部分是一种「手法」，案例是手法的下场。本教程 §6 给出每部分的一句话提要与阅读抓手。</p></div>
+</section>
+
+<!-- ================= S2 ================= -->
+<section id="s2">
+  <div class="sec-head"><div class="no">§ 02</div><h2>先懂交易：一笔 LBO 如何运作（资金来源与用途）</h2></div>
+  <p><strong>杠杆收购的定义：</strong>收购方（通常是 PE 基金，即财务赞助人 sponsor）只出一小部分自有资金（股权），其余大部分收购款用<strong>借来的钱</strong>支付；借款由<strong>被收购公司自身的资产作抵押、由其未来现金流偿还</strong>。换句话说，是用目标公司自己的赚钱能力，买下它自己。</p>
+  <p>交易在交割日要同时满足一本账：<strong>资金来源（Sources）= 资金用途（Uses）</strong>。下面是一笔教学算例（数字为本教程设定，非书中案例）：目标公司 EBITDA 1 亿元，收购价为 10 倍 EBITDA 即企业价值 10 亿元。</p>
+  <figure>
+    <svg viewBox="0 0 860 300" role="img" aria-label="资金来源与用途">
+      <text x="215" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="var(--ink)">资金来源 Sources（钱从哪来）</text>
+      <text x="645" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="var(--ink)">资金用途 Uses（钱花到哪）</text>
+      <g font-size="14.5">
+        <rect x="40" y="45" width="350" height="46" fill="var(--navy2)"/><text x="55" y="74" fill="#fff">高级有抵押贷款 Term Loan B　4.0 亿（4.0×）</text>
+        <rect x="40" y="95" width="350" height="46" fill="var(--navy)"/><text x="55" y="124" fill="#fff">高收益债券（垃圾债）　2.0 亿（2.0×）</text>
+        <rect x="40" y="145" width="350" height="46" fill="var(--gold)"/><text x="55" y="174" fill="#fff">赞助人股权出资　3.6 亿（36%）</text>
+        <rect x="40" y="195" width="350" height="46" fill="var(--ink2)"/><text x="55" y="224" fill="#fff">管理层跟投 / 卖方滚存股权　0.4 亿</text>
+        <rect x="470" y="45" width="350" height="92" fill="var(--chip)" stroke="var(--line)"/><text x="485" y="86" fill="var(--ink)">支付给原股东的收购对价</text><text x="485" y="112" fill="var(--ink)">（股权价值）　9.2 亿</text>
+        <rect x="470" y="141" width="350" height="50" fill="var(--chip)" stroke="var(--line)"/><text x="485" y="172" fill="var(--ink)">偿还目标公司原有债务　0.5 亿</text>
+        <rect x="470" y="195" width="350" height="46" fill="var(--chip)" stroke="var(--line)"/><text x="485" y="224" fill="var(--ink)">交易费用（投行/律师/融资费）　0.3 亿</text>
+      </g>
+      <text x="215" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--ink)">合计 10.0 亿　·　总杠杆 6.0× EBITDA</text>
+      <text x="645" y="272" text-anchor="middle" font-size="15" font-weight="bold" fill="var(--ink)">合计 10.0 亿</text>
+    </svg>
+    <figcaption>图 2 · 教学算例的来源与用途表：股权只占 36%，债务占 60%——这就是「杠杆」的含义。真实交易中费用与结构更复杂，此处为简化模型。</figcaption>
+  </figure>
+  <h3>一笔 LBO 的五步流程</h3>
+  <table>
+    <tr><th style="width:16%">步骤</th><th>做什么</th><th style="width:34%">关键判断</th></tr>
+    <tr><td><strong>1 选靶</strong></td><td>找现金流稳定、可预测、资本开支可控、资产可抵押的成熟企业</td><td>现金流的<strong>稳定性</strong>比成长性更重要——债务只认现金流</td></tr>
+    <tr><td><strong>2 定价</strong></td><td>以 EV/EBITDA 倍数报价，做 LBO 模型反推可承受的最高价</td><td>入场倍数每高 1 倍，退出时要多赚一整个 EBITDA 年的钱才补得回</td></tr>
+    <tr><td><strong>3 融资</strong></td><td>组建债务包：银行贷款 + 高收益债 + 夹层，谈判契约（covenants）</td><td>能借多少取决于信贷市场温度，而非公司基本面——泡沫期的教训</td></tr>
+    <tr><td><strong>4 经营</strong></td><td>换管理层激励（管理层持股）、砍成本、卖非核心资产、用自由现金流还债</td><td>区分「经营改善」与「财务腾挪」（见 §8）</td></tr>
+    <tr><td><strong>5 退出</strong></td><td>3–7 年后整体出售、卖给另一家 PE（二级收购）或重新上市（IPO）</td><td>退出倍数与市场窗口决定最终收益的最后一块拼图</td></tr>
+  </table>
+  <div class="note"><p><strong>为什么必须是成熟企业？</strong>初创公司没有稳定现金流，借不到钱，也就无杠杆可用。LBO 的天然猎物是「无聊但赚钱」的公司——租车、化工、百货、黄页——这正是本书案例的行业分布。反过来说，当一门生意的现金流被技术变革侵蚀（唱片、黄页），它恰恰是最不该背高杠杆的公司，却往往在泡沫期被以最高杠杆买下。</p></div>
+</section>
+
+<!-- ================= S3 ================= -->
+<section id="s3">
+  <div class="sec-head"><div class="no">§ 03</div><h2>债务金字塔：资本结构与风险的传导顺序</h2></div>
+  <p>本书第三部分题为「金融工程和风险金字塔」。金字塔的含义是：不同层级的资金，<strong>受偿顺序、利率、话语权完全不同</strong>。公司经营正常时自上而下付息；公司出事时自下而上吸收损失——最先血本无归的永远是股权。</p>
+  <figure>
+    <svg viewBox="0 0 860 330" role="img" aria-label="资本结构金字塔">
+      <g font-size="15">
+        <rect x="130" y="20" width="600" height="52" fill="var(--navy2)"/>
+        <text x="430" y="52" text-anchor="middle" fill="#fff" font-weight="bold">高级有抵押债务 Senior Secured —— 利率最低、最先受偿、有资产抵押</text>
+        <rect x="180" y="82" width="500" height="52" fill="var(--navy)"/>
+        <text x="430" y="114" text-anchor="middle" fill="#fff" font-weight="bold">高级无抵押 / 高收益债券 High-Yield —— 利率高、靠契约保护</text>
+        <rect x="230" y="144" width="400" height="52" fill="var(--gold)"/>
+        <text x="430" y="176" text-anchor="middle" fill="#fff" font-weight="bold">夹层债务 Mezzanine / PIK —— 可延期付息、附认股权</text>
+        <rect x="280" y="206" width="300" height="52" fill="var(--red)"/>
+        <text x="430" y="238" text-anchor="middle" fill="#fff" font-weight="bold">普通股权 Equity —— 最后受偿、最先归零</text>
+      </g>
+      <text x="430" y="292" text-anchor="middle" font-size="14" fill="var(--ink2)">越往下：风险越高 → 要求回报越高 → 泡沫期被塞进来的比例越大</text>
+      <text x="430" y="314" text-anchor="middle" font-size="14" fill="var(--red)">违约时损失自下而上吸收：股权 → 夹层 → 高收益债 → 高级债务</text>
+    </svg>
+    <figcaption>图 3 · 风险金字塔。PIK（实物支付，payment-in-kind）债券允许用「再发债」代替现金付息——利息越滚越大，是泡沫期交易延缓爆雷的常用工具。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:20%">层级</th><th style="width:27%">典型成本（示意）</th><th>保护机制</th></tr>
+    <tr><td>高级有抵押贷款</td><td class="num">基准利率 + 250–400bp</td><td>以公司资产抵押；财务契约最严（杠杆倍数、利息覆盖率测试）</td></tr>
+    <tr><td>高收益债券</td><td class="num">7%–10%</td><td>无抵押；靠发行说明书的限制性契约；可被提前赎回</td></tr>
+    <tr><td>夹层 / PIK</td><td class="num">10%–14%（部分实物支付）</td><td>次级受偿；常附带认股权证，分享股权上行</td></tr>
+    <tr><td>股权（赞助人+管理层）</td><td class="num">目标 IRR 20%+</td><td>无保护；但拥有控制权——任命董事会、决定分红与出售时机</td></tr>
+  </table>
+  <div class="warn"><p><strong>契约宽松化（covenant-lite）是泡沫的体温计。</strong>2006–2007 年，大量贷款取消了财务维持契约（maintenance covenants），债权人失去在公司恶化早期介入的权利。结果不是风险消失，而是风险被推迟到到期日一次性爆发——本书多个案例（得州电力、凯撒）都是债务「到期墙」撞上现金流下滑的结局。判断一笔交易的健康程度，契约松紧与杠杆倍数同等重要。</p></div>
+  <h3>两个必须内化的比率</h3>
+  <div class="grid2">
+    <div class="card"><h4>总杠杆倍数 = 总债务 ÷ EBITDA</h4><p>衡量「多少年的经营利润才够还清债」。泡沫顶点期大交易常见 7–9 倍；危机后市场回归 5–6 倍；今天监管与贷款人通常对 6 倍以上高度警惕。它是本书每个案例的第一个体检指标。</p></div>
+    <div class="card"><h4>利息覆盖率 = EBITDA ÷ 年利息</h4><p>衡量「赚的钱够付几遍利息」。低于 2 倍意味着经营稍有波动就可能付不起息；低于 1 倍即资不抵息，只能借新还旧或动用现金储备。得州电力的问题正是覆盖率在天然气价格下跌后迅速恶化（见 §7）。</p></div>
+  </div>
+</section>
+
+<!-- ============ PLAYABLE EXPLAINER ============ -->
+<section id="play" class="reveal">
+<div class="sec-head"><div class="no">▶ 可播放演示</div><h2>五步看懂一笔 LBO：从组局到退出（可播放 / 可步进）</h2></div>
+<p>按「播放」自动走完一笔交易，或用「上一步 / 下一步」自己步进。每一步都同步显示资金结构条与债务余额 —— 注意第 4 步：债务被现金流一点点啃掉，股权价值就是这样被“还”出来的。</p>
+<div class="playbox">
+<h3 id="playTitle">第 1 步 · 选靶与定价</h3>
+<div class="play-stage">
+<p id="playText" style="margin-top:0">目标公司 EBITDA 1 亿元，现金流稳定。基金以 10× 倍数报价：企业价值 10 亿元。贵不贵不看绝对价，看退出时能不能以更高总价卖出。</p>
+<label class="small">资金结构（企业价值 10 亿）</label>
+<div class="bigbar" aria-hidden="true"><div id="pbDebt" style="background:var(--navy2);width:60%"></div><div id="pbEq" style="background:var(--gold);width:40%"></div></div>
+<div style="display:flex;justify-content:space-between" class="small"><span>债务 <strong id="pbDebtT" class="num">6.0 亿</strong></span><span>股权 <strong id="pbEqT" class="num">4.0 亿</strong></span><span>债务余额 <strong id="pbBal" class="num">6.0 亿</strong></span></div>
+<div class="mini-grid">
+<div class="card"><div class="stat-anim num" id="playKpi1">10.0×</div><div class="small">入场倍数 EV / EBITDA</div></div>
+<div class="card"><div class="stat-anim num" id="playKpi2">6.0×</div><div class="small">杠杆倍数 债务 / EBITDA</div></div>
+</div>
+</div>
+<div class="play-controls">
+<button id="btnPlay" type="button">▶ 播放</button>
+<button id="btnPrev" type="button" class="sec">← 上一步</button>
+<button id="btnNext" type="button" class="sec">下一步 →</button>
+<span class="play-step" id="playStepLab">1 / 5</span>
+<span class="dots" id="playDots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+</div>
+<p class="legend">教学演示，数字沿用 §2 算例（EBITDA 1 亿、10× 入场、6× 杠杆、5 年持有、年增 5%、还债 40%）。真实交易含利息、费用与税收，见下方两个计算器。</p>
+</div>
+</section>
+<!-- ================= S4 ================= -->
+<section id="s4">
+  <div class="sec-head"><div class="no">§ 04</div><h2>交互 · 收益桥：IRR 和 MOIC 到底从哪来</h2></div>
+  <p>PE 对外汇报两个数字：<strong>MOIC</strong>（投入资本倍数，退出股权 ÷ 入场股权）和 <strong>IRR</strong>（内部收益率，把 MOIC 按持有年限年化）。坎德里解剖案例的核心方法，就是把股权收益拆成三块来源——这就是<strong>收益桥（returns bridge）</strong>：</p>
+  <table>
+    <tr><th style="width:24%">来源</th><th>机制</th><th style="width:30%">是真本事还是运气？</th></tr>
+    <tr><td><strong>① EBITDA 增长</strong></td><td>持有期内经营利润变大，退出时企业价值水涨船高</td><td>真本事（若来自经营改善）；也可能来自加杠杆并购同行</td></tr>
+    <tr><td><strong>② 倍数扩张</strong></td><td>退出倍数高于入场倍数（市场转热、公司被「重新评级」）</td><td>多为市场运气；泡沫期入场、顶点退出不可复制</td></tr>
+    <tr><td><strong>③ 去杠杆</strong></td><td>用公司现金流偿还债务，债务减少的部分自动转化为股权价值</td><td>半真半假：本质是把公司的钱装进股权口袋，且以牺牲公司安全垫为代价</td></tr>
+  </table>
+  <p>拖动下面的滑杆，亲手组装一笔交易。基准情形就是 §2 的教学算例：EBITDA 1 亿元、10 倍入场、6 倍杠杆、持有 5 年。注意<strong>把入场倍数拉到 13 倍、或把杠杆拉满再让增长率变负</strong>——看看股权如何被反噬。</p>
+
+  <div class="tool" id="bridgeTool">
+    <h3>LBO 收益桥计算器（教学模型）</h3>
+    <div class="controls">
+      <div class="ctl"><label>入场 EBITDA（亿元） <output id="o_ebitda">1.00</output></label><input type="range" id="i_ebitda" min="0.5" max="3" step="0.1" value="1"></div>
+      <div class="ctl"><label>入场倍数 EV/EBITDA（×） <output id="o_em">10.0</output></label><input type="range" id="i_em" min="6" max="16" step="0.5" value="10"></div>
+      <div class="ctl"><label>入场杠杆 总债务/EBITDA（×） <output id="o_lev">6.0</output></label><input type="range" id="i_lev" min="2" max="9" step="0.5" value="6"></div>
+      <div class="ctl"><label>EBITDA 年增长率 <output id="o_g">5%</output></label><input type="range" id="i_g" min="-10" max="15" step="1" value="5"></div>
+      <div class="ctl"><label>持有期内债务偿还比例 <output id="o_pay">40%</output></label><input type="range" id="i_pay" min="0" max="90" step="5" value="40"></div>
+      <div class="ctl"><label>退出倍数 EV/EBITDA（×） <output id="o_xm">10.0</output></label><input type="range" id="i_xm" min="5" max="16" step="0.5" value="10"></div>
+      <div class="ctl"><label>持有年限（年） <output id="o_yrs">5</output></label><input type="range" id="i_yrs" min="2" max="8" step="1" value="5"></div>
+    </div>
+    <div class="results">
+      <div class="r"><div class="v num" id="r_eqin">—</div><div class="l">入场股权（亿元）</div></div>
+      <div class="r"><div class="v num" id="r_eqout">—</div><div class="l">退出股权（亿元）</div></div>
+      <div class="r"><div class="v num" id="r_moic">—</div><div class="l">MOIC（倍）</div></div>
+      <div class="r" id="r_irrbox"><div class="v num" id="r_irr">—</div><div class="l">IRR（年化）</div></div>
+    </div>
+    <figure style="margin-bottom:0">
+      <svg id="bridgeSvg" viewBox="0 0 860 300" role="img" aria-label="收益桥瀑布图"></svg>
+      <figcaption>收益桥瀑布图：入场股权 + 三块收益来源 = 退出股权。为简化教学，未计交易费用、利息与股息重组；真实模型中利息会侵蚀可用于还债的现金流（见 §5）。</figcaption>
+    </figure>
+    <p class="legend" id="bridgeMsg"></p>
+  </div>
+
+  <h3>敏感度：退出倍数 × 增长率 → IRR</h3>
+  <p>固定其余参数为基准情形（10 倍入场、6 倍杠杆、还债 40%、持有 5 年），下表由脚本实时计算。它揭示了 LBO 最脆弱的地方：<strong>当增长率为负时，再高的退出倍数也救不回股权</strong>——因为杠杆先把下跌放大了。</p>
+  <div class="scrollx"><table id="sensTable"></table></div>
+  <div class="note"><p><strong>怎么用这张表想问题：</strong>投委会上不要问「基准情形 IRR 多少」，要问「左下角那一格发生时，公司还活着吗」。得州电力的投委会材料里，天然气价格大跌那一格大概被标成了「低概率」——而它恰恰是唯一真正发生的那一格（§7）。</p></div>
+</section>
+
+<!-- ================= S5 ================= -->
+<section id="s5">
+  <div class="sec-head"><div class="no">§ 05</div><h2>交互 · 债务偿还表：现金流够不够还债</h2></div>
+  <p>收益桥讲的是「赚多少」，债务偿还表（debt schedule）讲的是「活不活得下去」。LBO 模型的心脏就是这张表：每年的 EBITDA 先付利息、再扣资本开支与税，剩下的自由现金流（FCF）按<strong>现金清扫（cash sweep）</strong>比例强制还债。债务越还越少 → 利息越付越少 → 股权越值钱，这就是收益桥第三块的来源；反过来，只要有一年现金流断裂，违约与契约测试就会同时触发。</p>
+  <figure>
+    <svg viewBox="0 0 860 210" role="img" aria-label="现金流瀑布顺序">
+      <g font-size="15">
+        <rect x="20" y="30" width="150" height="60" fill="var(--navy2)"/><text x="95" y="58" text-anchor="middle" fill="#fff">EBITDA</text><text x="95" y="80" text-anchor="middle" fill="#fff" font-size="12.5">经营现金利润</text>
+        <text x="182" y="66" font-size="20" fill="var(--ink)">→</text>
+        <rect x="205" y="30" width="150" height="60" fill="var(--navy)"/><text x="280" y="58" text-anchor="middle" fill="#fff">− 利息</text><text x="280" y="80" text-anchor="middle" fill="#fff" font-size="12.5">先喂债权人</text>
+        <text x="367" y="66" font-size="20" fill="var(--ink)">→</text>
+        <rect x="390" y="30" width="150" height="60" fill="var(--gold)"/><text x="465" y="58" text-anchor="middle" fill="#fff">− 资本开支/税</text><text x="465" y="80" text-anchor="middle" fill="#fff" font-size="12.5">维持经营的必需</text>
+        <text x="552" y="66" font-size="20" fill="var(--ink)">→</text>
+        <rect x="575" y="30" width="120" height="60" fill="var(--green)"/><text x="635" y="58" text-anchor="middle" fill="#fff">自由现金流</text><text x="635" y="80" text-anchor="middle" fill="#fff" font-size="12.5">FCF</text>
+        <text x="707" y="66" font-size="20" fill="var(--ink)">→</text>
+        <rect x="730" y="30" width="115" height="60" fill="var(--red)"/><text x="787" y="58" text-anchor="middle" fill="#fff">强制还债</text><text x="787" y="80" text-anchor="middle" fill="#fff" font-size="12.5">现金清扫</text>
+      </g>
+      <text x="430" y="130" text-anchor="middle" font-size="14.5" fill="var(--ink)">顺序不可颠倒：股东分红排在最后。泡沫期交易却常在还债之前先做股息重组（dividend recap）把现金抽走——见 §8。</text>
+      <text x="430" y="158" text-anchor="middle" font-size="14.5" fill="var(--red)">任一环节缺口 → 利息覆盖率跌破契约线 → 技术性违约 → 债权人接管谈判桌</text>
+      <text x="430" y="186" text-anchor="middle" font-size="14.5" fill="var(--ink2)">这张表就是本书 14 个案例共同的「验尸报告」模板。</text>
+    </svg>
+    <figcaption>图 4 · 现金流瀑布：每一块钱的去向顺序，由贷款契约写死。</figcaption>
+  </figure>
+
+  <div class="tool" id="schedTool">
+    <h3>债务偿还表生成器（教学模型）</h3>
+    <div class="controls">
+      <div class="ctl"><label>初始总债务（亿元） <output id="o_d0">6.0</output></label><input type="range" id="i_d0" min="2" max="12" step="0.5" value="6"></div>
+      <div class="ctl"><label>初始 EBITDA（亿元） <output id="o_e0">1.00</output></label><input type="range" id="i_e0" min="0.5" max="2" step="0.1" value="1"></div>
+      <div class="ctl"><label>综合利率 <output id="o_rate">7%</output></label><input type="range" id="i_rate" min="3" max="13" step="0.5" value="7"></div>
+      <div class="ctl"><label>EBITDA 年增长率 <output id="o_sg">3%</output></label><input type="range" id="i_sg" min="-12" max="12" step="1" value="3"></div>
+      <div class="ctl"><label>资本开支占 EBITDA <output id="o_cx">20%</output></label><input type="range" id="i_cx" min="5" max="45" step="5" value="20"></div>
+      <div class="ctl"><label>现金清扫比例（FCF 用于还债） <output id="o_sweep">75%</output></label><input type="range" id="i_sweep" min="0" max="100" step="5" value="75"></div>
+    </div>
+    <div class="scrollx"><table id="schedTable"></table></div>
+    <p class="legend" id="schedMsg"></p>
+    <p class="legend">简化假设：税率为 0、营运资金不变、无强制摊还，FCF = EBITDA − 利息 − 资本开支；FCF 为负时债务不降反升（动用循环贷款）。真实模型需逐层债务分别建模。</p>
+  </div>
+  <div class="warn"><p><strong>试一试「得州电力情形」：</strong>把初始债务拉到 9.0 亿（9 倍杠杆）、增长率调到 −8%、利率 8%——看利息覆盖率第几年跌破 1.0、债务余额如何不降反升。这就是高杠杆 + 现金流下行 = 死亡螺旋的数学形状，与行业、与管理层是否努力无关。</p></div>
+</section>
+
+<!-- ================= S6 ================= -->
+<section id="s6">
+  <div class="sec-head"><div class="no">§ 06</div><h2>全书导读：九大部分 · 十五章 · 十四个案例</h2></div>
+  <p>下表据清华大学出版社官网公布的目录整理（起始页码为该目录所列）。全书的编排逻辑值得注意：<strong>不是按时间，而是按「手法」分类</strong>——每一部分是一种把价值从公司转移到交易参与者手中的技术，案例则是这种技术的长期账单。</p>
+  <table>
+    <tr><th style="width:34%">部分 / 章</th><th style="width:14%">起始页</th><th>一句话提要与阅读抓手</th></tr>
+    <tr><td><strong>第一章 交易秘籍</strong></td><td class="num">1</td><td>全书的工具箱：LBO 的术语、结构与玩法总览。先读这一章，后面全是应用题。本教程 §2–§5 即对应此章。</td></tr>
+    <tr><td><strong>第一部分 资产转移：二级收购及其影响</strong><br>第二章 加拉·科洛尔博彩——游戏开始！</td><td class="num">11 / 15</td><td>二级收购（SBO）：一家 PE 把公司卖给另一家 PE。抓手：每转手一次，费用与杠杆就再叠一层——价值到底在哪一棒被创造？</td></tr>
+    <tr><td><strong>第二部分 资产变现：重组返利和快速变现</strong><br>第三章 赫兹租车——速度至上<br>第四章 塞拉尼斯——神奇的化学反应</td><td class="num">45 / 48 / 73</td><td>快速转手（quick flip）与股息重组。赫兹是「快」的极端样本；塞拉尼斯则是全书罕见的正面案例——化工资产被真正改造后上市。对照读，差别在经营含量。</td></tr>
+    <tr><td><strong>第三部分 金融工程和风险金字塔</strong><br>第五章 得州电力——权力之争<br>第六章 百代唱片——与市场脱节</td><td class="num">91 / 94 / 130</td><td>全书的重心：史上最大 LBO 与最著名的音乐业灾难同处一部分。抓手：当交易本质是对单一变量（天然气价格 / 唱片业命运）的杠杆下注，金融工程越精巧，摔得越整齐。深读见 §7。</td></tr>
+    <tr><td><strong>第四部分 回购或重复性收购：卖家的后悔药</strong><br>第七章 PHS——不归的绝路<br>第八章 弗朗斯·邦霍姆——前功尽弃</td><td class="num">169 / 171 / 190</td><td>同一资产被反复买卖（repeat buyout）。抓手：第一棒拿走容易的钱之后，后来者只能靠加杠杆续命。</td></tr>
+    <tr><td><strong>第五部分 上市、退市、再上市：徒劳无功的折腾</strong><br>第九章 英国 DX 快递公司——涉足邮政业<br>第十章 德本汉姆百货——借钱是投资圈的永恒时尚</td><td class="num">213 / 216 / 236</td><td>public-to-private 再 re-IPO 的循环。德本汉姆是售后回租 + 多轮抽资的经典样本：公司回到股市时，资产负债表已不是原来的样子。</td></tr>
+    <tr><td><strong>第六部分 PIPE：梦想还是梦魇？</strong><br>第十一章 法国电信黄页集团——支离破碎的历史<br>第十二章 意大利电信黄页集团——来自意大利的案例</td><td class="num">257 / 260 / 296</td><td>投资上市公司股权（PIPE）遇上行业被互联网摧毁。两国黄页的对照说明：同样的杠杆，压在衰亡的现金流上，只有一种结局。</td></tr>
+    <tr><td><strong>第七部分 由 PE 基金主导的 IPO：寻找替罪羊</strong><br>第十三章 eDreams——来自现实的反击<br>第十四章 福克斯顿——市场择机</td><td class="num">337 / 340 / 365</td><td>PE 把高杠杆资产推向公开市场接盘。抓手：IPO 定价与上市后股价的落差，就是「谁承担了杠杆成本」的答案。</td></tr>
+    <tr><td><strong>第八部分 资产剥离：现代版的创造性破坏</strong><br>第十五章 美国凯撒娱乐集团——PE 版的脱衣扑克赛</td><td class="num">385 / 387</td><td>把优质资产层层剥离、转移，留下债务空壳走向破产重组——并由此引发债权人诉讼。深读见 §7。</td></tr>
+    <tr><td><strong>第九部分 不给糖，就捣乱—我是幽灵</strong><br>后记 治安官和牛仔</td><td class="num">423</td><td>收尾部分与后记（出版社目录在此处未展开细目）：作者回到监管与行业自律的讨论——牛仔们需要治安官吗？</td></tr>
+  </table>
+  <figure>
+    <svg viewBox="0 0 860 190" role="img" aria-label="十四案例行业分布">
+      <g font-size="14.5" fill="var(--ink)">
+        <rect x="30" y="25" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="120" y="52" text-anchor="middle">博彩：加拉·科洛尔、凯撒</text>
+        <rect x="230" y="25" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="320" y="52" text-anchor="middle">能源 / 化工：得州电力、塞拉尼斯</text>
+        <rect x="430" y="25" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="520" y="52" text-anchor="middle">媒体：百代、黄页 ×2</text>
+        <rect x="630" y="25" width="200" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="730" y="52" text-anchor="middle">零售：德本汉姆、弗朗斯·邦霍姆</text>
+        <rect x="30" y="85" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="120" y="112" text-anchor="middle">出行：赫兹、DX 快递</text>
+        <rect x="230" y="85" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="320" y="112" text-anchor="middle">房产中介：福克斯顿</text>
+        <rect x="430" y="85" width="180" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="520" y="112" text-anchor="middle">在线旅游：eDreams</text>
+        <rect x="630" y="85" width="200" height="42" rx="6" fill="var(--chip)" stroke="var(--line)"/><text x="730" y="112" text-anchor="middle">卫生用品租赁：PHS</text>
+      </g>
+      <text x="430" y="160" text-anchor="middle" font-size="14" fill="var(--ink2)">共同点不在行业，在资产负债表：稳定现金流 + 高杠杆 + 一个被低估的外部变量（技术变革、商品价格、信贷周期）。</text>
+    </svg>
+    <figcaption>图 5 · 14 个案例的行业分布。行业越「无聊」，越容易成为 LBO 的猎物；行业被技术颠覆时，同样的杠杆就成了绞索。</figcaption>
+  </figure>
+</section>
+
+<!-- ================= S7 ================= -->
+<section id="s7">
+  <div class="sec-head"><div class="no">§ 07</div><h2>三个标志性案例深读：得州电力、百代唱片、凯撒娱乐</h2></div>
+  <p>以下数字为公开报道的约数，口径见文末来源；细节叙事以原书对应章节为准，这里只提炼可迁移的教训结构。</p>
+
+  <h3>案例一 · 得州电力 TXU（第五章）：史上最大 LBO，押错一个变量</h3>
+  <div class="kpi">
+    <div class="box"><div class="v num">$450 亿</div><div class="l">2007 年交易总规模，史上最大 LBO</div></div>
+    <div class="box"><div class="v num">≈$400 亿</div><div class="l">交易背负的债务（约数）</div></div>
+    <div class="box"><div class="v num">≈$80 亿</div><div class="l">KKR、TPG、高盛等投入的股权（约数）</div></div>
+    <div class="box"><div class="v num">2014.4</div><div class="l">更名后的 Energy Future Holdings 申请破产保护</div></div>
+  </div>
+  <figure>
+    <svg viewBox="0 0 860 200" role="img" aria-label="得州电力逻辑链">
+      <g font-size="14.5">
+        <rect x="15" y="55" width="185" height="70" rx="8" fill="var(--navy)"/><text x="107" y="85" text-anchor="middle" fill="#fff">交易假设</text><text x="107" y="108" text-anchor="middle" fill="#fff" font-size="12.5">天然气价格维持高位</text>
+        <text x="212" y="95" font-size="20" fill="var(--ink)">→</text>
+        <rect x="235" y="55" width="185" height="70" rx="8" fill="var(--navy2)"/><text x="327" y="85" text-anchor="middle" fill="#fff">推论</text><text x="327" y="108" text-anchor="middle" fill="#fff" font-size="12.5">得州电价高企，煤电/核电利润丰厚</text>
+        <text x="432" y="95" font-size="20" fill="var(--ink)">→</text>
+        <rect x="455" y="55" width="185" height="70" rx="8" fill="var(--red)"/><text x="547" y="85" text-anchor="middle" fill="#fff">现实</text><text x="547" y="108" text-anchor="middle" fill="#fff" font-size="12.5">页岩气革命，气价大跌</text>
+        <text x="652" y="95" font-size="20" fill="var(--ink)">→</text>
+        <rect x="675" y="55" width="170" height="70" rx="8" fill="var(--red)"/><text x="760" y="85" text-anchor="middle" fill="#fff">结局</text><text x="760" y="108" text-anchor="middle" fill="#fff" font-size="12.5">覆盖率崩塌，股权清零</text>
+      </g>
+      <text x="430" y="165" text-anchor="middle" font-size="14" fill="var(--ink2)">教训：当一笔 450 亿美元的交易本质上是「对天然气价格的杠杆下注」，标的公司是不是好公司，已经不重要了。</text>
+    </svg>
+    <figcaption>图 6 · 得州电力的单变量赌局。把 §5 的生成器调到 9 倍杠杆、增长率 −8%，你会得到同一张破产轨迹。</figcaption>
+  </figure>
+
+  <h3>案例二 · 百代唱片 EMI（第六章）：给衰亡的现金流上杠杆</h3>
+  <div class="kpi">
+    <div class="box"><div class="v num">£42 亿</div><div class="l">2007 年 Terra Firma 收购价</div></div>
+    <div class="box"><div class="v num">£17 亿</div><div class="l">投资人投入的股权，最终全部损失（报道口径）</div></div>
+    <div class="box"><div class="v num">−65%</div><div class="l">2011 年花旗接管时债务由 £34 亿削减至 £12 亿</div></div>
+    <div class="box"><div class="v num">2011.2</div><div class="l">唯一贷款人花旗集团接管 EMI</div></div>
+  </div>
+  <p>百代的问题与得州电力不同：不是押错一个价格变量，而是<strong>没看清（或不愿承认）行业现金流的趋势性衰亡</strong>——实体唱片销量被数字音乐永久性替代。Terra Firma 事后起诉花旗，称被误导而多付了价钱，在纽约败诉。这个细节极具教育意义：<em>当买方把失败归咎于卖方与贷款方时，往往说明买方自己的行业判断从未真正成立过。</em>用 §4 的收益桥看：EBITDA 增长项是结构性负数，再精巧的去杠杆也补不回来。</p>
+
+  <h3>案例三 · 凯撒娱乐 Caesars（第十五章）：资产剥离与破产法庭</h3>
+  <div class="kpi">
+    <div class="box"><div class="v num">≈$307 亿</div><div class="l">2008 年 Apollo 与 TPG 收购哈拉斯（凯撒前身）的交易规模（含债，报道约数）</div></div>
+    <div class="box"><div class="v num">2015.1</div><div class="l">主要运营子公司 CEOC 申请破产保护</div></div>
+    <div class="box"><div class="v num">诉讼</div><div class="l">债权人指控优质资产被转移至其他实体、掏空还债主体</div></div>
+  </div>
+  <p>凯撒一章被放在「资产剥离」部分，标题直译是「PE 版的脱衣扑克赛」。它展示了双刃剑最锋利的一面：破产前把优质物业与线上业务转移到债务较轻的关联实体，留下高杠杆主体面对债权人。破产审查官（examiner）的调查与债权人诉讼使这类操作成为 PE 行业合规的分水岭案例——<strong>「在法律边缘最大化股权回收」与「欺诈性转移（fraudulent transfer）」之间，只隔着一层估值意见书</strong>。对尽调者的启示：看一家高杠杆公司，先画它的<strong>法律实体结构图</strong>，资产到底在哪个盒子、债务到底在哪个盒子，比合并报表重要得多。</p>
+
+  <div class="good"><p><strong>对照组（书中的正面样本）：</strong>塞拉尼斯（第四章）——Blackstone 收购后做了真实的经营改造并成功上市，说明杠杆本身不是原罪；赫兹（第三章）——收购后数月即通过股息重组收回大部分出资、约一年后上市退出，基金赚得又快又多，但公司背着的债务一分没少。把三章与本节三案对照，坎德里的立场就清楚了：<em>评价一笔 LBO，不看基金赚没赚钱，看公司在交易后变成了什么样。</em></p></div>
+</section>
+
+<!-- ================= S8 ================= -->
+<section id="s8">
+  <div class="sec-head"><div class="no">§ 08</div><h2>双刃剑的两面：价值创造 vs 价值攫取</h2></div>
+  <p>杠杆本身是中性的放大器：放大经营改善，也放大判断失误。全书 14 个案例可以按「钱从哪来」分成两列——这也是你日后审视任何一笔 PE 交易时最先该问的问题。</p>
+  <figure>
+    <svg viewBox="0 0 860 250" role="img" aria-label="双刃剑对照">
+      <rect x="20" y="15" width="400" height="220" rx="10" fill="var(--greenbg)" stroke="var(--green)"/>
+      <rect x="440" y="15" width="400" height="220" rx="10" fill="var(--redbg)" stroke="var(--red)"/>
+      <g font-size="15" fill="var(--ink)">
+        <text x="220" y="50" text-anchor="middle" font-weight="bold" font-size="17">价值创造（剑的正面）</text>
+        <text x="40" y="85">· 换掉低效管理层，管理层持股绑定</text>
+        <text x="40" y="115">· 砍掉亏损业务、聚焦核心资产</text>
+        <text x="40" y="145">· 运营改造：采购、定价、资本配置纪律</text>
+        <text x="40" y="175">· 用现金流稳步去杠杆，公司更值钱</text>
+        <text x="40" y="205">· 代表样本：塞拉尼斯</text>
+        <text x="640" y="50" text-anchor="middle" font-weight="bold" font-size="17">价值攫取（剑的反面）</text>
+        <text x="460" y="85">· 股息重组：借新债给股东发「返利」</text>
+        <text x="460" y="115">· 售后回租：卖掉公司房产再租回</text>
+        <text x="460" y="145">· 层层收费：交易费、监控费、加速费</text>
+        <text x="460" y="175">· 资产剥离转移：好资产出表，债务留守</text>
+        <text x="460" y="205">· 代表样本：德本汉姆、凯撒</text>
+      </g>
+    </svg>
+    <figcaption>图 7 · 同一套工具，两种用法。区别不在工具，在于现金最终流向：投回公司，还是抽出公司。</figcaption>
+  </figure>
+  <table>
+    <tr><th style="width:22%">手法</th><th>机制（原创讲解）</th><th style="width:26%">危险信号</th></tr>
+    <tr><td>股息资本重组<br><span class="tag">dividend recap</span></td><td>公司再借一笔债，不用于经营，而是直接给股东发特别股息。基金提前收回出资，IRR 被时间压缩「美化」，债务却留在公司的账上。</td><td>收购后 1–2 年内就做 recap；recap 后杠杆倍数不降反升</td></tr>
+    <tr><td>快速转手<br><span class="tag">quick flip</span></td><td>持有期短于正常经营改造周期（常 &lt;2 年）即上市或转售退出，赚的是市场倍数与 IPO 窗口的钱，而非经营的钱。</td><td>退出材料里 EBITDA「调整项」越来越多</td></tr>
+    <tr><td>售后回租<br><span class="tag">sale &amp; leaseback</span></td><td>把公司自有物业卖给地产投资者换现金（常用于还债或分红），公司从此每年付租金——资产负债表「变轻」，固定支出却永久加重。</td><td>租金覆盖率恶化；核心门店资产已不在表内（德本汉姆）</td></tr>
+    <tr><td>二级收购<br><span class="tag">SBO</span></td><td>PE 卖给 PE。每一棒都重新加杠杆、重新收费；容易的成本削减被第一棒做完，后来者只能更依赖金融工程。</td><td>同一资产 10 年内被买卖 3 次以上（加拉·科洛尔、PHS）</td></tr>
+    <tr><td>资产剥离转移<br><span class="tag bad">高风险</span></td><td>把优质资产以内部交易转移到低杠杆关联实体，高杠杆主体留给债权人。可能触发欺诈性转移诉讼与破产审查。</td><td>破产前 2–4 年内的集团内资产转移（凯撒）</td></tr>
+    <tr><td>经营改造<br><span class="tag good">正面</span></td><td>换管理层、给激励、投资本开支做产品与渠道升级，EBITDA 靠销量与毛利真实增长，去杠杆靠经营现金流。</td><td>（正面信号）资本开支不降反升、研发投入保持（塞拉尼斯）</td></tr>
+  </table>
+  <div class="note"><p><strong>为什么 IRR 会「骗人」：</strong>IRR 对时间极度敏感。股息重组让基金在第 1 年就拿回一半出资，哪怕最终总回报（MOIC）平平，IRR 也会非常好看。所以看 PE 业绩要两个数字一起看：<strong>MOIC 看赚了几倍，IRR 看赚得多快</strong>——只报 IRR 的材料，和只报营收不报利润的公司一样，藏了另一半真相。这正是本书书名把「业绩（performance）」与「杠杆」直接挂钩的原因。</p></div>
+</section>
+
+<!-- ================= S9 ================= -->
+<section id="s9">
+  <div class="sec-head"><div class="no">§ 09</div><h2>实务清单：判断一笔 LBO 好坏的十个问题</h2></div>
+  <p>把全书教训压缩成一张尽调清单。无论你是评估一单交易、尽调一家 PE 控股的公司（例如生物医药行业的 PE 控股企业），还是阅读财经新闻，这十个问题都能在半小时内问完：</p>
+  <figure>
+    <svg viewBox="0 0 860 150" role="img" aria-label="十问流程">
+      <g font-size="14.5" fill="var(--ink)">
+        <rect x="15" y="40" width="195" height="62" rx="8" fill="var(--chip)" stroke="var(--line)"/><text x="112" y="68" text-anchor="middle">先看结构</text><text x="112" y="90" text-anchor="middle" font-size="12.5">杠杆 / 覆盖率 / 到期墙</text>
+        <text x="222" y="76" font-size="19">→</text>
+        <rect x="245" y="40" width="195" height="62" rx="8" fill="var(--chip)" stroke="var(--line)"/><text x="342" y="68" text-anchor="middle">再看现金</text><text x="342" y="90" text-anchor="middle" font-size="12.5">FCF / recap / 售后回租</text>
+        <text x="452" y="76" font-size="19">→</text>
+        <rect x="475" y="40" width="170" height="62" rx="8" fill="var(--chip)" stroke="var(--line)"/><text x="560" y="68" text-anchor="middle">再看人</text><text x="560" y="90" text-anchor="middle" font-size="12.5">费用 / 激励 / 退出压力</text>
+        <text x="657" y="76" font-size="19">→</text>
+        <rect x="680" y="40" width="165" height="62" rx="8" fill="var(--goldbg)" stroke="var(--gold)"/><text x="762" y="68" text-anchor="middle">最后看下行</text><text x="762" y="90" text-anchor="middle" font-size="12.5">压力测试那一格</text>
+      </g>
+    </svg>
+    <figcaption>图 8 · 十个问题的顺序：结构 → 现金 → 人 → 下行情形。</figcaption>
+  </figure>
+  <ul class="checklist">
+    <li><strong>杠杆倍数是多少？</strong>总债务/EBITDA 超过 6 倍就要求额外的安全边际论证；超过 8 倍，默认它是泡沫期交易。</li>
+    <li><strong>利息覆盖率在压力情形下是多少？</strong>不要基准情形：EBITDA 下跌 20% 后覆盖率是否仍 &gt;1.5 倍？</li>
+    <li><strong>到期墙在哪里？</strong>画出逐年到期金额；某一年集中到期超过年 FCF 的 3 倍，即为再融资赌局。</li>
+    <li><strong>收益桥的三块各占多少？</strong>要求对方拆分 EBITDA 增长、倍数扩张、去杠杆的贡献——倍数扩张占大头的收益不可外推。</li>
+    <li><strong>持有期内做过几次股息重组？</strong>recap 不是原罪，但 recap 总额超过初始股权出资，意味着基金已「落袋为安」，与公司共担风险的意愿下降。</li>
+    <li><strong>核心资产还在表内吗？</strong>查售后回租与集团内资产转移记录；画法律实体结构图，确认好资产与债务是否在同一个盒子。</li>
+    <li><strong>资本开支与研发被砍了吗？</strong>对比收购前后三年的 capex/收入与研发强度——用透支未来换当期现金流，是最常见的「经营改善」化妆术。</li>
+    <li><strong>契约有多松？</strong>cov-lite 比例越高，债权人越晚介入，公司越容易在悬崖边才被发现问题。</li>
+    <li><strong>管理层激励指向哪里？</strong>管理层股权是真金白银跟投，还是低价期权？退出奖金是否与短期出售价格（而非长期价值）挂钩？</li>
+    <li><strong>退出通道现实吗？</strong>IPO 窗口、同业买家、下一棒 PE——三个通道都关上时，高杠杆公司没有「再等等」的资格，因为利息不等人。</li>
+  </ul>
+  <div class="warn"><p><strong>与你日常尽调的接口：</strong>这套问题对上市公司同样有效。读一家公司的 10-K 时，债务到期表（debt maturity schedule）、契约披露与分部现金流，就是这张清单的原文出处；PE 控股后退市的公司不再公开披露，这正是坎德里反复强调信息不对称的原因——公众能看到的，往往只剩破产法庭文件。</p></div>
+</section>
+
+<!-- ================= S10 ================= -->
+<section id="s10">
+  <div class="sec-head"><div class="no">§ 10</div><h2>术语表</h2></div>
+  <table>
+    <tr><th style="width:24%">术语</th><th>解释</th></tr>
+    <tr><td>杠杆收购 LBO</td><td>以目标公司资产抵押、未来现金流偿还的高债务比例收购；收购方只出小部分股权资金。</td></tr>
+    <tr><td>财务赞助人 Sponsor</td><td>发起并主导 LBO 的 PE 基金；出资、组局、任命董事会、主导退出。</td></tr>
+    <tr><td>EBITDA</td><td>息税折旧摊销前利润。LBO 定价（EV/EBITDA 倍数）与杠杆倍数的共同分母。</td></tr>
+    <tr><td>企业价值 EV</td><td>股权价值 + 净债务。入场 EV = EBITDA × 入场倍数。</td></tr>
+    <tr><td>MOIC</td><td>投入资本倍数 = 退出股权价值 ÷ 入场股权出资，衡量「赚了几倍」，不考虑时间。</td></tr>
+    <tr><td>IRR</td><td>内部收益率，MOIC 的年化版本；对提前分红（recap）极其敏感，可能高估真实业绩。</td></tr>
+    <tr><td>收益桥 Returns Bridge</td><td>把股权增值拆为 EBITDA 增长、倍数变化、去杠杆三部分的归因方法（§4）。</td></tr>
+    <tr><td>债务偿还表 Debt Schedule</td><td>逐年推演利息、还本与债务余额的模型表；现金清扫条款决定 FCF 的还债比例（§5）。</td></tr>
+    <tr><td>现金清扫 Cash Sweep</td><td>贷款契约要求借款人将 FCF 的约定比例强制用于提前还债的条款。</td></tr>
+    <tr><td>利息覆盖率</td><td>EBITDA ÷ 年利息支出。衡量付息安全垫的核心比率。</td></tr>
+    <tr><td>高收益债券（垃圾债）</td><td>信用评级低于投资级的公司债，利率高，是 LBO 债务包的主要层级之一。</td></tr>
+    <tr><td>夹层债务 Mezzanine</td><td>受偿顺序介于高级债务与股权之间，常附认股权证；PIK 为其实物付息变体。</td></tr>
+    <tr><td>PIK</td><td>Payment-in-kind，利息以新增债券而非现金支付，债务余额越滚越大。</td></tr>
+    <tr><td>股息资本重组 Dividend Recap</td><td>公司新增借款并将所得作为特别股息发给股东，使基金提前收回出资。</td></tr>
+    <tr><td>快速转手 Quick Flip</td><td>短于正常经营周期即退出（上市或转售）的交易，收益主要来自市场倍数。</td></tr>
+    <tr><td>二级收购 SBO</td><td>一家 PE 基金将控股公司出售给另一家 PE 基金的交易。</td></tr>
+    <tr><td>售后回租 Sale &amp; Leaseback</td><td>出售自有物业再租回使用，换取一次性现金、背上长期租金义务。</td></tr>
+    <tr><td>PIPE</td><td>私募股权投资已上市公司股权（Private Investment in Public Equity）。</td></tr>
+    <tr><td>契约宽松贷款 Cov-lite</td><td>取消或大幅放松财务维持契约的贷款，债权人早期干预权弱。</td></tr>
+    <tr><td>到期墙 Maturity Wall</td><td>债务到期日在某一年份集中堆积形成的再融资悬崖。</td></tr>
+    <tr><td>欺诈性转移 Fraudulent Transfer</td><td>在公司资不抵债或临近破产时以不合理对价转移资产，破产法下可被撤销并追责（凯撒案核心争点）。</td></tr>
+  </table>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section id="src">
+  <div class="sec-head"><div class="no">附录</div><h2>来源与核实说明</h2></div>
+  <ul class="tight">
+    <li>书目信息、定价、ISBN、版次印次与完整目录（九大部分、十五章及起始页码）：<a href="http://www.tup.tsinghua.edu.cn/booksCenter/book_08085001.html">清华大学出版社官网 · 《杠杆收购：私募股权债务杠杆双刃剑》图书详情页</a>（2026-12-08 访问核对）。</li>
+    <li>英文原著书目与内容简介（2016 年 Harriman House，540 页）：<a href="https://www.panmacmillan.com/authors/sebastien-canderle/the-debt-trap/9780857195401">Pan Macmillan · The Debt Trap</a>；原著目录对照：<a href="https://www.everand.com/book/323974810/The-Debt-Trap">Everand · The Debt Trap 目录页</a>。</li>
+    <li>得州电力：交易规模约 450 亿美元、债务约 400 亿美元、2014 年 4 月 29 日申请破产保护——<a href="https://en.wikipedia.org/wiki/Energy_Future_Holdings">Energy Future Holdings 词条</a>及北卡罗来纳大学环境金融博客综述 <a href="https://www.sog.unc.edu/blogs/environmental-finance/lights-go-out-largest-leveraged-buyout-history">“Lights Go Out on the Largest Leveraged Buyout in History”</a>。</li>
+    <li>百代唱片：2007 年 £42 亿收购、2011 年 2 月花旗接管并将债务由 £34 亿削减 65% 至 £12 亿、投资人 £17 亿股权损失——<a href="https://www.rnz.co.nz/news/business/90801/emi-to-sell-recorded-music-unit">RNZ（引 BBC 报道）</a>、<a href="https://musicrow.com/2011/02/citigroup-acquires-emi/">MusicRow · Citigroup Acquires EMI</a>。</li>
+    <li>凯撒娱乐的交易规模与破产时间为业内通用的公开报道约数；本页仅作量级引用，精确口径以原书第十五章及破产法庭文件为准。</li>
+    <li>本页所有计算器、算例（§2/§4/§5）与示意图均为本教程原创的教学模型，参数可调，数字不对应任何真实交易；案例部分的叙事框架依原书章节，具体细节请以原书为准。</li>
+  </ul>
+</section>
+
+<footer>
+  <p>《杠杆收购：私募股权债务杠杆双刃剑》详细教程 · 推荐选读书目系列（中级 12/16）· 本页为原创讲解与教学模型，不构成投资建议。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function fmt(x,d){return x.toFixed(d===undefined?2:d);}
+  function svgEl(tag,attrs){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+
+  /* ---------- Returns bridge ---------- */
+  var B={ebitda:$("i_ebitda"),em:$("i_em"),lev:$("i_lev"),g:$("i_g"),pay:$("i_pay"),xm:$("i_xm"),yrs:$("i_yrs")};
+  function bridgeCalc(){
+    var e=parseFloat(B.ebitda.value), em=parseFloat(B.em.value), lev=parseFloat(B.lev.value),
+        g=parseFloat(B.g.value)/100, pay=parseFloat(B.pay.value)/100, xm=parseFloat(B.xm.value), n=parseInt(B.yrs.value,10);
+    $("o_ebitda").textContent=fmt(e); $("o_em").textContent=fmt(em,1); $("o_lev").textContent=fmt(lev,1);
+    $("o_g").textContent=B.g.value+"%"; $("o_pay").textContent=B.pay.value+"%"; $("o_xm").textContent=fmt(xm,1); $("o_yrs").textContent=n;
+    var evIn=e*em, debt0=lev*e, eqIn=evIn-debt0;
+    var eOut=e*Math.pow(1+g,n), evOut=eOut*xm, debtOut=debt0*(1-pay), eqOut=evOut-debtOut;
+    var cGrow=(eOut-e)*em, cMult=eOut*(xm-em), cDelev=debt0-debtOut;
+    $("r_eqin").textContent=fmt(eqIn);
+    $("r_eqout").textContent=eqOut<0?"≤ 0（清零）":fmt(eqOut);
+    var moic=eqIn>0?eqOut/eqIn:0;
+    $("r_moic").textContent=eqOut<=0?"0.00×":fmt(moic)+"×";
+    var irr=(moic>0)?(Math.pow(moic,1/n)-1)*100:-100;
+    $("r_irr").textContent=eqOut<=0?"−100%":fmt(irr,1)+"%";
+    $("r_irrbox").className="r"+((eqOut<=0||irr<8)?" hot":"");
+    /* waterfall */
+    var svg=$("bridgeSvg"); while(svg.firstChild){svg.removeChild(svg.firstChild);}
+    var vals=[{l:"入场股权",v:eqIn,c:"var(--navy)"},{l:"EBITDA 增长",v:cGrow,c:"var(--green)"},{l:"倍数变化",v:cMult,c:"var(--gold)"},{l:"去杠杆",v:cDelev,c:"var(--navy2)"},{l:"退出股权",v:eqOut,c:"var(--navy)"}];
+    var maxV=Math.max(eqIn,eqOut,Math.abs(cGrow),Math.abs(cMult),Math.abs(cDelev),0.5);
+    var base=235, scale=175/maxV, x=55, w=105, gap=48, run=0;
+    function bar(x0,y0,h,color){svg.appendChild(svgEl("rect",{x:x0,y:y0,width:w,height:Math.max(h,2),fill:color}));}
+    function txt(x0,y0,s,bold,color){var t=svgEl("text",{x:x0,y:y0,"text-anchor":"middle","font-size":13.5,fill:color||"var(--ink)"});if(bold){t.setAttribute("font-weight","bold");}t.textContent=s;svg.appendChild(t);}
+    svg.appendChild(svgEl("line",{x1:25,y1:base,x2:835,y2:base,stroke:"var(--ink2)","stroke-width":1.5}));
+    for(var i=0;i<vals.length;i++){
+      var v=vals[i], isTotal=(i===0||i===vals.length-1), start=isTotal?0:run, end=isTotal?v.v:run+v.v;
+      var yTop=base-Math.max(start,end)*scale, h=Math.abs(end-start)*scale;
+      bar(x,yTop,h,v.c);
+      txt(x+w/2,yTop-8,(v.v<0?"−":"")+fmt(Math.abs(v.v))+" 亿",true);
+      txt(x+w/2,base+22,v.l,false,"var(--ink2)");
+      if(!isTotal&&i<vals.length-1){var yNext=base-end*scale;svg.appendChild(svgEl("line",{x1:x+w,y1:yNext,x2:x+w+gap,y2:yNext,stroke:"var(--ink2)","stroke-dasharray":"4 3"}));}
+      run=end; x+=w+gap;
+    }
+    var msg=$("bridgeMsg");
+    if(eqOut<=0){msg.textContent="股权已被清零：退出企业价值不足以覆盖剩余债务。这正是百代与得州电力的终局——注意，债权人此时接管公司，基金的损失以出资为限，而公司的债务一分不少。";}
+    else if(cMult<0&&irr>15){msg.textContent="注意：这笔交易的 IRR 主要靠增长与去杠杆扛着，倍数其实在拖后腿。若投委会材料假设倍数扩张，请把这一情形设为基准再讨论。";}
+    else if(pay===0){msg.textContent="债务偿还比例为 0：收益全部来自经营与市场，没有去杠杆贡献——同时也意味着公司五年里没有降低任何风险。";}
+    else{msg.textContent="三块来源中，去杠杆贡献 "+fmt(cDelev)+" 亿元（占增值 "+(eqOut>eqIn?fmt((cDelev/(eqOut-eqIn))*100,0):"—")+"%）。问一句：这部分钱如果留在公司做资本开支，公司会不会更值钱？这正是坎德里之问。";}
+    drawSens(e,em,lev,pay,n);
+  }
+  function drawSens(e,em,lev,pay,n){
+    var t=$("sensTable"); var growths=[-5,0,3,5,8], mults=[8,9,10,11,12];
+    var html="<tr><th style='width:22%'>EBITDA 年增长 \\ 退出倍数</th>";
+    for(var j=0;j<mults.length;j++){html+="<th class='num'>"+mults[j].toFixed(0)+"×</th>";}
+    html+="</tr>";
+    var evIn=e*em, debt0=lev*e, eqIn=evIn-debt0;
+    for(var i=0;i<growths.length;i++){
+      html+="<tr><td><strong>"+growths[i]+"%</strong></td>";
+      for(var k=0;k<mults.length;k++){
+        var eOut=e*Math.pow(1+growths[i]/100,n), eqOut=eOut*mults[k]-debt0*(1-pay);
+        var moic=eqIn>0?eqOut/eqIn:0, irr=moic>0?(Math.pow(moic,1/n)-1)*100:-100;
+        var cls=eqOut<=0?"neg":(irr>=20?"pos":"");
+        html+="<td class='num "+cls+"'>"+(eqOut<=0?"清零":fmt(irr,0)+"%")+"</td>";
+      }
+      html+="</tr>";
+    }
+    t.innerHTML=html;
+  }
+  for(var key in B){B[key].addEventListener("input",bridgeCalc);}
+  bridgeCalc();
+
+  /* ---------- Debt schedule ---------- */
+  var S={d0:$("i_d0"),e0:$("i_e0"),rate:$("i_rate"),sg:$("i_sg"),cx:$("i_cx"),sweep:$("i_sweep")};
+  function schedCalc(){
+    var d=parseFloat(S.d0.value), e=parseFloat(S.e0.value), r=parseFloat(S.rate.value)/100,
+        g=parseFloat(S.sg.value)/100, cx=parseFloat(S.cx.value)/100, sw=parseFloat(S.sweep.value)/100;
+    $("o_d0").textContent=fmt(d,1); $("o_e0").textContent=fmt(e); $("o_rate").textContent=S.rate.value+"%";
+    $("o_sg").textContent=S.sg.value+"%"; $("o_cx").textContent=S.cx.value+"%"; $("o_sweep").textContent=S.sweep.value+"%";
+    var html="<tr><th style='width:8%'>年</th><th>期初债务</th><th>EBITDA</th><th>利息</th><th>利息覆盖率</th><th>自由现金流</th><th>偿还本金</th><th>期末债务</th></tr>";
+    var brokeYear=0, clearedYear=0;
+    for(var yr=1;yr<=7;yr++){
+      var interest=d*r, fcf=e-interest-e*cx, repay=0;
+      if(fcf>0&&d>0){repay=Math.min(d,fcf*sw);}
+      var dEnd=d-repay+(fcf<0?-fcf:0);
+      var cov=interest>0?e/interest:99;
+      if(cov<1&&!brokeYear){brokeYear=yr;}
+      if(dEnd<=0.001&&!clearedYear){clearedYear=yr;}
+      html+="<tr><td class='num'>"+yr+"</td><td class='num'>"+fmt(d)+"</td><td class='num'>"+fmt(e)+"</td><td class='num'>"+fmt(interest)+"</td><td class='num "+(cov<1.5?"neg":(cov<2.5?"":"pos"))+"'>"+fmt(cov,2)+"×</td><td class='num "+(fcf<0?"neg":"")+"'>"+fmt(fcf)+"</td><td class='num'>"+fmt(repay)+"</td><td class='num'>"+fmt(Math.max(dEnd,0))+"</td></tr>";
+      d=Math.max(dEnd,0); e=e*(1+g);
+      if(d===0&&yr>=5){break;}
+    }
+    $("schedTable").innerHTML=html;
+    var m=$("schedMsg");
+    if(brokeYear){m.textContent="⚠ 第 "+brokeYear+" 年利息覆盖率跌破 1.0×：经营利润已不够付息，公司只能借新还旧或违约重组——死亡螺旋开始。";}
+    else if(clearedYear){m.textContent="债务在第 "+clearedYear+" 年内清偿完毕。此后现金流全部归属股权——但请注意，这要求 7 年里一次下行都不能发生。";}
+    else{m.textContent="7 年后仍余债务 "+fmt(d)+" 亿元。退出时这笔债要从企业价值里扣掉——去杠杆的速度，直接决定收益桥第三块的大小。";}
+  }
+  for(var k2 in S){S[k2].addEventListener("input",schedCalc);}
+  schedCalc();
+
+  /* ===== Playable explainer ===== */
+  var steps=[
+   {t:"第 1 步 · 选靶与定价",x:"目标公司 EBITDA 1 亿元，现金流稳定。基金以 10× 倍数报价：企业价值 10 亿元。贵不贵不看绝对价，看退出时能不能以更高总价卖出。",d:60,e:40,bal:"6.0 亿",k1:"10.0×",k2:"6.0×"},
+   {t:"第 2 步 · 组建债务包",x:"向银行与债市借 6 亿元（6× 杠杆）：高级贷款 4 亿 + 高收益债 2 亿。基金只出 3.6 亿，管理层跟投 0.4 亿。钱的大头是借的 —— 这是 LBO 与普通并购的根本区别。",d:60,e:40,bal:"6.0 亿",k1:"60%",k2:"债务占比"},
+   {t:"第 3 步 · 交割：用公司的信用买下公司",x:"交割日：10 亿元付给原股东，公司资产被抵押给贷款人。公司从此背着 6 亿债务经营 —— 买下它的钱，要靠它自己未来五年的现金流来还。",d:60,e:40,bal:"6.0 亿",k1:"第 0 天",k2:"债务到期墙开始倒计时"},
+   {t:"第 4 步 · 经营与还债（第 1–5 年）",x:"EBITDA 年增 5%，五年后达 1.28 亿。每年自由现金流按现金清扫强制还债：共还掉 40% 即 2.4 亿，债务余额降至 3.6 亿。动画条在缩短的就是它 —— 债务每少一分，股权就多值一分。",d:36,e:64,bal:"3.6 亿 ↓",k1:"1.28 亿",k2:"第 5 年 EBITDA"},
+   {t:"第 5 步 · 退出：三块收益一起结算",x:"以 10× 卖出：企业价值 12.76 亿，扣掉剩余债务 3.6 亿，股权拿回 9.16 亿。对入场 4.0 亿股权，MOIC 2.29×、IRR 约 18%。若增长率变负或倍数收缩，同一步就会变成清零 —— 试试下方计算器。",d:28,e:72,bal:"退出时扣减 3.6 亿",k1:"2.29×",k2:"MOIC（教学情形）"}
+  ];
+  var pi=0,timer=null;
+  function showStep(){
+    var s=steps[pi];
+    $("playTitle").textContent=s.t; $("playText").textContent=s.x;
+    $("pbDebt").style.width=s.d+"%"; $("pbEq").style.width=s.e+"%";
+    $("pbDebtT").textContent=(s.d/10).toFixed(1)+" 亿"; $("pbEqT").textContent=(s.e/10).toFixed(1)+" 亿";
+    $("pbBal").textContent=s.bal; $("playKpi1").textContent=s.k1; $("playKpi2").textContent=s.k2;
+    $("playStepLab").textContent=(pi+1)+" / 5";
+    var dots=$("playDots").children; for(var i=0;i<dots.length;i++){dots[i].className=i===pi?"on":"";}
+  }
+  function stopPlay(){if(timer){clearInterval(timer);timer=null;$("btnPlay").textContent="▶ 播放";}}
+  $("btnNext").addEventListener("click",function(){stopPlay();pi=Math.min(4,pi+1);showStep();});
+  $("btnPrev").addEventListener("click",function(){stopPlay();pi=Math.max(0,pi-1);showStep();});
+  $("btnPlay").addEventListener("click",function(){
+    if(timer){stopPlay();return;}
+    if(pi>=4)pi=0; showStep();
+    $("btnPlay").textContent="⏸ 暂停";
+    timer=setInterval(function(){ if(pi>=4){stopPlay();return;} pi++; showStep(); },2600);
+  });
+  showStep();
+
+  /* ===== Scroll reveals + animated counters ===== */
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var secs=document.querySelectorAll("section,.hero-vis,.illus-strip .ic");
+  secs.forEach(function(el){el.classList.add("reveal");});
+  if(reduced||!("IntersectionObserver" in window)){secs.forEach(function(el){el.classList.add("in");});}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.08});
+    secs.forEach(function(el){io.observe(el);});
+  }
+  // Animated KPI numbers in §1 / §7
+  function animNum(el,target,suffix,dec){
+    if(reduced){return;}
+    var start=null;
+    function tick(ts){ if(!start)start=ts; var p=Math.min(1,(ts-start)/1100); var v=target*(0.2+0.8*p);
+      el.textContent=(dec?v.toFixed(dec):Math.round(v))+ (suffix||""); if(p<1)requestAnimationFrame(tick); else el.textContent=(dec?target.toFixed(dec):target)+(suffix||""); }
+    requestAnimationFrame(tick);
+  }
+  var kio=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(!en.isIntersecting)return; kio.unobserve(en.target);
+    var el=en.target.querySelector(".v"); if(!el)return;
+    var raw=el.textContent.trim();
+    if(raw==="14")animNum(el,14,"",0); else if(raw==="9")animNum(el,9,"",0);
+  });},{threshold:.4});
+  document.querySelectorAll(".kpi .box").forEach(function(b){kio.observe(b);});
+})();
+</script>
+</body>
+</html>
