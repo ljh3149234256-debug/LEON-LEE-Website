@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>股票市场看盘教程 — 全球 · 期权 · 暗盘 · 资金流向</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --surface2:#eef1ed; --ink:#17211c; --ink2:#43534b;
+  --muted:#67766e; --line:#d9e0d9; --line2:#c3cec4;
+  --green:#0b6b4a; --green-bg:#e3f0e8; --red:#b3271e; --red-bg:#f9e8e6;
+  --up:#b3271e; --down:#0b6b4a; --amber:#9a6a12; --amber-bg:#faf0d7;
+  --blue:#1d4e6b; --blue-bg:#e4eef3; --chip:#eef1ed;
+  --shadow:0 1px 2px rgba(20,35,28,.06),0 8px 28px rgba(20,35,28,.06);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1411; --surface:#161e1a; --surface2:#1c2621; --ink:#e8ede9; --ink2:#b9c6be;
+    --muted:#8fa198; --line:#2a362f; --line2:#3a4a40;
+    --green:#3ec48d; --green-bg:#143026; --red:#f0766a; --red-bg:#3a1e1b;
+    --up:#f0766a; --down:#3ec48d; --amber:#e0aa3e; --amber-bg:#33290f;
+    --blue:#7db8d6; --blue-bg:#162a36; --chip:#1c2621;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Noto Serif SC",serif;line-height:1.3;margin:0}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+::selection{background:var(--amber-bg)}
+
+/* ---------- layout ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--amber);width:0;z-index:60}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:248px minmax(0,1fr);gap:36px;align-items:start;padding-bottom:80px}
+.layout>*{min-width:0}
+main{min-width:0}
+.toc{position:sticky;top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;box-shadow:var(--shadow)}
+.toc h4{margin:0 4px 10px;font-size:12.5px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+.toc a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14.5px;line-height:1.45;border-left:3px solid transparent}
+.toc a small{display:block;font-size:11.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
+.toc a:hover{background:var(--surface2);color:var(--ink)}
+.toc a.active{background:var(--green-bg);color:var(--ink);border-left-color:var(--green);font-weight:700}
+.toc .toc-note{margin:12px 4px 2px;font-size:12.5px;color:var(--muted);line-height:1.6;border-top:1px dashed var(--line2);padding-top:10px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.hero .kicker{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.12em;color:var(--amber);background:var(--amber-bg);border:1px solid var(--line);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,5.2vw,46px);font-weight:900;letter-spacing:.01em}
+.hero h1 .thin{display:block;font-size:.52em;font-weight:600;color:var(--ink2);margin-top:10px;letter-spacing:.02em}
+.hero p.lede{font-size:17.5px;color:var(--ink2);max-width:46em;margin:18px 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-meta span{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--ink2)}
+.hero-meta b{color:var(--ink)}
+.disclaimer{margin-top:22px;background:var(--amber-bg);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.disclaimer b{color:var(--ink)}
+
+/* ---------- chapter ---------- */
+.chapter{margin-top:56px;scroll-margin-top:16px}
+.ch-head{display:flex;gap:18px;align-items:flex-start;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:8px}
+.ch-num{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:8px;padding:7px 11px;white-space:nowrap;margin-top:6px}
+.ch-head h2{font-size:clamp(24px,3.6vw,32px);font-weight:900}
+.ch-head .en{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.ch-head p{margin:8px 0 0;color:var(--ink2);font-size:15.5px;max-width:52em}
+section.sub{margin-top:34px;scroll-margin-top:16px}
+section.sub>h3{font-size:21px;font-weight:700;margin-bottom:10px}
+section.sub>h3 .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--amber);margin-right:8px}
+h4.mini{font-family:"Noto Sans SC",sans-serif;font-size:16px;font-weight:700;margin:22px 0 8px}
+p{margin:10px 0}
+.small{font-size:14px;color:var(--ink2)}
+.term{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:0 5px;white-space:nowrap}
+strong{font-weight:700}
+.up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
+
+/* cards, callouts */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:16px 0}
+.card h4{margin:0 0 8px;font-size:16.5px}
+.callout{border-radius:var(--radius);padding:16px 20px;margin:16px 0;border:1px solid var(--line);font-size:15.5px}
+.callout .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.1em;font-weight:600;display:block;margin-bottom:6px}
+.callout.key{background:var(--green-bg)} .callout.key .tag{color:var(--green)}
+.callout.warn{background:var(--red-bg)} .callout.warn .tag{color:var(--red)}
+.callout.tip{background:var(--amber-bg)} .callout.tip .tag{color:var(--amber)}
+.callout.info{background:var(--blue-bg)} .callout.info .tag{color:var(--blue)}
+.callout p{margin:4px 0}
+.case{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:0;margin:20px 0;overflow:hidden;box-shadow:var(--shadow)}
+.case-head{background:var(--surface2);padding:14px 22px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.case-head h4{margin:0;font-size:17px;font-family:"Noto Serif SC",serif}
+.case-head .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted)}
+.case-body{padding:6px 22px 18px}
+.case-body h5{font-size:15px;margin:16px 0 4px}
+.verdict{border-top:1px dashed var(--line2);margin-top:14px;padding-top:12px;font-size:15px}
+.verdict b{color:var(--amber)}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:st;padding:0;margin:14px 0}
+ol.steps>li{counter-increment:st;position:relative;padding:14px 16px 14px 58px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+ol.steps>li::before{content:counter(st,decimal-leading-zero);position:absolute;left:14px;top:14px;font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;background:var(--ink);color:var(--bg);border-radius:7px;padding:3px 7px}
+ol.steps>li b.t{display:block;font-size:16px;margin-bottom:2px}
+ol.steps>li p{margin:2px 0;font-size:15px;color:var(--ink2)}
+ul.tight{margin:8px 0;padding-left:22px}
+ul.tight li{margin:5px 0}
+ul.check{list-style:none;padding:0;margin:12px 0}
+ul.check li{padding:9px 12px 9px 38px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:15.5px}
+ul.check li::before{content:"✓";position:absolute;left:12px;top:9px;color:var(--green);font-weight:700}
+ul.check li span{color:var(--muted);font-size:13.5px;display:block}
+
+/* tables */
+.twrap{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-size:13px;letter-spacing:.03em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13.5px;white-space:nowrap}
+td.c,th.c{text-align:center}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.pill.free{background:var(--green-bg);color:var(--green)}
+.pill.paid{background:var(--amber-bg);color:var(--amber)}
+.pill.pro{background:var(--blue-bg);color:var(--blue)}
+
+/* figures */
+figure{margin:20px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+figure svg{width:100%;height:auto;display:block;overflow:hidden}
+svg{max-width:100%}
+.calc svg{overflow:hidden}
+figcaption{margin-top:12px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:10px}
+figcaption b{color:var(--ink2)}
+.svg-ink{fill:var(--ink)} .svg-mut{fill:var(--muted)} .svg-box{fill:var(--surface2);stroke:var(--line2)}
+.svg-acc{fill:var(--green)} .svg-amb{fill:var(--amber)} .svg-red{fill:var(--red)} .svg-blu{fill:var(--blue)}
+.svg-line{stroke:var(--line2)} .svg-t{font-family:"Noto Sans SC",sans-serif} .svg-m{font-family:"IBM Plex Mono",monospace}
+
+/* timeline */
+.timeline{display:grid;gap:0;margin:16px 0}
+.tl-row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line2)}
+.tl-row:last-child{border-bottom:none}
+.tl-time{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;color:var(--amber);white-space:nowrap;padding-top:2px}
+.tl-row b{font-size:15.5px}
+.tl-row p{margin:2px 0 0;font-size:14.5px;color:var(--ink2)}
+
+/* calculators */
+.calc{background:var(--ink);border-radius:var(--radius);padding:22px;margin:20px 0;color:#e9efeb}
+.calc h4{color:#fff;font-family:"Noto Serif SC",serif;font-size:18px;margin:0 0 4px}
+.calc p{color:#b9c6be;font-size:14px;margin:4px 0 14px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.calc label{font-size:12.5px;letter-spacing:.05em;color:#9fb3a7;display:block;margin-bottom:5px;font-family:"IBM Plex Mono",monospace}
+.calc input,.calc select{width:100%;background:#223029;border:1px solid #3a4a40;color:#fff;border-radius:9px;padding:9px 11px;font-family:"IBM Plex Mono",monospace;font-size:15px}
+.calc .out{margin-top:16px;background:#223029;border:1px solid #3a4a40;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.7}
+.calc .out b{color:#ffd97a;font-family:"IBM Plex Mono",monospace}
+.calc input[type=range]{padding:0;accent-color:var(--amber)}
+
+/* glossary / faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:13px 18px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--amber);font-size:18px}
+details[open ] summary::after{content:"–"}
+details .d-body{padding:0 18px 14px;font-size:15px;color:var(--ink2)}
+details .d-body p{margin:4px 0}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat .n{font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:600}
+.stat .l{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.55}
+footer{border-top:1px solid var(--line);margin-top:70px;padding:28px 0 50px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.topbtn{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--ink);color:var(--bg);border:none;border-radius:999px;padding:11px 18px;font-size:14px;cursor:pointer;box-shadow:var(--shadow);min-height:44px}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{position:static;margin-top:22px;display:block;max-width:100%}
+  .toc nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px;-webkit-overflow-scrolling:touch;max-width:100%}
+  .toc a{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;background:var(--surface2)}
+  .toc a small{display:none}
+  .toc a.active{border-bottom-color:var(--green)}
+  .toc .toc-note{display:none}
+  .tl-row{grid-template-columns:92px 1fr}
+  body{font-size:16px}
+  table{min-width:520px}
+  .topbtn{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;font-size:0;right:14px;bottom:14px}
+  .topbtn::after{content:"↑";font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="wrap hero">
+  <span class="kicker">MARKET WATCHING · FIELD MANUAL</span>
+  <h1>股票市场看盘教程<span class="thin">从全球资金流向到期权、暗盘与大宗商品——一套完整的盘前 / 盘中 / 盘后工作流</span></h1>
+  <p class="lede">看盘不是盯着红绿跳动猜涨跌，而是按固定的顺序回答七个问题：钱在全球往哪流？今晚美股大概率往哪走？期权市场在为什么价格保险？消息是真是假、是新是旧？大单藏在哪里？别的市场会不会把情绪传过来？油价、金价、铜价又在改写哪条盈利线？这一页把七个问题逐个拆开：先讲机制，再给步骤，再给阈值，最后用真实案例走一遍完整判断。</p>
+  <div class="hero-meta">
+    <span>阅读时长 <b>约 75–90 分钟</b></span>
+    <span>章节 <b>7 章 + 工具总表 + 术语表</b></span>
+    <span>时间基准 <b>新加坡时间 SGT (UTC+8)</b></span>
+    <span>颜色约定 <b>红涨 · 绿跌</b>（A 股 / 港股习惯）</span>
+    <span>互动 <b>2 个计算器 + 1 个 payoff 探索器</b></span>
+  </div>
+  <div class="disclaimer"><b>先说清楚：</b>本教程讲的是信息处理与分析框架，不是投资建议，也不构成任何买卖推荐。文中所有案例均为历史复盘或示意推演，数字以案例发生时的公开报道为准；任何指标——包括期权流向和暗盘数据——都只能提高判断的概率，不能预知未来。真金白银下单前，请用你自己的账户、风险承受能力和独立判断再验一遍。</div>
+</header>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="目录">
+    <h4>本页目录</h4>
+    <nav id="tocNav">
+      <a href="#ch0">导读 · 一天的看盘地图<small>READING MAP</small></a>
+      <a href="#ch1">1 · 全球股市与资金流向<small>GLOBAL FLOWS</small></a>
+      <a href="#ch2">2 · 预测当天美股走势<small>US DAY CALL</small></a>
+      <a href="#ch3">3 · 用期权判断股价走势<small>OPTIONS SIGNALS</small></a>
+      <a href="#ch4">4 · 收集最快市场消息<small>NEWS SPEED</small></a>
+      <a href="#ch5">5 · 暗盘：Dark Pool 与港股暗盘<small>DARK POOL / GREY MKT</small></a>
+      <a href="#ch6">6 · 全球股市的相互影响<small>SPILLOVER</small></a>
+      <a href="#ch7">7 · 大宗商品如何影响股市<small>COMMODITIES</small></a>
+      <a href="#appendix">附录 · 工具总表 / 清单 / 术语<small>APPENDIX</small></a>
+    </nav>
+    <p class="toc-note">用法建议：第一次按顺序通读；之后每天只用「导读时间轴 + 第 2 章清单」做盘前功课，遇到异动再翻对应章节查阈值和案例。</p>
+  </aside>
+
+  <main>
+  <!-- ================= CH 0 ================= -->
+  <article class="chapter" id="ch0">
+    <div class="ch-head"><span class="ch-num">导读</span><div>
+      <h2>一天的看盘地图：市场是按时区接力的</h2>
+      <div class="en">THE GLOBAL RELAY — ASIA → EUROPE → AMERICA</div>
+      <p>全球股市不是同时开市的，而是像接力赛一样按时区轮转：亚洲先开盘完成第一轮 price discovery（价格发现），欧洲接棒，美洲收尾，第二天亚洲再根据美股收盘重新定价。看盘的第一技能，就是知道「现在轮到谁在定价、上一棒传过来的是什么信号」。</p>
+    </div></div>
+
+    <figure>
+      <svg viewBox="0 0 920 218" role="img" aria-label="全球市场按时区接力示意图：亚洲、欧洲、美洲依次开盘">
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-amb"/></marker></defs>
+        <rect x="10" y="46" width="272" height="104" rx="12" class="svg-box"/>
+        <text x="34" y="80" font-size="17" font-weight="700" class="svg-t svg-ink">亚洲 Asia</text>
+        <text x="34" y="104" font-size="13" class="svg-t svg-mut">东京 · 香港 · 上海 · 新加坡 · 首尔 · 台北</text>
+        <text x="34" y="128" font-size="13" class="svg-m svg-acc">08:00 – 16:30 SGT</text>
+        <rect x="324" y="46" width="272" height="104" rx="12" class="svg-box"/>
+        <text x="348" y="80" font-size="17" font-weight="700" class="svg-t svg-ink">欧洲 Europe</text>
+        <text x="348" y="104" font-size="13" class="svg-t svg-mut">伦敦 · 法兰克福 · 巴黎 · 苏黎世</text>
+        <text x="348" y="128" font-size="13" class="svg-m svg-acc">15:00 / 16:00 – 23:30 SGT</text>
+        <rect x="638" y="46" width="272" height="104" rx="12" class="svg-box"/>
+        <text x="662" y="80" font-size="17" font-weight="700" class="svg-t svg-ink">美洲 Americas</text>
+        <text x="662" y="104" font-size="13" class="svg-t svg-mut">纽约 NYSE / Nasdaq · 多伦多 · 圣保罗</text>
+        <text x="662" y="128" font-size="13" class="svg-m svg-acc">21:30 / 22:30 – 04:00 / 05:00 SGT</text>
+        <line x1="284" y1="98" x2="320" y2="98" stroke-width="2.5" class="svg-amb" marker-end="url(#arw)"/>
+        <line x1="598" y1="98" x2="634" y2="98" stroke-width="2.5" class="svg-amb" marker-end="url(#arw)"/>
+        <path d="M 774 152 C 774 196, 146 196, 146 154" fill="none" stroke-width="2" stroke-dasharray="5 5" class="svg-line" marker-end="url(#arw)"/>
+        <text x="460" y="208" font-size="12.5" text-anchor="middle" class="svg-t svg-mut">美股收盘 → 次日亚洲开盘的跳空与情绪定调</text>
+        <text x="10" y="26" font-size="13" class="svg-m svg-mut">同一池资金 · 同一批跨国公司 · 同一条供应链 —— 只是轮流开门交易</text>
+      </svg>
+      <figcaption><b>图 0 · 全球接力图。</b>欧洲开盘时间随夏令时在 15:00 / 16:00 之间切换，美股开盘在 21:30（夏令时，3 月中–11 月初）/ 22:30（冬令时）之间切换。期货市场近乎 24 小时交易，所以「收盘」不等于「停止定价」——这正是第 2 章盘前判断的基础。</figcaption>
+    </figure>
+
+    <div class="card">
+      <h4>新加坡时间 · 一天看盘时间轴（冬令时版，夏令时美股整体提前 1 小时）</h4>
+      <div class="timeline">
+        <div class="tl-row"><div class="tl-time">07:30</div><div><b>盘前功课（亚洲）</b><p>看隔夜美股收盘、美股期货夜盘、离岸人民币 CNH、WTI 原油与黄金夜盘，定亚洲开盘基调。</p></div></div>
+        <div class="tl-row"><div class="tl-time">08:00–09:30</div><div><b>亚洲陆续开盘</b><p>日经 225（08:00）→ 韩国 KOSPI、台股（09:00）→ 港股、A 股（09:30）。亚洲是当天第一张「情绪选票」。</p></div></div>
+        <div class="tl-row"><div class="tl-time">15:00–16:00</div><div><b>欧洲开盘</b><p>看 STOXX 600、DAX、FTSE 100 是否确认亚洲方向；欧元、英镑与欧债收益率同步看。</p></div></div>
+        <div class="tl-row"><div class="tl-time">20:30</div><div><b>美国重磅数据（高频出现的时间点）</b><p>CPI、PPI、零售销售、初请失业金多在美东 08:30 = 新加坡 20:30 / 21:30 发布，期货常在 1 分钟内剧烈波动。</p></div></div>
+        <div class="tl-row"><div class="tl-time">21:00–22:30</div><div><b>美股盘前定型</b><p>盘前成交量放大，期货方向 + 盘前龙头股涨跌 + 期权异动三者对表（第 2、3 章的方法）。</p></div></div>
+        <div class="tl-row"><div class="tl-time">22:30</div><div><b>美股开盘（冬令时）</b><p>开盘前 30 分钟波动最大、假动作最多；机构 VWAP 单多在 23:00 后才真正进场。</p></div></div>
+        <div class="tl-row"><div class="tl-time">02:00</div><div><b>FOMC 决议（议息会议日）</b><p>美东 14:00 公布利率决议，02:30 主席记者会——全天波动的最高点，仓位管理优先于方向判断。</p></div></div>
+        <div class="tl-row"><div class="tl-time">04:00–05:00</div><div><b>美股收盘 + 盘后财报</b><p>收盘后 1 小时内是大公司财报集中发布时间，盘后涨跌直接决定次日亚洲科技股开盘。</p></div></div>
+      </div>
+    </div>
+
+    <div class="callout key"><span class="tag">核心心法</span>
+      <p><b>看盘 = 看四层，按顺序不能跳：</b>① 价格（指数涨跌）→ ② 资金（钱实际往哪流）→ ③ 情绪（VIX、期权、breadth 在怕什么）→ ④ 催化剂（今天有什么数据、财报、讲话能改变故事）。只看第一层的人永远在追涨杀跌；四层对齐时，判断才有胜率。</p>
+    </div>
+  </article>
+
+  <!-- ================= CH 1 ================= -->
+  <article class="chapter" id="ch1">
+    <div class="ch-head"><span class="ch-num">第 1 章</span><div>
+      <h2>如何追踪全球股市变化和资金流向</h2>
+      <div class="en">TRACKING GLOBAL MARKETS &amp; CAPITAL FLOWS</div>
+      <p>目标：每天用 15 分钟建立一张「全球风险地图」——知道哪些市场在涨、为什么涨、钱是从哪类资产流向哪类资产。方法是先搭好固定的观察清单（watchlist），再按价格、跨资产、资金三层逐层看。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">1.1</span>第一层：全球核心指数清单——每个市场只看 1–2 个代表</h3>
+      <p>指数太多看不过来，也没必要。每个市场抓住它的「定价锚」就够了：美国看标普与纳指（一个代表全市场、一个代表科技成长），亚洲看日经、恒生、台股加权（台股是全球 AI 供应链的体温计），欧洲看 STOXX 600 而不是单个国家。</p>
+      <div class="twrap"><table>
+        <tr><th>市场</th><th>核心指数</th><th>它代表什么</th><th>异动阈值（单日）</th></tr>
+        <tr><td>美国</td><td><span class="term">S&amp;P 500</span> / <span class="term">Nasdaq 100</span> / <span class="term">Dow Jones</span></td><td>标普 = 全市场与机构仓位；纳指 100 = 科技与 AI；道指 = 传统蓝筹</td><td class="num">±1% 值得注意<br>±2% 是趋势日</td></tr>
+        <tr><td>美国小型股</td><td><span class="term">Russell 2000</span></td><td>美国本土经济与信贷环境，风险偏好最敏感</td><td class="num">跑输标普 &gt;1% = 避险</td></tr>
+        <tr><td>日本</td><td><span class="term">Nikkei 225</span> / <span class="term">TOPIX</span></td><td>日元 carry trade 与出口股；亚洲开盘第一个信号</td><td class="num">±2% 常带动全亚</td></tr>
+        <tr><td>中国香港</td><td><span class="term">Hang Seng</span> / <span class="term">HSCEI</span> / <span class="term">HSTECH</span></td><td>离岸中国资产定价，恒生科技对美股科技情绪最敏感</td><td class="num">±1.5%</td></tr>
+        <tr><td>中国内地</td><td><span class="term">CSI 300</span> / 上证综指 / 创业板指</td><td>内资与政策市；沪深 300 是外资北向的标的池</td><td class="num">±1%</td></tr>
+        <tr><td>中国台湾</td><td><span class="term">TAIEX</span>（台积电权重约 1/3）</td><td>全球半导体景气度的高频代理指标</td><td class="num">台积电 ±3% 必看</td></tr>
+        <tr><td>韩国</td><td><span class="term">KOSPI</span>（三星 + SK 海力士）</td><td>存储芯片周期与外资进出新兴市场的风向标</td><td class="num">外资单日净卖 &gt;5 千亿韩元</td></tr>
+        <tr><td>欧洲</td><td><span class="term">STOXX 600</span> / <span class="term">DAX</span> / <span class="term">FTSE 100</span></td><td>STOXX 600 = 泛欧；DAX = 工业出口；FTSE = 能源矿业权重高</td><td class="num">±1%</td></tr>
+        <tr><td>印度</td><td><span class="term">Nifty 50</span> / <span class="term">Sensex</span></td><td>新兴市场资金的另一去向，与中国资产存在跷跷板</td><td class="num">FII 资金流向</td></tr>
+      </table></div>
+      <div class="callout tip"><span class="tag">操作细节</span><p>在 TradingView 或富途里建一个名为「Global」的自选组，顺序就按开盘时间排：Nikkei → KOSPI → TAIEX → HSI → CSI 300 → STOXX → DAX → ES 期货 → NQ 期货。每天扫一遍涨跌幅排序，<b>排在最前和最后的各看一眼原因</b>，比逐个点开高效得多。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">1.2</span>第二层：跨资产联看——股市从来不是单独动的</h3>
+      <p>专业交易台看盘时，屏幕上永远不只有股票。债、汇、商品与股是同一笔钱的四个去处，任何一个出现异动，其他三个迟早要回应。最少要联看这六样：</p>
+      <div class="twrap"><table>
+        <tr><th>资产</th><th>看什么</th><th>怎么读</th></tr>
+        <tr><td>美债收益率</td><td><span class="term">US10Y</span>（10 年期）、<span class="term">US02Y</span>（2 年期）</td><td>10Y 上行 = 无风险利率抬升、成长股估值承压；2Y 对 Fed 政策最敏感。单日上行 &gt;10bp（0.10%）就是大事。收益率曲线看 <span class="term">10Y-2Y spread</span>，倒挂转正常被视作衰退临近信号。</td></tr>
+        <tr><td>美元</td><td><span class="term">DXY</span> 美元指数、<span class="term">USD/JPY</span>、<span class="term">USD/CNH</span></td><td>DXY 涨 = 全球资金回流美元、新兴市场与商品承压；USD/JPY 急跌常是 carry trade 平仓的警报（见第 6 章案例）。</td></tr>
+        <tr><td>原油</td><td><span class="term">WTI</span> / <span class="term">Brent</span></td><td>涨：通胀预期↑、能源股↑、航空运输↓；单日 ±3% 以上要找地缘或 OPEC 原因（详见第 7 章）。</td></tr>
+        <tr><td>黄金</td><td><span class="term">XAU/USD</span>、<span class="term">GLD</span></td><td>避险与实际利率的镜像：金价涨 + 股跌 = 避险；金价与股同涨 = 流动性宽松。</td></tr>
+        <tr><td>铜</td><td><span class="term">HG Copper</span> / LME 铜</td><td>「铜博士 Dr. Copper」：铜价是全球制造业需求的领先指标，铜涨油跌常是需求故事而非通胀故事。</td></tr>
+        <tr><td>信用市场</td><td><span class="term">HYG</span> / <span class="term">LQD</span> ETF、<span class="term">CDX</span> 指数</td><td>高收益债先于股市见顶：股涨但 HYG 跌，是老手最警惕的背离之一。</td></tr>
+      </table></div>
+      <p><b>四种经典组合，一眼定性：</b></p>
+      <div class="grid2">
+        <div class="stat"><div class="n">股↑ 债收益率↓ 金↓</div><div class="l"><b>Risk-On 增长模式：</b>资金追逐增长，科技与小盘领涨，通常是数据强 + 政策稳的组合。</div></div>
+        <div class="stat"><div class="n">股↓ 收益率↑ 金↑</div><div class="l"><b>通胀 / 利率冲击：</b>杀估值而非杀盈利，高 P/E 成长股最惨，能源与银行相对抗跌。</div></div>
+        <div class="stat"><div class="n">股↓ 收益率↓ 金↑ 美元↑</div><div class="l"><b>典型避险 Risk-Off：</b>钱涌入美债、黄金、美元，找地缘或金融风险的新闻源头。</div></div>
+        <div class="stat"><div class="n">股↑ 铜↑ 油↑ 美元↓</div><div class="l"><b>再通胀 / 周期模式：</b>周期股、材料、工业领涨，新兴市场通常同步受益。</div></div>
+      </div>
+    </section>
+
+    <section class="sub"><h3><span class="no">1.3</span>第三层：资金流向——价格是结果，资金是原因</h3>
+      <p>「资金流向」不是一个指标，而是五个口径完全不同的数据，混用是新手最常见的错误。先分清你在看哪一种：</p>
+      <figure>
+        <svg viewBox="0 0 920 300" role="img" aria-label="五层资金流向数据：从高频盘口到低频持仓报告">
+          <rect x="10" y="18" width="900" height="52" rx="10" class="svg-box"/><text x="30" y="42" font-size="15" font-weight="700" class="svg-t svg-ink">① 盘口资金流（分钟级）</text><text x="30" y="62" font-size="12.5" class="svg-t svg-mut">主力净流入 / 大单净量 —— 按成交单大小推算，算法口径各家不同，只看方向与极端值</text><text x="884" y="50" font-size="12.5" text-anchor="end" class="svg-m svg-amb">富途 · 同花顺 · 东方财富</text>
+          <rect x="10" y="80" width="900" height="52" rx="10" class="svg-box"/><text x="30" y="104" font-size="15" font-weight="700" class="svg-t svg-ink">② ETF 申赎（日级）</text><text x="30" y="124" font-size="12.5" class="svg-t svg-mut">SPY / QQQ / IWM / 板块 ETF 的 shares outstanding 变化 —— 机构调仓最真实的脚印</text><text x="884" y="112" font-size="12.5" text-anchor="end" class="svg-m svg-amb">ETF.com · VettaFi · 发行商官网</text>
+          <rect x="10" y="142" width="900" height="52" rx="10" class="svg-box"/><text x="30" y="166" font-size="15" font-weight="700" class="svg-t svg-ink">③ 跨境资金（日 / 周级）</text><text x="30" y="186" font-size="12.5" class="svg-t svg-mut">北向 / 南向资金、EPFR 全球基金流、韩国台湾外资买卖超 —— 钱在国家之间搬家</text><text x="884" y="174" font-size="12.5" text-anchor="end" class="svg-m svg-amb">HKEX · EPFR · 交易所</text>
+          <rect x="10" y="204" width="900" height="52" rx="10" class="svg-box"/><text x="30" y="228" font-size="15" font-weight="700" class="svg-t svg-ink">④ 期货持仓（周级）</text><text x="30" y="248" font-size="12.5" class="svg-t svg-mut">CFTC COT 报告：资管、杠杆基金、商业 hedger 的净多空 —— 看拥挤度，不看方向预测</text><text x="884" y="236" font-size="12.5" text-anchor="end" class="svg-m svg-amb">CFTC.gov（每周五发布周二数据）</text>
+          <rect x="10" y="266" width="900" height="26" rx="8" class="svg-box"/><text x="30" y="284" font-size="13.5" font-weight="700" class="svg-t svg-ink">⑤ 持仓披露（季级）13F / 港股通持股 / 中央结算持股 —— 慢，但能看到真大佬的底牌</text><text x="884" y="284" font-size="12.5" text-anchor="end" class="svg-m svg-amb">SEC EDGAR · WhaleWisdom</text>
+        </svg>
+        <figcaption><b>图 1 · 资金流向的五层口径。</b>越往上频率越高、噪声越大；越往下越慢、越真实。正确用法：用 ①② 做盘中确认，用 ③④ 判断中期趋势与拥挤度，用 ⑤ 做季度级别的主题验证。拿分钟级「主力净流入」去论证长期趋势，是口径错配。</figcaption>
+      </figure>
+
+      <h4 class="mini">逐层怎么用（附判断标准）</h4>
+      <ol class="steps">
+        <li><b class="t">ETF 资金流：先看宽基，再看板块轮动</b><p>在 ETF.com 的 Fund Flows 或 VettaFi 查 <span class="term">SPY</span>、<span class="term">QQQ</span>、<span class="term">IWM</span> 的日度 / 周度净流入。宽基连续 5 日净流出且 IWM 流出比例最大 = 机构在系统性降风险；宽基流入但资金从 <span class="term">XLK</span>（科技）转向 <span class="term">XLE</span>（能源）/ <span class="term">XLF</span>（金融）= 板块轮动而非撤退。单日数据噪声大，<b>看 5 日累计与 20 日趋势</b>。</p></li>
+        <li><b class="t">北向 / 南向资金：看 A 股与港股的外资温度</b><p>北向（外资经沪深股通买 A 股）与南向（内资经港股通买港股）每日净买额在港交所与东方财富可查。经验读法：北向单日净买 &gt;100 亿元人民币且集中在沪股通白马 = 外资风险偏好回升；南向持续买入港股科技而恒生不动 = 内资在左侧布局。<b>注意：</b>2024 年 8 月起沪深交易所已改为盘后公布北向日度数据、实时流向不再披露，盘中看到的「实时北向」多为媒体估算，引用时要留个心眼。</p></li>
+        <li><b class="t">EPFR 与基金流：判断全球资产配置级别的搬家</b><p><span class="term">EPFR Global</span> 每周汇总全球股票 / 债券基金申赎，美银的 <span class="term">BofA Bull &amp; Bear Indicator</span> 与《Global Fund Manager Survey》是其衍生品。普通投资者看免费替代：美银、摩根士丹利周报的媒体摘要 + <span class="term">ICI</span>（美国投资公司协会）周度共同基金流数据。这层数据回答的是「未来一个季度钱往哪去」，不是明天涨跌。</p></li>
+        <li><b class="t">COT 持仓报告：看拥挤，不看预言</b><p><span class="term">CFTC Commitments of Traders</span> 每周五美东 15:30 发布截至周二的期货持仓。用法只有一个：当杠杆基金在 Nasdaq 100 期货或美债期货的净空 / 净多达到历史极端分位（如 95% 以上），意味着反向燃料充足，一个反向催化剂就能触发逼空 / 踩踏。方向本身不预测涨跌，<b>极端拥挤 + 价格拒绝再创新高 / 低</b>才是信号。</p></li>
+        <li><b class="t">盘口「主力资金」：只用在个股盘中确认</b><p>富途、老虎、同花顺的「资金分布 / 大单净量」按单笔成交金额分档统计。正确用法：股价突破关键位时大单净量同步放大 = 突破有资金背书；股价新高但大单净量持续背离走低 = 拉高出货嫌疑。它推算不出「谁在买」，更不是机构真实持仓，别拿它当唯一依据。</p></li>
+      </ol>
+
+      <div class="callout warn"><span class="tag">常见误读</span><p>① 「ETF 净流出 = 大家看空」——错，ETF 流出常来自做市商套利与机构再平衡，要结合价格看：流出但价格涨，说明现货买盘更强。② 「北向卖出 = 外资跑了」——单日卖出可能只是被动指数调仓（如 MSCI 调整日），看连续性与集中度。③ 把不同口径的数据拼成一条「资金链故事」——先自问每个数字的统计范围是什么。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">1.4</span>本章工具箱</h3>
+      <div class="twrap"><table>
+        <tr><th>工具</th><th>平台</th><th>最擅长</th><th>费用</th></tr>
+        <tr><td><b>TradingView</b></td><td>Web / App</td><td>全球指数、期货、汇率同屏自选；画线、警报、Pine Script 指标；免费版够做全球扫描</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Investing.com / 英为财情</b></td><td>Web / App</td><td>全球行情一张表、经济日历、期货与商品齐全，中文界面友好</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>富途牛牛 moomoo</b></td><td>App / 桌面</td><td>美股盘前盘后、港股 A 股同账户；资金流向、暗盘（第 5 章）、期权链整合得最好</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Yahoo Finance</b></td><td>Web / App</td><td>美股个股页：财报日历、分析师目标价、持股机构、期权链免费看</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>ETF.com / VettaFi ETF Database</b></td><td>Web</td><td>查单只 ETF 的资金流、持仓、费率；Fund Flows 工具看板块轮动</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Koyfin</b></td><td>Web</td><td>机构级仪表盘平替：全球估值、资金流、宏观数据，免费版功能多</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Bloomberg Terminal / Wind 万得</b></td><td>桌面</td><td>专业机构标准：全资产实时数据与资金流，价格昂贵，学生 / 公司账号才现实</td><td><span class="pill pro">专业版</span></td></tr>
+      </table></div>
+    </section>
+
+    <div class="case">
+      <div class="case-head"><h4>案例 1 · 一次教科书级的全球传导：2024 年 8 月 5 日「黑色星期一」</h4><span class="when">2024-08-02 → 08-05</span></div>
+      <div class="case-body">
+        <h5>发生了什么</h5>
+        <p>2024 年 7 月 31 日日本央行意外加息并暗示继续收紧，日元急升；8 月 2 日美国非农就业远逊预期（新增 11.4 万 vs 预期 17.5 万），衰退恐慌点燃。8 月 5 日周一亚洲开盘：<b>日经 225 单日暴跌 12.4%，创 1987 年以来最大跌幅</b>，韩国 KOSPI 跌 8.8% 触发熔断，台股跌 8.4%。当晚美股标普 500 跌 3.0%，VIX 盘中一度冲上 65。</p>
+        <h5>用本章三层框架复盘</h5>
+        <ul class="tight">
+          <li><b>价格层：</b>亚洲先跌且跌幅远超美股期货——说明卖压源头在亚洲，不在美国本土。</li>
+          <li><b>跨资产层：</b>USD/JPY 一周内从 154 跌至 142 附近，日元暴涨 + 美债收益率急跌 + 黄金相对抗跌——这是典型的 <span class="term">carry trade unwind</span>（借日元买全球资产的交易被迫平仓）指纹，而不是单纯的美国衰退交易。</li>
+          <li><b>资金层：</b>事后 COT 与日本财务省数据证实杠杆资金在日元空头上极度拥挤；平仓盘是「被迫卖」，与基本面无关——被迫卖盘的特点是<b>不计价格、集中在流动性最好的资产</b>（所以美股大型科技股也被无差别抛售）。</li>
+        </ul>
+        <div class="verdict"><b>教训：</b>当跨资产指纹指向「杠杆平仓」而非「基本面恶化」时，暴跌往往 V 型收复——标普 500 在随后两周内收复了大部分跌幅。看盘时多问一句「卖盘是自愿的还是被迫的」，是区分恐慌与崩盘的关键。</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= CH 2 ================= -->
+  <article class="chapter" id="ch2">
+    <div class="ch-head"><span class="ch-num">第 2 章</span><div>
+      <h2>如何预测当天美股的走势</h2>
+      <div class="en">CALLING THE US SESSION — A PRE-MARKET FRAMEWORK</div>
+      <p>先把预期放对：没有人能稳定「预测」当天涨跌，能做的是<b>情景规划</b>——开盘前写好「大概率怎么走、什么信号证明我错了、错了怎么办」。本章给的是一套六步盘前流程，每步都有明确的观察对象和阈值，六步走完，你对当天的判断就从「感觉」变成「有依据的概率分布」。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">2.1</span>六步盘前流程（新加坡时间 20:45–22:15 完成）</h3>
+      <ol class="steps">
+        <li><b class="t">Step 1 · 隔夜定调：期货告诉你「开盘价在哪里」，不是「收盘涨还是跌」</b><p>看 <span class="term">ES</span>（标普 500 期货）与 <span class="term">NQ</span>（纳指 100 期货）相对昨日收盘的涨跌幅。读法：ES 与 NQ 同向且幅度接近 = 全市场事件；NQ 跌幅明显大于 ES（如 NQ −1.2%、ES −0.4%）= 科技 / AI 局部事件；ES 跌而 <span class="term">RTY</span>（罗素 2000 期货）抗跌 = 大盘股自身问题。<b>关键认知：</b>期货涨跌只决定开盘的 gap（跳空），历史统计上隔夜 gap 在日内被回补的概率相当高，所以期货方向 ≠ 全天方向，它只是起点。</p></li>
+        <li><b class="t">Step 2 · 查催化剂日历：今天有没有能推翻一切的数据 / 财报 / 讲话</b><p>按重要性排序查四张表：① 经济数据（CPI、非农、PCE、零售、PMI——Investing 经济日历三星事件）；② 财报（今晚盘前 / 昨日盘后公布的大公司，尤其 <span class="term">Magnificent 7</span> 与半导体）；③ Fed 官员讲话与 FOMC 纪要；④ 国债拍卖（10 年 / 30 年拍卖遇冷会直接拉升收益率砸估值）。<b>有三星数据日 = 当天前半段的走势在数据公布前都是假的</b>，真正的方向在数据后 15 分钟才确立。</p></li>
+        <li><b class="t">Step 3 · 盘前个股核对：权重股的盘前价决定指数开盘的成色</b><p>标普 500 前十大权重合计约占指数三成以上。逐个看 NVDA、AAPL、MSFT、AMZN、GOOGL、META、AVGO、TSLA 的盘前涨跌：若指数期货跌 0.5%，但七巨头里五个盘前翻红，说明卖压集中在中小盘，开盘后指数容易被权重拉回；反之期货小跌但巨头全绿变全红，要防开盘加速下跌。富途 / 老虎的「盘前涨幅榜」按市值加权扫一眼即可。</p></li>
+        <li><b class="t">Step 4 · 情绪三表：VIX、Put/Call、breadth 预期</b><p><span class="term">VIX</span> 期货（或 VIX 指数夜盘）：&lt;15  complacent（自满）；15–20 正常；20–30 警惕；&gt;30 恐慌；&gt;40 历史危机区。再看昨日 <span class="term">advance/decline</span>（涨跌家数比）与创新高 / 新低家数：指数涨但上涨家数连日减少 = breadth 恶化，上涨靠少数权重硬撑，是趋势末段的典型形态。最后看 CNN Fear &amp; Greed Index 做交叉验证（它是合成指标，只作参考）。</p></li>
+        <li><b class="t">Step 5 · 技术位定界：先画好今天的「战场地图」</b><p>在标普 / 纳指日线图上标四条线：昨日高低点、前高 / 前低（或最近 swing 点）、50 日与 200 日均线、整数关口。判断规则示例：价格在 50 日线上方 + 期货高开 = 多头只需要守住昨日低点；跌破 50 日线且盘前反弹不过昨日低点 = 空头结构，日内逢高卖压重。技术位的作用不是预测，是<b>定义「我错了」的位置</b>。</p></li>
+        <li><b class="t">Step 6 · 写情景卡：主情景 / 备选情景 / 失效条件，各一句话</b><p>示例：「主情景（60%）：NQ 受芯片股拖累低开 1%，但 ES 守住 50 日线，23:30 后权重企稳、日内收复一半跌幅。备选（30%）：NVDA 盘前跌幅扩大至 5% 以上且 VIX 破 25，演变为全市场 de-risk，标普收跌 &gt;1.5%。失效条件：开盘 30 分钟 ES 站回昨收且 breadth 转正——放弃看空。」写下来，你才不会被盘中每根 K 线牵着改主意。</p></li>
+      </ol>
+    </section>
+
+    <section class="sub"><h3><span class="no">2.2</span>开盘后前 60 分钟：确认信号比预测更重要</h3>
+      <div class="twrap"><table>
+        <tr><th>观察</th><th>偏多读法</th><th>偏空读法</th></tr>
+        <tr><td><b>Opening Range</b>（开盘 30 分钟高低点）</td><td>低开后 30 分钟内收复开盘价并突破 opening range 高点</td><td>高开后跌破 opening range 低点且反弹不过开盘价</td></tr>
+        <tr><td><b>VWAP</b>（成交量加权均价）</td><td>价格在 VWAP 上方运行、回踩不破——机构当日成本线下有人接</td><td>反弹屡次在 VWAP 受阻——机构在成本线附近派发</td></tr>
+        <tr><td><b>TICK 指数</b>（<span class="term">$TICK</span>，NYSE 净跳动家数）</td><td>极端读数 &lt;−1000 后快速收回 = 抛售衰竭</td><td>长时间在 +800 以上 = 追涨过热，尾盘易回落</td></tr>
+        <tr><td><b>板块先后手</b></td><td>半导体、银行等早周期板块率先翻红领涨</td><td>只有防御板块（公用事业、必需消费）红，其余全绿</td></tr>
+        <tr><td><b>巨头财报股走势</b></td><td>财报股低开高走 = 利空出尽，情绪修复</td><td>财报股高开低走 = 利好兑现，全天情绪锚下移</td></tr>
+      </table></div>
+      <div class="callout warn"><span class="tag">纪律提醒</span><p>开盘前 15 分钟是全天流动性最假、spread 最大、算法假动作最密集的时段。除非你的策略就是做开盘波动，<b>等第一根 15 分钟 K 线收完再下结论</b>，能过滤掉一半以上的假信号。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">2.3</span>四种典型日子：先认型，再套打法</h3>
+      <div class="grid2">
+        <div class="card"><h4>① 趋势日 Trend Day（约占 15–20%）</h4><p class="small">开盘即沿一个方向走，回调浅、尾盘收在极端。特征：期货大幅同向 + 催化剂明确 + breadth 一边倒。打法：顺势持有，不逆势摸顶抄底；判断依据是 10:30 后价格仍守在 opening range 之外。</p></div>
+        <div class="card"><h4>② 震荡日 Range Day（最常见）</h4><p class="small">无重大催化剂，指数在昨日区间内来回。特征：VIX 平稳、期货小幅波动。打法：区间两端高抛低吸、中间位置不动；这一天「预测方向」本身就是错的问题。</p></div>
+        <div class="card"><h4>③ 反转日 Reversal Day</h4><p class="small">早盘沿隔夜方向加速，午间反转收盘反向。触发点常是数据二次解读、Fed 官员讲话或巨头盘中消息。识别：早盘极端 TICK + 价格在关键技术位 + 成交量衰竭，三者齐了才考虑逆势。</p></div>
+        <div class="card"><h4>④ 事件日 Event Day（CPI / FOMC / 大财报）</h4><p class="small">波动由单一事件定价，全天呈「数据前观望 → 瞬间跳空 → 二次方向确认」三段式。打法：事件前降仓位；事件后等 15 分钟看第二波方向——第一波多是算法与止损盘，第二波才是机构的真实解读。</p></div>
+      </div>
+    </section>
+
+    <div class="case">
+      <div class="case-head"><h4>案例 2 · 盘前推演实录：芯片股抛售之夜（示意推演，数字取自当日盘前公开行情）</h4><span class="when">某周一 · 新加坡时间晚间</span></div>
+      <div class="case-body">
+        <h5>20:45 的盘面</h5>
+        <p>亚洲收盘：日经 −1.6%，台股与韩国芯片股领跌。美股期货：NQ <span class="down">−1.0%</span>、ES <span class="down">−0.4%</span>、道指期货近乎持平。盘前个股：NVDA −2%、AMD / AVGO / MU −3.5%~−5%；AAPL、MSFT 仅 −0.3%。VIX 夜盘 19.8。次日盘后 NVDA 公布财报。今晚 22:00 有 Fed 主席讲话。</p>
+        <h5>六步推演</h5>
+        <ul class="tight">
+          <li><b>Step 1 定调：</b>NQ 跌幅是 ES 的 2.5 倍，道指持平 → 这是<b>半导体局部事件</b>，不是全市场风险事件。</li>
+          <li><b>Step 2 催化剂：</b>今晚无三星数据，但有 Fed 主席讲话（22:00 后风险点）+ 明日 NVDA 财报——机构在财报前主动降 AI 仓位，卖压里包含 de-risk 成分，未必是看空基本面。</li>
+          <li><b>Step 3 权重核对：</b>非芯片巨头跌幅温和 → ES 的 −0.4% 大部分由芯片权重贡献，指数层面有支撑。</li>
+          <li><b>Step 4 情绪：</b>VIX 19.8 未破 20–25 警戒带，Put/Call 未极端 → 恐慌未成形。</li>
+          <li><b>Step 5 技术位：</b>ES 期货仍在 50 日线上方约 1.2% 处；AMD 若开在 $513 附近将跌破前低 $520，下方看 $500 整数关——个股破位与指数未破位并存。</li>
+          <li><b>Step 6 情景卡：</b>主情景（55%）：低开震荡，芯片弱、指数韧，收盘 ES 跌幅收窄至 −0.2% 内；备选（30%）：讲话偏鹰 + NVDA 盘前跌幅扩大，演变为全市场下跌；失效条件：开盘 30 分钟 NQ 收复一半跌幅且 SOX 指数翻红。</li>
+        </ul>
+        <div class="verdict"><b>方法要点：</b>这个推演的价值不在「猜对」，而在于开盘前就把注意力分配好了——盯 SOX 与 NVDA 的盘前跌幅是否扩大、盯 VIX 20 关口、盯 22:00 讲话。盘中只需执行确认，不需要重新思考。</div>
+      </div>
+    </div>
+
+    <section class="sub"><h3><span class="no">2.4</span>本章工具箱</h3>
+      <div class="twrap"><table>
+        <tr><th>工具</th><th>用来做什么</th><th>费用</th></tr>
+        <tr><td><b>CME Group 官网 / QuikStrike</b></td><td>ES、NQ 期货官方行情与期权波动率曲面</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Investing.com 经济日历</b></td><td>三星事件筛选、前值 / 预期 / 实际三列对照</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Forex Factory 日历</b></td><td>老牌经济日历，红文件夹 = 高影响事件，论坛有实时解读</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Earnings Whispers / EarningsHub</b></td><td>财报日历与「市场最在意的那几家」标注</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Finviz 首页 + 期货页</b></td><td>开盘前 30 秒速览：期货、板块热力图、涨跌家数一屏尽览</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>CNN Fear &amp; Greed Index</b></td><td>情绪合成温度计，只作交叉验证</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Cboe 官网</b></td><td>VIX、Put/Call Ratio 官方数据</td><td><span class="pill free">免费</span></td></tr>
+      </table></div>
+    </section>
+  </article>
+
+  <!-- ================= CH 3 ================= -->
+  <article class="chapter" id="ch3">
+    <div class="ch-head"><span class="ch-num">第 3 章</span><div>
+      <h2>如何通过查看期权来判断股价未来的走势</h2>
+      <div class="en">READING OPTIONS — IV, FLOW, GEX &amp; MAX PAIN</div>
+      <p>期权市场之所以值得看，是因为它聚集了两类信息：<b>机构用真金白银买的「保险价格」</b>（反映他们怕什么）和<b>大资金的方向性押注</b>（反映他们赌什么）。但期权数据也是全市场最容易被误读的数据——本章先用半节把合约本身讲透，再讲六个信号，最后专门讲「为什么大多数期权流新闻都是噪声」。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">3.1</span>先看懂一张期权链：六个字段决定一切</h3>
+      <p>一张期权合约 = 在<b>到期日（Expiry）</b>之前，以<b>行权价（Strike）</b>买入（<span class="term">Call</span>）或卖出（<span class="term">Put</span>）100 股正股的权利，价格叫<b>权利金（Premium）</b>。在富途 / 老虎 / Interactive Brokers 的期权链（Option Chain）里，每个 strike 并排两列 Call 与 Put，你要盯的字段是：</p>
+      <div class="twrap"><table>
+        <tr><th>字段</th><th>含义</th><th>看盘时怎么用</th></tr>
+        <tr><td><b>Bid / Ask</b></td><td>买卖报价，差价即 spread</td><td>成交记在 bid 侧 ≈ 主动卖出，记在 ask 侧 ≈ 主动买入——这是判断 flow 方向的原始依据（3.4 节）</td></tr>
+        <tr><td><b>Volume</b></td><td>当日成交量（合约数）</td><td>与 Open Interest 对比：Volume &gt; OI 数倍 = 当日新开仓为主，有新鲜信息</td></tr>
+        <tr><td><b>Open Interest (OI)</b></td><td>未平仓合约总数（每日收盘后更新）</td><td>OI 堆积的 strike 是「磁吸位」：上方大 OI 的 Call strike 是潜在阻力，下方大 OI 的 Put strike 是潜在支撑</td></tr>
+        <tr><td><b>Implied Volatility (IV)</b></td><td>由期权价格反推的市场预期波动率</td><td>期权的「价格贵不贵」：IV 高 = 市场预期大波动（多在财报前）；财报后 IV 崩塌叫 <span class="term">IV Crush</span></td></tr>
+        <tr><td><b>Delta</b></td><td>正股涨 $1，期权涨约 Delta 元；也近似于到期实值的概率</td><td>Delta 0.30 的 Call ≈ 市场认为约 30% 概率到期时股价在 strike 之上；做市商对冲量也由 Delta 决定</td></tr>
+        <tr><td><b>Theta / Vega / Gamma</b></td><td>时间损耗 / 对 IV 的敏感度 / Delta 的变化率</td><td>Theta 解释「为什么买对方向还亏钱」；Gamma 在临近到期时爆炸，是 GEX 效应的来源（3.5 节）</td></tr>
+      </table></div>
+
+      <figure>
+        <svg viewBox="0 0 920 260" role="img" aria-label="Call 与 Put 到期盈亏图">
+          <line x1="60" y1="200" x2="880" y2="200" stroke-width="1.5" class="svg-line"/>
+          <line x1="460" y1="20" x2="460" y2="230" stroke-width="1" stroke-dasharray="4 4" class="svg-line"/>
+          <text x="460" y="248" font-size="12.5" text-anchor="middle" class="svg-m svg-mut">STRIKE K</text>
+          <text x="70" y="192" font-size="12" class="svg-m svg-mut">−Premium</text>
+          <polyline points="70,214 460,214 860,44" fill="none" stroke-width="3" class="svg-acc" style="stroke:var(--green)"/>
+          <text x="596" y="66" font-size="13.5" font-weight="700" class="svg-t" style="fill:var(--green)">买入 Call：亏损封顶 = 权利金，盈利无上限</text>
+          <polyline points="70,44 460,214 860,214" fill="none" stroke-width="3" style="stroke:var(--red)"/>
+          <text x="120" y="66" font-size="14" font-weight="700" class="svg-t" style="fill:var(--red)">买入 Put：股价越跌越赚，亏损封顶 = 权利金</text>
+          <text x="470" y="192" font-size="12" class="svg-m svg-mut">盈亏平衡 = K ± Premium</text>
+        </svg>
+        <figcaption><b>图 2 · 买方到期 payoff。</b>卖方图形正好镜像：卖 Call / Put 收益封顶（收到的权利金）、风险大。记住这个形状，后面所有 flow 解读都建立在一句话上：<b>买方在赌波动与方向，卖方在收时间与保险费</b>——看到大额成交，先分清是买方开仓还是卖方开仓，结论完全相反。</figcaption>
+      </figure>
+
+      <h4 class="mini">动手玩一下：payoff 探索器（拖动行权价与权利金）</h4>
+      <div class="calc" id="payoffCalc">
+        <h4>Payoff Explorer</h4>
+        <p>正股现价固定 $100。拖动 Strike 与 Premium，观察买入 Call 与买入 Put 的到期盈亏曲线如何移动。</p>
+        <div class="calc-grid">
+          <div><label>STRIKE 行权价：<span id="pfKVal">105</span></label><input type="range" id="pfK" min="80" max="120" value="105" step="1"></div>
+          <div><label>PREMIUM 权利金：<span id="pfPVal">3.0</span></label><input type="range" id="pfP" min="0.5" max="10" value="3" step="0.5"></div>
+        </div>
+        <svg viewBox="0 0 860 240" style="width:100%;height:auto;margin-top:14px" role="img" aria-label="动态 payoff 图">
+          <line x1="40" y1="150" x2="840" y2="150" stroke="#3a4a40"/>
+          <line id="pfSpot" x1="430" y1="16" x2="430" y2="210" stroke="#ffd97a" stroke-dasharray="4 4"/>
+          <text x="438" y="30" font-size="12" fill="#ffd97a" font-family="IBM Plex Mono">SPOT 100</text>
+          <polyline id="pfCall" points="" fill="none" stroke="#3ec48d" stroke-width="3"/>
+          <polyline id="pfPut" points="" fill="none" stroke="#f0766a" stroke-width="3"/>
+          <text x="650" y="40" font-size="13" fill="#3ec48d" font-weight="700">Long Call</text>
+          <text x="80" y="40" font-size="13" fill="#f0766a" font-weight="700">Long Put</text>
+        </svg>
+        <div class="out" id="pfOut"></div>
+      </div>
+    </section>
+
+    <section class="sub"><h3><span class="no">3.2</span>信号一：Implied Volatility 与 IV Rank——先问「保险贵不贵」</h3>
+      <p>IV 是期权市场对未来波动的定价。单看 IV 绝对值没意义，要看两个相对指标：<span class="term">IV Rank</span>（当前 IV 在过去一年 IV 区间中的位置，0–100）与 <span class="term">IV Percentile</span>（过去一年中 IV 低于当前的天数占比）。</p>
+      <ul class="tight">
+        <li><b>IV Rank &gt; 50：</b>保险贵。买期权做方向 = 在为恐慌付溢价，更适合卖方策略或价差（spread）降低成本；裸买 Call/Put 需要股价动得比市场定价的还多才赚钱。</li>
+        <li><b>IV Rank &lt; 30：</b>保险便宜。机构常用低 IV 期建仓布局事件（财报、FDA、并购传闻），此时出现的买方 flow 含金量最高。</li>
+        <li><b>Term Structure（期限结构）：</b>近月 IV 远高于远月 = 市场在为<b>眼前某个具体事件</b>定价（财报、听证会）；全曲线抬升 = 系统性恐慌。区分这两者，决定你该躲事件还是躲市场。</li>
+        <li><b>Skew（偏斜）：</b>同到期日下，虚值 Put 的 IV 高于虚值 Call 的 IV 的程度。Skew 陡峭化 = 有人在抢购下行保护，是机构真实焦虑的温度计，比 Put/Call 成交量更难造假。</li>
+      </ul>
+    </section>
+
+    <section class="sub"><h3><span class="no">3.3</span>信号二：Expected Move——市场到底预期股价动多少</h3>
+      <p>财报前最实用的一个数字：用最近到期日的平值跨式（<span class="term">ATM Straddle</span> = 同 strike 的 Call + Put 价格之和）估算市场预期的股价波动幅度。经验公式：<b>Expected Move ≈ Straddle 价格 × 0.85</b>（也有直接用 Straddle 全价的口径）。它给出的不是方向，而是「±X% 之内算符合预期，之外算超预期」的标尺。</p>
+      <div class="calc" id="emCalc">
+        <h4>Expected Move 计算器</h4>
+        <p>输入正股价格与 ATM Call、Put 的权利金，算出财报 / 事件的市场预期波动带。</p>
+        <div class="calc-grid">
+          <div><label>正股价格 $</label><input type="number" id="emPrice" value="130" min="1" step="0.5"></div>
+          <div><label>ATM CALL 权利金 $</label><input type="number" id="emCall" value="4.2" min="0" step="0.1"></div>
+          <div><label>ATM PUT 权利金 $</label><input type="number" id="emPut" value="4.0" min="0" step="0.1"></div>
+        </div>
+        <div class="out" id="emOut"></div>
+      </div>
+      <div class="callout tip"><span class="tag">怎么用这个数字</span><p>财报后股价涨 5%，算不算利好兑现？先看 Expected Move：若市场定价 ±8%，涨 5% 是<b>低于预期波动</b>，期权多头照样亏钱（IV Crush + 波动不足），股价反而可能回落。历史上大公司财报实际波动约有六七成落在 Expected Move 之内——它是「市场已经 price in 了多少」的量化标尺。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">3.4</span>信号三：Unusual Options Activity（UOA）与 Flow——跟着大单走，但要验四件事</h3>
+      <p><span class="term">Unusual Whales</span>、<span class="term">FlowAlgo</span>、<span class="term">BlackBoxStocks</span>、Barchart 的 Unusual Activity 榜单，本质都在做同一件事：筛出「成交量异常大、成交在 ask 侧、临近到期、虚值」的订单，因为这类订单最像「有人知道些什么的方向性押注」。看到一条 flow，先验四件事再下结论：</p>
+      <ol class="steps">
+        <li><b class="t">验开仓还是平仓：Volume vs Open Interest</b><p>该 strike 当日 Volume 远大于昨日 OI = 新开仓（新观点）；Volume 大但 OI 次日不增反减 = 平仓离场，方向解读要反过来。</p></li>
+        <li><b class="t">验买还是卖：成交价落在 bid / ask 哪一侧</b><p>落在 ask ≈ 主动买入开仓（看涨 Call / 看跌 Put）；落在 bid ≈ 主动卖出开仓——卖 Call 是看空或备兑，卖 Put 反而是<b>看多</b>（愿意在低位接盘收权利金）。「大单买 Put = 看空」是最常见的误读，卖 Put 的大单量常年大于买 Put。</p></li>
+        <li><b class="t">验单腿还是组合：警惕 spread 与对冲腿</b><p>同一秒出现的等量反向单（如买 Call 同时卖更高 strike Call）是 vertical spread，风险与方向强度都被封顶；期权单也可能是股票对冲腿——机构买入 100 万股正股同时买 Put 保护，在 flow 软件里只会显示「大额买 Put」。看到孤立大单，先查正股同期有没有大额成交（第 5 章暗盘数据正好互补）。</p></li>
+        <li><b class="t">验重复性：一次是噪声，连续三天是信号</b><p>同一 strike、同一到期日连续多日出现 ask 侧扫单（sweep，跨交易所同时吃单），且 OI 持续累积，才构成可跟踪的机构建仓。单日榜单冠军里，绝大多数是财报对赌与做市商对冲，两天后就消失。</p></li>
+      </ol>
+      <div class="twrap"><table>
+        <tr><th>Flow 形态</th><th>通常含义</th><th>可信度</th></tr>
+        <tr><td>临近到期深度虚值 Call 被连续扫单（sweep）</td><td>短线催化剂押注（财报、并购、FDA），或逼空燃料</td><td class="c">★★★★</td></tr>
+        <tr><td>远月平值 Call 大额 ask 成交 + OI 累积</td><td>机构中期建仓看多</td><td class="c">★★★★</td></tr>
+        <tr><td>大额卖出 Put（bid 侧、远月、虚值）</td><td>看多 / 愿意低位接盘，常见于机构「挂单式买入」</td><td class="c">★★★</td></tr>
+        <tr><td>财报前一周 Put/Call 量同步暴增</td><td>多为对冲与跨式买入（赌波动不赌方向）</td><td class="c">★★</td></tr>
+        <tr><td>单笔巨额买入深度虚值 Put（远月）</td><td>多为组合保险（portfolio hedge），与个股基本面无关</td><td class="c">★</td></tr>
+      </table></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">3.5</span>信号四：Put/Call Ratio、Max Pain 与 Gamma Exposure</h3>
+      <h4 class="mini">Put/Call Ratio（PCR）——反向指标，要看极端值</h4>
+      <p>Cboe 公布的 Equity PCR 长期均值约 0.6–0.7。读法是<b>反着读</b>：PCR 冲到 1.0 以上说明恐慌性买 Put 达到极端，往往对应阶段性底部区域；PCR 跌到 0.4 以下说明 Call 投机过热，对应阶段性顶部风险。它给的是「情绪极端」的提示，不是择时扳机——极端可以更极端，必须等价格本身止跌确认。</p>
+      <h4 class="mini">Max Pain——到期日前的磁吸参考，不是预言</h4>
+      <p><span class="term">Max Pain</span> 是使全部未平仓期权买方总亏损最大（即卖方总收益最大）的到期结算价。临近大额到期日（月度 OPEX、季度四巫日 Quadruple Witching），股价有向 Max Pain 靠拢的统计倾向，因为做市商对冲会自然地把价格「钉」在 OI 最密集的 strike 附近（pinning 效应）。用法：把它当作到期周的<b>阻力 / 支撑参考带</b>，离到期越远越不可靠。</p>
+      <h4 class="mini">Gamma Exposure（GEX）——理解做市商如何放大或压制波动</h4>
+      <p>做市商卖出期权后必须动态对冲：市场普遍假设做市商整体是<b>净卖出期权</b>的一方。当市场处于 <span class="term">Positive Gamma</span> 环境（做市商在股价上方持有正 gamma 头寸），他们的对冲是「涨了卖、跌了买」，起到<b>压制波动</b>的作用，行情容易震荡钉住；当处于 <span class="term">Negative Gamma</span> 环境，对冲变成「涨了追买、跌了追卖」，<b>放大波动</b>，容易走出趋势与加速行情。<span class="term">SpotGamma</span>、<span class="term">SqueezeMetrics</span> 每日公布标普的 GEX 与 <span class="term">Gamma Flip</span> 点位（正负 gamma 的分界价）。实战读法：价格在 Gamma Flip 之上 = 波动被 dampen，突破容易失败；在其之下 = 波动被 amplify，跌破支撑容易加速——这解释了为什么同样的利空在不同 gamma 环境里杀伤力完全不同。</p>
+      <figure>
+        <svg viewBox="0 0 920 240" role="img" aria-label="Gamma 环境示意图：正 Gamma 压制波动，负 Gamma 放大波动">
+          <rect x="10" y="30" width="440" height="180" rx="12" class="svg-box"/>
+          <text x="30" y="60" font-size="15" font-weight="700" class="svg-t svg-ink">Positive Gamma 区（Flip 点位之上）</text>
+          <polyline points="40,150 120,110 200,140 280,105 360,135 430,115" fill="none" stroke-width="2.5" style="stroke:var(--green)"/>
+          <text x="30" y="192" font-size="12.5" class="svg-t svg-mut">做市商对冲 = 高抛低吸 → 波动被吸收，价格被「钉」在 OI 密集区</text>
+          <rect x="470" y="30" width="440" height="180" rx="12" class="svg-box"/>
+          <text x="490" y="60" font-size="15" font-weight="700" class="svg-t svg-ink">Negative Gamma 区（Flip 点位之下）</text>
+          <polyline points="500,80 580,100 660,90 740,140 820,130 890,185" fill="none" stroke-width="2.5" style="stroke:var(--red)"/>
+          <text x="490" y="192" font-size="12.5" class="svg-t svg-mut">做市商对冲 = 追涨杀跌 → 波动被放大，支撑一破容易加速下跌</text>
+        </svg>
+        <figcaption><b>图 3 · 两种 Gamma 环境。</b>GEX 是对做市商头寸的模型估算（基于 OI 与成交方向假设），不是交易所公布的真实持仓。把它当作「波动率环境预报」用，不要当作精确点位交易系统。</figcaption>
+      </figure>
+    </section>
+
+    <div class="case">
+      <div class="case-head"><h4>案例 3 · 财报前用期权给 NVDA 定标尺（方法演示）</h4><span class="when">财报周 · 通用流程</span></div>
+      <div class="case-body">
+        <h5>财报前一日收盘，你打开期权链看到</h5>
+        <ul class="tight">
+          <li>正股 $130，本周到期 ATM Straddle 报价 $8.2 → <b>Expected Move ≈ ±$7.0（±5.4%）</b>，即市场认为财报后落在 $123–$137 之外才算「超预期波动」。</li>
+          <li>IV Rank 88（一年高位）、近月 IV 62% vs 远月 38% → 典型的<b>事件型 IV 结构</b>：贵的是财报这一跳，不是长期恐慌。</li>
+          <li>OI 分布：$140 Call OI 堆积最大（上方磁吸 / 阻力），$120 Put OI 次之（下方支撑参考）；Max Pain 在 $131。</li>
+          <li>Flow：两日连续出现 $145 Call 的 ask 侧 sweep，但单量只占当日 Call 总量的 6%，且正股同期有大额暗盘卖出（见第 5 章）——更像对冲盘而非纯方向押注，<b>不跟</b>。</li>
+        </ul>
+        <h5>财报后如何对表</h5>
+        <p>财报超预期，股价跳涨 +4.5% 至 $136——落在 Expected Move 之内。结果是：Call 买方因为 IV 从 62% 崩到 30%（IV Crush），0DTE Call 仍亏 30%；而提前卖出 Straddle 的一方赚走了波动溢价。<b>方向猜对、期权亏钱</b>，正是没看 IV 的代价。</p>
+        <div class="verdict"><b>教训：</b>期权给你的三件礼物是——波动标尺（Expected Move）、情绪温度（IV / Skew）、仓位地图（OI / GEX）。把 flow 当内幕消息追，是把三件礼物扔了去捡噪声。</div>
+      </div>
+    </div>
+
+    <section class="sub"><h3><span class="no">3.6</span>本章工具箱</h3>
+      <div class="twrap"><table>
+        <tr><th>工具</th><th>最擅长</th><th>费用</th></tr>
+        <tr><td><b>富途 / 老虎 / IB 期权链</b></td><td>看链、OI、IV、Greeks，与账户打通，先从这里练读链</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Barchart</b></td><td>Unusual Options Activity 榜单、IV Rank、Max Pain，免费版够用</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Unusual Whales</b></td><td>Flow 实时流、历史 flow 回查、暗盘与国会交易数据整合</td><td><span class="pill paid">付费</span></td></tr>
+        <tr><td><b>FlowAlgo</b></td><td>语音播报式大单提醒，sweep / block 区分清晰</td><td><span class="pill paid">付费</span></td></tr>
+        <tr><td><b>Market Chameleon</b></td><td>财报历史波动 vs Expected Move 对比、IV 统计最扎实</td><td><span class="pill paid">付费</span></td></tr>
+        <tr><td><b>OptionStrat</b></td><td>策略 payoff 建模、flow 可视化，适合学策略结构</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>SpotGamma / SqueezeMetrics</b></td><td>GEX、Gamma Flip、DIX 每日报告（第 5 章）</td><td><span class="pill paid">付费</span></td></tr>
+        <tr><td><b>Cboe DataShop / 官网</b></td><td>PCR、VIX 官方数据与期权统计年鉴</td><td><span class="pill free">免费起</span></td></tr>
+      </table></div>
+    </section>
+  </article>
+
+  <!-- ================= CH 4 ================= -->
+  <article class="chapter" id="ch4">
+    <div class="ch-head"><span class="ch-num">第 4 章</span><div>
+      <h2>如何收集最新最快的市场消息</h2>
+      <div class="en">NEWS SPEED — SOURCE HIERARCHY &amp; VERIFICATION</div>
+      <p>消息的速度差是真实存在的：专业终端比免费新闻 App 快几秒到几分钟，官方披露比自媒体快一个「可信度等级」。但散户真正的劣势不在慢，而在<b>把旧消息当新消息、把传闻当事实、把标题当全文</b>。本章先排消息源的等级，再给一套搭建与验真流程。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">4.1</span>消息源五级：越靠上越快、越贵、越接近一手</h3>
+      <div class="twrap"><table>
+        <tr><th>等级</th><th>来源</th><th>速度 / 特点</th><th>散户可及性</th></tr>
+        <tr><td><b>Tier 0 · 官方一手</b></td><td>SEC <span class="term">EDGAR</span>（8-K、13F、内部人交易 Form 4）、Fed / 财政部官网、交易所公告、港交所 <span class="term">HKEXnews</span>、公司 IR 页面与新闻稿（Business Wire / PR Newswire / GlobeNewswire）</td><td>事实的源头；财报、并购、回购、增减持都在这里首发。自媒体再快也是转述它</td><td>全部免费，只需学会订阅提醒</td></tr>
+        <tr><td><b>Tier 1 · 专业电讯</b></td><td>Bloomberg、Reuters、Dow Jones Newswires、CNBC 快讯</td><td>突发新闻以秒计；有编辑审核，乌龙率低。Bloomberg 终端的 First Word / headlines 是机构标准</td><td>终端昂贵；Reuters / CNBC 免费版延迟可接受</td></tr>
+        <tr><td><b>Tier 2 · 快讯型平台</b></td><td>富途 / 老虎资讯流、华尔街见闻、金十数据、财联社电报、Investing 快讯</td><td>中文市场最快的聚合层，宏观数据公布后 10 秒内推送；质量参差，要回 Tier 0/1 验真</td><td>免费 App，是散户的主力层</td></tr>
+        <tr><td><b>Tier 3 · 社交与社区</b></td><td>X（Twitter）财经列表、StockTwits、雪球、Reddit r/wallstreetbets</td><td>谣言与真消息同速：财报泄露截图、供应链消息常先在这里冒头，也最容易被操纵（pump &amp; dump）</td><td>免费；只作「线索层」，永不直接据此下单</td></tr>
+        <tr><td><b>Tier 4 · 深度与背景</b></td><td>FT、WSJ、经济学人、行业媒体（SemiAnalysis、The Information）、卖方研报摘要</td><td>不拼速度，拼解释：突发新闻发生后 2 小时，这层告诉你「为什么重要」</td><td>订阅制；图书馆 / 学校账号常可免费</td></tr>
+      </table></div>
+      <div class="callout key"><span class="tag">速度的真相</span><p>数据类消息（CPI、非农）拼的是毫秒，机器在发布瞬间就交易完了，散户拼不过也不必拼——你的战场是<b>发布后 5–30 分钟的二次解读</b>（市场第一反应常常是错的）。事件类消息（并购、FDA、财报）拼的是「先于大众媒体确认」，Tier 0 订阅提醒 + Tier 2 快讯的组合，已经能让你领先 90% 的中文自媒体。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">4.2</span>搭建你的消息系统：四件套，半小时配好</h3>
+      <ol class="steps">
+        <li><b class="t">一套快讯 App 做主屏：金十 / 华尔街见闻 / 富途三选一，开全部推送</b><p>只开三类推送：宏观数据（CPI / 非农 / FOMC）、自选股公告、异动提醒（涨跌幅 / 成交量突变）。其余资讯类推送全关——推送疲劳会让你在真消息来时已经麻木。</p></li>
+        <li><b class="t">官方披露订阅：EDGAR Full-Text Search + 公司 IR 邮件订阅</b><p>在 SEC EDGAR 给自选股设置 8-K / Form 4 的邮件提醒：内部人增持（Form 4）与重大事项（8-K）是含金量最高的两个表单。港股在 HKEXnews 设「披露易」提醒，A 股用巨潮资讯网订阅公告。三地的一手公告都免费，缺的只是设置这一步。</p></li>
+        <li><b class="t">一张 X 列表做线索层：只加 30 个以内的高信噪比账号</b><p>构成建议：3 家电讯快讯号（如 Reuters、Bloomberg Markets 的快讯账号）、5 位只发数据的账号（各国统计局、Fed 分行）、10 位行业专家（半导体、医药、宏观各几位）、5 个数据可视化账号、余下留给公司官方号。原则：<b>只转发不原创的号、喊单号、收益截图号一律不加</b>。</p></li>
+        <li><b class="t">一张日历做预期管理：数据日历 + 财报日历 + 事件日历</b><p>每周日晚花 10 分钟，把下周的三星数据、重磅财报、Fed 讲话、OPEC / 行业大会写进日历并设前一日提醒。消息系统的最高境界不是「更快收到」，而是<b>「重要的事发生前你已经在等它」</b>——预期之内的消息才有交易价值，纯突发消息对散户多半只有风险。</p></li>
+      </ol>
+    </section>
+
+    <section class="sub"><h3><span class="no">4.3</span>验真流程：一条消息下单前过三关</h3>
+      <div class="grid3">
+        <div class="card"><h4>第一关 · 溯源</h4><p class="small">这条消息最早出现在哪里？能点回 Tier 0/1 原文吗？截图、二手转述、「据知情人士」且无第二信源的，默认按传闻处理。并购、退市、破产类消息尤其要等公司或交易所原文。</p></div>
+        <div class="card"><h4>第二关 · 对时</h4><p class="small">消息是「新」的吗？查发布时间与股价异动时间：若股价 20 分钟前已经动了，你看到的是解释行情的旧闻，不是驱动行情的新闻。把消息时间与 K 线异动点对齐，是分辨因果的最快方法。</p></div>
+        <div class="card"><h4>第三关 · 对价</h4><p class="small">市场已经 price in 了多少？利好公布但股价冲高回落 = 利好出尽；利空公布但股价不跌反涨 = 卖压衰竭。消息的方向 × 价格的反应，两者背离时，<b>以价格为准</b>——市场用钱投的票比标题诚实。</p></div>
+      </div>
+      <div class="case">
+        <div class="case-head"><h4>案例 4 · 「据传」二字值多少钱：一次典型的传闻—辟谣行情</h4><span class="when">模式复盘（多起同类事件的共性）</span></div>
+        <div class="case-body">
+          <p>某中概股盘中突然拉升 9%，社交平台流传「据传将被私有化，报价较现价溢价 40%」的截图，快讯平台以「市场消息」转发。20 分钟后公司向交易所回应「未与任何方就私有化进行谈判」，股价回吐全部涨幅并收跌 2%。复盘三关：<b>溯源</b>——截图无出处、无第二信源，不及格；<b>对时</b>——拉升始于截图流传前 5 分钟，说明有人先行买入后散布消息，是 pump &amp; dump 的标准时序；<b>对价</b>——拉升时成交量是均值的 8 倍但期权市场毫无先行异动，机构并未参与。</p>
+          <div class="verdict"><b>教训：</b>传闻行情里，唯一稳定的赚钱方是制造传闻的人。规则定死：<b>无 Tier 0/1 出处的大消息，只看不动；真想参与，等官方确认后的第二次机会</b>——真正的重大利好从不只给市场 20 分钟。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub"><h3><span class="no">4.4</span>本章工具箱</h3>
+      <div class="twrap"><table>
+        <tr><th>工具</th><th>定位</th><th>费用</th></tr>
+        <tr><td><b>金十数据 / 华尔街见闻</b></td><td>中文宏观快讯最快层，数据公布秒级推送 + 日历</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>财联社电报</b></td><td>A 股 / 港股政策与公司快讯，电报流是 A 股盘中标配</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>SEC EDGAR</b></td><td>美股一手披露：8-K、10-Q、Form 4、13F，全文检索免费</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>HKEXnews 披露易 / 巨潮资讯</b></td><td>港股 / A 股一手公告</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Reuters / CNBC / MarketWatch</b></td><td>英文快讯免费层，突发新闻的验真基准</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>X Lists + StockTwits</b></td><td>线索层：异动的第一现场，配合验真三关使用</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>Bloomberg / Dow Jones</b></td><td>机构级电讯，学生与机构账号之外可望不可及，了解其存在即可</td><td><span class="pill pro">专业版</span></td></tr>
+      </table></div>
+    </section>
+  </article>
+
+  <!-- ================= CH 5 ================= -->
+  <article class="chapter" id="ch5">
+    <div class="ch-head"><span class="ch-num">第 5 章</span><div>
+      <h2>如何查看暗盘：Dark Pool 与港股暗盘是两回事</h2>
+      <div class="en">DARK POOLS (US) vs GREY MARKET (HK IPO)</div>
+      <p>中文语境里的「暗盘」指两个完全不同的东西，混淆它们会闹笑话：<b>美股语境的暗盘 = Dark Pool（暗池）</b>，是机构大宗交易不走公开交易所的场外撮合系统；<b>港股语境的暗盘 = Grey Market（灰色市场）</b>，是新股正式上市前一晚的场外交易。两节分开讲。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">5.1</span>美股 Dark Pool：机构为什么要「躲起来」交易</h3>
+      <p>一家养老金要卖出 200 万股某股票，若直接在 Nasdaq 挂单，全市场都会看到卖压、抢跑压价，它的成交均价会非常差。解法是把订单放进 <span class="term">Dark Pool</span>——由券商或独立运营商维护的 <span class="term">ATS</span>（Alternative Trading System，另类交易系统）：订单不公开显示（no pre-trade transparency），只在成交后向 <span class="term">FINRA TRF</span> 报告打印（print）。美国股市约四成以上的成交量发生在交易所之外的场外渠道（off-exchange），其中暗池是主要部分。</p>
+      <figure>
+        <svg viewBox="0 0 920 246" role="img" aria-label="暗池交易流程：机构订单在暗池撮合，成交后延迟打印到公开 tape">
+          <rect x="10" y="60" width="180" height="90" rx="12" class="svg-box"/><text x="100" y="98" font-size="14.5" font-weight="700" text-anchor="middle" class="svg-t svg-ink">机构买方</text><text x="100" y="122" font-size="12" text-anchor="middle" class="svg-t svg-mut">养老金 / 共同基金</text><text x="100" y="140" font-size="12" text-anchor="middle" class="svg-t svg-mut">买入 100 万股 · 不显示</text>
+          <rect x="370" y="40" width="180" height="130" rx="12" class="svg-box"/><text x="460" y="76" font-size="15" font-weight="700" text-anchor="middle" class="svg-t svg-ink">DARK POOL</text><text x="460" y="100" font-size="12" text-anchor="middle" class="svg-t svg-mut">ATS 暗池撮合</text><text x="460" y="120" font-size="12" text-anchor="middle" class="svg-t svg-mut">按公开市场中间价成交</text><text x="460" y="140" font-size="12" text-anchor="middle" class="svg-t svg-mut">NBBO midpoint</text>
+          <rect x="730" y="60" width="180" height="90" rx="12" class="svg-box"/><text x="820" y="98" font-size="14.5" font-weight="700" text-anchor="middle" class="svg-t svg-ink">机构卖方</text><text x="820" y="122" font-size="12" text-anchor="middle" class="svg-t svg-mut">对冲基金 / 做市商</text><text x="820" y="140" font-size="12" text-anchor="middle" class="svg-t svg-mut">卖出 100 万股 · 不显示</text>
+          <line x1="192" y1="105" x2="366" y2="105" stroke-width="2.5" class="svg-amb"/><line x1="554" y1="105" x2="726" y2="105" stroke-width="2.5" class="svg-amb"/>
+          <path d="M 460 172 L 460 205" stroke-width="2" stroke-dasharray="4 3" class="svg-line"/>
+          <text x="460" y="214" font-size="12.5" text-anchor="middle" class="svg-t svg-mut">成交后打印到公开 tape（FINRA 汇总发布周度 ATS 数据）</text>
+          <text x="460" y="232" font-size="12.5" text-anchor="middle" class="svg-t svg-mut">散户工具据此还原「暗盘大单」</text>
+        </svg>
+        <figcaption><b>图 4 · 暗池的撮合与打印。</b>暗池不是「内幕交易」，而是受 SEC 监管的合法机制（Regulation ATS），目的是降低大单的 market impact。它的信息劣势在于：散户只能看到成交后的 print，看不到未成交的意图订单。</figcaption>
+      </figure>
+      <h4 class="mini">散户能看到什么、怎么看</h4>
+      <ol class="steps">
+        <li><b class="t">券商 App 的「暗盘 / 大单」功能（最易得）</b><p>富途牛牛个股页的「资金分布 / 主力流向」与老虎的类似功能，会把大额成交（包含场外 print）按金额分档。看单只股票时，重点看<b>大单净流入与股价的背离</b>：股价跌但大单持续净买入 = 有机构在暗处承接（accumulation）；股价涨但大单净流出 = 拉高派发（distribution）。单日不算数，看 5–10 日的累积趋势。</p></li>
+        <li><b class="t">专业暗盘工具：FlowAlgo / BlackBoxStocks / Unusual Whales 的 Dark Pool 板块</b><p>它们实时标注大额 print 的价格、数量与成交时的盘口位置。关键读法：print 价落在当时 ask 之上 = 买方急切（bullish print）；落在 bid 之下 = 卖方急切；大量 print 集中在某个价位 = 该价位是机构的「成本锚」，常成为后续支撑 / 阻力。</p></li>
+        <li><b class="t">DIX（Dark Index）：把全市场暗盘买压合成一个数</b><p><span class="term">SqueezeMetrics</span> 的 <span class="term">DIX</span> 统计暗池成交中「买入性质」的占比（0–1）。经验读法：DIX &gt; 0.45 说明机构在暗池里净买入、逢跌承接，历史上对应标普短期偏多环境；DIX 跌破 0.40 且价格还在涨，是动量衰竭的预警。DIX 与第 3 章的 GEX 搭配，是 SpotGamma / SqueezeMetrics 每日报告的固定组合。</p></li>
+        <li><b class="t">FINRA 官方周度数据（免费、最权威、最慢）</b><p>FINRA 官网的 ATS Transparency 每周公布每个暗池的成交量排名——适合做研究（哪个池子最活跃、个股场外占比变化），不适合做盘中决策。</p></li>
+      </ol>
+      <div class="callout warn"><span class="tag">暗盘数据的三个陷阱</span><p>① <b>Print ≠ 意图：</b>一笔大额卖出 print 可能是机构调仓、指数再平衡或对冲腿，与看空无关。② <b>方向判定是推测的：</b>工具用成交价相对中间价的位置推断买卖方向， midpoint 成交的方向本质上不可知。③ <b>幸存者偏差：</b>社交媒体只转发「暗盘大买后股价大涨」的案例，从不统计买后下跌的样本。把暗盘当作拼图的一块（与期权 flow、价格结构互相印证），不当作水晶球。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">5.2</span>港股暗盘（Grey Market）：新股上市前一晚的「预演价」</h3>
+      <p>港股新股在正式上市前一个交易日的 <b>16:15–18:30</b>，获配售的投资者可以在券商提供的场外市场提前买卖，这就是辉立证券首创、如今富途 / 辉立 / 耀才等都提供的暗盘交易。它不在港交所系统内，价格由该券商平台内部撮合，不同券商之间价格可以不同。</p>
+      <ol class="steps">
+        <li><b class="t">在哪里看</b><p>富途牛牛：新股中心 → 目标新股 → 「暗盘」页签，16:15 开市后实时显示暗盘价、涨跌幅与成交额；辉立证券的暗盘行情是市场传统基准。没有获配的投资者也能看行情（部分平台可参与买卖，取决于券商安排）。</p></li>
+        <li><b class="t">怎么读涨跌幅</b><p>经验分层（相对发行价）：暗盘涨 &gt;20% 且成交额放大 → 次日高开概率高，但高开过多反而容易冲高回落（获利盘集中兑现）；暗盘在 ±5% 内窄幅 → 次日多半平淡开局，看基本面定价；暗盘跌 &gt;10%（破发）→ 次日大概率低开，但历史上也不乏暗盘破发、上市日收涨的案例（暗盘流动性薄，价格易被少量订单扭曲）。</p></li>
+        <li><b class="t">怎么用才对</b><p>中签者：暗盘是<b>提前锁定利润的出口</b>——若暗盘涨幅已达你的目标且你对公司长期价值没把握，暗盘卖出是零隔夜风险的兑现方式。未中签者：暗盘价是次日开盘价的最佳参考锚，但<b>不要在暗盘追高买入冷门新股</b>——暗盘盘口薄、spread 大，成交价可能远离次日真实开盘价。</p></li>
+        <li><b class="t">注意规则差异</b><p>暗盘交易不设涨跌幅限制、不纳入港股通、成交不计入交易所统计；若新股上市取消，暗盘交易作废退款。A 股与美股 IPO 没有对应机制（美股 IPO 首日只有公开竞价），别把港股经验平移过去。</p></li>
+      </ol>
+      <div class="case">
+        <div class="case-head"><h4>案例 5 · 暗盘的两种用法：兑现与误判各一例（模式复盘）</h4><span class="when">港股新股 · 典型形态</span></div>
+        <div class="case-body">
+          <p><b>兑现例：</b>某热门消费新股公开发售超购数百倍，一手中签率极低。暗盘高开 +38%，成交额达数亿港元，中签者在暗盘卖出锁定收益；次日正式上市高开 +30% 后一路回落至 +12% 收盘——暗盘卖出者卖在了全天最高区域，因为暗盘集中了最亢奋的那批买盘。</p>
+          <p><b>误判例：</b>某生物科技新股暗盘因某单一券商平台订单稀少，一度显示 −18%，社交平台以「暗盘暴跌」传播恐慌；次日上市实际仅低开 −4%，午间翻红收涨 6%。原因是该平台暗盘总成交额不足百万港元，几笔市价单就砸出了 −18% 的假价格。</p>
+          <div class="verdict"><b>教训：</b>读暗盘先看<b>成交额</b>再看涨跌幅：成交额过小的暗盘价格没有信息量。两个数字一起看，是这一节唯一需要记住的操作纪律。</div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= CH 6 ================= -->
+  <article class="chapter" id="ch6">
+    <div class="ch-head"><span class="ch-num">第 6 章</span><div>
+      <h2>全球股市的相互影响和相互作用</h2>
+      <div class="en">CROSS-MARKET SPILLOVER — FIVE TRANSMISSION CHANNELS</div>
+      <p>第 1 章讲「怎么看」，这一章讲「为什么会传」：一个市场的涨跌通过五条具体通道改写另一个市场的基本面或资金面。理解通道，才能判断一次跨市场波动是「一天的情绪传染」还是「三个月的趋势传导」——两者的应对完全不同。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">6.1</span>五条传导通道：从快到慢</h3>
+      <div class="twrap"><table>
+        <tr><th>通道</th><th>机制</th><th>传导速度</th><th>典型例子</th></tr>
+        <tr><td><b>① 情绪与算法通道</b></td><td>全球基金的风险模型与算法盯着同一批指标（VIX、期货、汇率）。A 市场暴跌触发 risk-off 程序，自动卖出 B 市场——不需要任何基本面理由</td><td class="num">分钟级</td><td>美股夜盘期货跌 2%，次日全亚洲无差别低开</td></tr>
+        <tr><td><b>② 资金与流动性通道</b></td><td>同一池全球资金：某市场亏损需补保证金（margin call）→ 被迫卖出其他市场的流动资产；某市场出现更好机会 → 资金搬家。美元融资成本是这条通道的总开关</td><td class="num">小时–天级</td><td>2020 年 3 月「卖一切换美元」：连黄金、美债都被抛售</td></tr>
+        <tr><td><b>③ 汇率通道</b></td><td>货币升值利好进口与内需股、利空出口股；贬值反之。日元、欧元、人民币的急动会直接改写对应市场上市公司的盈利预期</td><td class="num">天–周级</td><td>日元急升 → 日本出口股（丰田、索尼）盈利下修 → 日经承压</td></tr>
+        <tr><td><b>④ 贸易与供应链通道</b></td><td>真实的订单关系：一颗 AI 芯片 = 美国设计 + 台湾制造 + 日韩设备与存储 + 中国组装。任一环的需求 / 政策变化，沿链条传导到所有环节上市公司的财报</td><td class="num">周–季度级</td><td>美国云厂商上调 capex → 台积电、SK 海力士、东京电子同步上修</td></tr>
+        <tr><td><b>⑤ 政策通道</b></td><td>Fed 加息 / 降息决定全球美元利率锚，各国央行被迫跟随或承受资本外流；关税、出口管制、产业补贴直接改写跨国公司的收入地图</td><td class="num">月–年级</td><td>Fed 鹰派 → 新兴市场央行被迫加息保汇率 → 当地股市估值受压</td></tr>
+      </table></div>
+      <div class="callout info"><span class="tag">分析框架</span><p>遇到跨市场异动，按通道从快到慢逐个排查：先看是不是 ① 情绪（VIX 与期货是否同步极端）、再看 ② 资金（汇率与美元融资指标）、最后看 ④⑤ 基本面与政策有没有真变化。<b>只有 ①② 的波动多是噪声，传导到 ④⑤ 的才是趋势。</b>第 1 章的 2024 年 8 月案例就是 ①② 通道主导（carry 平仓），所以收复得快。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">6.2</span>三种具体的联动形态</h3>
+      <h4 class="mini">形态一：ADR 与两地上市——价格被套利锁死</h4>
+      <p>台积电（台股 2330 / 美股 TSM ADR，1 ADR = 5 股普通股）、阿里巴巴（港股 9988 / 美股 BABA）等两地上市公司，两边价格由套利资金实时对齐：价差超过交易成本，套利盘立刻买低卖高。所以「台积电台股大跌」与「TSM 美股盘前大跌」不是两条新闻，是同一件事的两个报价。观察技巧：<b>看 ADR 相对本地股的溢价变化</b>——溢价扩大说明美股时段买盘更积极（如美国资金追捧），是增量信息。</p>
+      <h4 class="mini">形态二：A/H 溢价——同一家公司，两个市场两种情绪</h4>
+      <p><span class="term">恒生沪深港通 AH 股溢价指数</span>长期在 120–150 区间（A 股比 H 股贵 20–50%）。它不预测涨跌，但能定位「哪个市场的资金更亢奋」：溢价冲到历史高位常对应 A 股情绪过热期；溢价收窄至低位多是港股被外资重新定价的阶段。</p>
+      <h4 class="mini">形态三：领先—滞后关系——谁是谁的领先指标</h4>
+      <ul class="tight">
+        <li><b>韩国 KOSPI 与台股</b>领先全球科技股：外资进出最自由、半导体权重最高，被称作全球风险偏好的「煤矿金丝雀」。</li>
+        <li><b>美股期货（夜盘）</b>领先亚洲现货开盘；<b>亚洲现货</b>又反过来给欧洲与美股盘前定调——接力关系见导读图 0。</li>
+        <li><b>铜价与澳元（AUD）</b>领先中国周期股：大宗与中国需求代理变量先动，A 股周期板块随后。</li>
+        <li><b>美债收益率</b>领先全球成长股估值：10Y 的方向决定了同一周内全球高 P/E 板块的相对表现。</li>
+      </ul>
+    </section>
+
+    <section class="sub"><h3><span class="no">6.3</span>传染（Contagion）vs 相互依存（Interdependence）：危机时为什么相关性突然变 1</h3>
+      <p>平时美股与亚股的日涨跌相关性约 0.3–0.5，危机时飙升到 0.8 以上——这不是市场「变得一样了」，而是通道 ② 在起作用：所有人同时需要美元现金，于是卖出一切能卖的资产。实务含义有两条：① <b>分散投资在危机中会暂时失效</b>，真正的避险资产只剩现金、短债与少数货币；② 危机后的修复顺序通常是<b>流动性最好的先修复</b>（美股大盘 → 亚洲蓝筹 → 小市场），按这个顺序看反弹的成色。</p>
+      <div class="case">
+        <div class="case-head"><h4>案例 6 · 2020 年 3 月：四次熔断背后的全球连锁</h4><span class="when">2020-03</span></div>
+        <div class="case-body">
+          <p>疫情冲击下，标普 500 在 3 月 9、12、16、18 日四次触发熔断。传导链完整演示了五条通道：油价因 OPEC+ 谈判破裂单日暴跌约 25%（通道 ④ 的需求恐慌 + 供给战）→ 信用利差爆炸、企业美元债融资冻结（通道 ②）→ 全球资金抛售一切换美元，美元指数一周涨约 4%、连黄金都被卖（通道 ② 的极端形态）→ 各国股市相关性升至 1（通道 ①）→ 直到 3 月 23 日 Fed 宣布无限量 QE 并设立美元互换额度，流动性通道被官方接管，市场才见底。</p>
+          <div class="verdict"><b>教训：</b>系统性危机里，单个公司的基本面分析让位于一个问题：<b>「美元流动性断了没有，央行下场了没有」</b>。学会在极端行情里先看美元指数、美债买卖价差与 Fed 工具，比看任何个股新闻都重要。</div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ================= CH 7 ================= -->
+  <article class="chapter" id="ch7">
+    <div class="ch-head"><span class="ch-num">第 7 章</span><div>
+      <h2>大宗商品如何影响股票市场</h2>
+      <div class="en">COMMODITIES → EQUITIES — PRICE, COST, INFLATION, RATES</div>
+      <p>大宗商品影响股市有四条线：<b>成本线</b>（原料涨价吃掉谁的利润）、<b>收入线</b>（资源股直接受益）、<b>通胀线</b>（商品 → CPI → 央行利率 → 全市场估值）、<b>需求线</b>（商品价格本身就是全球需求的温度计）。看商品行情时，先分清这次动的是哪条线。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">7.1</span>原油：影响面最大的单一商品</h3>
+      <figure>
+        <svg viewBox="0 0 920 250" role="img" aria-label="油价上涨的传导链：从成本、通胀到板块分化">
+          <rect x="10" y="88" width="150" height="64" rx="10" class="svg-box"/><text x="85" y="116" font-size="15" font-weight="700" text-anchor="middle" class="svg-t svg-ink">油价大涨</text><text x="85" y="138" font-size="12" text-anchor="middle" class="svg-m svg-mut">WTI / Brent</text>
+          <line x1="162" y1="106" x2="238" y2="62" stroke-width="2" class="svg-line"/><line x1="162" y1="120" x2="238" y2="120" stroke-width="2" class="svg-line"/><line x1="162" y1="134" x2="238" y2="178" stroke-width="2" class="svg-line"/>
+          <rect x="240" y="30" width="250" height="64" rx="10" class="svg-box"/><text x="258" y="58" font-size="14" font-weight="700" class="svg-t svg-ink">收入线：能源股盈利上修</text><text x="258" y="80" font-size="12" class="svg-t svg-mut">XLE / 油气开采、油服、炼化</text>
+          <rect x="240" y="102" width="250" height="64" rx="10" class="svg-box"/><text x="258" y="130" font-size="14" font-weight="700" class="svg-t svg-ink">成本线：运输与化工毛利受压</text><text x="258" y="152" font-size="12" class="svg-t svg-mut">航空（燃油占成本约 1/4–1/3）、物流、轮胎</text>
+          <rect x="240" y="174" width="250" height="56" rx="10" class="svg-box"/><text x="258" y="200" font-size="14" font-weight="700" class="svg-t svg-ink">通胀线：CPI → Fed 路径</text><text x="258" y="220" font-size="12" class="svg-t svg-mut">油价持续涨 → 降息预期推迟 → 估值承压</text>
+          <line x1="492" y1="62" x2="568" y2="62" stroke-width="2" class="svg-line"/><line x1="492" y1="134" x2="568" y2="120" stroke-width="2" class="svg-line"/><line x1="492" y1="202" x2="568" y2="178" stroke-width="2" class="svg-line"/>
+          <rect x="570" y="30" width="340" height="64" rx="10" class="svg-box"/><text x="588" y="58" font-size="13.5" class="svg-t svg-ink">受益：能源、油服、部分炼化与油运</text><text x="588" y="80" font-size="12" class="svg-t svg-mut">看点：油企资本开支与回购是否上修</text>
+          <rect x="570" y="102" width="340" height="64" rx="10" class="svg-box"/><text x="588" y="130" font-size="13.5" class="svg-t svg-ink">受损：航空、快递、化工下游、消费 discretionary</text><text x="588" y="152" font-size="12" class="svg-t svg-mut">看点：公司能否提价转嫁（pricing power）</text>
+          <rect x="570" y="174" width="340" height="56" rx="10" class="svg-box"/><text x="588" y="200" font-size="13.5" class="svg-t svg-ink">全市场：高估值成长股对利率最敏感</text><text x="588" y="220" font-size="12" class="svg-t svg-mut">先跌的往往不是成本受损股，而是长久期资产</text>
+        </svg>
+        <figcaption><b>图 5 · 油价传导链。</b>关键区分：油价涨的原因决定股市的反应——<b>需求拉动型</b>上涨（经济好）股市多半同涨；<b>供给冲击型</b>上涨（减产、战争）是滞胀交易，股市整体承压、只有能源股涨。先问「为什么涨」，再谈「谁受益」。</figcaption>
+      </figure>
+      <ul class="tight">
+        <li><b>看哪两个价格：</b>WTI（美国）与 Brent（全球海运油），价差扩大常提示美国本土供需或管道问题。期货之外看 <span class="term">EIA</span> 每周库存（周三 22:30/23:30 SGT）：库存超预期下降 = 需求或供给偏紧的实物验证。</li>
+        <li><b>OPEC+ 会议</b>是油价的「央行会议」：减产 / 增产决定公布后，先看油价、再看能源股、最后看航空股的相对强弱，三者构成完整的验证链。</li>
+        <li><b>油价的股市阈值感：</b>WTI 在 $70–85 区间波动通常被市场当作背景噪声；快速冲上 $95+ 并持续，通胀线开始主导，Fed 路径与估值成为主要矛盾。</li>
+      </ul>
+    </section>
+
+    <section class="sub"><h3><span class="no">7.2</span>黄金、铜与其它金属：三种完全不同的逻辑</h3>
+      <div class="twrap"><table>
+        <tr><th>商品</th><th>核心定价逻辑</th><th>对股市的读法</th><th>相关股票</th></tr>
+        <tr><td><b>黄金</b></td><td>实际利率（名义利率 − 通胀）的镜像 + 央行购金 + 避险</td><td>金涨股跌 = 避险；金股同涨 = 流动性宽松；金价涨而金矿股不涨 = 市场认为金价不可持续或矿股成本失控</td><td>金矿股（NEM、GOLD / 巴里克）、GLD、港股招金 / 紫金</td></tr>
+        <tr><td><b>铜</b></td><td>全球制造业与基建需求，「Dr. Copper」；近年叠加电网、数据中心、电动车的电气化需求</td><td>铜价趋势向上 + 铜股跑赢 = 周期与电气化主题确认；铜油比（铜价/油价）上升 = 需求故事强于通胀故事</td><td>FCX（自由港）、南方铜业、紫金矿业、江西铜业</td></tr>
+        <tr><td><b>白银 / 铂钯</b></td><td>贵金属属性 + 工业属性各半（白银看光伏，钯看汽车催化剂）</td><td>金银比（gold/silver ratio）极端高位常对应白银补涨机会，是贵金属内部的轮动指标</td><td>银矿股、SLV</td></tr>
+        <tr><td><b>锂 / 稀土等小金属</b></td><td>单一产业链供需，波动极大、金融化程度低</td><td>更适合当产业链景气指标看，不适合当宏观指标：锂价见底回升领先于电池链盈利修复约 1–2 个季度</td><td>锂矿、稀土永磁板块</td></tr>
+        <tr><td><b>铁矿石 / 螺纹钢</b></td><td>中国房地产与基建需求的直接函数</td><td>铁矿价与中国地产股、钢铁股、水泥股构成「中国周期四联图」，是判断内需政策效果的高频验证</td><td>力拓 / 必和必拓、宝钢、海螺水泥</td></tr>
+      </table></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">7.3</span>农产品与天然气：小众但会突然成为主角</h3>
+      <ul class="tight">
+        <li><b>天然气（Henry Hub / 欧洲 TTF）：</b>2022 年俄乌冲突后 TTF 一度涨逾 10 倍，直接改写欧洲化工、化肥、玻璃行业的存亡——欧洲工业股的估值锚从此多了一个变量：能源成本竞争力。美国页岩气便宜则是美国制造业回流叙事的地基之一。</li>
+        <li><b>粮食（玉米 / 大豆 / 小麦，CBOT）：</b>影响链条是「粮价 → 食品 CPI → 低收入消费 → 消费股与社会稳定」，对股市的直接冲击小于油，但对新兴市场（食品占 CPI 权重高）与农化、种业、养殖股是决定性的。USDA 的 WASDE 月度报告是这一领域的「非农数据」。</li>
+        <li><b>天气与厄尔尼诺：</b>软商品（咖啡、糖、可可）的暴涨多由天气驱动，传导到食品饮料公司的毛利率——看到某饮料股突然下修指引，先查它原料的期货走势，常常对得上。</li>
+      </ul>
+    </section>
+
+    <section class="sub"><h3><span class="no">7.4</span>两个进阶概念：期货曲线与商品—股票背离</h3>
+      <h4 class="mini">Contango 与 Backwardation：曲线形状比价格本身更诚实</h4>
+      <p>期货价格按到期月份连成的曲线：远月比近月贵 = <span class="term">Contango</span>（升水结构，通常表示现货宽松、库存高）；近月比远月贵 = <span class="term">Backwardation</span>（贴水结构，表示现货紧张、买家愿意为立刻拿到货付溢价）。原油进入深度 backwardation 往往是实物紧张的硬证据；而只看现货价涨跌、忽略曲线，会漏掉一半信息。另一个实务点：长期持有商品期货 ETF（如 USO）在 contango 中会持续被展期成本侵蚀，<b>商品 ETF 的长期走势 ≠ 商品价格走势</b>。</p>
+      <h4 class="mini">背离是最值钱的信号</h4>
+      <ul class="tight">
+        <li>油价新高、能源股不跟 → 市场认为油价涨势不可持续，或油企把利润拿去还债而非回报股东。</li>
+        <li>铜价横盘、铜矿股大涨 → 可能在交易并购、罢工等个股事件，而非周期。</li>
+        <li>金价与金矿股的杠杆关系：金矿股对金价的弹性通常 1.5–2.5 倍，金价判断对了，工具选错（买金矿股遇到矿山事故）照样亏钱。</li>
+      </ul>
+      <div class="case">
+        <div class="case-head"><h4>案例 7 · 2022 年油价冲击：同一次涨价，四种结局</h4><span class="when">2022-02 → 2022-06</span></div>
+        <div class="case-body">
+          <p>俄乌冲突爆发后，Brent 从约 $95 冲至 $127（盘中一度更高），是典型的<b>供给冲击型</b>上涨。全年结果：标普 500 能源板块（XLE）全年涨约 60%，是当年唯一正收益的板块；航空股因燃油成本与需求双杀大幅跑输；欧洲 Stoxx 600 因能源成本劣势显著跑输美股；同时油价推高 CPI 至 9.1%，迫使 Fed 以 75bp 步长连续加息——通胀线最终主导了全市场的估值压缩，纳指全年跌 33%。</p>
+          <div class="verdict"><b>教训：</b>商品行情的第一性问题永远是「涨的是需求还是恐慌」。同一根油价大阳线，在 2021 年是复苏交易（股油同涨），在 2022 年是滞胀交易（只有能源股涨）。先定性，再选股。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub"><h3><span class="no">7.5</span>本章工具箱</h3>
+      <div class="twrap"><table>
+        <tr><th>工具</th><th>用途</th><th>费用</th></tr>
+        <tr><td><b>CME Group</b></td><td>WTI、黄金、铜期货官方行情、持仓与期限结构</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>EIA 官网</b></td><td>美国原油 / 天然气库存周报（每周三）</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>TradingView 商品板块</b></td><td>全商品同屏对比、铜油比 / 金银比自制比率图</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td><b>Baker Hughes 钻井数</b></td><td>每周五公布美国活跃钻井数，页岩供给的领先指标</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td><b>LME / 上期所 SHFE</b></td><td>金属库存与价格：LME 库存下降 + 现货升水 = 实物紧张</td><td><span class="pill free">免费起</span></td></tr>
+      </table></div>
+    </section>
+  </article>
+
+  <!-- ================= APPENDIX ================= -->
+  <article class="chapter" id="appendix">
+    <div class="ch-head"><span class="ch-num">附录</span><div>
+      <h2>工具总表 · 每日清单 · 术语表 · 四周学习路径</h2>
+      <div class="en">APPENDIX — MASTER TOOL LIST, DAILY CHECKLIST, GLOSSARY</div>
+      <p>把这一页当作整本教程的「桌面版」：工具按场景选一套即可，清单每天照着走，术语遇到不懂随时回来查。</p>
+    </div></div>
+
+    <section class="sub"><h3><span class="no">A</span>网站 / APP 总推荐（按场景选，不用全装）</h3>
+      <div class="twrap"><table>
+        <tr><th>场景</th><th>首选</th><th>备选 / 进阶</th><th>费用</th></tr>
+        <tr><td>全球行情一屏看</td><td>TradingView</td><td>Investing.com、Finviz</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>美股 / 港股交易与看盘</td><td>富途牛牛 moomoo</td><td>老虎证券、Interactive Brokers（专业）</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>A 股看盘与资金</td><td>东方财富 / 同花顺</td><td>Wind（专业）、Choice</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>最快中文快讯</td><td>金十数据、华尔街见闻</td><td>财联社（A 股）、富途资讯</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>一手公告</td><td>SEC EDGAR、HKEXnews、巨潮资讯</td><td>公司 IR 邮件订阅</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td>期权链与 IV</td><td>券商 App 期权链、Barchart</td><td>Market Chameleon、OptionStrat</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>期权 Flow / 暗盘</td><td>Unusual Whales</td><td>FlowAlgo、BlackBoxStocks、SqueezeMetrics（DIX/GEX）</td><td><span class="pill paid">付费</span></td></tr>
+        <tr><td>经济 / 财报日历</td><td>Investing 经济日历</td><td>Forex Factory、EarningsHub</td><td><span class="pill free">免费</span></td></tr>
+        <tr><td>资金流与持仓研究</td><td>ETF.com、WhaleWisdom（13F）</td><td>Koyfin、FINRA ATS 数据</td><td><span class="pill free">免费起</span></td></tr>
+        <tr><td>商品与库存</td><td>CME、EIA</td><td>LME、上期所、Baker Hughes</td><td><span class="pill free">免费</span></td></tr>
+      </table></div>
+      <div class="callout tip"><span class="tag">省钱原则</span><p>免费层（TradingView + 富途 + 金十 + EDGAR + Barchart）已经覆盖本教程 90% 的动作。付费工具（Unusual Whales、SpotGamma 等）买的是「把数据算好端给你」的时间，等你能稳定执行免费流程、且明确知道自己缺哪块数据时再订阅，并先用月付试一个月。</p></div>
+    </section>
+
+    <section class="sub"><h3><span class="no">B</span>每日看盘清单（照着走，约 25 分钟）</h3>
+      <div class="grid2">
+        <div>
+          <h4 class="mini">早间 · 亚洲盘前（07:30–08:00）</h4>
+          <ul class="check">
+            <li>隔夜美股收盘 + 盘后财报异动<span>决定亚洲科技股的开盘锚</span></li>
+            <li>ES / NQ 期货夜盘、USD/CNH、WTI、黄金<span>跨资产定调（第 1 章 1.2）</span></li>
+            <li>今日亚洲数据与中国政策新闻<span>查金十日历三星事件</span></li>
+          </ul>
+          <h4 class="mini">午间 · 欧洲开盘（15:00 前后）</h4>
+          <ul class="check">
+            <li>亚洲收盘复盘：谁领涨领跌、与早盘判断差在哪<span>写一句复盘，攒自己的错误样本</span></li>
+            <li>欧洲开盘方向是否确认亚洲<span>背离时找汇率与商品的原因</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="mini">晚间 · 美股盘前（20:45–22:15）</h4>
+          <ul class="check">
+            <li>执行第 2 章六步流程，写出情景卡<span>主情景 / 备选 / 失效条件各一句</span></li>
+            <li>自选股期权速览：IV Rank、Expected Move、异常 flow<span>财报股必查（第 3 章）</span></li>
+            <li>暗盘大单与股价背离检查<span>5 日维度看（第 5 章）</span></li>
+          </ul>
+          <h4 class="mini">盘后 · 收盘复盘（次日早间补）</h4>
+          <ul class="check">
+            <li>情景卡对答案：对了是运气还是框架？错了错在哪一步<span>只记录事实，不记录情绪</span></li>
+            <li>更新明日日历：财报、数据、讲话<span>把「等消息」变成习惯（第 4 章）</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sub"><h3><span class="no">C</span>术语速查（点开看解释）</h3>
+      <details><summary>Price Discovery 价格发现</summary><div class="d-body"><p>市场通过连续交易把信息变成价格的过程。亚洲开盘先对隔夜信息定价，就是当天第一轮价格发现；期货夜盘让这个过程近乎不间断。</p></div></details>
+      <details><summary>Gap 跳空</summary><div class="d-body"><p>今日开盘价与昨日收盘价之间无成交的价格区间。由隔夜信息造成；统计上相当比例的 gap 会在日内或数日内被「回补」（价格回到昨收附近），但趋势日的 gap 不回补。</p></div></details>
+      <details><summary>Breadth 市场宽度</summary><div class="d-body"><p>上涨家数 vs 下跌家数、创新高 vs 创新低家数的统称。指数涨而 breadth 恶化 = 上涨集中在少数权重股，趋势健康度差。</p></div></details>
+      <details><summary>VWAP 成交量加权平均价</summary><div class="d-body"><p>当日成交的平均成本线，机构执行大单的考核基准。价格在 VWAP 上方 / 下方的攻防是日内多空最常用的分界。</p></div></details>
+      <details><summary>Carry Trade 套息交易</summary><div class="d-body"><p>借入低息货币（如日元）买入高息资产赚利差。平时稳定盈利，融资货币急升时被迫集体平仓（unwind），是跨市场踩踏的常见源头（2024 年 8 月案例）。</p></div></details>
+      <details><summary>IV / IV Crush 隐含波动率 / 波动率崩塌</summary><div class="d-body"><p>IV 是期权价格反推的预期波动率。事件（财报）落地后不确定性消失，IV 迅速回落的现象叫 IV Crush——方向看对也可能因它亏钱。</p></div></details>
+      <details><summary>Expected Move 预期波动</summary><div class="d-body"><p>由 ATM Straddle 价格估算的市场预期涨跌幅（约 ×0.85）。它是「市场已 price in 多少」的标尺，不是方向预测。</p></div></details>
+      <details><summary>GEX / Gamma Flip</summary><div class="d-body"><p>GEX 是对做市商 gamma 头寸的模型估算：正 gamma 环境压制波动，负 gamma 放大波动；两者分界价叫 Gamma Flip。数据来自 SpotGamma、SqueezeMetrics 等服务商的模型，并非交易所官方持仓。</p></div></details>
+      <details><summary>Max Pain 最大痛点</summary><div class="d-body"><p>使未平仓期权买方总损失最大的到期结算价。临近到期时价格有向其靠拢的倾向（pinning），只宜作参考带，不宜作目标价。</p></div></details>
+      <details><summary>Dark Pool / ATS 暗池</summary><div class="d-body"><p>不公开显示订单的场外撮合系统，受 SEC Regulation ATS 监管，成交后向 FINRA 报告。与「内幕交易」无关；港股「暗盘」是另一回事，指新股上市前的 Grey Market 场外交易。</p></div></details>
+      <details><summary>DIX Dark Index</summary><div class="d-body"><p>SqueezeMetrics 编制的暗池买压指标（0–1）。高于约 0.45 表示机构在暗池净承接，低于 0.40 偏弱。属第三方模型指标，需与价格互相印证。</p></div></details>
+      <details><summary>Contango / Backwardation</summary><div class="d-body"><p>期货期限结构：远月价高于近月为 Contango（现货宽松）；近月高于远月为 Backwardation（现货紧张）。曲线形状常比价格涨跌更能说明实物供需。</p></div></details>
+      <details><summary>13F / Form 4 / 8-K</summary><div class="d-body"><p>SEC 三大高价值表单：13F 是机构季度持仓（滞后但真实）；Form 4 是公司内部人买卖申报（2 个工作日内）；8-K 是重大事项临时报告（并购、换帅、业绩预警）。都在 EDGAR 免费可查。</p></div></details>
+      <details><summary>COT 持仓报告</summary><div class="d-body"><p>CFTC 每周五发布的期货分类型持仓（截至周二）。正确用法是看杠杆资金的极端拥挤度，而非跟随其方向。</p></div></details>
+    </section>
+
+    <section class="sub"><h3><span class="no">D</span>四周上手路径</h3>
+      <ol class="steps">
+        <li><b class="t">第 1 周 · 只看不动</b><p>搭好自选清单与快讯推送，每天走完「每日清单」，只写情景卡不做交易。目标：熟悉每个数据几点出、在哪查。</p></li>
+        <li><b class="t">第 2 周 · 专练盘前推演</b><p>每天对标普写情景卡并次日对答案，统计四种日子（趋势 / 震荡 / 反转 / 事件）的识别准确率。目标：失效条件写得越来越具体。</p></li>
+        <li><b class="t">第 3 周 · 加入期权层</b><p>给自选股建一张周表：IV Rank、Expected Move、OI 密集区、Max Pain。财报股逐个对表验证。目标：能在财报前说清「市场已经预期了多少」。</p></li>
+        <li><b class="t">第 4 周 · 拼全图</b><p>把资金流（第 1 章）、暗盘（第 5 章）、商品（第 7 章）各选一个指标加入周复盘；回看四周情景卡，找出自己最常犯的一类错误，写成一条纪律贴在屏幕边。目标：从「会看」过渡到「有自己的检查表」。</p></li>
+      </ol>
+      <div class="callout key"><span class="tag">最后一句</span><p>看盘能力的增长曲线不在屏幕时间，而在<b>复盘条数</b>：写下 100 张情景卡并逐一对答案的人，胜过盯盘三年从不记录的人。这套教程的全部价值，就是帮你把每天的 25 分钟花在能积累的地方。</p></div>
+    </section>
+  </article>
+
+  <footer>
+    <p><b>关于本教程：</b>内容为市场分析方法教学，不构成投资建议、证券推荐或收益承诺。文中阈值（如 VIX 分区、PCR 极端值、暗盘涨幅分层）为市场经验值，会随市场结构变化而漂移，使用时请结合当下环境校准。历史案例的数字取自案例发生时的公开报道与交易所数据，复盘视角不代表对未来的判断。期权与暗盘数据工具多为第三方模型估算，下单前请以券商与交易所官方数据为准。</p>
+    <p>时间标注均为新加坡时间（SGT, UTC+8）；美股常规交易时段为 21:30–04:00（夏令时）/ 22:30–05:00（冬令时）。</p>
+  </footer>
+  </main>
+</div>
+
+<button class="topbtn" id="topBtn" aria-label="回到顶部">↑ 回到顶部</button>
+
+<script>
+// reading progress + back to top
+var prog=document.getElementById('progress'),topBtn=document.getElementById('topBtn');
+function onScroll(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  prog.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  topBtn.classList.toggle('show',h.scrollTop>900);
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+// TOC active highlight
+var tocLinks=Array.prototype.slice.call(document.querySelectorAll('#tocNav a'));
+var sections=tocLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      tocLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});
+    }
+  });
+},{rootMargin:'-12% 0px -70% 0px'});
+sections.forEach(function(s){if(s)io.observe(s);});
+
+// Expected Move calculator
+function emCalc(){
+  var p=parseFloat(document.getElementById('emPrice').value)||0;
+  var c=parseFloat(document.getElementById('emCall').value)||0;
+  var u=parseFloat(document.getElementById('emPut').value)||0;
+  var straddle=c+u, em=straddle*0.85, pct=p>0?em/p*100:0;
+  document.getElementById('emOut').innerHTML=
+    'Straddle 合计 <b>$'+straddle.toFixed(2)+'</b> → Expected Move ≈ <b>±$'+em.toFixed(2)+'（±'+pct.toFixed(1)+'%）</b><br>'+
+    '预期波动带：<b>$'+(p-em).toFixed(2)+' – $'+(p+em).toFixed(2)+'</b>。事件后股价落在这个带内 = 符合市场预期（期权买方多半仍因 IV Crush 亏钱）；突破带外 = 真正的超预期，趋势延续概率上升。';
+}
+['emPrice','emCall','emPut'].forEach(function(id){document.getElementById(id).addEventListener('input',emCalc);});
+emCalc();
+
+// Payoff explorer
+function pfDraw(){
+  var K=parseFloat(document.getElementById('pfK').value), P=parseFloat(document.getElementById('pfP').value);
+  document.getElementById('pfKVal').textContent=K;
+  document.getElementById('pfPVal').textContent=P.toFixed(1);
+  // x: price 60..140 -> 40..840 ; y: pnl +14..-10 -> 26..214  (zero line y=150 => pnl 4?) map: y = 150 - pnl*8
+  function X(pr){return 40+(pr-60)/80*800;}
+  function Y(pnl){return 150-pnl*8;}
+  var callPts=[],putPts=[];
+  for(var pr=60;pr<=140;pr+=2){
+    callPts.push(X(pr).toFixed(0)+','+Y(Math.max(pr-K,0)-P).toFixed(0));
+    putPts.push(X(pr).toFixed(0)+','+Y(Math.max(K-pr,0)-P).toFixed(0));
+  }
+  document.getElementById('pfCall').setAttribute('points',callPts.join(' '));
+  document.getElementById('pfPut').setAttribute('points',putPts.join(' '));
+  document.getElementById('pfOut').innerHTML=
+    'Strike $'+K+'，权利金 $'+P.toFixed(1)+'：买 Call 的盈亏平衡点 = <b>$'+(K+P).toFixed(1)+'</b>（股价要涨过这里才赚钱，最大亏损 $'+P.toFixed(1)+'×100/张）；买 Put 的盈亏平衡点 = <b>$'+(K-P).toFixed(1)+'</b>。'+
+    (K>100?'当前 Strike 高于现价，属于虚值（OTM）期权：更便宜，但需要更大的涨幅才回本，时间损耗也更快。':(K<100?'当前 Strike 低于现价，Call 已是实值（ITM）：更贵、更像正股，Delta 更高。':'当前 Strike 接近现价（ATM）：对波动最敏感，Straddle 定价就取这一档。'));
+}
+document.getElementById('pfK').addEventListener('input',pfDraw);
+document.getElementById('pfP').addEventListener('input',pfDraw);
+pfDraw();
+</script>
+</body>
+</html>

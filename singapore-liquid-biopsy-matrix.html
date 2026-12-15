@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>新加坡液体活检与癌症早筛竞争矩阵</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --navy:#1F3864; --navy2:#16294b; --gold:#C9A227; --gold-soft:#e8cf7a;
+  --bg:#f6f4ee; --surface:#ffffff; --surface2:#efece2; --ink:#1c2333; --ink2:#4a5468;
+  --line:#d9d2bd; --card-line:#e2ddcb;
+  --reg:#1e7d46; --reg-bg:#e2f3e8; --ldt:#1d5fa8; --ldt-bg:#e2edfa;
+  --send:#a85b12; --send-bg:#faeedd; --unk:#5c6470; --unk-bg:#e9eaec;
+  --na:#a02c2c; --na-bg:#f9e6e6;
+  --warn-bg:#fdf3e0; --warn-line:#C9A227; --danger-bg:#fbecec;
+  --shadow:0 10px 30px rgba(31,56,100,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10141f; --surface:#1a2030; --surface2:#232b40; --ink:#ece7d8; --ink2:#b3bac9;
+    --line:#3a4260; --card-line:#333c58;
+    --reg:#5fd598; --reg-bg:#17382a; --ldt:#7db3f0; --ldt-bg:#1b2f4d;
+    --send:#f0b26b; --send-bg:#42301a; --unk:#aab2c0; --unk-bg:#2b3145;
+    --na:#f09393; --na-bg:#422222;
+    --warn-bg:#3a3016; --danger-bg:#3d2026;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Times New Roman","STKaiti","华文楷体","KaiTi","楷体",serif;
+  font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}
+button,[role="button"],summary,select,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+a{color:var(--ldt)}
+h1,h2,h3,h4{font-family:"STKaiti","华文楷体","KaiTi","楷体","Times New Roman",serif;line-height:1.35;margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 70%);color:#f3ecd9;
+  padding:44px 20px 34px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;
+  border:44px solid rgba(201,162,39,.20);animation:spinSlow 40s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hero .kicker{color:var(--gold-soft);letter-spacing:.35em;font-size:13px;margin-bottom:12px}
+.hero h1{font-size:clamp(27px,4.6vw,44px);color:#fff;font-weight:700}
+.hero h1 .gold{color:var(--gold-soft)}
+.hero .sub{margin-top:14px;max-width:860px;color:#d9d2ba;font-size:16px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{border:1px solid rgba(201,162,39,.55);color:#f3ecd9;border-radius:999px;padding:5px 14px;font-size:14px;background:rgba(255,255,255,.06)}
+.chip b{color:var(--gold-soft)}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 18px;min-width:132px}
+.stat .v{font-size:30px;color:#fff;line-height:1.1}
+.stat .l{font-size:13px;color:#c9c2a8}
+
+/* ---------- layout / toc ---------- */
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:228px minmax(0,1fr);gap:28px;padding:26px 20px 60px}
+.toc{position:sticky;top:18px;align-self:start;background:var(--surface);border:1px solid var(--card-line);
+  border-radius:12px;padding:16px 14px;box-shadow:var(--shadow)}
+.toc h3{font-size:15px;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;margin-bottom:10px}
+@media (prefers-color-scheme: dark){.toc h3{color:var(--gold-soft)}}
+.toc a{display:block;color:var(--ink2);text-decoration:none;padding:7px 10px;border-radius:8px;font-size:15px;line-height:1.45}
+.toc a:hover{background:var(--surface2);color:var(--ink)}
+.toc a.active{background:var(--navy);color:#fff}
+.toc .toc-note{font-size:12.5px;color:var(--ink2);margin-top:12px;line-height:1.6;border-top:1px dashed var(--line);padding-top:10px}
+main{min-width:0}
+section{margin-bottom:44px;scroll-margin-top:16px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.sec-no{font-size:30px;color:var(--gold);line-height:1}
+.sec-head h2{font-size:clamp(21px,3vw,27px);color:var(--navy)}
+@media (prefers-color-scheme: dark){.sec-head h2{color:#f0e9d2}}
+.sec-lede{color:var(--ink2);margin:4px 0 18px;max-width:900px}
+.card{background:var(--surface);border:1px solid var(--card-line);border-radius:12px;box-shadow:var(--shadow);padding:20px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- framework paths ---------- */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.path{border-top:5px solid var(--gold)}
+.path h3{font-size:19px;color:var(--navy);margin-bottom:6px}
+@media (prefers-color-scheme: dark){.path h3{color:var(--gold-soft)}}
+.path .tag{display:inline-block;font-size:12.5px;border-radius:999px;padding:1px 10px;margin-bottom:8px}
+.path p{margin:6px 0;color:var(--ink2);font-size:15.5px}
+.path ul{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:15.5px}
+.reimburse{margin-top:16px;border-left:5px solid var(--gold);background:var(--warn-bg);border-radius:0 12px 12px 0;padding:16px 20px}
+.reimburse h3{font-size:17px;margin-bottom:4px}
+.reimburse p{margin:4px 0;color:var(--ink2);font-size:15.5px}
+
+/* ---------- tables (fixed layout) ---------- */
+.tbl-wrap{background:var(--surface);border:1px solid var(--card-line);border-radius:12px;box-shadow:var(--shadow);padding:6px 6px 10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;line-height:1.55}
+caption{text-align:left;font-weight:700;padding:12px 10px 8px;font-size:16px;color:var(--navy)}
+@media (prefers-color-scheme: dark){caption{color:var(--gold-soft)}}
+th,td{padding:8px 9px;border-bottom:1px solid var(--card-line);vertical-align:top;overflow-wrap:anywhere;text-align:left}
+thead th{background:var(--navy);color:#fff;font-weight:600;border-bottom:3px solid var(--gold)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{transition:background .25s}
+tbody tr:hover{background:var(--surface2)}
+tr.hl td{background:rgba(201,162,39,.16);font-weight:600}
+tr.hl:hover td{background:rgba(201,162,39,.26)}
+.tag-na{color:var(--na);font-weight:700}
+.tag-missing{color:var(--unk);font-weight:700}
+
+/* HSA badges */
+.hsa{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;line-height:1.5;font-weight:700}
+.hsa-reg{background:var(--reg-bg);color:var(--reg)}
+.hsa-ldt{background:var(--ldt-bg);color:var(--ldt)}
+.hsa-send{background:var(--send-bg);color:var(--send)}
+.hsa-unk{background:var(--unk-bg);color:var(--unk)}
+.hsa-na{background:var(--na-bg);color:var(--na)}
+.hsa-note{display:block;font-weight:400;font-size:12.5px;color:var(--ink2);margin-top:2px}
+
+/* ---------- flow ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--surface);border:1px solid var(--card-line);border-radius:12px;padding:16px;position:relative;box-shadow:var(--shadow)}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:8px}
+.step h4{font-size:16.5px;margin-bottom:4px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.step h4{color:var(--gold-soft)}}
+.step p{margin:0;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.step::after{content:"→";position:absolute;right:-13px;top:38%;color:var(--gold);font-size:20px;font-weight:700;z-index:2}
+.step:nth-child(4)::after,.step:nth-child(8)::after{content:""}
+.markers{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.marker{background:var(--navy);color:#fff;border-radius:8px;padding:3px 12px;font-size:14px}
+.marker small{color:var(--gold-soft)}
+
+/* ---------- bars ---------- */
+.bars{margin:6px 0}
+.barrow{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center;margin:9px 0}
+.barrow .bl{font-size:15px}
+.barrow .bv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.track{background:var(--surface2);border-radius:6px;height:20px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--navy),#3c5a96);transition:width 1.2s cubic-bezier(.2,.8,.25,1)}
+.fill.gold{background:linear-gradient(90deg,#a8842a,var(--gold))}
+.fill.red{background:linear-gradient(90deg,#8c3a3a,#c05a5a)}
+.in .fill{width:var(--w)}
+.chart-note{font-size:13.5px;color:var(--ink2)}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:16px 20px;margin-top:16px}
+.warn h3{color:#8a6d14;font-size:17px;margin-bottom:6px}
+@media (prefers-color-scheme: dark){.warn h3{color:var(--gold-soft)}}
+.warn p,.warn li{font-size:15.5px;color:var(--ink)}
+.danger{background:var(--danger-bg);border:1px solid #c05a5a}
+.danger h3{color:var(--na)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+@media (prefers-color-scheme: dark){.mini h3{color:var(--gold-soft)}}
+.mini p,.mini li{font-size:15.5px;color:var(--ink2)}
+.mini ul{padding-left:20px;margin:6px 0}
+.big-no{font-size:22px;color:var(--na);font-weight:700}
+
+/* ---------- matrix filter ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.fbtn{border:1.5px solid var(--navy);background:var(--surface);color:var(--navy);border-radius:999px;
+  padding:6px 16px;font-size:14.5px;cursor:pointer;font-family:inherit;transition:all .2s}
+@media (prefers-color-scheme: dark){.fbtn{border-color:var(--gold);color:var(--gold-soft)}}
+.fbtn:hover{transform:translateY(-1px)}
+.fbtn.on{background:var(--navy);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--ink2);margin-bottom:12px}
+.matrix-table{font-size:12.8px;line-height:1.5}
+.matrix-table th,.matrix-table td{padding:7px 6px}
+tr.filtered-out{display:none}
+.count-line{font-size:14px;color:var(--ink2);margin-top:10px}
+
+/* ---------- product groups ---------- */
+.group{margin-bottom:30px}
+.group-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.group-head h3{font-size:20px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.group-head h3{color:#f0e9d2}}
+.group-head .pos{color:var(--ink2);font-size:15px}
+.pcards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+.pcard{background:var(--surface);border:1px solid var(--card-line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard h4{font-size:17.5px;color:var(--navy)}
+@media (prefers-color-scheme: dark){.pcard h4{color:var(--gold-soft)}}
+.pcard .co{font-size:13.5px;color:var(--ink2)}
+.pcard dl{margin:10px 0 0;display:grid;grid-template-columns:64px 1fr;gap:3px 10px;font-size:14.5px}
+.pcard dt{color:var(--ink2)}
+.pcard dd{margin:0}
+.pcard .price{font-size:19px;font-weight:700;color:var(--navy)}
+@media (prefers-color-scheme: dark){.pcard .price{color:#fff}}
+
+/* ---------- price anchors ---------- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px}
+.tier{text-align:center;padding:22px 14px}
+.tier .amt{font-size:clamp(24px,3.4vw,34px);color:var(--navy);font-weight:700;line-height:1.15}
+@media (prefers-color-scheme: dark){.tier .amt{color:#fff}}
+.tier .who{color:var(--ink2);font-size:14.5px;margin-top:6px}
+.tier{border-top:5px solid var(--gold)}
+
+/* ---------- implications ---------- */
+.impl{display:grid;grid-template-columns:1fr;gap:14px}
+.impl-item{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.impl-item .n{width:46px;height:46px;border-radius:12px;background:var(--navy);color:var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.impl-item h3{font-size:18px;color:var(--navy);margin-bottom:4px}
+@media (prefers-color-scheme: dark){.impl-item h3{color:#f0e9d2}}
+.impl-item p{margin:0;color:var(--ink2);font-size:15.5px}
+
+/* ---------- sources ---------- */
+.sources{columns:2;column-gap:34px;font-size:14px;color:var(--ink2)}
+.sources li{margin-bottom:9px;break-inside:avoid}
+.sources a{word-break:break-all}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 44px;color:var(--ink2);font-size:13.5px}
+.gloss{border-bottom:1px dotted var(--gold);cursor:help}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .paths,.tiers{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(2,1fr)}
+  .step::after{content:""}
+  .pcards,.grid2{grid-template-columns:1fr}
+  .sources{columns:1}
+}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;padding-top:16px}
+  .toc{position:static;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px}
+  .toc h3{width:100%;border:none;margin-bottom:2px;padding-bottom:0}
+  .toc a{background:var(--surface2);border-radius:999px;padding:6px 13px;font-size:14px}
+  .toc a.active{background:var(--navy)}
+  .toc .toc-note{display:none}
+  .barrow{grid-template-columns:122px 1fr 72px;gap:8px}
+  .barrow .bl{font-size:13.5px;line-height:1.45}
+  /* matrix table -> stacked cards, zero horizontal overflow */
+  .matrix-table,.matrix-table tbody,.matrix-table tr,.matrix-table td{display:block;width:100%}
+  .matrix-table thead{display:none}
+  .matrix-table tr{border:1px solid var(--card-line);border-radius:10px;margin:0 4px 12px;padding:8px 6px;background:var(--surface)}
+  .matrix-table td{border:none;padding:4px 8px;text-align:left !important}
+  .matrix-table td::before{content:attr(data-label);display:block;font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.06em}
+  .matrix-table td.prod{font-size:16px;font-weight:700}
+  .matrix-table td.prod::before{display:none}
+  /* generic tables: allow wrap within card, keep fixed layout */
+  table{font-size:13.5px}
+  th,td{padding:6px 5px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">BD 拜访准备 · 数据底稿</div>
+    <h1>新加坡液体活检与癌症早筛<span class="gold">竞争矩阵</span><br>附 EpiSante 试剂盒使用方法</h1>
+    <p class="sub">为 Leon 与艾普森生医（EpiSante Biomedical）2027 年 1 月新加坡 BD 拜访准备。研究日期：2026 年 12 月 1 日。底稿来源：《EpiSante 新加坡市场与监管简报》（75 条来源）及本日新增网络核查，逐产品核查公司官网、HSA 公告、新加坡本地实验室与诊所公开页面及同行评议文献。</p>
+    <div class="meta">
+      <span class="chip">标注规则：<b>「未公开」</b>= 公开渠道未找到该信息（不代表不存在，需向公司/实验室直接核实）</span>
+      <span class="chip"><b>「未核实」</b>= 本研究未逐项核对（可能已有公开数据，核查方向见第七节）</span>
+      <span class="chip">价格仅在有公开标价时写入，<b>绝不写估计数</b></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">21</div><div class="l">个产品逐项核查（+ 1 对照行）</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">条监管路径</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">个产品已获 HSA 批准/注册</div></div>
+      <div class="stat"><div class="v">30</div><div class="l">条来源（第八节）</div></div>
+      <div class="stat"><div class="v">S$272.50</div><div class="l">单癌血液检测价格锚（GASTROClear）</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc" aria-label="目录">
+    <h3>目录</h3>
+    <a href="#framework">一、监管框架</a>
+    <a href="#episante">二、EpiSante 试剂盒使用方法</a>
+    <a href="#matrix">三、竞争矩阵总表</a>
+    <a href="#groups">四、分组产品卡片</a>
+    <a href="#prices">五、价格锚</a>
+    <a href="#implications">六、对 EpiSante 的竞争含义</a>
+    <a href="#unverified">七、未核实清单</a>
+    <a href="#sources">八、来源</a>
+    <div class="toc-note">HCC = 肝细胞癌；MCED = 多癌早期检测；CGP = 综合基因组分析；MRD = 微小残留病灶；LDT = 实验室开发检测。</div>
+  </aside>
+
+  <main>
+  <!-- ================= 1 framework ================= -->
+  <section id="framework">
+    <div class="sec-head"><span class="sec-no">01</span><h2>监管框架：三条路径</h2></div>
+    <p class="sec-lede">理解矩阵先看路径。新加坡的癌症早筛/液体活检产品分三类监管路径——同一个产品在新加坡能不能卖、怎么卖，先由路径决定。HCC 专项现状：截至 2026 年 12 月 1 日，未发现任何公司在新加坡销售针对 HCC 的 ctDNA/甲基化早期检测产品，也未发现已验证的 HCC 术后或消融后监测 ctDNA 产品在新加坡提供。</p>
+    <div class="paths">
+      <article class="card path reveal">
+        <span class="tag hsa hsa-reg">路径一 · 已注册</span>
+        <h3>HSA 注册 IVD 试剂盒</h3>
+        <p>作为医疗器械产品在新加坡销售，须向卫生科学局（HSA）注册，以 Class C 为主。</p>
+        <ul>
+          <li>SPOT-MAS 10：2026-11-27，Class C——新加坡首个注册为 IVD 的血液多癌筛查试剂盒</li>
+          <li>GASTROClear：2019 年获批</li>
+          <li>Guardant360 CDx：2023-05-30 获批</li>
+        </ul>
+      </article>
+      <article class="card path reveal">
+        <span class="tag hsa hsa-ldt">路径二 · LDT</span>
+        <h3>MOH 执照实验室 LDTs</h3>
+        <p>检测服务由卫生部（MOH）执照临床实验室自行开发并提供（如 Lucence），无需 HSA 产品注册。</p>
+        <ul>
+          <li>实验室须持医疗服务法（HCSA）临床实验室服务执照</li>
+          <li>须遵守 HSA《实验室开发检测监管指引》（GL-08 Rev 2）</li>
+          <li>Lucence 实验室执照号：L/17I0039/CLB/004/242</li>
+        </ul>
+      </article>
+      <article class="card path reveal">
+        <span class="tag hsa hsa-send">路径三 · 送检</span>
+        <h3>境外送检（send-out）</h3>
+        <p>样本寄往美国 CLIA 实验室检测，由新加坡医师开单、境外实验室出报告；产品本身无 HSA 注册。</p>
+        <ul>
+          <li>Signatera（Natera，美国实验室）</li>
+          <li>Oncotype DX（Genomic Health，美国）</li>
+          <li>FoundationOne 系列（经主要癌症中心订购/送检）</li>
+        </ul>
+      </article>
+    </div>
+    <div class="reimburse reveal">
+      <h3>报销：全部自费，无公共报销</h3>
+      <p>所有早筛类血液检测均无公共报销——MediSave、MediShield Life 不覆盖无症状癌症筛查血液检测；Healthier SG 补贴的筛查仅限心血管、宫颈、结直肠、乳腺四类，不含肝癌。全部自费或雇主/保险支付。Signatera 的 S$5,005 亦不报销（MediSave、MediShield Life 及多数综合健保计划均不报销）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 2 episante ================= -->
+  <section id="episante">
+    <div class="sec-head"><span class="sec-no">02</span><h2>EpiSante 试剂盒使用方法</h2></div>
+    <p class="sec-lede">EpiSante 的肝癌甲基化检测不是单一产品，而是三条产品线 + 试剂盒业务，检测逻辑和样本类型各不相同，不可混为一谈。在台湾，三条产品线均以 LDTs（实验室开发检测）检测服务形式提供——由认证实验室用自建方法检测、向医师出具报告，依法须凭医嘱，不能自行购买自测；公司同时向实验室销售试剂盒。这些肝癌试剂盒是否已取得 TFDA 医疗器材许可证，未公开。</p>
+
+    <div class="tbl-wrap reveal">
+      <table>
+        <caption>三条产品线对照（外加 B2B 试剂盒业务）</caption>
+        <colgroup><col style="width:18%"><col style="width:30%"><col style="width:18%"><col style="width:20%"><col style="width:14%"></colgroup>
+        <thead><tr><th>产品</th><th>用途</th><th>样本</th><th>技术</th><th>阶段</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LiverES</strong>（第二代肝癌早期筛检）</td><td>高危人群肝癌早期筛查、动态监测</td><td>静脉血（血浆 ctDNA）</td><td>qMSP + 专利甲基化 panel + 血液标志物演算法</td><td>已上市（台湾 LDTs 检测服务）</td></tr>
+          <tr><td><strong>LiverRP</strong>（肝癌切除预后）</td><td>肝切除术后复发风险与预后评估</td><td><span class="big-no">手术切除的肿瘤组织（非血液）</span></td><td>qMSP + 专利基因 panel</td><td>已上市（台湾 LDTs 检测服务）</td></tr>
+          <tr><td><strong>LiverAM</strong>（消融预后与监测）</td><td>肝癌消融术后疗效评估与复发监测</td><td>静脉血（血浆 ctDNA）</td><td>qMSP + 专利消融甲基化 panel</td><td>已上市（台湾 LDTs 检测服务）</td></tr>
+          <tr><td><strong>试剂盒系列</strong></td><td>供实验室使用的试剂与对照品</td><td>—</td><td>见下方试剂盒表</td><td>销售中（B2B）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">公司宣称 LiverRP 是「全球首个以甲基化标志物做肝癌切除预后的产品」，LiverAM 是「全球首个以甲基化标志物做肝癌消融预后/监测的产品」（公司官网，未经第三方验证）。TFDA LDTs 认证：公司 2025 年宣布取得，但公告未载明证书编号、发证日期、认证实验室名称、效期——未公开；检测由哪家实验室执行亦未公开。公司分子医学实验室自 2024 年起进驻国研院仪器科技研究中心（NARLabs）育成中心。</p>
+
+    <h3 style="margin:26px 0 6px;font-size:20px">LiverES：从采样到报告的 8 步流程</h3>
+    <p class="sec-lede">适用人群（公司官网）：B 型 / C 型肝炎带原者、肝硬化患者、慢性肝炎患者、肝癌家族史者、长期吸烟/饮酒者、肥胖/脂肪肝者、影像检查结果不明确者。公司建议高危人群每 6–12 个月重复检测一次，作动态监测。注意：第 3–5 步为论文方法，商业流程是否相同未公开。</p>
+    <div class="flow">
+      <div class="step reveal"><div class="n">1</div><h4>医师评估与开单</h4><p>需要医生开单。台湾 LDTs 检测依法须凭医嘱执行（特管办法第 39 条；第 42 条明定「无医嘱」施行检测可被停止或终止）。哪些台湾医院/诊所提供该检测——未公开。</p></div>
+      <div class="step reveal"><div class="n">2</div><h4>静脉抽血</h4><p>非侵入性抽血。采血管：论文使用 BD Vacutainer K2 EDTA 管。商业检测的采血量，论文与官网均未载明——未公开（切勿按其他公司的 3.5 mL 等数字类推）。</p></div>
+      <div class="step reveal"><div class="n">3</div><h4>血浆分离与保存</h4><p>论文方法：抽血后 6 小时内分离血浆，离心 2000×g、15 分钟，血浆保存于 −80 °C。商业流程的分离时限、离心与运输条件未公开。</p></div>
+      <div class="step reveal"><div class="n">4</div><h4>cfDNA 提取</h4><p>论文使用 QIAamp DNA Blood Mini Kit（Qiagen）提取血浆 cfDNA。公司另有自家「ES cfDNA 萃取试剂盒」销售，商业检测是否改用自家试剂盒未公开。</p></div>
+      <div class="step reveal"><div class="n">5</div><h4>亚硫酸氢盐转化</h4><p>论文使用 EZ DNA Methylation kit（Zymo Research），将未甲基化的胞嘧啶转化为尿嘧啶，保留甲基化胞嘧啶以供后续 PCR 区分。公司另有「BS DNA 甲基化试剂盒」及「ES 一步法 DNA 甲基化试剂盒」销售。</p></div>
+      <div class="step reveal"><div class="n">6</div><h4>qMSP 检测甲基化标志物</h4><p>定量甲基化特异性 PCR：实时荧光定量 PCR（StepOnePlus），以 β-actin（ACTB）为内控；甲基化水平 = 2^[Ct(β-actin) − Ct(候选基因)] × 100。论文 MPM-8G panel 见下方 8 个标志物；第二代产品的具体标志物数量与名单未公开。</p></div>
+      <div class="step reveal"><div class="n">7</div><h4>演算法计算风险分数</h4><p>专利演算法结合甲基化数据与血液标志物（AFP 等）计算风险分数。论文阈值：MPM-8G 单独 0.478；MPM-8G + AFP 联合 0.424，高于阈值判为阳性。商业报告是否沿用论文阈值、报告形式（二分类或连续分数）未公开。</p></div>
+      <div class="step reveal"><div class="n">8</div><h4>报告与医师解读</h4><p>报告由认证实验室核发报告人员签署（特管办法第 39 条）。报告的具体格式与内容未公开。阳性须进一步影像学检查/确诊（筛查性质，不能替代诊断）；阴性按公司建议 6–12 个月复测。周转时间：未公开。台湾价格：未公开。</p></div>
+    </div>
+    <div class="markers" aria-label="论文 MPM-8G 标志物">
+      <span class="marker">APC <small>基因</small></span><span class="marker">COX2 <small>基因</small></span>
+      <span class="marker">miR-203 <small>miRNA</small></span><span class="marker">RASSF1A <small>基因</small></span>
+      <span class="marker">RGS10 <small>基因</small></span><span class="marker">miR-129-2 <small>miRNA</small></span>
+      <span class="marker">ST8SIA6 <small>基因</small></span><span class="marker">VIM <small>基因</small></span>
+    </div>
+    <p class="chart-note">上列 8 个标志物是 2025 年论文发表的 MPM-8G 模型（第一代模型的发表版本）。公司称第二代 LiverES 的 MPM「涵盖比第一代更多的甲基化位点，稳定性与灵敏度提升」，但第二代名单未公开——不可把论文的 8 个标志物直接说成是市售二代产品的 panel。</p>
+
+    <h3 style="margin:26px 0 6px;font-size:20px">性能数据：三个口径，不可混用</h3>
+    <div class="grid2">
+      <article class="card mini reveal">
+        <h3>（甲）已发表论文——唯一经同行评议的数据</h3>
+        <p>Lu et al., <em>Clin Exp Med</em> 2025;25:83。队列 n=318（台湾三家医院：成大医院、台北荣总、安南医院）：健康 52、慢性乙肝 61、乙肝+肝硬化 46、乙肝相关肝癌 159。</p>
+        <div class="bars"><div class="barrow"><span class="bl">MPM-8G 灵敏度</span><span class="track"><span class="fill " style="--w:80.1%"></span></span><span class="bv">80.1%</span></div>
+<div class="barrow"><span class="bl">MPM-8G 特异度</span><span class="track"><span class="fill " style="--w:78.3%"></span></span><span class="bv">78.3%</span></div>
+<div class="barrow"><span class="bl">MPM-8G + AFP 灵敏度</span><span class="track"><span class="fill gold" style="--w:86.3%"></span></span><span class="bv">86.3%</span></div>
+<div class="barrow"><span class="bl">MPM-8G + AFP 特异度</span><span class="track"><span class="fill gold" style="--w:80.8%"></span></span><span class="bv">80.8%</span></div>
+<div class="barrow"><span class="bl">AFP 单独灵敏度（20 ng/mL）</span><span class="track"><span class="fill red" style="--w:23.5%"></span></span><span class="bv">23.5%</span></div>
+<div class="barrow"><span class="bl">AFP 单独特异度（20 ng/mL）</span><span class="track"><span class="fill red" style="--w:99.2%"></span></span><span class="bv">99.2%</span></div></div>
+        <p>AUC：MPM-8G 0.875（95% CI 0.837–0.912）；MPM-8G + AFP 0.905。PPV / NPV：MPM-8G 79.1% / 79.4%，准确度 79.2%；+AFP 78.6% / 87.8%，准确度 83.3%。局限性（论文自述）：回顾性病例对照、样本量小、仅乙肝相关肝癌队列、无前瞻性监测数据。</p>
+      </article>
+      <article class="card mini reveal">
+        <h3>分期检出率（论文）</h3>
+        <div class="bars"><div class="barrow"><span class="bl">I 期 · MPM-8G 单独</span><span class="track"><span class="fill " style="--w:75.0%"></span></span><span class="bv">75.0%</span></div>
+<div class="barrow"><span class="bl">I 期 · MPM-8G + AFP</span><span class="track"><span class="fill gold" style="--w:91.5%"></span></span><span class="bv">91.5%</span></div>
+<div class="barrow"><span class="bl">II 期 · MPM-8G 单独</span><span class="track"><span class="fill " style="--w:75.0%"></span></span><span class="bv">75.0%</span></div>
+<div class="barrow"><span class="bl">II 期 · MPM-8G + AFP</span><span class="track"><span class="fill gold" style="--w:86.2%"></span></span><span class="bv">86.2%</span></div>
+<div class="barrow"><span class="bl">III 期 · MPM-8G 单独</span><span class="track"><span class="fill " style="--w:81.8%"></span></span><span class="bv">81.8%</span></div>
+<div class="barrow"><span class="bl">III 期 · MPM-8G + AFP</span><span class="track"><span class="fill gold" style="--w:90.9%"></span></span><span class="bv">90.9%</span></div></div>
+        <p>MPM-8G + AFP 的 I 期检出率 91.5% 是论文口径下的数字——与下面官网图表的 91.3% 不是同一个数，见警告框。</p>
+        <h3 style="margin-top:18px">（乙）公司官网图表（公司宣称，未注明队列）</h3>
+        <div class="tbl-wrap" style="box-shadow:none;border:none;padding:0">
+          <table>
+            <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+            <thead><tr><th>图表指标</th><th class="num">MPM</th><th class="num">AFP 对照</th></tr></thead>
+            <tbody>
+              <tr><td>灵敏度</td><td class="num">86.3%</td><td class="num">60.8%</td></tr>
+              <tr><td>特异度</td><td class="num">80.8%</td><td class="num">59.2%</td></tr>
+              <tr><td>早期肝癌侦测灵敏度</td><td class="num">91.3%</td><td class="num">17.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <div class="warn reveal">
+      <h3>⚠ 两处不一致，需向公司核实，不可直接引用</h3>
+      <ol style="margin:6px 0;padding-left:22px">
+        <li>官网图表的 MPM 数值（86.3% / 80.8%）与论文中 MPM-8G + AFP 联合模型的数值完全一致，但图表只标注「MPM」，未说明是否含 AFP 联合。</li>
+        <li>官网 AFP 对照值（灵敏度 60.8%、特异度 59.2%、早期检出 17.4%）与论文的 AFP 数据不符：论文 AFP 在 20 ng/mL 阈值下灵敏度 23.5%、特异度 99.2%；在 4.5 ng/mL 阈值下灵敏度 43.1%、特异度 82.4%。官网未注明 AFP 阈值与队列，无法判断是不同队列还是不同阈值所致。</li>
+      </ol>
+      <p style="margin:8px 0 0">（丙）对外宣称口径：「早期灵敏度最高达 90%」（公司网站）与论文 MPM-8G 单独的 I 期 75.0% 不同，与 +AFP 的 I 期 91.5% 接近——两者不可等同，公司未说明 90% 的出处。</p>
+    </div>
+    <div class="warn danger reveal">
+      <h3>⚠ 「91% 准确率」是误读；三个 91.3% 不可混用</h3>
+      <p style="margin:4px 0">e27 报道称「91% 准确率」：最可能的来源是官网「早期肝癌偵測靈敏度 91.3%」图表，但<strong>灵敏度 ≠ 准确率</strong>，该换算未经证实，不可引用为「准确率 91%」。三个相近数字含义完全不同：(a) 官网早期肝癌侦测灵敏度 MPM 91.3%；(b) 论文 MPM-8G+AFP 的 I 期检出率 91.5%（近似但不是 91.3%）；(c) LiverRP 低风险组 5 年存活率 91.3%。</p>
+      <p style="margin:4px 0">另注意：EpiSante ≠ Epigenomics（德国）。Epigenomics 的 HCCBloodTest（SEPT9 甲基化）是另一家公司的产品；EpiSante 的论文版 panel 为 APC / COX2 / miR-203 / RASSF1A / RGS10 / miR-129-2 / ST8SIA6 / VIM。</p>
+    </div>
+
+    <div class="grid2" style="margin-top:16px">
+      <article class="card mini reveal">
+        <h3>LiverRP：切除预后——用手术组织，不是血液检测</h3>
+        <p>适用人群：接受肝癌切除手术的患者。样本为手术切除的肿瘤组织，无需额外采样——它不是液体活检。方法：qMSP + 专利基因 panel（具体基因名单未公开）。用途：评估术后复发风险，协助医师对预后不良者密切监测或给予预防性治疗。公司称术后 5 年复发率高达 70%。</p>
+        <ul>
+          <li>预测早期复发灵敏度 90.5%（AFP 对照 72.7%）</li>
+          <li>特异度 88.2%（AFP 对照 61.9%）</li>
+          <li>5 年存活率：低风险组 91.3% vs 高风险组 43.6%</li>
+          <li>AUC 图表数字未以文字载明——未公开</li>
+        </ul>
+        <p>以上均为公司官网图表宣称，未注明队列；无已发表同行评议论文。周转时间、价格、报告格式：未公开。</p>
+      </article>
+      <article class="card mini reveal">
+        <h3>LiverAM：消融预后与监测——静脉血 ctDNA</h3>
+        <p>适用人群：接受消融治疗的肝癌患者（尤其早期、无法手术切除或移植者）。方法：qMSP + 专利消融甲基化 panel（具体基因名单未公开）。判读逻辑：消融有效者术后甲基化标志物水平下降；效果不佳者维持稳定或上升。背景：消融后 5 年复发率 60–85%；现有可监测的血清标志物只有 AFP 与 PIVKA-II，且灵敏度低。</p>
+        <ul>
+          <li>预测消融疗效灵敏度 92.3%（AFP 对照 76%，PIVKA-II 对照 66.7%）</li>
+          <li>特异度图表（官网图片 pro03-06）无法下载（404）——未公开</li>
+          <li>AUC 图表数字未以文字载明——未公开</li>
+        </ul>
+        <p>以上均为公司官网图表宣称，未注明队列；无已发表同行评议论文。复测频率、周转时间、价格、报告格式：未公开。</p>
+      </article>
+    </div>
+
+    <div class="tbl-wrap reveal" style="margin-top:16px">
+      <table>
+        <caption>试剂盒系列（B2B，供实验室使用）</caption>
+        <colgroup><col style="width:45%"><col style="width:55%"></colgroup>
+        <thead><tr><th>试剂盒</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>ES cfDNA 萃取试剂盒（管柱/磁珠法）</td><td>血浆 cfDNA 提取</td></tr>
+          <tr><td>BS DNA 甲基化试剂盒（管柱/磁珠法）</td><td>亚硫酸氢盐转化</td></tr>
+          <tr><td>ES Hypermethylated DNA（阳性对照品）</td><td>甲基化检测阳性对照</td></tr>
+          <tr><td>ES 一步法 DNA 甲基化试剂盒</td><td>简化版甲基化处理</td></tr>
+          <tr><td>MPM 第二代肝癌早期筛检试剂盒</td><td>肝癌早筛检测</td></tr>
+          <tr><td>LiverRP 试剂盒</td><td>切除预后检测</td></tr>
+          <tr><td>LiverAM 试剂盒</td><td>消融预后/监测检测</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">试剂盒的销售对象、定价、是否已取得台湾 TFDA 医疗器材许可证、是否向新加坡实验室供货——全部未公开。在新加坡销售试剂盒需另行 HSA 注册（IVD），与 LDTs 服务路径不同。</p>
+
+    <div class="tbl-wrap reveal" style="margin-top:16px">
+      <table>
+        <caption>未公开清单 U1–U11（向公司核实的提问清单）</caption>
+        <colgroup><col style="width:8%"><col style="width:47%"><col style="width:45%"></colgroup>
+        <thead><tr><th class="num">#</th><th>未公开项</th><th>为什么重要</th></tr></thead>
+        <tbody><tr><td class="num">U1</td><td>LiverES 商业采血量（mL）</td><td>新加坡实验室对接时需确认采血流程与试管规格</td></tr>
+<tr><td class="num">U2</td><td>LiverES 周转时间（TAT）</td><td>与 Guardant360 CDx（约 7 天）等竞品对标</td></tr>
+<tr><td class="num">U3</td><td>LiverES 台湾价格（NT$）与新加坡拟定价</td><td>定价策略与 SPOT-MAS S$700 / LucenceINSIGHT Core S$654 对标</td></tr>
+<tr><td class="num">U4</td><td>台湾提供检测的医院/实验室名单；TFDA LDTs 证书编号、实验室名称、效期</td><td>验证 LDTs 资质的真实性与覆盖范围</td></tr>
+<tr><td class="num">U5</td><td>第二代 MPM panel 的标志物数量与名单</td><td>判断与论文 MPM-8G 的关系；新加坡 IVD 注册需提交完整 panel</td></tr>
+<tr><td class="num">U6</td><td>商业报告格式与内容（风险分数/阳阴性/各标志物水平）及判读阈值</td><td>临床可用性；是否沿用论文阈值 0.478/0.424</td></tr>
+<tr><td class="num">U7</td><td>官网图表 AFP 对照值与论文不符的原因；「早期灵敏度 90%」的出处</td><td>对外宣传口径的准确性；尽调中不可直接引用</td></tr>
+<tr><td class="num">U8</td><td>LiverRP / LiverAM 的验证队列规模与已发表/未发表数据</td><td>两产品目前只有公司图表宣称，无同行评议论文</td></tr>
+<tr><td class="num">U9</td><td>LiverAM 特异度</td><td>官网图表无法下载</td></tr>
+<tr><td class="num">U10</td><td>肝癌试剂盒是否取得 TFDA 医材许可证；是否可向新加坡实验室供货</td><td>决定新加坡路径是 LDTs 服务还是 IVD 试剂盒注册</td></tr>
+<tr><td class="num">U11</td><td>检测是否已在台湾以外（东南亚）任何实验室开展</td><td>新加坡落地的时间表与合作模式</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 3 matrix ================= -->
+  <section id="matrix">
+    <div class="sec-head"><span class="sec-no">03</span><h2>竞争矩阵总表</h2></div>
+    <p class="sec-lede">21 个产品 + AFP + 超声对照行。性能栏为「灵敏度 / 特异度（来源）」。可用下方按钮按 HSA 状态筛选；EpiSante 两行以金色高亮。本地渠道补充：Parkway Labs（IHH，7 间实验室，年检测量 900 万+）分销 LucenceINSIGHT 与 Lumi 系列，无自有液体活检产品；Innoquest Diagnostics 公开渠道未发现其自有液体活检/ctDNA 产品；Angsana Molecular &amp; Diagnostics Laboratory 提供「分子肿瘤学检测」，具体产品与价格未核实。</p>
+    <div class="filters" role="group" aria-label="按 HSA 状态筛选">
+      <button class="fbtn on" data-filter="all" type="button">全部</button>
+      <button class="fbtn" data-filter="reg" type="button">已注册</button>
+      <button class="fbtn" data-filter="ldt" type="button">LDT</button>
+      <button class="fbtn" data-filter="send" type="button">境外送检</button>
+      <button class="fbtn" data-filter="unk" type="button">未发现记录</button>
+      <button class="fbtn" data-filter="na" type="button">不可获得</button>
+    </div>
+    <div class="legend">
+      <span><span class="hsa hsa-reg">已注册</span> 已获 HSA 批准/注册</span>
+      <span><span class="hsa hsa-ldt">LDT</span> MOH 执照实验室检测服务</span>
+      <span><span class="hsa hsa-send">境外送检</span> 境外实验室检测</span>
+      <span><span class="hsa hsa-unk">未发现记录</span> 未发现 HSA 注册记录 / 未核实</span>
+      <span><span class="hsa hsa-na">不可获得</span> 无 / 未在新加坡销售 / 未进入新加坡</span>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table class="matrix-table" id="matrixTable">
+        <colgroup><col style="width:3%"><col style="width:9%"><col style="width:10%"><col style="width:7%"><col style="width:9%"><col style="width:11%"><col style="width:5%"><col style="width:11%"><col style="width:7%"><col style="width:9%"><col style="width:10%"><col style="width:9%"></colgroup>
+        <thead><tr><th class="num">#</th><th>公司</th><th>产品</th><th>类别</th><th>覆盖癌种</th><th>技术路线</th><th>样本</th><th>HSA 状态</th><th class="num">价格（SGD）</th><th>渠道</th><th>性能</th><th>HCC 相关性</th></tr></thead>
+        <tbody><tr data-hsa="ldt"><td data-label="#">1</td><td data-label="公司">Lucence（SG）</td><td class="prod" data-label="产品">LucenceINSIGHT Core</td><td data-label="类别">MCED 早筛</td><td data-label="覆盖癌种">6 种（含肝癌）</td><td data-label="技术路线">NGS ctDNA 突变 + 病毒 DNA</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-ldt">LDT</span><span class="hsa-note">MOH 执照实验室 LDT（L/17I0039/CLB/004/242）</span></td><td class="num" data-label="价格（SGD）">654</td><td data-label="渠道">医师开单；Parkway/IHH</td><td data-label="性能（灵敏度 / 特异度）">80.9% / 99.0%（公司医师手册；未核实）</td><td data-label="HCC 相关性">肝癌为 6 种之一；无 HCC 专项</td></tr>
+<tr data-hsa="ldt"><td data-label="#">2</td><td data-label="公司">Lucence（SG）</td><td class="prod" data-label="产品">LucenceINSIGHT Me</td><td data-label="类别">MCED 早筛</td><td data-label="覆盖癌种">未核实</td><td data-label="技术路线">同上</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-ldt">LDT</span><span class="hsa-note">同上</span></td><td class="num" data-label="价格（SGD）">1,308</td><td data-label="渠道">同上</td><td data-label="性能（灵敏度 / 特异度）">同上</td><td data-label="HCC 相关性">同上</td></tr>
+<tr data-hsa="ldt"><td data-label="#">3</td><td data-label="公司">Lucence（SG）</td><td class="prod" data-label="产品">LucenceINSIGHT 12</td><td data-label="类别">MCED 早筛</td><td data-label="覆盖癌种">12 种（含肝癌）</td><td data-label="技术路线">同上</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-ldt">LDT</span><span class="hsa-note">同上</span></td><td class="num" data-label="价格（SGD）">1,918</td><td data-label="渠道">同上</td><td data-label="性能（灵敏度 / 特异度）">同上</td><td data-label="HCC 相关性">同上</td></tr>
+<tr data-hsa="ldt"><td data-label="#">4</td><td data-label="公司">Lucence（SG）</td><td class="prod" data-label="产品">LucenceINSIGHT 50</td><td data-label="类别">MCED 早筛</td><td data-label="覆盖癌种">50 种（含肝癌）</td><td data-label="技术路线">同上 + ctRNA</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-ldt">LDT</span><span class="hsa-note">同上</span></td><td class="num" data-label="价格（SGD）">3,798</td><td data-label="渠道">同上</td><td data-label="性能（灵敏度 / 特异度）">同上</td><td data-label="HCC 相关性">同上</td></tr>
+<tr data-hsa="ldt"><td data-label="#">5</td><td data-label="公司">Lucence（SG）</td><td class="prod" data-label="产品">LiquidHALLMARK</td><td data-label="类别">治疗选择 CGP</td><td data-label="覆盖癌种">晚期实体瘤</td><td data-label="技术路线">NGS ctDNA panel</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-ldt">LDT</span><span class="hsa-note">MOH 执照实验室 LDT</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">肿瘤科医师开单</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">可用于晚期 HCC 基因谱分析（未核实）</td></tr>
+<tr data-hsa="reg"><td data-label="#">6</td><td data-label="公司">Gene Solutions（越南）</td><td class="prod" data-label="产品">SPOT-MAS 10</td><td data-label="类别">MCED 早筛</td><td data-label="覆盖癌种">10 种（含肝癌）</td><td data-label="技术路线">cfDNA 甲基化 + 片段组学 + ML</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-reg">已注册</span><span class="hsa-note">HSA Class C IVD 注册 2026-11-27</span></td><td class="num" data-label="价格（SGD）">700</td><td data-label="渠道">医师处方；私人诊所</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">肝癌为 10 种之一；无 HCC 专项</td></tr>
+<tr data-hsa="reg"><td data-label="#">7</td><td data-label="公司">MiRXES（SG）</td><td class="prod" data-label="产品">GASTROClear</td><td data-label="类别">单癌早筛</td><td data-label="覆盖癌种">胃癌</td><td data-label="技术路线">RT-qPCR 12-miRNA 评分</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-reg">已注册</span><span class="hsa-note">HSA 批准 2019；CE</span></td><td class="num" data-label="价格（SGD）">272.50</td><td data-label="渠道">体检中心/诊所</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">无</td></tr>
+<tr data-hsa="reg"><td data-label="#">8</td><td data-label="公司">Guardant Health（美）</td><td class="prod" data-label="产品">Guardant360 CDx</td><td data-label="类别">治疗选择 CGP + CDx</td><td data-label="覆盖癌种">晚期实体瘤</td><td data-label="技术路线">NGS ctDNA（55 基因 CDx）</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-reg">已注册</span><span class="hsa-note">HSA 批准 2023-05-30</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">肿瘤科医师开单；NCCS/NCIS</td><td data-label="性能（灵敏度 / 特异度）">未核实（FDA PMA P200010）</td><td data-label="HCC 相关性">可用于晚期 HCC 治疗选择；无筛查 claim</td></tr>
+<tr data-hsa="unk"><td data-label="#">9</td><td data-label="公司">Guardant Health（美）</td><td class="prod" data-label="产品">Guardant Shield MCD</td><td data-label="类别">MCED</td><td data-label="覆盖癌种">多癌种</td><td data-label="技术路线">血液 cfDNA</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-unk">未发现记录</span><span class="hsa-note">未核实</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">Manulife 合作渠道（2026 年 4 月起）</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">肝癌为覆盖癌种之一；无 HCC 专项</td></tr>
+<tr data-hsa="unk"><td data-label="#">10</td><td data-label="公司">Guardant Health（美）</td><td class="prod" data-label="产品">Guardant Reveal</td><td data-label="类别">MRD 监测</td><td data-label="覆盖癌种">实体瘤 MRD</td><td data-label="技术路线">血液 ctDNA</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-unk">未发现记录</span><span class="hsa-note">未核实</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">在新加坡是否可获得未核实</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">理论上可用于 HCC 术后监测；未核实</td></tr>
+<tr data-hsa="unk"><td data-label="#">11</td><td data-label="公司">Foundation Medicine / Roche（美）</td><td class="prod" data-label="产品">FoundationOne Liquid CDx</td><td data-label="类别">治疗选择 CGP + CDx</td><td data-label="覆盖癌种">晚期实体瘤</td><td data-label="技术路线">血浆 cfDNA NGS（300+ 基因）</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-unk">未发现记录</span><span class="hsa-note">未核实（主要癌症中心可订购/送检）</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">主要癌症中心医师开单</td><td data-label="性能（灵敏度 / 特异度）">PPA 96.3% / NPA 99.9%（已发表一致性数据）</td><td data-label="HCC 相关性">可用于晚期 HCC 治疗选择；无筛查 claim</td></tr>
+<tr data-hsa="send"><td data-label="#">12</td><td data-label="公司">Natera（美）</td><td class="prod" data-label="产品">Signatera</td><td data-label="类别">MRD 监测</td><td data-label="覆盖癌种">实体瘤</td><td data-label="技术路线">肿瘤知情 WES → 16 突变 mPCR-NGS</td><td data-label="样本">组织 + 系列血</td><td data-label="HSA 状态"><span class="hsa hsa-send">境外送检</span><span class="hsa-note">无（美国 CLIA LDT 送检）</span></td><td class="num" data-label="价格（SGD）">5,005（首次；监测抽血 1,000–2,000/次，Mitotics）</td><td data-label="渠道">肿瘤科医师开单；美国实验室</td><td data-label="性能（灵敏度 / 特异度）">88–100% / 93–100%（JIPO 综述）；CRC 复发 42–91.4%（ACE 简报）</td><td data-label="HCC 相关性">可用于 HCC 术后 MRD 监测（泛癌种；无 HCC 特异数据）</td></tr>
+<tr data-hsa="na"><td data-label="#">13</td><td data-label="公司">Exact Sciences / Abbott（美）</td><td class="prod" data-label="产品">Cologuard</td><td data-label="类别">单癌筛查</td><td data-label="覆盖癌种">结直肠癌</td><td data-label="技术路线">粪便 DNA + 隐血</td><td data-label="样本">粪便</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（未在新加坡销售）</span></td><td class="num" data-label="价格（SGD）">不适用</td><td data-label="渠道">未发现新加坡渠道</td><td data-label="性能（灵敏度 / 特异度）">92.3% / 86.6%（NEJM 2014）</td><td data-label="HCC 相关性">无</td></tr>
+<tr data-hsa="send"><td data-label="#">14</td><td data-label="公司">Exact Sciences / Abbott（美）</td><td class="prod" data-label="产品">Oncotype DX Breast Recurrence Score</td><td data-label="类别">预后/化疗获益</td><td data-label="覆盖癌种">早期 HR+/HER2- 乳腺癌</td><td data-label="技术路线">21 基因 RT-PCR（组织）</td><td data-label="样本">组织</td><td data-label="HSA 状态"><span class="hsa hsa-send">境外送检</span><span class="hsa-note">无（美国送检）</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">NHG Health 检验目录；TAT ≤14 工作日</td><td data-label="性能（灵敏度 / 特异度）">不适用（复发评分；TAILORx）</td><td data-label="HCC 相关性">无</td></tr>
+<tr data-hsa="na"><td data-label="#">15</td><td data-label="公司">Exact Sciences / Abbott（美）</td><td class="prod" data-label="产品">Oncoguard Liver</td><td data-label="类别">HCC 早筛</td><td data-label="覆盖癌种">仅 HCC</td><td data-label="技术路线">cfDNA 甲基化 + AFP/AFP-L3</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（美国独有，未获 FDA 批准）</span></td><td class="num" data-label="价格（SGD）">不适用</td><td data-label="渠道">未在新加坡销售</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">直接竞品（HCC 专项），但不在新加坡</td></tr>
+<tr data-hsa="na"><td data-label="#">16</td><td data-label="公司">Exact Sciences / Abbott（美）</td><td class="prod" data-label="产品">Cancerguard</td><td data-label="类别">MCED</td><td data-label="覆盖癌种">50+ 种</td><td data-label="技术路线">血液</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（美国独有）</span></td><td class="num" data-label="价格（SGD）">不适用</td><td data-label="渠道">未发现新加坡渠道</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">肝癌为 50+ 种之一；无 HCC 专项</td></tr>
+<tr data-hsa="unk"><td data-label="#">17</td><td data-label="公司">Epigenomics（德）</td><td class="prod" data-label="产品">Epi proColon</td><td data-label="类别">单癌筛查</td><td data-label="覆盖癌种">结直肠癌</td><td data-label="技术路线">血浆甲基化 SEPT9，实时 PCR</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-unk">未发现记录</span><span class="hsa-note">未核实</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">私人筛查中心（AARO 等）</td><td data-label="性能（灵敏度 / 特异度）">81% / 99%（Prime.sg 引用；未核实）</td><td data-label="HCC 相关性">无</td></tr>
+<tr data-hsa="na"><td data-label="#">18</td><td data-label="公司">GRAIL（美）</td><td class="prod" data-label="产品">Galleri</td><td data-label="类别">MCED</td><td data-label="覆盖癌种">50+ 种</td><td data-label="技术路线">cfDNA 甲基化 + ML</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（在新加坡不可获得；Samsung 合作可能扩展）</span></td><td class="num" data-label="价格（SGD）">US$949（仅限美国）</td><td data-label="渠道">无</td><td data-label="性能（灵敏度 / 特异度）">51.5% / 99.5%（CCGA，Klein 2021）</td><td data-label="HCC 相关性">肝癌为 50+ 种之一；无 HCC 专项</td></tr>
+<tr data-hsa="na"><td data-label="#">19</td><td data-label="公司">Helio Genomics（美）</td><td class="prod" data-label="产品">HelioLiver Dx</td><td data-label="类别">HCC 监测</td><td data-label="覆盖癌种">仅 HCC</td><td data-label="技术路线">cfDNA 甲基化 + 蛋白标志物</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（美国独有，未获 FDA 批准）</span></td><td class="num" data-label="价格（SGD）">不适用</td><td data-label="渠道">未在新加坡销售</td><td data-label="性能（灵敏度 / 特异度）">未核实</td><td data-label="HCC 相关性">直接竞品（HCC 专项），但不在新加坡</td></tr>
+<tr class="hl" data-hsa="na"><td data-label="#">20</td><td data-label="公司">EpiSante（台湾）</td><td class="prod" data-label="产品">LiverES</td><td data-label="类别">HCC 早筛</td><td data-label="覆盖癌种">仅 HCC</td><td data-label="技术路线">qMSP 甲基化 panel + AFP 演算法</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（台湾 LDTs；未进入新加坡）</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">台湾医师开单</td><td data-label="性能（灵敏度 / 特异度）">86.3% / 80.8%（论文 MPM-8G+AFP）；I 期检出 91.5%</td><td data-label="HCC 相关性">HCC 专项；新加坡空白</td></tr>
+<tr class="hl" data-hsa="na"><td data-label="#">21</td><td data-label="公司">EpiSante（台湾）</td><td class="prod" data-label="产品">LiverRP / LiverAM</td><td data-label="类别">HCC 预后/监测</td><td data-label="覆盖癌种">仅 HCC</td><td data-label="技术路线">qMSP 甲基化 panel</td><td data-label="样本">组织 / 血</td><td data-label="HSA 状态"><span class="hsa hsa-na">不可获得</span><span class="hsa-note">—（台湾 LDTs；未进入新加坡）</span></td><td class="num" data-label="价格（SGD）">未公开</td><td data-label="渠道">台湾医师开单</td><td data-label="性能（灵敏度 / 特异度）">公司宣称：RP 90.5%/88.2%；AM 灵敏度 92.3%</td><td data-label="HCC 相关性">HCC 专项；新加坡空白</td></tr>
+<tr data-hsa="unk"><td data-label="#"></td><td data-label="公司">对照</td><td class="prod" data-label="产品">AFP + 肝脏超声</td><td data-label="类别">标准监测</td><td data-label="覆盖癌种">HCC</td><td data-label="技术路线">血清蛋白 + 影像</td><td data-label="样本">血</td><td data-label="HSA 状态"><span class="hsa hsa-unk">未发现记录</span><span class="hsa-note">常规检验/影像</span></td><td class="num" data-label="价格（SGD）">38.15 + 196.20 ≈ 234</td><td data-label="渠道">全科/肝科医师</td><td data-label="性能（灵敏度 / 特异度）">AFP 单独灵敏度 23.5%（20 ng/mL）</td><td data-label="HCC 相关性">现行标准；须被证明优于该组合</td></tr></tbody>
+      </table>
+    </div>
+    <p class="count-line" id="rowCount"></p>
+  </section>
+
+  <!-- ================= 4 groups ================= -->
+  <section id="groups">
+    <div class="sec-head"><span class="sec-no">04</span><h2>分组产品卡片</h2></div>
+    <p class="sec-lede">按使用场景分五组展开。每张卡片保留关键字段、价格与性能出处；「未公开」「未核实」按底稿原样保留。EpiSante 三条产品线见第二节，不在此重复。</p>
+    <div class="group reveal"><div class="group-head"><h3>早筛 MCED（多癌早期检测）</h3><span class="pos">一次抽血筛查多种癌症——肝癌只是其中一种；已占据新加坡体检与诊所渠道，是 EpiSante 绕不开的渠道竞争者。</span></div><div class="pcards">
+<article class="pcard"><h4>LucenceINSIGHT Core</h4><div class="co">Lucence Diagnostics（新加坡本土）</div><div class="price">S$654</div><dl><dt>覆盖</dt><dd>6 种：甲状腺、乳腺、肝癌、肺癌、胰腺、结直肠</dd><dt>技术</dt><dd>NGS ctDNA 突变 + 病毒 DNA；机器学习预测肿瘤来源</dd><dt>HSA 状态</dt><dd>MOH 执照实验室 LDT（执照号 L/17I0039/CLB/004/242）；无 HSA 产品注册记录</dd><dt>性能</dt><dd>灵敏度 80.9% / 特异度 99.0%（公司医师手册数据；原始研究出处未核实）</dd><dt>渠道</dt><dd>医师开单；IHH/Parkway 体系；Parkway Labs 分销</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 10 月</dd></dl></article>
+<article class="pcard"><h4>LucenceINSIGHT Me</h4><div class="co">Lucence Diagnostics（新加坡本土）</div><div class="price">S$1,308</div><dl><dt>覆盖</dt><dd>癌种数未核实</dd><dt>技术</dt><dd>NGS ctDNA 突变 + 病毒 DNA</dd><dt>HSA 状态</dt><dd>MOH 执照实验室 LDT（同 Core）</dd><dt>性能</dt><dd>80.9% / 99.0%（公司医师手册；未核实）</dd><dt>渠道</dt><dd>医师开单；Parkway/IHH</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 10 月</dd></dl></article>
+<article class="pcard"><h4>LucenceINSIGHT 12</h4><div class="co">Lucence Diagnostics（新加坡本土）</div><div class="price">S$1,918</div><dl><dt>覆盖</dt><dd>12 种（含肝癌）</dd><dt>技术</dt><dd>NGS ctDNA 突变 + 病毒 DNA</dd><dt>HSA 状态</dt><dd>MOH 执照实验室 LDT（同 Core）</dd><dt>性能</dt><dd>80.9% / 99.0%（公司医师手册；未核实）</dd><dt>渠道</dt><dd>医师开单；Parkway/IHH</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 10 月</dd></dl></article>
+<article class="pcard"><h4>LucenceINSIGHT 50</h4><div class="co">Lucence Diagnostics（新加坡本土）</div><div class="price">S$3,798</div><dl><dt>覆盖</dt><dd>50 种（含肝癌）</dd><dt>技术</dt><dd>NGS ctDNA 突变 + 病毒 DNA + ctRNA</dd><dt>HSA 状态</dt><dd>MOH 执照实验室 LDT（同 Core）</dd><dt>性能</dt><dd>80.9% / 99.0%（公司医师手册；未核实）</dd><dt>渠道</dt><dd>医师开单；Parkway/IHH</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 10 月</dd></dl></article>
+<article class="pcard"><h4>SPOT-MAS 10</h4><div class="co">Gene Solutions（越南）</div><div class="price">S$700</div><dl><dt>覆盖</dt><dd>10 种：乳腺、肺、肝、结直肠、胃 + 卵巢、胰腺、食管、子宫内膜、头颈</dd><dt>技术</dt><dd>血浆 cfDNA 甲基化 + 片段组学，机器学习预测组织来源</dd><dt>HSA 状态</dt><dd>✅ HSA Class C IVD 注册，2026-11-27——新加坡首个注册为 IVD 的血液多癌筛查试剂盒；FDA 突破性器械认定 2026 年 5 月（尚未获 FDA 批准）</dd><dt>适用人群</dt><dd>无症状、40 岁及以上高风险人群的辅助筛查；不是标准筛查的替代品</dd><dt>性能</dt><dd>未核实（HSA 注册公告未给灵敏度/特异度）</dd><dt>渠道</dt><dd>医师处方；ATA、Healthway、Frontier、Minmed、HOP 等私人诊所</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 9 月（其他渠道 S$789–871）</dd></dl></article>
+<article class="pcard"><h4>Guardant Shield MCD</h4><div class="co">Guardant Health（美国）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>多癌种（具体癌种清单未核实）</dd><dt>技术</dt><dd>血液 cfDNA（技术细节未核实）</dd><dt>HSA 状态</dt><dd>未核实（未发现 HSA 注册记录）</dd><dt>性能</dt><dd>未核实</dd><dt>渠道</dt><dd>2026 年 3 月 16 日宣布与 Manulife 合作在亚洲推出；自 2026 年 4 月起在新加坡可获得</dd><dt>注意</dt><dd>Shield 结直肠癌单癌版 2024-07-26 获 FDA 批准；Shield MCD 是不同的多癌产品，在美国为 LDT</dd></dl></article>
+</div></div>
+<div class="group reveal"><div class="group-head"><h3>单癌早筛</h3><span class="pos">只测一种癌——价格最低的一档，也是单癌血液检测在新加坡的获批先例。</span></div><div class="pcards">
+<article class="pcard"><h4>GASTROClear</h4><div class="co">MiRXES（新加坡本土）</div><div class="price">S$272.50</div><dl><dt>覆盖</dt><dd>仅胃癌</dd><dt>技术</dt><dd>RT-qPCR 检测 12-miRNA 风险评分（0–100 分）</dd><dt>HSA 状态</dt><dd>✅ 2019 年获 HSA 批准（注册类别未核实）；CE 标志</dd><dt>性能</dt><dd>未核实（已发表验证研究未核对）</dd><dt>渠道</dt><dd>体检中心与诊所；行政体检套餐附加项（Fullerton、Raffles 等）</dd><dt>价格出处</dt><dd>ATA Medical，2026 年 10 月</dd><dt>对 EpiSante 的意义</dt><dd>新加坡本土单癌种血液早筛的价格锚与 HSA 获批先例；MiRXES 的 HCC 研究尚处研究阶段，无已上市 HCC 产品</dd></dl></article>
+<article class="pcard"><h4>Epi proColon</h4><div class="co">Epigenomics AG（德国）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>仅结直肠癌</dd><dt>技术</dt><dd>血浆甲基化 SEPT9 DNA，实时 PCR；样本为 EDTA 血浆 3.5 mL</dd><dt>HSA 状态</dt><dd>未核实（未发现 HSA 注册记录）；FDA 批准 2016-04-12；CE 标志 IVD</dd><dt>性能</dt><dd>无症状人群灵敏度 81% / 特异度 99%（Prime.sg 文章引用；原始研究出处未核实）</dd><dt>渠道</dt><dd>✅ 在新加坡可获得——AARO/Radiosurgery Centre 筛查套餐列有该检测</dd><dt>与 EpiSante 的关系</dt><dd>同属血浆 DNA 甲基化筛查技术路线，是甲基化液体活检在新加坡落地的先例；公司与产品完全不同，不可混淆</dd></dl></article>
+</div></div>
+<div class="group reveal"><div class="group-head"><h3>治疗选择 CGP（综合基因组分析）</h3><span class="pos">不做早筛——为晚期患者匹配靶向药；与 EpiSante 不直接竞争，但定义了新加坡液体活检的临床与注册先例。</span></div><div class="pcards">
+<article class="pcard"><h4>LiquidHALLMARK</h4><div class="co">Lucence Diagnostics（新加坡本土）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>晚期实体瘤（泛癌种）</dd><dt>技术</dt><dd>血液 ctDNA NGS panel（具体基因数未核实）</dd><dt>HSA 状态</dt><dd>MOH 执照实验室 LDT；无 HSA 产品注册记录</dd><dt>性能</dt><dd>未核实</dd><dt>渠道</dt><dd>肿瘤科医师开单</dd><dt>HCC 相关性</dt><dd>原则上可用于晚期 HCC 基因谱分析以指导治疗选择；肝癌特异性验证数据未核实</dd></dl></article>
+<article class="pcard"><h4>Guardant360 CDx</h4><div class="co">Guardant Health（美国；亚太区总部设于新加坡）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>晚期实体瘤（泛癌种）</dd><dt>技术</dt><dd>血液 ctDNA NGS（CDx 版 55 个临床相关基因）；伴随诊断 claims 含 EGFR、KRAS G12C、ESR1、ERBB2 等</dd><dt>HSA 状态</dt><dd>✅ 2023-05-30 获 HSA 批准——首个用于全实体瘤 CGP 的血液检测；同时获批为 Tagrisso（奥希替尼）伴随诊断；注册类别未核实</dd><dt>性能</dt><dd>未核实（FDA PMA P200010 数据未逐项核对）</dd><dt>周转</dt><dd>自样本送达实验室起约 7 天出报告</dd><dt>渠道</dt><dd>肿瘤科医师开单；与 NCCS、NCIS 多项临床试验合作</dd></dl></article>
+<article class="pcard"><h4>FoundationOne Liquid CDx</h4><div class="co">Foundation Medicine（Roche 旗下，美国）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>晚期实体瘤（泛癌种）</dd><dt>技术</dt><dd>血浆 cfDNA 高通量杂交捕获 NGS，300+ 基因；报告 bTMB 与 MSI；伴随诊断 claims 含 EGFR、ALK、BRCA1/2 与 ATM、PIK3CA、FGFR3、NTRK、RET 等</dd><dt>HSA 状态</dt><dd>未核实（未发现 HSA 注册公告；据 2026 年 JIPO 综述，在新加坡等亚洲主要中心可通过癌症中心订购/送检）</dd><dt>性能</dt><dd>阳性符合率 PPA 96.3% / 阴性符合率 NPA 99.9%（已发表一致性数据，PMC 综述表）</dd><dt>渠道</dt><dd>主要癌症中心肿瘤科医师开单（送检）</dd><dt>注意</dt><dd>组织版 FoundationOne CDx（324 基因）由 Roche 于 2018 年在新加坡推出；组织版与血液版不可混淆</dd></dl></article>
+<article class="pcard"><h4>Oncotype DX Breast Recurrence Score</h4><div class="co">Exact Sciences（美国，原 Genomic Health）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>早期 HR+/HER2- 浸润性乳腺癌</dd><dt>技术</dt><dd>21 基因 RT-PCR（肿瘤组织 FFPE 样本），复发评分 0–100；组织检测，不是液体活检</dd><dt>HSA 状态</dt><dd>无 HSA 注册（美国送检）</dd><dt>性能</dt><dd>非检出类测试，无灵敏度/特异度；关键证据 TAILORx（NEJM 2018）</dd><dt>渠道</dt><dd>✅ 在新加坡可获得——NHG Health 检验目录列有该检测（美国实验室；周转最长 14 个工作日）</dd></dl></article>
+</div></div>
+<div class="group reveal"><div class="group-head"><h3>MRD 监测（微小残留病灶）</h3><span class="pos">术后追踪复发——LiverRP / LiverAM 进入新加坡后真正要对标的场景。</span></div><div class="pcards">
+<article class="pcard"><h4>Signatera</h4><div class="co">Natera（美国）</div><div class="price">S$5,005</div><dl><dt>覆盖</dt><dd>实体瘤（结直肠癌、膀胱癌、乳腺癌等；泛癌种）</dd><dt>技术</dt><dd>肿瘤知情：肿瘤组织 + 配对正常样本全外显子测序，挑选 16 个患者特异性克隆突变，定制 mPCR-NGS panel 系列追踪；检出限可达 0.01% VAF</dd><dt>样本</dt><dd>肿瘤组织（首次定制）+ 系列静脉血；调取病理档案组织通常增加 1–3 周</dd><dt>HSA 状态</dt><dd>无 HSA 注册（美国 CLIA 实验室 LDT，境外送检）；MOH 下属 ACE 于 2022 年 5 月发布地平线扫描简报（HSB-M 04/2022），未纳入公共报销</dd><dt>性能</dt><dd>灵敏度 88–100% / 特异度 93–100%（JIPO 2026 综述汇总）；ACE 简报：结直肠癌复发检出灵敏度 42–91.4%；Signatera CDx 于 2026-05-15 获 FDA 批准（PMA P260004，肌层浸润性膀胱癌）</dd><dt>价格出处</dt><dd>Precision Healthcare（新加坡）挂牌 S$5,005.00；Mitotics（2026-09）：首次 S$4,500–7,000、监测抽血 S$1,000–2,000/次；MediSave、MediShield Life 及多数综合健保计划不报销</dd><dt>HCC 相关性</dt><dd>原则上可用于 HCC 根治治疗后 MRD/复发监测；无 HCC 特异性验证数据。技术路线与 EpiSante 不同：Signatera 追踪突变，EpiSante 追踪甲基化</dd></dl></article>
+<article class="pcard"><h4>Guardant Reveal</h4><div class="co">Guardant Health（美国）</div><div class="price">未公开</div><dl><dt>覆盖</dt><dd>实体瘤 MRD（结直肠癌为主）</dd><dt>技术</dt><dd>血液 ctDNA（甲基化/基因组学；肿瘤非依赖型）</dd><dt>HSA 状态</dt><dd>未核实</dd><dt>性能</dt><dd>未核实</dd><dt>渠道</dt><dd>在新加坡是否可获得未核实（未发现本地提供 Reveal 的公开记录）</dd><dt>HCC 相关性</dt><dd>理论上可用于 HCC 术后 MRD 监测，但无 HCC 特异性数据</dd></dl></article>
+</div></div>
+<div class="group reveal"><div class="group-head"><h3>新加坡不可获得</h3><span class="pos">不在新加坡销售——但其中两款是与 LiverES 正面同类的 HCC 专项产品，是全球参照而非本地竞争。</span></div><div class="pcards">
+<article class="pcard"><h4>Galleri</h4><div class="co">GRAIL, Inc.（美国）</div><div class="price">US$949（仅限美国）</div><dl><dt>覆盖</dt><dd>50+ 种癌症；50 岁以上风险升高成人，每年一次，须凭处方</dd><dt>技术</dt><dd>血浆 cfDNA 甲基化 + 机器学习，预测组织来源</dd><dt>HSA 状态</dt><dd>无；❌ 在新加坡不可获得</dd><dt>性能</dt><dd>总体灵敏度 51.5%（I 期 16.8%、IV 期 90.1%）/ 特异度 99.5%（CCGA 验证研究，Klein et al., Clin Cancer Res 2021）</dd><dt>进入路径</dt><dd>2025-10-16 GRAIL 与 Samsung C&amp;T、三星电子签署战略合作意向书：先在韩国商业化，「可能扩展至日本和新加坡」，须签署最终协议并满足各市场监管条件；截至 2026-12-01 未见新加坡上市公告</dd><dt>FDA 状态</dt><dd>未获 FDA 批准/许可（美国 CLIA 实验室 LDT）；FDA 申报计划于 2026 年第一季度提交</dd></dl></article>
+<article class="pcard"><h4>Oncoguard Liver</h4><div class="co">Exact Sciences（美国）</div><div class="price">不适用（未在新加坡销售）</div><dl><dt>覆盖</dt><dd>仅肝细胞癌（HCC）；适用人群为肝硬化或慢性乙肝患者</dd><dt>技术</dt><dd>血液 cfDNA 甲基化标志物（DAB2IP、EMX1、HOXA1、TSPYL5）+ 蛋白标志物（AFP、AFP-L3）；QuARTS 技术；2019 年获 FDA 突破性器械认定</dd><dt>HSA 状态</dt><dd>无；美国独有，未获 FDA 批准</dd><dt>性能</dt><dd>未核实</dd><dt>定位</dt><dd>直接竞品——与 LiverES 同属 HCC 专项血液早筛，但不在新加坡市场；是全球范围内最接近的产品参照</dd></dl></article>
+<article class="pcard"><h4>HelioLiver Dx</h4><div class="co">Helio Genomics（美国）</div><div class="price">不适用（未在新加坡销售）</div><dl><dt>覆盖</dt><dd>仅肝细胞癌（HCC）；高危人群（肝硬化、慢性肝炎）监测</dd><dt>技术</dt><dd>血液 cfDNA 甲基化 + 蛋白标志物</dd><dt>HSA 状态</dt><dd>无；美国独有，未获 FDA 批准（LDT）</dd><dt>性能</dt><dd>未核实</dd><dt>定位</dt><dd>直接竞品（HCC 专项血液监测），但不在新加坡市场</dd></dl></article>
+<article class="pcard"><h4>Cancerguard</h4><div class="co">Exact Sciences（美国）</div><div class="price">不适用</div><dl><dt>覆盖</dt><dd>50+ 种癌症及亚型</dd><dt>技术</dt><dd>血液检测（技术细节未核实）；仅凭处方</dd><dt>HSA 状态</dt><dd>无；美国独有，在新加坡未发现渠道</dd><dt>性能</dt><dd>未核实</dd><dt>HCC 相关性</dt><dd>肝癌为 50+ 种之一；无 HCC 专项 claim</dd></dl></article>
+<article class="pcard"><h4>Cologuard</h4><div class="co">Exact Sciences（美国；2025 年 8 月 Abbott 宣布以 210 亿美元收购）</div><div class="price">不适用（未在新加坡销售）</div><dl><dt>覆盖</dt><dd>仅结直肠癌</dd><dt>技术</dt><dd>粪便 DNA 标志物 + 血红蛋白（居家采集寄回实验室）；FDA 批准 2014 年 8 月</dd><dt>HSA 状态</dt><dd>无 HSA 注册记录；在新加坡未发现公开销售渠道</dd><dt>性能</dt><dd>结直肠癌灵敏度 92.3% / 特异度 86.6%；进展期癌前病变灵敏度 42.4%（Imperiale et al., NEJM 2014；n=9,989）</dd><dt>列入原因</dt><dd>全球最成功的非血液癌症筛查产品之一，可作商业模式参照（居家采样 + 实验室集中检测）</dd></dl></article>
+</div></div>
+  </section>
+
+  <!-- ================= 5 prices ================= -->
+  <section id="prices">
+    <div class="sec-head"><span class="sec-no">05</span><h2>价格锚</h2></div>
+    <p class="sec-lede">新加坡公开标价形成的三档锚点（另加现行标准监测作参照）。EpiSante 的定价谈判应以这三个锚为参照。</p>
+    <div class="tiers">
+      <article class="card tier reveal"><div class="amt">S$272.50</div><div class="who">单癌血液检测<br>GASTROClear（MiRXES，胃癌）<br>ATA Medical，2026 年 10 月</div></article>
+      <article class="card tier reveal"><div class="amt">S$654–700</div><div class="who">多癌血液检测<br>LucenceINSIGHT Core S$654 · SPOT-MAS 10 S$700<br>ATA Medical 公开标价</div></article>
+      <article class="card tier reveal"><div class="amt">S$5,005</div><div class="who">MRD 监测<br>Signatera 首次检测<br>Precision Healthcare 挂牌价</div></article>
+    </div>
+    <article class="card reveal">
+      <h3 style="font-size:17px;margin-bottom:8px">公开标价对比（新元，对数观感请注意 Signatera 量级）</h3>
+      <div class="bars chart-anim"><div class="barrow"><span class="bl">AFP + 肝脏超声（现行标准）</span><span class="track"><span class="fill " style="--w:4.7%"></span></span><span class="bv">≈ S$234</span></div>
+<div class="barrow"><span class="bl">GASTROClear（单癌）</span><span class="track"><span class="fill " style="--w:5.4%"></span></span><span class="bv">S$272.50</span></div>
+<div class="barrow"><span class="bl">LucenceINSIGHT Core（多癌）</span><span class="track"><span class="fill " style="--w:13.1%"></span></span><span class="bv">S$654</span></div>
+<div class="barrow"><span class="bl">SPOT-MAS 10（多癌）</span><span class="track"><span class="fill " style="--w:14.0%"></span></span><span class="bv">S$700</span></div>
+<div class="barrow"><span class="bl">LucenceINSIGHT 50（多癌）</span><span class="track"><span class="fill " style="--w:75.9%"></span></span><span class="bv">S$3,798</span></div>
+<div class="barrow"><span class="bl">Signatera 首次检测（MRD）</span><span class="track"><span class="fill gold" style="--w:100%"></span></span><span class="bv">S$5,005</span></div></div>
+      <p class="chart-note">条形按金额线性比例绘制。其他渠道价格：SPOT-MAS 10 在其他渠道为 S$789–871；Signatera 监测抽血 S$1,000–2,000/次（Mitotics，2026 年 9 月）；LucenceINSIGHT Me S$1,308、12 为 S$1,918。对照：AFP S$38.15 + 肝脏超声 S$196.20 ≈ S$234（不含诊费）。Galleri 仅有美国挂牌价 US$949，无新加坡价格。</p>
+    </article>
+  </section>
+
+  <!-- ================= 6 implications ================= -->
+  <section id="implications">
+    <div class="sec-head"><span class="sec-no">06</span><h2>对 EpiSante 的竞争含义</h2></div>
+    <p class="sec-lede">基于矩阵的五条判断。</p>
+    <div class="impl">
+      <article class="card impl-item reveal"><div class="n">1</div><div>
+        <h3>HCC 专项是空白，但「空白」不等于「无竞争」</h3>
+        <p>新加坡没有 HCC 专项 ctDNA/甲基化检测，但多癌早筛产品（LucenceINSIGHT、SPOT-MAS 10、Shield MCD）已占据同一批体检中心、诊所与实验室渠道，且都把肝癌列为覆盖癌种之一。EpiSante 的差异化不在「能不能测肝癌」，而在三点：(a) 肝癌专项性能（论文 I 期检出率 91.5% 远高于 MCED 对单个癌种的灵敏度）；(b) 预后/监测场景（LiverRP/LiverAM）是 MCED 完全不覆盖的；(c) 价格若落在 S$272.50（GASTROClear 单癌锚）至 S$700（SPOT-MAS 锚）之间，对高危人群有竞争力。</p></div></article>
+      <article class="card impl-item reveal"><div class="n">2</div><div>
+        <h3>监管先例已确立两条路</h3>
+        <p>SPOT-MAS 10（Class C IVD 注册）与 LucenceINSIGHT（MOH 执照实验室 LDTs）分别是两条路径的成功先例；Guardant360 CDx（HSA 批准 2023）是治疗选择类液体活检的先例。EpiSante 须在 1 月拜访中确认走哪条路。</p></div></article>
+      <article class="card impl-item reveal"><div class="n">3</div><div>
+        <h3>最接近的术后监测竞品是 Signatera</h3>
+        <p>若 LiverRP/LiverAM 进入新加坡，真正的对标是 Signatera（S$5,005 首次检测，肿瘤科渠道），而非 MCED 产品。Signatera 是突变追踪，EpiSante 是甲基化追踪，技术路线不同；但 Signatera 已有 ACE 简报与临床使用基础，EpiSante 需准备头对头论证。</p></div></article>
+      <article class="card impl-item reveal"><div class="n">4</div><div>
+        <h3>Galleri 的进入是倒计时而非假设</h3>
+        <p>Samsung–GRAIL 合作（2025-10-16）明确将新加坡列为可能扩展市场；若 Galleri 在 2026–2027 年进入新加坡，MCED 的价格与声量会进一步挤压肝癌专项产品的渠道空间。EpiSante 的窗口期有限。</p></div></article>
+      <article class="card impl-item reveal"><div class="n">5</div><div>
+        <h3>价格锚已清晰</h3>
+        <p>单癌种血液检测 S$272.50（GASTROClear）；多癌血液检测 S$654–700（LucenceINSIGHT Core、SPOT-MAS）；MRD 监测 S$5,005（Signatera）。EpiSante 的定价谈判应以这三个锚为参照。</p></div></article>
+    </div>
+  </section>
+
+  <!-- ================= 7 unverified ================= -->
+  <section id="unverified">
+    <div class="sec-head"><span class="sec-no">07</span><h2>未核实清单</h2></div>
+    <p class="sec-lede">矩阵部分未核实项 M1–M12（注明核查方向）；EpiSante 部分未公开项 U1–U11 全表见第二节，此处只列编号索引。所有缺口均为有意保留，请勿以估计数填补；向 EpiSante 或本地实验室询价/核实后可逐项更新。</p>
+    <div class="tbl-wrap reveal">
+      <table>
+        <caption>未核实清单 M1–M12（矩阵部分）</caption>
+        <colgroup><col style="width:8%"><col style="width:52%"><col style="width:40%"></colgroup>
+        <thead><tr><th class="num">#</th><th>未核实项</th><th>核查方向</th></tr></thead>
+        <tbody><tr><td class="num">M1</td><td>SPOT-MAS 10 的 HSA 注册号；已发表验证研究的灵敏度/特异度</td><td>SMDR 公开检索；Gene Solutions 已发表验证论文</td></tr>
+<tr><td class="num">M2</td><td>LucenceINSIGHT Me 层级的癌种数；80.9%/99.0% 的原始研究出处</td><td>Lucence 官网/医师手册；已发表验证研究</td></tr>
+<tr><td class="num">M3</td><td>GASTROClear 已发表验证研究的灵敏度/特异度</td><td>MiRXES 已发表论文（12-miRNA panel 验证队列）</td></tr>
+<tr><td class="num">M4</td><td>Guardant360 CDx 的 HSA 注册类别；新加坡公开价</td><td>SMDR 检索；Guardant Health AMEA / 本地肿瘤中心询价</td></tr>
+<tr><td class="num">M5</td><td>Guardant Shield MCD 在新加坡的具体上市状态与价格；Reveal 是否可获得</td><td>Guardant Health AMEA / Manulife 新加坡询价</td></tr>
+<tr><td class="num">M6</td><td>FoundationOne Liquid CDx 在新加坡的具体订购路径与价格</td><td>Roche Diagnostics 新加坡 / NCCS、NCIS 询价</td></tr>
+<tr><td class="num">M7</td><td>Signatera 在新加坡的实际订购量与保险报销个案</td><td>Natera 国际项目 / 本地肿瘤诊所</td></tr>
+<tr><td class="num">M8</td><td>Epi proColon 的 HSA 状态与新加坡价格</td><td>SMDR 检索；AARO/Radiosurgery Centre 询价</td></tr>
+<tr><td class="num">M9</td><td>Oncoguard Liver、HelioLiver Dx 的已发表性能数据</td><td>Exact Sciences / Helio Genomics 已发表验证研究</td></tr>
+<tr><td class="num">M10</td><td>Cologuard 是否可通过任何新加坡渠道订购（如送检）</td><td>Parkway Labs / Innoquest 检验目录直接查询</td></tr>
+<tr><td class="num">M11</td><td>Innoquest、Angsana 等本地实验室的完整分子肿瘤学检测目录</td><td>各实验室官网检验目录 / 直接询价</td></tr>
+<tr><td class="num">M12</td><td>Galleri 进入新加坡的时间表（Samsung 最终协议是否已签署）</td><td>GRAIL / Samsung C&amp;T 公告追踪</td></tr></tbody>
+      </table>
+    </div>
+    <article class="card reveal" style="margin-top:16px">
+      <h3 style="font-size:17px;margin-bottom:6px">未公开清单 U1–U11（EpiSante 部分，索引）</h3>
+      <p style="margin:0;color:var(--ink2);font-size:15.5px">U1 采血量 · U2 周转时间 · U3 台湾价格与新加坡拟定价 · U4 台湾检测医院/实验室名单与 LDTs 证书信息 · U5 二代 panel 名单 · U6 报告格式与判读阈值 · U7 官网图表 AFP 对照值不一致的原因与「90%」出处 · U8 LiverRP/LiverAM 验证队列 · U9 LiverAM 特异度 · U10 试剂盒 TFDA 医材许可证与对新加坡供货 · U11 台湾以外实验室开展情况。全文与「为什么重要」见第二节末尾的 U1–U11 表。</p>
+    </article>
+  </section>
+
+  <!-- ================= 8 sources ================= -->
+  <section id="sources">
+    <div class="sec-head"><span class="sec-no">08</span><h2>来源</h2></div>
+    <p class="sec-lede">30 条来源，保留原文链接。其中第 1–8 条为 EpiSante 部分，第 9–30 条为竞争矩阵部分。</p>
+    <ol class="sources"><li>EpiSante 官网 LiverES 产品页（中文）：<a href="https://www.episante-biomed.com/zh/product/product-1/product-1-1.html" target="_blank" rel="noopener">https://www.episante-biomed.com/zh/product/product-1/product-1-1.html</a></li>
+<li>EpiSante 官网 LiverRP 产品页（英文）：<a href="https://www.episante-biomed.com/index.php/en/products/products-1/products-1-2" target="_blank" rel="noopener">https://www.episante-biomed.com/index.php/en/products/products-1/products-1-2</a></li>
+<li>EpiSante 官网 LiverAM 产品页（英文）：<a href="https://www.episante-biomed.com/en/products/products-1/products-1-3.html" target="_blank" rel="noopener">https://www.episante-biomed.com/en/products/products-1/products-1-3.html</a></li>
+<li>EpiSante 官网性能图表（本研究下载读取）：pro01-02（灵敏度 86.3%/60.8%）、pro01-03（特异度 80.8%/59.2%）、pro01-04（早期侦测灵敏度 91.3%/17.4%）、pro02-05（LiverRP 灵敏度 90.5%/72.7%）、pro02-06（LiverRP 特异度 88.2%/61.9%）、pro03-052（LiverAM 灵敏度 92.3%/AFP 76%/PIVKA-II 66.7%）；pro01-01（AUC）与 pro03-06（LiverAM 特异度）无法下载（404）</li>
+<li>Lu et al. MPM-8G 论文：Clin Exp Med 2025;25:83，doi:10.1007/s10238-025-01599-x：<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11909076/" target="_blank" rel="noopener">https://pmc.ncbi.nlm.nih.gov/articles/PMC11909076/</a></li>
+<li>EpiSante TFDA LDTs 认证公告：<a href="https://www.episante-biomed.com/en/component/content/article/12-news/articles/64-liver-cancer-ctdna-methylation-test-receives-taiwan-fda-ldts-certification.html?Itemid=141" target="_blank" rel="noopener">https://www.episante-biomed.com/en/component/content/article/12-news/articles/64-liver-cancer-ctdna-methylation-test-receives-taiwan-fda-ldts-certification.html?Itemid=141</a></li>
+<li>台湾《特定医疗技术检查检验医疗仪器施行或使用管理办法》第 39、42 条（全国法规资料库）：<a href="https://law.moj.gov.tw/LawClass/LawParaDeatil.aspx?media=print&pcode=L0020075&bp=6" target="_blank" rel="noopener">https://law.moj.gov.tw/LawClass/LawParaDeatil.aspx?media=print&pcode=L0020075&bp=6</a></li>
+<li>e27 台湾馆报道（SWITCH 2026）：<a href="https://e27.co/taiwan-pavilion-at-switch-2026-meet-the-33-taiwanese-startups-heading-to-singapore-20261022/" target="_blank" rel="noopener">https://e27.co/taiwan-pavilion-at-switch-2026-meet-the-33-taiwanese-startups-heading-to-singapore-20261022/</a></li>
+<li>Gene Solutions SPOT-MAS 10 HSA 注册公告（CNA/PRNewswire，2026-11-27）：<a href="https://www.channelnewsasia.com/media-release/gene-solutions-spot-mas-10-receives-class-c-ivd-registration-singapores-hsa-blood-based-multi-cancer-screening-6586061" target="_blank" rel="noopener">https://www.channelnewsasia.com/media-release/gene-solutions-spot-mas-10-receives-class-c-ivd-registration-singapores-hsa-blood-based-multi-cancer-screening-6586061</a></li>
+<li>Gene Solutions 官网公告：<a href="https://www.genesolutions.com/gene-solutions-spot-mas-10-receives-class-c-ivd-registration-from-singapores-hsa-for-blood-based-multi-cancer-screening/" target="_blank" rel="noopener">https://www.genesolutions.com/gene-solutions-spot-mas-10-receives-class-c-ivd-registration-from-singapores-hsa-for-blood-based-multi-cancer-screening/</a></li>
+<li>ATA Medical 价格页（LucenceINSIGHT 2026-10-27；GASTROClear 2026-10-15；SPOT-MAS 2026-09-30）：<a href="https://atamed.sg/lucence-insight-liquid-biopsy" target="_blank" rel="noopener">https://atamed.sg/lucence-insight-liquid-biopsy</a>；<a href="https://atamed.sg/gastroclear-stomach-cancer-blood-test" target="_blank" rel="noopener">https://atamed.sg/gastroclear-stomach-cancer-blood-test</a>；<a href="https://atamed.sg/spot-mas-cancer-blood-test" target="_blank" rel="noopener">https://atamed.sg/spot-mas-cancer-blood-test</a></li>
+<li>Parkway Labs LucenceINSIGHT 医师手册（2026-03）：<a href="https://www.parkwaylabs.com.sg/docs/parkwaylablibraries/test-catalogues/2026-01-03_m6001e_sg_09-_march_2026_lucenceinsight_physician_brochure.pdf" target="_blank" rel="noopener">https://www.parkwaylabs.com.sg/docs/parkwaylablibraries/test-catalogues/2026-01-03_m6001e_sg_09-_march_2026_lucenceinsight_physician_brochure.pdf</a></li>
+<li>Parkway Labs 官网：<a href="https://www.parkwaylabs.com.sg/" target="_blank" rel="noopener">https://www.parkwaylabs.com.sg/</a></li>
+<li>Guardant Health HSA 批准 Guardant360 CDx 公告（2023-05-30，PRNewswire 经 AAP）：<a href="https://www.aap.com.au/aapreleases/cision20230529ae97425/" target="_blank" rel="noopener">https://www.aap.com.au/aapreleases/cision20230529ae97425/</a></li>
+<li>Guardant Health Shield MCD 亚洲上市公告（2026-03-16）：<a href="https://www.guardanthealthamea.com/2026/03/16/guardant-health-launches-shield-multi-cancer-detection-mcd-test-in-multiple-markets-in-asia-with-manulife-partnership/" target="_blank" rel="noopener">https://www.guardanthealthamea.com/2026/03/16/guardant-health-launches-shield-multi-cancer-detection-mcd-test-in-multiple-markets-in-asia-with-manulife-partnership/</a></li>
+<li>Roche 在新加坡推出 FoundationOne CDx（MobiHealthNews，2018）：<a href="https://www.mobihealthnews.com/news/asia/roche-launches-fda-approved-diagnostic-test-personalised-cancer-care-singapore" target="_blank" rel="noopener">https://www.mobihealthnews.com/news/asia/roche-launches-fda-approved-diagnostic-test-personalised-cancer-care-singapore</a></li>
+<li>JIPO 综述《Molecular Profiling in Asia》（2026）：<a href="http://innovationsjournals-jipo.kglmeridian.com/view/journals/jipo/9/4/article-p280.xml" target="_blank" rel="noopener">http://innovationsjournals-jipo.kglmeridian.com/view/journals/jipo/9/4/article-p280.xml</a></li>
+<li>ACE Signatera 地平线扫描简报 HSB-M 04/2022（2022-05）：<a href="https://www.ace-hta.gov.sg/healthcare-professionals/ace-horizon-scanning/the-signatera-test-for-patients-previously-diagnosed-with-cancer/" target="_blank" rel="noopener">https://www.ace-hta.gov.sg/healthcare-professionals/ace-horizon-scanning/the-signatera-test-for-patients-previously-diagnosed-with-cancer/</a></li>
+<li>Precision Healthcare 新加坡 Signatera 挂牌价 S$5,005：<a href="https://www.precisionhealthcare.com.sg/signatera" target="_blank" rel="noopener">https://www.precisionhealthcare.com.sg/signatera</a></li>
+<li>Mitotics《Signatera in Singapore》（2026-09-27）：<a href="https://www.mitotics.com/blog/signatera-test-singapore" target="_blank" rel="noopener">https://www.mitotics.com/blog/signatera-test-singapore</a></li>
+<li>NHG Health 检验目录 Oncotype DX：<a href="https://www.nhghealth.com.sg/wh/our-partners/laboratory-services/test-catalogue/genomic-health-oncotype-dx" target="_blank" rel="noopener">https://www.nhghealth.com.sg/wh/our-partners/laboratory-services/test-catalogue/genomic-health-oncotype-dx</a></li>
+<li>Prime.sg《Colonoscopy Screening: Is It Still Necessary?》（Epi proColon 在新加坡）：<a href="https://prime.sg/advanced-notice-colonoscopy-screening-is-it-still-necessary/" target="_blank" rel="noopener">https://prime.sg/advanced-notice-colonoscopy-screening-is-it-still-necessary/</a></li>
+<li>AARO/Radiosurgery Centre 筛查手册（列 Epi proColon）：<a href="https://www.radiosurgerycentre.sg/_files/ugd/ed96b4_81c778fa43a2438bbdc37963e27993b4.pdf" target="_blank" rel="noopener">https://www.radiosurgerycentre.sg/_files/ugd/ed96b4_81c778fa43a2438bbdc37963e27993b4.pdf</a></li>
+<li>GRAIL–Samsung 战略合作公告（2025-10-16）：<a href="https://grail.com/press-releases/samsung-and-grail-announce-strategic-collaboration-to-bring-grails-galleri-multi-cancer-early-detection-test-to-asia/" target="_blank" rel="noopener">https://grail.com/press-releases/samsung-and-grail-announce-strategic-collaboration-to-bring-grails-galleri-multi-cancer-early-detection-test-to-asia/</a></li>
+<li>Klein et al. Galleri CCGA 验证（Clin Cancer Res 2021）：灵敏度 51.5%、特异度 99.5%（经 Galleri 官网性能页引用）：<a href="https://www.galleri.com/hcp/galleri-test-performance" target="_blank" rel="noopener">https://www.galleri.com/hcp/galleri-test-performance</a></li>
+<li>Imperiale et al. Cologuard 关键试验（N Engl J Med 2014;370:1287-97）：CRC 灵敏度 92.3%、特异度 86.6%</li>
+<li>Exact Sciences 产品页（Cancerguard、Cologuard、Oncoguard Liver）：<a href="https://www.exactsciences.com/cancer-testing" target="_blank" rel="noopener">https://www.exactsciences.com/cancer-testing</a></li>
+<li>Clinical Epigenetics 甲基化 IVD 综述（Epi proColon、Oncoguard Liver 技术表）：<a href="https://link.springer.com/article/10.1186/s13148-020-00886-6/tables/1" target="_blank" rel="noopener">https://link.springer.com/article/10.1186/s13148-020-00886-6/tables/1</a></li>
+<li>Innoquest Diagnostics（HealthHub 执照信息；Paragon Medical 介绍）：<a href="https://www.healthhub.sg/directory/institution/,-w-,/2026/10/28/17/20/178978" target="_blank" rel="noopener">https://www.healthhub.sg/directory/institution/,-w-,/2026/10/28/17/20/178978</a></li>
+<li>《EpiSante 新加坡市场与监管简报》（brief.md / brief_zh.md，2026-12-01）：价格梯队、报销状态、HCC 流行病学、SPOT-MAS 10 先例、GASTROClear HSA 批准、Guardant Shield 经 Manulife 销售、Oncoguard Liver 与 HelioLiver Dx 美国独有等基线事实</li></ol>
+  </section>
+  </main>
+</div>
+
+<footer>底稿：workspace/research_notes/singapore-liquid-biopsy-matrix/matrix.md 与 matrix.json（研究日期 2026 年 12 月 1 日）。本页所有「未公开」「未核实」标注均为有意保留的缺口，未以估计数填补。HSA 状态以 HSA 公告、公司新闻稿或 SMDR 记录为准；查不到注册记录的写作「未发现 HSA 注册记录」，不写作「未注册」。</footer>
+
+<script>
+(function(){
+  // reveal on scroll + bar animation trigger
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal, .bars, .chart-anim').forEach(function(el){ io.observe(el); });
+
+  // matrix HSA filter
+  var btns = document.querySelectorAll('.fbtn');
+  var rows = document.querySelectorAll('#matrixTable tbody tr');
+  var countLine = document.getElementById('rowCount');
+  function applyFilter(key){
+    var shown = 0;
+    rows.forEach(function(r){
+      var ok = (key === 'all' || r.getAttribute('data-hsa') === key);
+      r.classList.toggle('filtered-out', !ok);
+      if(ok) shown++;
+    });
+    if(countLine) countLine.textContent = '当前显示 ' + shown + ' / ' + rows.length + ' 行（21 个产品 + AFP + 超声对照行）。EpiSante 两行以金色高亮。';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      applyFilter(b.getAttribute('data-filter'));
+    });
+  });
+
+  // TOC active state
+  var links = document.querySelectorAll('.toc a');
+  var secs = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute('href')); });
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      }
+    });
+  }, {rootMargin: '-30% 0px -60% 0px'});
+  secs.forEach(function(s){ if(s) so.observe(s); });
+})();
+</script>
+
+</body>
+</html>
