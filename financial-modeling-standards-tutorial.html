@@ -14,11 +14,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
-  font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
   font-size:16.5px;line-height:1.85}
-h1,h2,h3,.serif{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+h1,h2,h3,.serif{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 a{color:var(--teal2)}
-code,.mono{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;font-size:.92em}
+code,.mono{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:.92em}
 ::selection{background:var(--amber2);color:#fff}
 
 /* ---------- progress bar ---------- */
@@ -28,8 +28,8 @@ code,.mono{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;fo
 .wrap{display:flex;max-width:1440px;margin:0 auto}
 aside#toc{width:272px;flex:0 0 272px;position:sticky;top:0;height:100vh;overflow-y:auto;
   padding:26px 18px 40px;background:#122e2b;color:#dce8e2;scrollbar-width:thin}
-aside#toc .brand{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;font-size:22px;color:#f3d38a;line-height:1.4;border-bottom:1px solid #2c4f4a;padding-bottom:14px}
-aside#toc .brand small{display:block;font-size:12px;color:#9db8b0;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;letter-spacing:.12em;margin-top:6px}
+aside#toc .brand{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:22px;color:#f3d38a;line-height:1.4;border-bottom:1px solid #2c4f4a;padding-bottom:14px}
+aside#toc .brand small{display:block;font-size:12px;color:#9db8b0;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;letter-spacing:.12em;margin-top:6px}
 #toc nav{margin-top:18px}
 #toc a{display:block;color:#cfe0d8;text-decoration:none;font-size:13.5px;line-height:1.5;padding:7px 10px;border-radius:8px;border-left:3px solid transparent}
 #toc a:hover{background:#1d403b;color:#fff}
@@ -43,7 +43,7 @@ main{flex:1;min-width:0;padding:0 44px 80px}
   background:radial-gradient(1100px 420px at 85% -10%,#2a7d74 0%,transparent 60%),
              linear-gradient(135deg,#0c2f2c 0%,#0e4f4a 55%,#14564f 100%);
   position:relative;overflow:hidden}
-.hero::after{content:"CAFE";position:absolute;right:18px;bottom:-58px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;
+.hero::after{content:"CAFE";position:absolute;right:18px;bottom:-58px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
   font-size:210px;font-weight:700;color:rgba(255,255,255,.06);letter-spacing:.04em}
 .hero .kicker{color:#f3d38a;letter-spacing:.35em;font-size:13px}
 .hero h1{font-size:52px;line-height:1.25;margin:14px 0 10px;font-weight:700}
@@ -56,7 +56,7 @@ main{flex:1;min-width:0;padding:0 44px 80px}
 .cafe-letters .cl{flex:1;min-width:150px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);
   border-radius:14px;padding:16px;cursor:pointer;transition:transform .2s,background .2s}
 .cafe-letters .cl:hover{transform:translateY(-4px);background:rgba(255,255,255,.16)}
-.cafe-letters .cl b{display:block;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;font-size:34px;color:#f3d38a}
+.cafe-letters .cl b{display:block;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:34px;color:#f3d38a}
 .cafe-letters .cl i{display:block;font-style:normal;font-size:12.5px;color:#9db8b0;letter-spacing:.08em}
 .cafe-letters .cl span{font-size:14.5px;line-height:1.6;display:block;margin-top:6px}
 .cafe-letters .cl.open{background:#f3d38a;color:#122e2b}
@@ -69,7 +69,7 @@ main{flex:1;min-width:0;padding:0 44px 80px}
 /* ---------- sections ---------- */
 section.chapter{margin-top:64px;scroll-margin-top:20px}
 .chapter>.ch-head{display:flex;align-items:baseline;gap:16px;border-bottom:3px solid var(--teal);padding-bottom:10px}
-.chapter>.ch-head .no{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;font-size:44px;color:var(--amber);line-height:1}
+.chapter>.ch-head .no{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:44px;color:var(--amber);line-height:1}
 .chapter>.ch-head h2{font-size:32px;margin:0;line-height:1.3}
 .chapter>.ch-head .en{color:var(--ink2);font-size:13px;letter-spacing:.1em}
 .lead{font-size:17px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);
@@ -80,17 +80,17 @@ ul,ol{margin:8px 0;padding-left:26px}
 li{margin:6px 0}
 .rule{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden;box-shadow:var(--shadow)}
 .rule summary{cursor:pointer;list-style:none;padding:18px 22px;font-size:18px;font-weight:700;
-  font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;color:var(--teal);display:flex;gap:12px;align-items:baseline}
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;color:var(--teal);display:flex;gap:12px;align-items:baseline}
 .rule summary::-webkit-details-marker{display:none}
-.rule summary::before{content:"＋";color:var(--amber);font-size:20px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;flex:0 0 auto}
+.rule summary::before{content:"＋";color:var(--amber);font-size:20px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;flex:0 0 auto}
 .rule[open ] summary::before{content:"－"}
 .rule summary:hover{background:#fbf6e8}
 .rule .body{padding:0 22px 20px}
 .rule .body p,.rule .body li{font-size:16px}
-.tag{display:inline-block;font-size:12px;background:#e7efe9;color:var(--teal);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.tag{display:inline-block;font-size:12px;background:#e7efe9;color:var(--teal);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .tag.warn{background:#fbe9e4;color:var(--red)}
 .tag.ban{background:#a63a2e;color:#fff}
-.formula{background:#122e2b;color:#e8f3d8;border-radius:10px;padding:14px 18px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;
+.formula{background:#122e2b;color:#e8f3d8;border-radius:10px;padding:14px 18px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
   font-size:15px;overflow-x:auto;white-space:nowrap;margin:12px 0}
 .formula .cm{color:#8fd0c2}
 .callout{border-radius:12px;padding:16px 20px;margin:16px 0;font-size:15.5px;line-height:1.9}
@@ -124,11 +124,11 @@ td .neg{color:var(--red)}
 /* ---------- interactive demos ---------- */
 .demo{background:linear-gradient(180deg,#fffdf6,#fbf5e6);border:2px solid var(--amber2);border-radius:16px;
   padding:22px;margin:22px 0;box-shadow:var(--shadow)}
-.demo h4{margin:0 0 6px;font-size:19px;color:var(--teal);font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.demo h4{margin:0 0 6px;font-size:19px;color:var(--teal);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .demo .hint{font-size:13.5px;color:var(--ink2);margin-bottom:14px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .seg button{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:999px;
-  padding:8px 18px;font-size:14.5px;cursor:pointer;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+  padding:8px 18px;font-size:14.5px;cursor:pointer;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .seg button.on{background:var(--teal);color:#fff}
 .seg button:hover{background:#e7efe9}
 .bars{display:flex;align-items:flex-end;gap:14px;height:190px;padding:12px 6px 0;border-bottom:2px solid var(--teal)}
@@ -140,7 +140,7 @@ td .neg{color:var(--red)}
 .flag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
 .flag-cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
 .flag-cell b{display:block;font-size:14px}
-.flag-cell .v{font-size:26px;font-weight:700;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif;margin:6px 0}
+.flag-cell .v{font-size:26px;font-weight:700;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin:6px 0}
 .flag-cell .v.on{color:#1d7a4c}
 .flag-cell .v.off{color:#c9c0a8}
 .flag-cell.on{border-color:#1d7a4c;background:#eef7f0}
@@ -148,7 +148,7 @@ td .neg{color:var(--red)}
 input[type=range]{width:100%;accent-color:var(--teal)}
 .check-box{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
 .check-box label{font-size:14px;color:var(--ink2)}
-.check-box input{width:150px;padding:9px 12px;font-size:16px;border:2px solid var(--teal);border-radius:8px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.check-box input{width:150px;padding:9px 12px;font-size:16px;border:2px solid var(--teal);border-radius:8px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .check-result{font-size:19px;font-weight:700;margin-top:14px;padding:12px 16px;border-radius:10px}
 .check-result.good{background:#e2f3e8;color:#14532d}
 .check-result.bad{background:#fbe4e0;color:#7a1f14}
@@ -159,7 +159,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .mini-sheet .frm{color:#111}
 .mini-sheet .chk{color:#a63a2e;font-weight:700}
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.legend button{border:1px solid #cbbf9d;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13.5px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.legend button{border:1px solid #cbbf9d;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13.5px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .legend button.on{outline:3px solid var(--amber2)}
 .legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 
@@ -167,7 +167,7 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
 .flow .step{flex:1;min-width:120px;background:var(--teal);color:#fff;text-align:center;padding:16px 8px;font-size:15px;line-height:1.6}
 .flow .step:nth-child(odd){background:#17706a}
-.flow .step b{display:block;font-size:19px;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.flow .step b{display:block;font-size:19px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .flow .arr{align-self:center;color:var(--amber);font-size:26px;padding:0 6px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
 .kv .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -192,7 +192,7 @@ footer{margin-top:40px;color:var(--ink2);font-size:13.5px;text-align:center}
 @media print{aside#toc,#progress{display:none}.rule{break-inside:avoid}}
 /* ---------- teaching blocks ---------- */
 .teach{margin-top:16px;background:#f3efe0;border:1px dashed #c9b98a;border-radius:10px;padding:14px 18px}
-.teach .tt{display:inline-block;background:var(--teal);color:#fff;font-size:12.5px;border-radius:6px;padding:2px 10px;margin-bottom:8px;letter-spacing:.1em;font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+.teach .tt{display:inline-block;background:var(--teal);color:#fff;font-size:12.5px;border-radius:6px;padding:2px 10px;margin-bottom:8px;letter-spacing:.1em;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .teach p{margin:6px 0;font-size:15.5px}
 .teach b{color:var(--teal)}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -202,10 +202,10 @@ footer{margin-top:40px;color:var(--ink2);font-size:13.5px;text-align:center}
 @media(max-width:700px){.vs{grid-template-columns:1fr}}
 .src-note{font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:12px;margin-top:26px}
 /* ---------- unified font: 华文楷体 + Times New Roman ---------- */
-body,body *,button,input,select,textarea,option{font-family:"Times New Roman",Times,STKaiti,"Kaiti SC",KaiTi,serif}
+body,body *,button,input,select,textarea,option{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 
 </style>
-</head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23f7f0dd%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2748%27%20font-family%3D%27Times%20New%20Roman%2CTimes%2Cserif%27%20font-size%3D%2748%27%20font-weight%3D%27700%27%20fill%3D%27%23000%27%20text-anchor%3D%27middle%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFiElEQVR42u3da0xbVQDA8dvSgpRXoQFK2XTLjM7p3Ew2jbrIZmDRZOqc2/SLqbqJYdEMY+SDickS8ZXFRSK+lplFyeam7AmyJTyUsC28lAUymUB5OsNrHbBeQFrAD0hhhTHWHOjt5f/7BJf2cMv999x7KA/NQI9NAqaj5UsA4gBxgDhAHCAOEAeIA8QB4gBxAMQB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOqIXOt5++vKIqIWmrYr86GxIeyzuVxcwBEAdmTaOcP2/tdLpkWe7o7K63NZ07X5Gbl29rbJnrTxpiMGxMSkh8ct2K5fcsXbI4NCzEEBys0WgoQ1lxeBgZGcn5JT/tvQ9b267MxfiBgfp3Ut94K+XVyEgjHfhZHGMccr91x+68s0Vih42ICM85dnDtmtUU4MfXHKEhhiNZXz/+6Fqxwx74Zi9lqOGCVK/XZX6eLvA64KmN6zc9ncixV8lqZfm9d69edb+o0VKSrRx4VS1lV61cIWqoRx5+iAOvqjjuunORkHFMpsiI8DAOvKriiI42CRnHHBPNUVdbHMYIMU93ozGCo662OAwGg5BxQkKCOepqiyMoKFDQOEEcdbXFodfrBI2j56irLQ6tVitoHF5UU10cvFJKHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOEAeIAyAOEAeIA8QB4gBxgDhAHCAOzImMzAPBxmXBxmXWnanEgRu4/yW7Jc5MHJjQ29t3obRyPI4Y4sAN04bLNTweRyxxYMKJ02fdb8cRB9zk/v6CwhL3u8wcmJCTmz8wODgxc5iJA+OOZp92vx0VZRT1H3SJw+91dV0tKJo4p8QrZh1LHL536Mhx9zpFkqQ4xaxjicP3fjiUPfldCzMHxhSXlNZebpi8hZkD//vq2+89tjBzQJIkydbYkptX4LGRmQOSJEn7MvaPjIx4bGS1Aqm5pS3rcPbU7XFmZo4F74OPM5xOl8dGnS4gOtpEHD4zOur7faiovPjj0ZNTt5tjY7RaLXH4zNTT/DwbGnK++fb7o9NFqpzXY/0sDlEH1Tnk9O0D2ZP+WXXNn9N+yEIc3p4OxJwPJr/+Of9KzpdlZH53s48Sh/ezsZBxHLLsq4fQ0vr3y6/tnmEKJA4fx2G39/hk/+32nme2vNLR0TXDbbjm8PYZ7xDzjG9v75z/nb92rWfz9h31DU0z34yZw0s9vX1CxrnukLu77fO5503Nbes3bquovHjLWyrqO2D+FEdHZ5eooSr/qJ633S789dwTiVvq6htnc2OLxUwc3mhsahU1lMePUMzdqSR5V9qm562znKhCQwzhYaHE4Y3Sst9FDXXi1JmTk34VQLjubvtHn36xck1i1uFjs7+X0q5GJUnS+UUZBUUlTc1tAge07kxN35OWkmzV6QJEjdl33fFb8YXcvIKfj+cODv57u3e3KC8OzUCPTfmL2HUbNtdcuix85KVLFr+47dkHH7hvUXycyRQVHhYabLgjUB+o0wVoNJqb3cvlGpZl2SH3OxzylX/a/6qz1Tc0VdfUlldWTX0tbfZe2v7cwf37mDlug8s1/Pqud+eijLF1xCd7v1TII1XgzKHoa47iktKEpBd+ys6RFgCuOW4xSciy3Nl1ta6hsay8Ku9M4aXaOmnBiCcOD+UVVQlJWyUo6bcg/W8pq3oWC3Fg2kWjRmOOjVHcXil/KQtmDhAHiAPEAeIAcQDEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEARAHiAPEgbnyHzZme0I76bPWAAAAAElFTkSuQmCC"></head>
 <body>
 <div id="progress"></div>
 <div class="wrap">

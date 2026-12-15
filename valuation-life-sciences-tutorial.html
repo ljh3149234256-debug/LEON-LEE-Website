@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+
 <title>生命科学估值教程 · Valuation in Life Sciences</title>
 <style>
 :root{
@@ -26,10 +26,10 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;
+  font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
   font-size:17px;line-height:1.75;}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
-h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi",serif;line-height:1.35;color:var(--ink)}
+h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;line-height:1.35;color:var(--ink)}
 h2{font-size:1.65rem;margin:0 0 .4rem;border-bottom:3px solid var(--navy);padding-bottom:.45rem}
 h2 .en{display:block;font-size:.92rem;color:var(--muted);font-weight:400;letter-spacing:.02em}
 h3{font-size:1.22rem;margin:1.6rem 0 .5rem;color:var(--navy)}
@@ -37,7 +37,7 @@ h4{font-size:1.05rem;margin:1.2rem 0 .35rem}
 p{margin:.55rem 0}
 a{color:var(--navy2)}
 .small{font-size:.88rem;color:var(--muted)}
-.en-term{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+.en-term{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 strong{color:var(--ink)}
 
 /* ---------- layout ---------- */
@@ -47,7 +47,7 @@ nav.toc{position:sticky;top:14px;background:var(--paper);border:1px solid var(--
 nav.toc .toc-title{font-size:.8rem;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
 nav.toc a{display:block;padding:7px 6px;color:var(--ink);text-decoration:none;font-size:.93rem;border-radius:6px;line-height:1.45}
 nav.toc a:hover{background:var(--chip)}
-nav.toc a b{color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;margin-right:4px}
+nav.toc a b{color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin-right:4px}
 main{min-width:0}
 section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:26px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
 @media (max-width:860px){
@@ -85,13 +85,13 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:12px;
 .card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
 .card h4{margin-top:0}
 .stat{text-align:center;padding:16px 8px}
-.stat .num{font-size:1.7rem;font-weight:700;color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;line-height:1.2}
+.stat .num{font-size:1.7rem;font-weight:700;color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;line-height:1.2}
 .stat .lab{font-size:.86rem;color:var(--muted)}
 ul,ol{margin:.4rem 0 .8rem;padding-left:1.35em}
 li{margin:.28rem 0}
 figure{margin:16px 0}
 figcaption{font-size:.87rem;color:var(--muted);margin-top:6px;text-align:center}
-svg text{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+svg text{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 
 /* ---------- tables ---------- */
 .tblwrap{margin:14px 0}
@@ -100,7 +100,7 @@ caption{caption-side:top;text-align:left;font-weight:700;padding:6px 2px;color:v
 th,td{border:1px solid var(--line);padding:7px 8px;vertical-align:top;overflow-wrap:break-word}
 th{background:var(--navy);color:#fff;font-weight:700}
 @media (prefers-color-scheme: dark){th{background:#2a3a5c;color:#eaf0ff}}
-td.num,th.num{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+td.num,th.num{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 td.ctr,th.ctr{text-align:center}
 .tbl-note{font-size:.84rem;color:var(--muted);margin-top:5px}
 
@@ -108,7 +108,7 @@ td.ctr,th.ctr{text-align:center}
 .chart{margin:10px 0 4px}
 .barrow{display:grid;grid-template-columns:118px 1fr 74px;gap:8px;align-items:center;margin:5px 0;font-size:.88rem}
 .barrow .bl{line-height:1.3}
-.barrow .bv{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;font-weight:700}
+.barrow .bv{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-weight:700}
 .track{height:18px;background:var(--chip);border-radius:4px;position:relative}
 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--bar1)}
 .fill.gold{background:var(--bar2)} .fill.light{background:var(--bar3)}
@@ -122,7 +122,7 @@ td.ctr,th.ctr{text-align:center}
 .gtrack{height:22px;background:var(--chip);border-radius:4px;position:relative}
 .gbar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--bar1)}
 .gbar.g2{background:var(--bar2)} .gbar.g3{background:var(--teal)}
-.grow .gv{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+.grow .gv{text-align:right;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 @media (max-width:480px){.grow{grid-template-columns:92px 1fr 76px;font-size:.8rem}}
 
 /* ---------- waterfall ---------- */
@@ -130,7 +130,7 @@ td.ctr,th.ctr{text-align:center}
 .wf .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 .wf .bar{width:100%;max-width:74px;border-radius:6px 6px 0 0;background:var(--bar1)}
 .wf .bar.certain{background:var(--teal)} .wf .bar.prob{background:var(--bar3)} .wf .bar.roy{background:var(--bar2)}
-.wf .amt{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;font-weight:700;font-size:.92rem;margin-bottom:5px;text-align:center}
+.wf .amt{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-weight:700;font-size:.92rem;margin-bottom:5px;text-align:center}
 .wf-lab{display:flex;gap:10px;padding:0 6px}
 .wf-lab div{flex:1;text-align:center;font-size:.82rem;color:var(--muted);line-height:1.4}
 
@@ -140,12 +140,12 @@ td.ctr,th.ctr{text-align:center}
 @media (max-width:640px){.calc-grid{grid-template-columns:1fr}}
 .field{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
 .field label{font-size:.93rem}
-.field input{width:110px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--input-bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;font-size:1rem;text-align:right}
+.field input{width:110px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--input-bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:1rem;text-align:right}
 .field .unit{font-size:.8rem;color:var(--muted);width:34px}
 .calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
 @media (max-width:640px){.calc-out{grid-template-columns:1fr}}
 .outbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
-.outbox .v{font-size:1.55rem;font-weight:700;font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;color:var(--navy)}
+.outbox .v{font-size:1.55rem;font-weight:700;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;color:var(--navy)}
 .outbox.neg .v{color:var(--red)}
 .outbox .l{font-size:.85rem;color:var(--muted)}
 button.calcbtn{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:14px}
@@ -156,7 +156,7 @@ details .ans{border-top:1px dashed var(--line);padding:10px 0 12px;font-size:.96
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;font-size:.92rem}
 .flow .step{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:7px 11px}
 .flow .arr{color:var(--gold);font-weight:700}
-.toc-num{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+.toc-num{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 footer{color:var(--muted);font-size:.88rem;text-align:center;padding:10px 0 30px}
 
 /* ---------- illustrations & dynamic ---------- */
@@ -179,12 +179,12 @@ footer{color:var(--muted);font-size:.88rem;text-align:center;padding:10px 0 30px
 .phase-panel .pp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
 @media (max-width:640px){.phase-panel .pp-grid{grid-template-columns:1fr}}
 .phase-panel .pp-cell{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;text-align:center}
-.phase-panel .pp-cell .v{font-size:1.25rem;font-weight:700;color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif}
+.phase-panel .pp-cell .v{font-size:1.25rem;font-weight:700;color:var(--navy);font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 .phase-panel .pp-cell .l{font-size:.82rem;color:var(--muted)}
 .cum-track{height:14px;background:var(--chip);border-radius:99px;overflow:hidden;margin-top:6px}
 .cum-fill{height:100%;background:var(--teal);border-radius:99px;transition:width .8s ease}
 .cf-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.cf-readout{font-family:"Times New Roman",Times,"STKaiti","华文楷体","KaiTi","楷体",serif;font-weight:700;color:var(--navy)}
+.cf-readout{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-weight:700;color:var(--navy)}
 @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.35}}
 .live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--teal);margin-right:6px;animation:pulse-dot 1.6s infinite}
 @media (prefers-reduced-motion: reduce){
@@ -194,7 +194,7 @@ footer{color:var(--muted);font-size:.88rem;text-align:center;padding:10px 0 30px
   html{scroll-behavior:auto}
 }
 </style>
-</head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23f7f0dd%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2748%27%20font-family%3D%27Times%20New%20Roman%2CTimes%2Cserif%27%20font-size%3D%2748%27%20font-weight%3D%27700%27%20fill%3D%27%23000%27%20text-anchor%3D%27middle%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFiElEQVR42u3da0xbVQDA8dvSgpRXoQFK2XTLjM7p3Ew2jbrIZmDRZOqc2/SLqbqJYdEMY+SDickS8ZXFRSK+lplFyeam7AmyJTyUsC28lAUymUB5OsNrHbBeQFrAD0hhhTHWHOjt5f/7BJf2cMv999x7KA/NQI9NAqaj5UsA4gBxgDhAHCAOEAeIA8QB4gBxAMQB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOqIXOt5++vKIqIWmrYr86GxIeyzuVxcwBEAdmTaOcP2/tdLpkWe7o7K63NZ07X5Gbl29rbJnrTxpiMGxMSkh8ct2K5fcsXbI4NCzEEBys0WgoQ1lxeBgZGcn5JT/tvQ9b267MxfiBgfp3Ut94K+XVyEgjHfhZHGMccr91x+68s0Vih42ICM85dnDtmtUU4MfXHKEhhiNZXz/+6Fqxwx74Zi9lqOGCVK/XZX6eLvA64KmN6zc9ncixV8lqZfm9d69edb+o0VKSrRx4VS1lV61cIWqoRx5+iAOvqjjuunORkHFMpsiI8DAOvKriiI42CRnHHBPNUVdbHMYIMU93ozGCo662OAwGg5BxQkKCOepqiyMoKFDQOEEcdbXFodfrBI2j56irLQ6tVitoHF5UU10cvFJKHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOEAeIAyAOEAeIA8QB4gBxgDhAHCAOzImMzAPBxmXBxmXWnanEgRu4/yW7Jc5MHJjQ29t3obRyPI4Y4sAN04bLNTweRyxxYMKJ02fdb8cRB9zk/v6CwhL3u8wcmJCTmz8wODgxc5iJA+OOZp92vx0VZRT1H3SJw+91dV0tKJo4p8QrZh1LHL536Mhx9zpFkqQ4xaxjicP3fjiUPfldCzMHxhSXlNZebpi8hZkD//vq2+89tjBzQJIkydbYkptX4LGRmQOSJEn7MvaPjIx4bGS1Aqm5pS3rcPbU7XFmZo4F74OPM5xOl8dGnS4gOtpEHD4zOur7faiovPjj0ZNTt5tjY7RaLXH4zNTT/DwbGnK++fb7o9NFqpzXY/0sDlEH1Tnk9O0D2ZP+WXXNn9N+yEIc3p4OxJwPJr/+Of9KzpdlZH53s48Sh/ezsZBxHLLsq4fQ0vr3y6/tnmEKJA4fx2G39/hk/+32nme2vNLR0TXDbbjm8PYZ7xDzjG9v75z/nb92rWfz9h31DU0z34yZw0s9vX1CxrnukLu77fO5503Nbes3bquovHjLWyrqO2D+FEdHZ5eooSr/qJ633S789dwTiVvq6htnc2OLxUwc3mhsahU1lMePUMzdqSR5V9qm562znKhCQwzhYaHE4Y3Sst9FDXXi1JmTk34VQLjubvtHn36xck1i1uFjs7+X0q5GJUnS+UUZBUUlTc1tAge07kxN35OWkmzV6QJEjdl33fFb8YXcvIKfj+cODv57u3e3KC8OzUCPTfmL2HUbNtdcuix85KVLFr+47dkHH7hvUXycyRQVHhYabLgjUB+o0wVoNJqb3cvlGpZl2SH3OxzylX/a/6qz1Tc0VdfUlldWTX0tbfZe2v7cwf37mDlug8s1/Pqud+eijLF1xCd7v1TII1XgzKHoa47iktKEpBd+ys6RFgCuOW4xSciy3Nl1ta6hsay8Ku9M4aXaOmnBiCcOD+UVVQlJWyUo6bcg/W8pq3oWC3Fg2kWjRmOOjVHcXil/KQtmDhAHiAPEAeIAcQDEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEARAHiAPEgbnyHzZme0I76bPWAAAAAElFTkSuQmCC"></head>
 <body>
 <div class="progressbar" id="progressbar" aria-hidden="true"></div>
 <div class="wrap">

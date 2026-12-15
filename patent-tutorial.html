@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
+    
     <title>专利网页教程</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
@@ -55,7 +55,7 @@
       }
       body{
         margin:0; background:var(--bg); color:var(--ink);
-        font-family:"Times New Roman", Times, "STKaiti", "华文楷体", "KaiTi", "楷体", serif;
+        font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
         font-size:18px; line-height:1.85;
       }
       ::selection{ background:var(--seal); color:#fff; }
@@ -106,7 +106,7 @@
         border-left:3px solid transparent;
       }
       .toc li a .no{
-        font-family:"Times New Roman",serif; color:var(--seal); font-weight:700; min-width:1.4em;
+        font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; color:var(--seal); font-weight:700; min-width:1.4em;
       }
       .toc li a:hover{ background:var(--paper2); }
       .toc li a.active{ border-left-color:var(--seal); background:var(--seal-soft); font-weight:700; }
@@ -122,7 +122,7 @@
         margin:0 0 4px; font-size:30px; line-height:1.4; letter-spacing:.02em;
       }
       section.chapter > h2 .chno{
-        font-family:"Times New Roman",serif; color:var(--seal); margin-right:.35em;
+        font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; color:var(--seal); margin-right:.35em;
       }
       .ch-sub{ color:var(--ink-soft); margin:0 0 20px; font-size:17px; }
       h3{ font-size:22px; margin:28px 0 8px; line-height:1.5; }
@@ -131,7 +131,7 @@
       ul, ol{ margin:8px 0 12px; padding-left:1.5em; }
       li{ margin:5px 0; }
       b, strong{ color:var(--ink); }
-      .en{ font-family:"Times New Roman",serif; }
+      .en{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; }
       a{ color:var(--navy); }
       a:hover{ color:var(--seal); }
 
@@ -162,7 +162,7 @@
         border:1px solid var(--line); padding:9px 12px; vertical-align:top; text-align:left;
       }
       table.tbl thead th{ background:var(--navy-soft); font-weight:700; }
-      table.tbl td.num, table.tbl th.num{ text-align:right; font-family:"Times New Roman",serif; }
+      table.tbl td.num, table.tbl th.num{ text-align:right; font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; }
       table.tbl caption{ caption-side:top; text-align:left; font-weight:700; padding-bottom:6px; }
 
       /* ---------- 流程 ---------- */
@@ -174,7 +174,7 @@
       .flow .step:first-child{ border-radius:8px 0 0 8px; }
       .flow .step:last-child{ border-radius:0 8px 8px 0; }
       .flow .step + .step{ border-left:none; }
-      .flow .step .when{ font-family:"Times New Roman",serif; color:var(--seal); font-weight:700; font-size:15px; display:block; }
+      .flow .step .when{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; color:var(--seal); font-weight:700; font-size:15px; display:block; }
       .flow .step .what{ font-weight:700; display:block; margin:2px 0; }
       .flow .step .desc{ font-size:14.5px; color:var(--ink-soft); line-height:1.55; display:block; }
       .flow .step::after{
@@ -219,8 +219,8 @@
         border:1.5px solid var(--navy); border-radius:8px; background:var(--paper);
         padding:10px 14px; min-width:150px; flex:1 1 150px; color:var(--ink);
       }
-      .fam-node .cc{ font-family:"Times New Roman",serif; font-weight:700; font-size:20px; color:var(--navy); display:block; }
-      .fam-node .pn{ font-family:"Times New Roman",serif; font-size:15px; color:var(--ink-soft); display:block; }
+      .fam-node .cc{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; font-weight:700; font-size:20px; color:var(--navy); display:block; }
+      .fam-node .pn{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; font-size:15px; color:var(--ink-soft); display:block; }
       .fam-node .tag{ font-size:13.5px; color:var(--seal); display:block; margin-top:2px; }
       .fam-node[aria-pressed="true"]{ background:var(--navy); }
       .fam-node[aria-pressed="true"] .cc, .fam-node[aria-pressed="true"] .pn{ color:#fff; }
@@ -229,10 +229,10 @@
         border:1px solid var(--line); border-radius:8px; background:var(--paper2);
         padding:16px 20px; margin-top:10px; min-height:120px;
       }
-      .fam-detail h4{ margin:0 0 6px; font-size:19px; font-family:"Times New Roman",serif; }
+      .fam-detail h4{ margin:0 0 6px; font-size:19px; font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; }
       .fam-detail dl{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 20px; margin:8px 0; }
       .fam-detail dt{ font-size:14px; color:var(--ink-soft); letter-spacing:.1em; }
-      .fam-detail dd{ margin:0; font-weight:700; font-family:"Times New Roman",serif; }
+      .fam-detail dd{ margin:0; font-weight:700; font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; }
 
       /* ---------- 计算器 ---------- */
       .calc{
@@ -243,7 +243,7 @@
       .calc .row{ display:flex; flex-wrap:wrap; gap:14px 22px; align-items:end; }
       .calc label{ display:block; font-size:15px; color:var(--ink-soft); }
       .calc input[type="date"]{
-        font-family:"Times New Roman",serif; font-size:17px; padding:7px 10px;
+        font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; font-size:17px; padding:7px 10px;
         border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink);
         min-height:40px;
       }
@@ -252,7 +252,7 @@
         background:var(--seal); color:#fff; border:none; border-radius:6px; min-height:40px;
       }
       .calc .out{ margin-top:14px; font-size:17.5px; }
-      .calc .out b{ font-family:"Times New Roman",serif; }
+      .calc .out b{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; }
       .calc .out .big{ font-size:21px; color:var(--seal); }
 
       /* ---------- 悬崖图 ---------- */
@@ -261,8 +261,8 @@
       .cliff .bar-name{ font-weight:700; font-size:16px; text-align:right; }
       .cliff .bar-track{ background:var(--paper2); border:1px solid var(--line); border-radius:5px; height:30px; position:relative; overflow:hidden; }
       .cliff .bar-fill{ height:100%; width:0; transition:width 1.1s ease; }
-      .cliff .bar-date{ font-family:"Times New Roman",serif; font-size:15.5px; color:var(--ink-soft); }
-      .cliff .axis{ display:flex; justify-content:space-between; font-family:"Times New Roman",serif; font-size:13.5px; color:var(--ink-soft); margin:2px 102px 0 128px; }
+      .cliff .bar-date{ font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; font-size:15.5px; color:var(--ink-soft); }
+      .cliff .axis{ display:flex; justify-content:space-between; font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; font-size:13.5px; color:var(--ink-soft); margin:2px 102px 0 128px; }
 
       /* ---------- 自测 ---------- */
       .quiz-item{ border:1px solid var(--line); border-radius:8px; padding:16px 20px; margin:14px 0; background:var(--paper); }
@@ -320,7 +320,7 @@
         }
       }
     </style>
-  </head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23f7f0dd%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2748%27%20font-family%3D%27Times%20New%20Roman%2CTimes%2Cserif%27%20font-size%3D%2748%27%20font-weight%3D%27700%27%20fill%3D%27%23000%27%20text-anchor%3D%27middle%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFiElEQVR42u3da0xbVQDA8dvSgpRXoQFK2XTLjM7p3Ew2jbrIZmDRZOqc2/SLqbqJYdEMY+SDickS8ZXFRSK+lplFyeam7AmyJTyUsC28lAUymUB5OsNrHbBeQFrAD0hhhTHWHOjt5f/7BJf2cMv999x7KA/NQI9NAqaj5UsA4gBxgDhAHCAOEAeIA8QB4gBxAMQB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOqIXOt5++vKIqIWmrYr86GxIeyzuVxcwBEAdmTaOcP2/tdLpkWe7o7K63NZ07X5Gbl29rbJnrTxpiMGxMSkh8ct2K5fcsXbI4NCzEEBys0WgoQ1lxeBgZGcn5JT/tvQ9b267MxfiBgfp3Ut94K+XVyEgjHfhZHGMccr91x+68s0Vih42ICM85dnDtmtUU4MfXHKEhhiNZXz/+6Fqxwx74Zi9lqOGCVK/XZX6eLvA64KmN6zc9ncixV8lqZfm9d69edb+o0VKSrRx4VS1lV61cIWqoRx5+iAOvqjjuunORkHFMpsiI8DAOvKriiI42CRnHHBPNUVdbHMYIMU93ozGCo662OAwGg5BxQkKCOepqiyMoKFDQOEEcdbXFodfrBI2j56irLQ6tVitoHF5UU10cvFJKHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOEAeIAyAOEAeIA8QB4gBxgDhAHCAOzImMzAPBxmXBxmXWnanEgRu4/yW7Jc5MHJjQ29t3obRyPI4Y4sAN04bLNTweRyxxYMKJ02fdb8cRB9zk/v6CwhL3u8wcmJCTmz8wODgxc5iJA+OOZp92vx0VZRT1H3SJw+91dV0tKJo4p8QrZh1LHL536Mhx9zpFkqQ4xaxjicP3fjiUPfldCzMHxhSXlNZebpi8hZkD//vq2+89tjBzQJIkydbYkptX4LGRmQOSJEn7MvaPjIx4bGS1Aqm5pS3rcPbU7XFmZo4F74OPM5xOl8dGnS4gOtpEHD4zOur7faiovPjj0ZNTt5tjY7RaLXH4zNTT/DwbGnK++fb7o9NFqpzXY/0sDlEH1Tnk9O0D2ZP+WXXNn9N+yEIc3p4OxJwPJr/+Of9KzpdlZH53s48Sh/ezsZBxHLLsq4fQ0vr3y6/tnmEKJA4fx2G39/hk/+32nme2vNLR0TXDbbjm8PYZ7xDzjG9v75z/nb92rWfz9h31DU0z34yZw0s9vX1CxrnukLu77fO5503Nbes3bquovHjLWyrqO2D+FEdHZ5eooSr/qJ633S789dwTiVvq6htnc2OLxUwc3mhsahU1lMePUMzdqSR5V9qm562znKhCQwzhYaHE4Y3Sst9FDXXi1JmTk34VQLjubvtHn36xck1i1uFjs7+X0q5GJUnS+UUZBUUlTc1tAge07kxN35OWkmzV6QJEjdl33fFb8YXcvIKfj+cODv57u3e3KC8OzUCPTfmL2HUbNtdcuix85KVLFr+47dkHH7hvUXycyRQVHhYabLgjUB+o0wVoNJqb3cvlGpZl2SH3OxzylX/a/6qz1Tc0VdfUlldWTX0tbfZe2v7cwf37mDlug8s1/Pqud+eijLF1xCd7v1TII1XgzKHoa47iktKEpBd+ys6RFgCuOW4xSciy3Nl1ta6hsay8Ku9M4aXaOmnBiCcOD+UVVQlJWyUo6bcg/W8pq3oWC3Fg2kWjRmOOjVHcXil/KQtmDhAHiAPEAeIAcQDEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEARAHiAPEgbnyHzZme0I76bPWAAAAAElFTkSuQmCC"></head>
   <body>
     <header class="masthead">
       <div class="masthead-inner">

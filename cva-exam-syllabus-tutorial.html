@@ -4,13 +4,13 @@
 <style>
 :root{--ink:#17233e;--navy:#1d3a6e;--gold:#e8a317;--gold2:#c77f0a;--paper:#f7f2e7;--card:#fffdf6;--line:#d8cdb4;--mut:#5c6470;--teal:#0f766e}
 *{box-sizing:border-box}input,button,select,textarea{font-family:inherit}html{scroll-behavior:smooth}
-body{margin:0;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;background:var(--paper);color:#22252c;line-height:1.75}
-h1,h2,h3,.serif{font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif}
+body{margin:0;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;background:var(--paper);color:#22252c;line-height:1.75}
+h1,h2,h3,.serif{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
 a{color:var(--navy)}
 .layout{display:flex;max-width:1280px;margin:0 auto}
 aside{position:sticky;top:0;height:100vh;overflow:auto;width:264px;flex:0 0 264px;background:var(--ink);color:#e8e4d8;padding:22px 16px 40px}
-aside .brand{font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;font-size:20px;color:var(--gold);line-height:1.4;border-bottom:2px solid var(--gold);padding-bottom:12px}
-aside .brand small{display:block;font-size:12px;color:#b9c0cf;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;margin-top:6px}
+aside .brand{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:20px;color:var(--gold);line-height:1.4;border-bottom:2px solid var(--gold);padding-bottom:12px}
+aside .brand small{display:block;font-size:12px;color:#b9c0cf;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;margin-top:6px}
 aside nav{margin-top:14px;font-size:14px}
 aside nav a{display:block;color:#dfe3ea;text-decoration:none;padding:6px 8px;border-radius:6px;line-height:1.5}
 aside nav a:hover,aside nav a.on{background:#2a3f66;color:#fff}
@@ -65,7 +65,7 @@ tfoot td{font-weight:700;background:#f3ead2}
 .toolbar input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px}
 .toolbar button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;cursor:pointer}
 #progress{font-weight:700;color:var(--navy)}
-.formula{background:#f3ead2;border-radius:8px;padding:10px 14px;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;font-size:16px;margin:10px 0;overflow-x:auto}
+.formula{background:#f3ead2;border-radius:8px;padding:10px 14px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;font-size:16px;margin:10px 0;overflow-x:auto}
 .ex{background:#fbf7ea;border:1px dashed var(--gold2);border-radius:12px;padding:6px 18px 14px;margin:16px 0}
 .ex h4{color:var(--gold2);margin-top:12px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
@@ -73,7 +73,7 @@ tfoot td{font-weight:700;background:#f3ead2}
 .kv b{font-size:26px;color:var(--navy);display:block}
 footer{color:var(--mut);font-size:13.5px;margin-top:26px}
 @media(max-width:860px){.layout{flex-direction:column}aside{position:static;height:auto;width:100%;flex:none}aside nav{display:none}main{padding:0 16px 40px}.hero{margin:0 -16px 20px;padding:30px 20px}.hero h1{font-size:26px}section{padding:18px}.bar-row{grid-template-columns:110px 1fr 44px}.calc .grid{grid-template-columns:1fr}}
-</style></head><body>
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23f7f0dd%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2748%27%20font-family%3D%27Times%20New%20Roman%2CTimes%2Cserif%27%20font-size%3D%2748%27%20font-weight%3D%27700%27%20fill%3D%27%23000%27%20text-anchor%3D%27middle%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFiElEQVR42u3da0xbVQDA8dvSgpRXoQFK2XTLjM7p3Ew2jbrIZmDRZOqc2/SLqbqJYdEMY+SDickS8ZXFRSK+lplFyeam7AmyJTyUsC28lAUymUB5OsNrHbBeQFrAD0hhhTHWHOjt5f/7BJf2cMv999x7KA/NQI9NAqaj5UsA4gBxgDhAHCAOEAeIA8QB4gBxAMQB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOqIXOt5++vKIqIWmrYr86GxIeyzuVxcwBEAdmTaOcP2/tdLpkWe7o7K63NZ07X5Gbl29rbJnrTxpiMGxMSkh8ct2K5fcsXbI4NCzEEBys0WgoQ1lxeBgZGcn5JT/tvQ9b267MxfiBgfp3Ut94K+XVyEgjHfhZHGMccr91x+68s0Vih42ICM85dnDtmtUU4MfXHKEhhiNZXz/+6Fqxwx74Zi9lqOGCVK/XZX6eLvA64KmN6zc9ncixV8lqZfm9d69edb+o0VKSrRx4VS1lV61cIWqoRx5+iAOvqjjuunORkHFMpsiI8DAOvKriiI42CRnHHBPNUVdbHMYIMU93ozGCo662OAwGg5BxQkKCOepqiyMoKFDQOEEcdbXFodfrBI2j56irLQ6tVitoHF5UU10cvFJKHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOEAeIAyAOEAeIA8QB4gBxgDhAHCAOzImMzAPBxmXBxmXWnanEgRu4/yW7Jc5MHJjQ29t3obRyPI4Y4sAN04bLNTweRyxxYMKJ02fdb8cRB9zk/v6CwhL3u8wcmJCTmz8wODgxc5iJA+OOZp92vx0VZRT1H3SJw+91dV0tKJo4p8QrZh1LHL536Mhx9zpFkqQ4xaxjicP3fjiUPfldCzMHxhSXlNZebpi8hZkD//vq2+89tjBzQJIkydbYkptX4LGRmQOSJEn7MvaPjIx4bGS1Aqm5pS3rcPbU7XFmZo4F74OPM5xOl8dGnS4gOtpEHD4zOur7faiovPjj0ZNTt5tjY7RaLXH4zNTT/DwbGnK++fb7o9NFqpzXY/0sDlEH1Tnk9O0D2ZP+WXXNn9N+yEIc3p4OxJwPJr/+Of9KzpdlZH53s48Sh/ezsZBxHLLsq4fQ0vr3y6/tnmEKJA4fx2G39/hk/+32nme2vNLR0TXDbbjm8PYZ7xDzjG9v75z/nb92rWfz9h31DU0z34yZw0s9vX1CxrnukLu77fO5503Nbes3bquovHjLWyrqO2D+FEdHZ5eooSr/qJ633S789dwTiVvq6htnc2OLxUwc3mhsahU1lMePUMzdqSR5V9qm562znKhCQwzhYaHE4Y3Sst9FDXXi1JmTk34VQLjubvtHn36xck1i1uFjs7+X0q5GJUnS+UUZBUUlTc1tAge07kxN35OWkmzV6QJEjdl33fFb8YXcvIKfj+cODv57u3e3KC8OzUCPTfmL2HUbNtdcuix85KVLFr+47dkHH7hvUXycyRQVHhYabLgjUB+o0wVoNJqb3cvlGpZl2SH3OxzylX/a/6qz1Tc0VdfUlldWTX0tbfZe2v7cwf37mDlug8s1/Pqud+eijLF1xCd7v1TII1XgzKHoa47iktKEpBd+ys6RFgCuOW4xSciy3Nl1ta6hsay8Ku9M4aXaOmnBiCcOD+UVVQlJWyUo6bcg/W8pq3oWC3Fg2kWjRmOOjVHcXil/KQtmDhAHiAPEAeIAcQDEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEARAHiAPEgbnyHzZme0I76bPWAAAAAElFTkSuQmCC"></head><body>
 <div class="layout">
 <aside><div class="brand">CVA 注册估值师<br>知识教程<small>Certified Valuation Analyst · 按 2026 考试大纲的章节结构编排</small></div>
 <nav id="toc">

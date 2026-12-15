@@ -4,17 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+
 <title>Scalable Bioprocessing and Bioreactors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+
+
 <style>
 :root{
  --bg:#f5f2ea; --bg2:#efe9db; --card:#fffdf7; --ink:#1e2a25; --ink2:#43534b;
  --line:#d9d2bf; --teal:#0d6b57; --teal-soft:#dcebe2; --amber:#b85c14; --amber-soft:#f6e3cd;
- --red:#a33327; --red-soft:#f3dcd6; --mono:'Spline Sans Mono',ui-monospace,monospace;
- --serif:'Times New Roman','Noto Serif SC',serif; --sans:'Times New Roman','Noto Serif SC',serif;
+ --red:#a33327; --red-soft:#f3dcd6; --mono:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+ --serif:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif; --sans:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
  }
  @media (prefers-color-scheme: dark){
 :root{ --bg:#111613; --bg2:#171d19; --card:#1a211c; --ink:#e9e7db; --ink2:#a9b4a9;
@@ -197,7 +197,7 @@
 .impeller,.bubble,.flowline{animation:none}
  }
 </style>
-</head>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20fill%3D%27%23f7f0dd%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2748%27%20font-family%3D%27Times%20New%20Roman%2CTimes%2Cserif%27%20font-size%3D%2748%27%20font-weight%3D%27700%27%20fill%3D%27%23000%27%20text-anchor%3D%27middle%27%3EL%3C%2Ftext%3E%3C%2Fsvg%3E"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFiElEQVR42u3da0xbVQDA8dvSgpRXoQFK2XTLjM7p3Ew2jbrIZmDRZOqc2/SLqbqJYdEMY+SDickS8ZXFRSK+lplFyeam7AmyJTyUsC28lAUymUB5OsNrHbBeQFrAD0hhhTHWHOjt5f/7BJf2cMv999x7KA/NQI9NAqaj5UsA4gBxgDhAHCAOEAeIA8QB4gBxAMQB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOqIXOt5++vKIqIWmrYr86GxIeyzuVxcwBEAdmTaOcP2/tdLpkWe7o7K63NZ07X5Gbl29rbJnrTxpiMGxMSkh8ct2K5fcsXbI4NCzEEBys0WgoQ1lxeBgZGcn5JT/tvQ9b267MxfiBgfp3Ut94K+XVyEgjHfhZHGMccr91x+68s0Vih42ICM85dnDtmtUU4MfXHKEhhiNZXz/+6Fqxwx74Zi9lqOGCVK/XZX6eLvA64KmN6zc9ncixV8lqZfm9d69edb+o0VKSrRx4VS1lV61cIWqoRx5+iAOvqjjuunORkHFMpsiI8DAOvKriiI42CRnHHBPNUVdbHMYIMU93ozGCo662OAwGg5BxQkKCOepqiyMoKFDQOEEcdbXFodfrBI2j56irLQ6tVitoHF5UU10cvFJKHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QB4gCIA8QB4gBxgDhAHCAOEAeIA8QBEAeIA8QB4gBxgDhAHCAOEAeIAyAOEAeIA8QB4gBxgDhAHCAOzImMzAPBxmXBxmXWnanEgRu4/yW7Jc5MHJjQ29t3obRyPI4Y4sAN04bLNTweRyxxYMKJ02fdb8cRB9zk/v6CwhL3u8wcmJCTmz8wODgxc5iJA+OOZp92vx0VZRT1H3SJw+91dV0tKJo4p8QrZh1LHL536Mhx9zpFkqQ4xaxjicP3fjiUPfldCzMHxhSXlNZebpi8hZkD//vq2+89tjBzQJIkydbYkptX4LGRmQOSJEn7MvaPjIx4bGS1Aqm5pS3rcPbU7XFmZo4F74OPM5xOl8dGnS4gOtpEHD4zOur7faiovPjj0ZNTt5tjY7RaLXH4zNTT/DwbGnK++fb7o9NFqpzXY/0sDlEH1Tnk9O0D2ZP+WXXNn9N+yEIc3p4OxJwPJr/+Of9KzpdlZH53s48Sh/ezsZBxHLLsq4fQ0vr3y6/tnmEKJA4fx2G39/hk/+32nme2vNLR0TXDbbjm8PYZ7xDzjG9v75z/nb92rWfz9h31DU0z34yZw0s9vX1CxrnukLu77fO5503Nbes3bquovHjLWyrqO2D+FEdHZ5eooSr/qJ633S789dwTiVvq6htnc2OLxUwc3mhsahU1lMePUMzdqSR5V9qm562znKhCQwzhYaHE4Y3Sst9FDXXi1JmTk34VQLjubvtHn36xck1i1uFjs7+X0q5GJUnS+UUZBUUlTc1tAge07kxN35OWkmzV6QJEjdl33fFb8YXcvIKfj+cODv57u3e3KC8OzUCPTfmL2HUbNtdcuix85KVLFr+47dkHH7hvUXycyRQVHhYabLgjUB+o0wVoNJqb3cvlGpZl2SH3OxzylX/a/6qz1Tc0VdfUlldWTX0tbfZe2v7cwf37mDlug8s1/Pqud+eijLF1xCd7v1TII1XgzKHoa47iktKEpBd+ys6RFgCuOW4xSciy3Nl1ta6hsay8Ku9M4aXaOmnBiCcOD+UVVQlJWyUo6bcg/W8pq3oWC3Fg2kWjRmOOjVHcXil/KQtmDhAHiAPEAeIAcQDEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEAeIAiAPEAeIAcYA4QBwgDhAHiAPEARAHiAPEgbnyHzZme0I76bPWAAAAAElFTkSuQmCC"></head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
@@ -407,20 +407,20 @@
  <line x1="84" y1="126" x2="692" y2="126" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
  <line x1="84" y1="166" x2="692" y2="166" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
  <line x1="84" y1="206" x2="692" y2="206" stroke="var(--line)" stroke-width="1"/>
- <text x="76" y="50" font-size="12" fill="var(--ink2)" text-anchor="end" font-family="var(--mono)">200%</text>
- <text x="76" y="90" font-size="12" fill="var(--ink2)" text-anchor="end" font-family="var(--mono)">150%</text>
- <text x="76" y="130" font-size="12" fill="var(--ink2)" text-anchor="end" font-family="var(--mono)">100%</text>
- <text x="76" y="170" font-size="12" fill="var(--ink2)" text-anchor="end" font-family="var(--mono)">50%</text>
- <text x="76" y="210" font-size="12" fill="var(--ink2)" text-anchor="end" font-family="var(--mono)">0%</text>
+ <text x="76" y="50" font-size="12" fill="var(--ink2)" text-anchor="end" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>200%</text>
+ <text x="76" y="90" font-size="12" fill="var(--ink2)" text-anchor="end" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>150%</text>
+ <text x="76" y="130" font-size="12" fill="var(--ink2)" text-anchor="end" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>100%</text>
+ <text x="76" y="170" font-size="12" fill="var(--ink2)" text-anchor="end" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>50%</text>
+ <text x="76" y="210" font-size="12" fill="var(--ink2)" text-anchor="end" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>0%</text>
  <line x1="84" y1="30" x2="84" y2="206" stroke="var(--line)"/>
  <line x1="84" y1="206" x2="692" y2="206" stroke="var(--line)"/>
- <text x="84" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">0</text>
- <text x="185" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">15</text>
- <text x="287" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">30</text>
- <text x="388" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">45</text>
- <text x="490" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">60</text>
- <text x="591" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">75</text>
- <text x="692" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">90</text>
+ <text x="84" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>0</text>
+ <text x="185" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>15</text>
+ <text x="287" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>30</text>
+ <text x="388" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>45</text>
+ <text x="490" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>60</text>
+ <text x="591" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>75</text>
+ <text x="692" y="224" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>90</text>
  <text x="692" y="246" font-size="12.5" fill="var(--ink2)" text-anchor="end">Time (days)</text>
  <path id="mode-line-cont" d="M84 126 H692" fill="none" stroke="var(--red)" stroke-width="2" opacity="0.18" style="transition:opacity .3s ease"/>
  <path id="mode-line-perf" d="M84 126 H692" fill="none" stroke="var(--amber)" stroke-width="2" opacity="0.18" style="transition:opacity .3s ease"/>
@@ -482,19 +482,19 @@
  <line x1="287" y1="16" x2="287" y2="206" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
  <line x1="424" y1="16" x2="424" y2="206" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
  <line x1="562" y1="16" x2="562" y2="206" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
- <text x="150" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">1×</text>
- <text x="287" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">2×</text>
- <text x="424" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">5×</text>
- <text x="562" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">20×</text>
+ <text x="150" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>1×</text>
+ <text x="287" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>2×</text>
+ <text x="424" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>5×</text>
+ <text x="562" y="226" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>20×</text>
  <text x="140" y="52" font-size="13.5" fill="var(--ink)" text-anchor="end">Tip speed </text>
  <rect x="150" y="36" width="165" height="24" rx="3" fill="var(--teal)"/>
- <text x="323" y="53" font-size="13" fill="var(--ink)" font-family="var(--mono)">×2.2</text>
+ <text x="323" y="53" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>×2.2</text>
  <text x="140" y="102" font-size="13.5" fill="var(--ink)" text-anchor="end">Mixing time</text>
  <rect x="150" y="86" width="274" height="24" rx="3" fill="var(--teal)"/>
- <text x="432" y="103" font-size="13" fill="var(--ink)" font-family="var(--mono)">×5</text>
+ <text x="432" y="103" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>×5</text>
  <text x="140" y="152" font-size="13.5" fill="var(--ink)" text-anchor="end">Reynolds no. </text>
  <rect x="150" y="136" width="434" height="24" rx="3" fill="var(--amber)"/>
- <text x="592" y="153" font-size="13" fill="var(--ink)" font-family="var(--mono)">×22</text>
+ <text x="592" y="153" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>×22</text>
  <text x="140" y="196" font-size="13.5" fill="var(--ink)" text-anchor="end">CO₂ stripping</text>
  <rect x="150" y="180" width="60" height="24" rx="3" fill="var(--red)"/>
  <text x="218" y="197" font-size="13" fill="var(--ink)">Falls sharply ↓</text>
@@ -553,20 +553,20 @@
  <line x1="400" y1="14" x2="400" y2="222" stroke="var(--line)" stroke-dasharray="3 4"/>
  <line x1="502" y1="14" x2="502" y2="222" stroke="var(--line)" stroke-dasharray="3 4"/>
  <line x1="604" y1="14" x2="604" y2="222" stroke="var(--line)" stroke-dasharray="3 4"/>
- <text x="298" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">2</text>
- <text x="400" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">4</text>
- <text x="502" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">6</text>
- <text x="604" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family="var(--mono)">8 g/L</text>
+ <text x="298" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>2</text>
+ <text x="400" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>4</text>
+ <text x="502" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>6</text>
+ <text x="604" y="240" font-size="12" fill="var(--ink2)" text-anchor="middle" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>8 g/L</text>
  <text x="186" y="46" font-size="13.5" fill="var(--ink)" text-anchor="end">1975–1998</text>
  <rect x="196" y="30" width="102" height="24" rx="3" fill="var(--teal)" opacity="0.45"/>
- <text x="306" y="47" font-size="13" fill="var(--ink)" font-family="var(--mono)">&lt;1–2 g/L · demand &lt;1 t/yr · 5 mAbs</text>
+ <text x="306" y="47" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>&lt;1–2 g/L · demand &lt;1 t/yr · 5 mAbs</text>
  <text x="186" y="96" font-size="13.5" fill="var(--ink)" text-anchor="end">1999–2019</text>
  <rect x="298" y="80" width="153" height="24" rx="3" fill="var(--teal)" opacity="0.7"/>
- <text x="459" y="97" font-size="13" fill="var(--ink)" font-family="var(--mono)">2–5 g/L</text>
+ <text x="459" y="97" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>2–5 g/L</text>
  <text x="306" y="120" font-size="12.5" fill="var(--ink2)">Demand 1–3 t/yr · 79 mAbs</text>
  <text x="186" y="146" font-size="13.5" fill="var(--ink)" text-anchor="end">2020–2023</text>
  <rect x="451" y="130" width="153" height="24" rx="3" fill="var(--teal)"/>
- <text x="612" y="147" font-size="13" fill="var(--ink)" font-family="var(--mono)">5–8 g/L</text>
+ <text x="612" y="147" font-size="13" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>5–8 g/L</text>
  <text x="461" y="170" font-size="12.5" fill="var(--ink2)">Demand 3–8 t/yr · 44 mAbs</text>
  <text x="186" y="196" font-size="13.5" fill="var(--ink)" text-anchor="end">2024+</text>
  <rect x="604" y="180" width="86" height="24" rx="3" fill="var(--amber)"/>
@@ -776,13 +776,13 @@
  <line x1="150" y1="196" x2="690" y2="196" stroke="var(--line)"/>
  <text x="140" y="52" font-size="13.5" fill="var(--ink)" text-anchor="end">0.5 g/L</text>
  <rect x="150" y="34" width="496" height="26" rx="3" fill="var(--red)"/>
- <text x="654" y="52" font-size="13.5" fill="var(--ink)" font-family="var(--mono)">$124/g</text>
+ <text x="654" y="52" font-size="13.5" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>$124/g</text>
  <text x="140" y="112" font-size="13.5" fill="var(--ink)" text-anchor="end">2 g/L</text>
  <rect x="150" y="94" width="132" height="26" rx="3" fill="var(--amber)"/>
- <text x="290" y="112" font-size="13.5" fill="var(--ink)" font-family="var(--mono)">$33/g</text>
+ <text x="290" y="112" font-size="13.5" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>$33/g</text>
  <text x="140" y="172" font-size="13.5" fill="var(--ink)" text-anchor="end">5 g/L</text>
  <rect x="150" y="154" width="64" height="26" rx="3" fill="var(--teal)"/>
- <text x="222" y="172" font-size="13.5" fill="var(--ink)" font-family="var(--mono)">$16/g</text>
+ <text x="222" y="172" font-size="13.5" fill="var(--ink)" font-family='Times New Roman,STKaiti,华文楷体,KaiTi,serif'>$16/g</text>
  <text x="150" y="222" font-size="12.5" fill="var(--ink2)">Same plant, same fixed spend per batch: titer 0.5 → 5 g/L (×10) cuts cost per gram to about 1/8</text>
  </svg>
  <p class="note">Source: Kelley B. mAbs 2009 model, via a ProteinIQ summary<span class="tag warn">Secondary summary </span>. The same data, stated differently: at titers ≥2 g/L, cost runs about $50–100/g. The absolute values are 2009 dollars — orders of magnitude only; the direction of the conclusion (fixed costs dominate, titer is the first lever) still holds today. This is also why the titer curve in Chapter 5 is a history of falling costs, and why the first question in any CDMO quotation is always "what's your titer?"</p>
