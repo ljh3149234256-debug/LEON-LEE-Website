@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>BioNTech 尽职调查报告</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      :root{
+        --bg:#f7f5f1; --surface:#ffffff; --surface2:#efece5; --ink:#1c2430; --ink2:#4a5568; --ink3:#718096;
+        --line:#ddd6c9; --accent:#0e6b5c; --accent-ink:#0a4f43; --amber:#9a6a12; --amber-bg:#faf0d7;
+        --red:#a52a21; --red-bg:#f9e8e5; --green:#1d6f42; --green-bg:#e4f2e8; --blue:#2b5f8a; --blue-bg:#e6eef6;
+        --chart-line:#0e6b5c; --chart-grid:#d8d2c4; --chip:#e9e4d8;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#14171c; --surface:#1d2129; --surface2:#232833; --ink:#e8e6e0; --ink2:#b6bcc8; --ink3:#8b93a3;
+          --line:#333a47; --accent:#3fbfa8; --accent-ink:#7fd8c6; --amber:#e0aa4e; --amber-bg:#3a2f16;
+          --red:#e08a80; --red-bg:#3d201c; --green:#7cc79b; --green-bg:#1d3325; --blue:#8db8dd; --blue-bg:#1e2c3d;
+          --chart-line:#3fbfa8; --chart-grid:#333a47; --chip:#2a2f3a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+        font-size:16px; line-height:1.75;
+      }
+      .wrap{ max-width:1060px; margin:0 auto; padding:0 20px 80px; }
+      h1,h2,h3{ font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif; line-height:1.35; }
+      h2{ font-size:1.55rem; margin:0 0 6px; padding-top:8px; }
+      h3{ font-size:1.13rem; margin:26px 0 8px; }
+      p{ margin:8px 0; }
+      a{ color:var(--accent-ink); text-decoration:underline; text-underline-offset:3px; }
+      a:hover{ text-decoration-thickness:2px; }
+      .small{ font-size:.86rem; color:var(--ink2); }
+      .tiny{ font-size:.78rem; color:var(--ink3); }
+      section{ margin-top:52px; }
+      .sec-head{ border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:16px; display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+      .sec-no{ font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.8rem; color:var(--accent-ink); letter-spacing:.08em; }
+      /* header */
+      header.report-head{ padding:44px 0 8px; }
+      .kicker{ font-size:.82rem; letter-spacing:.22em; color:var(--accent-ink); font-weight:600; }
+      header.report-head h1{ font-size:2.35rem; margin:10px 0 4px; }
+      .subtitle{ font-size:1.06rem; color:var(--ink2); margin:0 0 18px; }
+      .meta-row{ display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.88rem; color:var(--ink2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0; }
+      .meta-row b{ color:var(--ink); font-weight:600; }
+      /* stat strip */
+      .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:22px 0 4px; }
+      .stat{ background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+      .stat .lab{ font-size:.78rem; color:var(--ink3); letter-spacing:.04em; }
+      .stat .val{ font-size:1.42rem; font-weight:700; font-variant-numeric:tabular-nums; margin:2px 0; }
+      .stat .sub{ font-size:.8rem; color:var(--ink2); }
+      .neg{ color:var(--red); } .pos{ color:var(--green); }
+      /* nav */
+      nav.toc{ position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); margin:0 -20px; padding:0 20px; }
+      nav.toc ul{ display:flex; gap:4px; overflow-x:auto; list-style:none; margin:0; padding:8px 0; scrollbar-width:none; }
+      nav.toc ul::-webkit-scrollbar{ display:none; }
+      nav.toc a{ display:block; white-space:nowrap; padding:8px 12px; min-height:36px; font-size:.88rem; color:var(--ink2); text-decoration:none; border-radius:6px; }
+      nav.toc a:hover{ background:var(--surface2); color:var(--ink); }
+      /* callouts */
+      .callout{ border-radius:10px; padding:14px 18px; margin:16px 0; font-size:.95rem; }
+      .callout.amber{ background:var(--amber-bg); }
+      .callout.red{ background:var(--red-bg); }
+      .callout.green{ background:var(--green-bg); }
+      .callout.blue{ background:var(--blue-bg); }
+      .callout b.tag{ display:inline-block; font-size:.75rem; letter-spacing:.1em; margin-right:8px; }
+      /* verdict grid */
+      .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:16px 0; }
+      .panel{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+      .panel h3{ margin-top:0; }
+      .panel ul{ margin:6px 0 2px; padding-left:20px; }
+      .panel li{ margin:5px 0; }
+      ul.tight{ padding-left:20px; margin:8px 0; }
+      ul.tight li{ margin:5px 0; }
+      /* tables */
+      .table-wrap{ margin:14px 0; }
+      table{ width:100%; border-collapse:collapse; font-size:.92rem; background:var(--surface); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+      th,td{ padding:9px 12px; text-align:right; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; vertical-align:top; }
+      th:first-child,td:first-child{ text-align:left; }
+      th{ background:var(--surface2); font-weight:600; font-size:.85rem; }
+      tr:last-child td{ border-bottom:none; }
+      td.txt, th.txt{ text-align:left; }
+      .rowhl td{ background:var(--surface2); font-weight:600; }
+      .negv{ color:var(--red); }
+      /* chart */
+      .chart-box{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 16px 8px; margin:16px 0; }
+      .chart-box svg{ width:100%; height:auto; display:block; }
+      .legend{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:.8rem; color:var(--ink2); padding:6px 2px 10px; }
+      .legend .dot{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:baseline; }
+      /* timeline */
+      .timeline{ list-style:none; margin:10px 0; padding:0; }
+      .timeline li{ display:grid; grid-template-columns:118px 118px 1fr; gap:14px; padding:12px 4px; border-bottom:1px solid var(--line); }
+      .timeline .date{ font-weight:600; font-variant-numeric:tabular-nums; font-size:.9rem; }
+      .timeline .move{ font-weight:700; font-variant-numeric:tabular-nums; font-size:.92rem; }
+      .timeline .evt{ font-size:.93rem; color:var(--ink2); }
+      .timeline .evt b{ color:var(--ink); }
+      /* asset cards */
+      .asset{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+      .asset .a-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; margin-bottom:4px; }
+      .asset .a-name{ font-size:1.08rem; font-weight:700; }
+      .chip{ display:inline-block; background:var(--chip); border-radius:999px; padding:2px 10px; font-size:.76rem; color:var(--ink2); }
+      .chip.stage{ background:var(--blue-bg); color:var(--blue); }
+      .chip.risk{ background:var(--red-bg); color:var(--red); }
+      .chip.good{ background:var(--green-bg); color:var(--green); }
+      /* steps */
+      ol.steps{ padding-left:22px; margin:10px 0; }
+      ol.steps li{ margin:8px 0; }
+      /* sources */
+      .sources{ font-size:.86rem; color:var(--ink2); }
+      .sources li{ margin:6px 0; overflow-wrap:anywhere; }
+      footer{ margin-top:60px; border-top:1px solid var(--line); padding-top:16px; font-size:.82rem; color:var(--ink3); }
+      @media (max-width:760px){
+        .stats{ grid-template-columns:1fr 1fr; }
+        .two-col{ grid-template-columns:1fr; }
+        header.report-head h1{ font-size:1.8rem; }
+        .timeline li{ grid-template-columns:96px 1fr; }
+        .timeline .evt{ grid-column:1 / -1; }
+      }
+      @media (max-width:640px){
+        table.stack thead{ display:none; }
+        table.stack tr{ display:block; border-bottom:2px solid var(--line); }
+        table.stack td{ display:flex; justify-content:space-between; gap:16px; text-align:right; border-bottom:1px dotted var(--line); }
+        table.stack td::before{ content:attr(data-label); text-align:left; color:var(--ink3); font-size:.82rem; padding-right:8px; }
+        table.stack td.lbl{ font-weight:700; background:var(--surface2); justify-content:flex-start; }
+        table.stack td.lbl::before{ content:""; }
+        table.stack tr:last-child{ border-bottom:none; }
+      }
+    </style>
+  </head>
+  <body>
+  <div class="wrap">
+
+    <header class="report-head">
+      <div class="kicker">尽职调查报告 · DUE DILIGENCE</div>
+      <h1>BioNTech SE（NASDAQ: BNTX）</h1>
+      <p class="subtitle">从新冠疫苗现金牛到肿瘤管线豪赌：一家手握 €162 亿现金、却连续两年亏损的公司，正在创始人离场的同时完成史上最激进的一次转型。</p>
+      <div class="meta-row">
+        <span>报告基准日 <b>2026 年 11 月 11 日</b></span>
+        <span>股价 <b>$87.21</b>（2026-11-10 收盘）</span>
+        <span>币种 <b>欧元（财务）/ 美元（股价）</b></span>
+        <span>数据来源 <b>公司财报、SEC 文件与公开市场数据（文末附链接）</b></span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="lab">市值</div><div class="val">≈ $21.6–22.8bn</div><div class="sub">247.9m 股 × $87.21 计算值约 $21.6bn；数据商口径 $21.70–22.78bn</div></div>
+        <div class="stat"><div class="lab">现金 + 证券投资（2026-09-30）</div><div class="val">€16.16bn</div><div class="sub">折约 $18–19bn，约占计算市值（$21.6bn）的 85% 上下；有息负债可忽略（D/E 约 0.01–0.02）</div></div>
+        <div class="stat"><div class="lab">过去一年股价</div><div class="val neg">−15.15%</div><div class="sub">$103.14（2025-11-07）→ $87.51（2026-11-09）；52 周区间 $79.52–124.00</div></div>
+        <div class="stat"><div class="lab">分析师一致目标价</div><div class="val">$122.27</div><div class="sub">MarketBeat「适度买入」，较现价约 +40%；Q3 后单家目标价已下修至 $106–125</div></div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="报告目录">
+      <ul>
+        <li><a href="#company">公司全面介绍</a></li>
+        <li><a href="#summary">执行摘要</a></li>
+        <li><a href="#price">股价与重大事件</a></li>
+        <li><a href="#financials">财务分析</a></li>
+        <li><a href="#cashflow">现金流与 Capex</a></li>
+        <li><a href="#valuation">估值</a></li>
+        <li><a href="#pipeline">管线深度分析</a></li>
+        <li><a href="#legal">专利与法务</a></li>
+        <li><a href="#industry">行业与竞争</a></li>
+        <li><a href="#business">业务与经营</a></li>
+        <li><a href="#mgmt">管理层与前瞻</a></li>
+        <li><a href="#catalysts">未来关键时间点</a></li>
+        <li><a href="#open">未决问题</a></li>
+        <li><a href="#sources">主要来源</a></li>
+      </ul>
+    </nav>
+
+    <section id="company">
+      <div class="sec-head"><span class="sec-no">01</span><h2>公司全面介绍：一家从大学实验室长出来的 mRNA 公司</h2></div>
+      <p><b>BioNTech SE</b>（全名 Biopharmaceutical New Technologies）2008 年创立于德国 Mainz（美因茨），总部位于 An der Goldgrube 12, 55131 Mainz，实行德国双层制治理（管理委员会 + 监事会）。它是一家学术 spin-out：创立初衷是个体化癌症免疫治疗，mRNA 癌症疫苗才是原始主业，新冠疫苗是 2020 年的一次平台转用。公司自述定位为「全球下一代免疫治疗公司」，以 mRNA 技术为核心，叠加下一代免疫调节剂、ADC、靶向治疗与 CAR-T/细胞治疗等多种模态，主攻肿瘤、兼顾传染病；战略目标是<b>到 2030 年成为拥有多个获批产品的多产品公司</b>，而非单一疫苗公司。截至 2025 年 12 月 31 日，集团共 54 家公司（上年 41 家），增长主要来自 2025 年的并购（CureVac、BioNTech China）。</p>
+      <h3>创始人与前一家公司</h3>
+      <p>创始人为夫妻科学家 <b>Uğur Şahin（沙欣，CEO）与 Özlem Türeci（图雷吉，CMO）</b>，以及他们的导师、免疫学家 Christoph Huber（人物细节主要来自公开资料整理，未逐项对照公司官网高管简历）。Şahin 在科隆大学与萨尔大学学医，2000 年加入美因茨大学，2006 年成为实验肿瘤学教授；2010 年联合创立非营利转化肿瘤学研究所 TRON，2018 年联合创立 HI-TRON。Türeci 1992 年获萨尔大学医学学位，2002 年在美因茨完成教授资格论文，2018 年起任 BioNTech 首席医学官。</p>
+      <p>在 BioNTech 之前，三人于 <b>2001 年联合创立 Ganymed Pharmaceuticals</b>，开发靶向 Claudin 18.2 的单抗 zolbetuximab（后商品名 Vyloy）。<b>2016 年 Ganymed 以预付约 €4.22 亿、总对价最高约 €12.82 亿（含里程碑）出售给日本安斯泰来</b>，同年 12 月 20 日交割；zolbetuximab 后于 2024 年在美/欧/日获批。创立 BioNTech 时，Strüngmann 兄弟（Hexal 创始人）的投资工具提供了约 €1.5 亿种子资金。</p>
+      <h3>关键节点</h3>
+      <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td class="txt"><b>2008</b></td><td class="txt">Mainz 创立 BioNTech</td></tr>
+          <tr><td class="txt"><b>2010</b></td><td class="txt">创立 TRON 转化肿瘤学研究所</td></tr>
+          <tr><td class="txt"><b>2014 起</b></td><td class="txt">先后与 Eli Lilly、Genmab、Sanofi、Genentech、Genevant 等达成合作</td></tr>
+          <tr><td class="txt"><b>2018 年 8 月</b></td><td class="txt">与辉瑞达成流感 mRNA 疫苗合作（新冠合作的前身；该日期为公开报道口径，未核实原始公告）</td></tr>
+          <tr><td class="txt"><b>2019-10-10</b></td><td class="txt"><b>纳斯达克 IPO</b>（见下）</td></tr>
+          <tr><td class="txt"><b>2020-03-17</b></td><td class="txt">与辉瑞宣布合作开发新冠 mRNA 疫苗</td></tr>
+          <tr><td class="txt"><b>2020-11-09</b></td><td class="txt">宣布 III 期中期有效率约 90%</td></tr>
+          <tr><td class="txt"><b>2020-12-02 / 12-11</b></td><td class="txt">英国 MHRA 全球首个临时紧急使用授权；美国 FDA 紧急使用授权</td></tr>
+          <tr><td class="txt"><b>2021-08-23</b></td><td class="txt">FDA 正式批准 BLA（16 岁及以上），为首个获 FDA 完全批准的新冠疫苗</td></tr>
+          <tr><td class="txt"><b>2021 年</b></td><td class="txt">Comirnaty 收入使全年营收达约 €189 亿（精确数未核实年报）</td></tr>
+          <tr><td class="txt"><b>2023 年 1 月</b></td><td class="txt">与英国政府达成多年合作，目标到 2030 年让最多 10,000 名患者获得个体化 mRNA 癌症免疫治疗</td></tr>
+          <tr><td class="txt"><b>2023 年 7 月</b></td><td class="txt">以 £5.62 亿（约 $6.82 亿）收购英国 AI 公司 InstaDeep</td></tr>
+          <tr><td class="txt"><b>2024-11-13</b></td><td class="txt">宣布收购 Biotheus（$8 亿 + 最高 $1.5 亿里程碑），2025 年 2 月完成</td></tr>
+          <tr><td class="txt"><b>2025-06-12</b></td><td class="txt">宣布以约 $12.5 亿全股票收购 CureVac；2025 年 12 月 18 日完成交割</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>2019 年纳斯达克 IPO</h3>
+      <p><b>2019 年 10 月 10 日于纳斯达克全球精选市场上市，代码 BNTX，形式为美国存托股份（ADS），1 ADS = 1 普通股。发行价 $15.00/ADS，发行 1,000 万股 ADS，募资总额 $1.50 亿。</b>原计划发行 1,320 万股、定价区间 $18–20，后下调区间并缩减规模，按 $15 定价对应市值约 $34 亿；主承销商为 J.P. Morgan、BofA Merrill Lynch、UBS、SVB Leerink；上市首日收盘 $14.24，下跌约 5%。（个别数据库将募资记为 $1.55 亿，与官方口径不一致，以 $1.50 亿为准。）</p>
+      <h3>业务模式与收入构成</h3>
+      <p>肿瘤是当前战略重心，三大支柱为：① mRNA 癌症免疫治疗（FixVac 现货疫苗与个体化新抗原疫苗 autogene cevumeran）；② 下一代免疫调节剂（核心为 pumitamig/BNT327，与 BMS 合作）；③ 靶向治疗/ADC 与 CAR-T。公司目标是 2026 年底前有 15 项肿瘤 III 期试验在研。传染病端唯一上市产品是 Comirnaty，其余项目多靠战略合作与外部资助（盖茨基金会、CEPI）推进（详见管线章节）。</p>
+      <p>收入分三类：<b>(1) 新冠疫苗收入</b>——向辉瑞的直接销售 + 德国境内销售 + 辉瑞境外毛利分成；<b>(2) 对外许可收入</b>——主要是 BMS pumitamig 合作的预付款/不可撤销付款确认及其他授权里程碑；<b>(3) 其他销售/收入</b>——如肽产品（JPT）等小额业务。<b>2026 年 Q3 是结构剧变的样本</b>：总收入 €12.892 亿中，新冠疫苗 €5.543 亿（同比下降 35%），对外许可 €6.83 亿（其中 BMS pumitamig €6.13 亿，因 BMS 合作首个解约选择权到期而确认；另一授权里程碑 €0.70 亿），其他 €0.519 亿——单季最大收入来源已不是疫苗，而是合作合同款。前九个月口径：疫苗 €6.732 亿，BMS €6.13 亿。</p>
+      <p><b>与辉瑞的合作模式（核心条款已核实）</b>：2020 年 3 月 17 日宣布、4 月 9 日公布细节。辉瑞支付 <b>$1.85 亿首付款</b>（$0.72 亿现金 + $1.13 亿股权投资），BioNTech 另有资格获得最高 $5.63 亿里程碑（潜在总对价 $7.48 亿）；<b>开发成本 50/50 分摊</b>（初期辉瑞垫付 100%，BioNTech 在商业化期间偿还其 50%）；<b>商业化后毛利 50/50 分成（中国除外）</b>；中国市场与复星医药合作，BioNTech 获约 35%–40% 毛利分成。收入确认上，德国境内销售直接计入 BioNTech 收入，德国以外仅通过 50% 毛利分成体现。<b>生产分工在 2026 年逆转</b>：自 2026 年底起 Comirnaty 供应将全部由辉瑞以其既有产能负责，BioNTech 退出新冠疫苗自主商业化生产（见重组一节）。</p>
+      <h3>全球布局与产能</h3>
+      <p><b>德国</b>：Mainz（总部/研发/生产）、Berlin、München、Halle、Idar-Oberstein、Marburg、Tübingen（原 CureVac）、Neuried/Martinsried；<b>英国</b>：London、Cambridge（2025 年 5 月宣布新建研发中心，英国政府 10 年最高 £1.29 亿资助，BioNTech 计划 10 年投资最高 £10 亿）；<b>美国</b>：Cambridge, MA（北美总部）、Gaithersburg, MD、Berkeley Heights, NJ、San Diego, CA；另有奥地利 Vienna、新加坡（亚洲总部/生产）、上海、伊斯坦布尔、澳大利亚墨尔本（2026 年 10 月 21 日在 La Trobe 大学 Bundoora 校区启用临床规模 mRNA 生产与研发设施，采用 BioNTainer 模块化技术）与卢旺达基加利（BioNTainer）。重组前的主要生产基地为 Marburg（2020 年 11 月自 Novartis 收购，mRNA 疫苗生产主力）、Idar-Oberstein（细胞治疗与临床批量 mRNA）、Tübingen、Mainz、新加坡，以及 Berlin 的 JPT Peptide Technologies（定制多肽，已出售，见下）。</p>
+      <h3>员工规模（口径差异需注明）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">时点</th><th class="txt">人数</th><th class="txt">口径与来源</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">2024-12-31</td><td>6,946</td><td class="txt">2025 年报（集团员工总数）</td></tr>
+          <tr><td class="txt"><b>2025-12-31</b></td><td><b>8,052</b>（其中 BioNTech SE 本体 3,840；2025 年平均 7,464）</td><td class="txt"><b>2025 年报——应以此为准</b></td></tr>
+          <tr><td class="txt">2025-12-31</td><td>7,807</td><td class="txt">StockAnalysis / MarketBeat 等数据库，与年报不一致，差异原因未核实</td></tr>
+          <tr><td class="txt">2026 年 5 月前后</td><td>约 8,400</td><td class="txt">路透社等 2026-05-05 引公司发言人——媒体引述约数，非财报精确时点数</td></tr>
+          <tr><td class="txt">2026-06-30 精确数</td><td>未核实</td><td class="txt">Q2 2026 财报未在本次检索中披露该时点精确员工数</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>2026 年 5 月 5 日重组</h3>
+      <ul class="tight">
+        <li><b>关闭基地</b>：德国 Idar-Oberstein、Marburg、Tübingen（原 CureVac 基地）与新加坡生产基地；官方表述为「退出运营」并为每个基地探索出售（部分或全部），探索期至 2026 年三季度末。原计划：新加坡 2027 年一季度结束运营，三处德国基地 2027 年底前退出。</li>
+        <li><b>裁员规模</b>：影响<b>最多约 1,860 个岗位</b>，约占当时约 8,400 名员工的 22%，主要在德国（官方用词为「up to approximately 1,860 positions」，非已确定的精确裁员数）。</li>
+        <li><b>节约目标</b>：全面实施后 <b>2029 年实现约 €5 亿经常性年度节约</b>，逐步爬坡；不含外包生产、产能转移与退出成本。原因：新冠疫苗需求下滑导致的产能过剩、并购整合与合作伙伴产能承接；资金重新配置至肿瘤管线商业化。</li>
+        <li><b>配套资本动作</b>：同日宣布最高 $10 亿 ADS 回购计划（至 2027 年 5 月 6 日）；截至 2026 年 9 月 30 日已回购 5,037,452 股 ADS，均价 $91.98，总对价 $4.633 亿。</li>
+        <li><b>2026 年 9 月后续</b>：出售探索期结束时<b>未能为 Marburg、Idar-Oberstein 与 Tübingen 找到买家，公司决定关闭</b>；JPT Peptide Technologies（柏林）则于 2026 年 8 月 27 日宣布出售给 DUBAG 基金 advised fund，全部员工留任。修订后的关闭节奏（据 Pharma Manufacturing 2026-09-29 报道，未核实公司官方后续公告原文）：Tübingen 2027 年底、Marburg 2028 年初、Idar-Oberstein 2028 年底结束运营。</li>
+        <li>另注：2025 年 3 月公司曾宣布另一轮裁员计划（2027 年前裁 950–1,350 人）；该计划与 2026 年 5 月 1,860 人计划是包含还是替代关系，<b>未核实</b>，不宜合并计算。</li>
+      </ul>
+      <h3>管理层与治理</h3>
+      <p><b>创始人离任（2026 年 3 月 10 日宣布）</b>：Şahin 与 Türeci 将在现有服务协议期满后、<b>2026 年底前</b>离开管理委员会，转入两人新创立的一家独立生物技术公司，专注下一代 mRNA 创新；新公司拥有独立资源、运营与融资，BioNTech 计划向其出让相关权利与 mRNA 技术，作为对价预计获得<b>少数股权 + 里程碑 + 特许权使用费</b>（少数股权比例未在公告摘要中核实）；预计 2026 年上半年末前签署有约束力的协议。宣布当日 ADS 大跌（媒体报道称约 20% 以上、约 18 个月最大单日跌幅，具体数字为媒体口径，未核实交易所收盘数据）。<b>新公司名称「Arife」、两人保留约 16% BioNTech 股份等说法来自 2026 年 9 月媒体报道（引 Handelsblatt），未经 BioNTech 官方确认</b>；截至 2026 年 11 月 11 日，最终约束性协议是否已公布未核实。</p>
+      <p><b>新任 CEO Guido Oelkers（2026 年 8 月 3 日任命）</b>：监事会任命其为管理委员会成员兼 CEO，<b>最迟 2027 年 2 月 1 日上任</b>。据公司官方新闻稿：工商管理博士（阿德莱德大学），德国公民，将常驻 Mainz；生物技术与制药行业 30 余年经验；<b>2017 年起任瑞典罕见病药企 Sobi 的 CEO，九个财年（2017–2026）任内收入增长逾四倍</b>（此为官方定性表述，Sobi 收入起止绝对值未核实）；此前任 BSN Medical、Gambro、Invida 的 CEO 及 Nycomed、DKSH、Aventis 中国、Hoechst 高管。在 Oelkers 到任前，公司沿当前路线继续执行（2026 年 8 月 4 日 Q2 电话会）。<b>Türeci 的 CMO 继任者截至 2026 年 11 月 11 日未见官方任命公告。</b></p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">姓名</th><th class="txt">职务</th><th class="txt">备注</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">Ugur Sahin</td><td class="txt">CEO 兼联合创始人（至 2026 年底）</td><td class="txt">见上</td></tr>
+          <tr><td class="txt">Özlem Türeci</td><td class="txt">CMO 兼联合创始人（至 2026 年底）</td><td class="txt">继任者未公布</td></tr>
+          <tr><td class="txt">Ramón Zapata-Gomez</td><td class="txt">CFO（2025 年 7 月 1 日上任）</td><td class="txt">接替退休的 Jens Holstein；此前任 Novartis 全球生物医学研究组织 CFO</td></tr>
+          <tr><td class="txt">Sierk Poetting</td><td class="txt">COO</td><td class="txt">2025 年报列为管理委员会成员</td></tr>
+          <tr><td class="txt">James Ryan</td><td class="txt">首席法务官兼首席商务官</td><td class="txt">2023 年起任该职</td></tr>
+          <tr><td class="txt">Annemarie Hanekamp</td><td class="txt">首席商务官（CCO）</td><td class="txt">出席 Q2/Q3 2026 电话会问答</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">管理委员会截至 2025 年 12 月 31 日为 6 名成员（2025 年报；2026 年 7 月一份外部文件列出 7 个姓名，口径不一致，差异未核实）。监事会主席为 Helmut Jeggle（任职起始年份各来源冲突，未核实，不采用）；监事会 6 名成员，副主席 Ulrich Wandschneider。</p>
+      <h3>财务快照（已逐项核对）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">指标</th><th class="txt">数值</th><th class="txt">来源</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">Q3 2026 营收</td><td><b>€12.892 亿</b>（同比 €15.189 亿，−15.1%）</td><td class="txt">Q3 2026 新闻稿（2026-11-03）</td></tr>
+          <tr><td class="txt">Q3 2026 净利润（IFRS）/ 调整后</td><td>€1.845 亿（EPS €0.73）/ €4.409 亿（EPS €1.76）</td><td class="txt">同上</td></tr>
+          <tr><td class="txt">2026 前九月营收 / 净亏损</td><td>€15.129 亿 / <span class="negv">€(11.682) 亿</span>（每股亏损 €4.63）</td><td class="txt">同上</td></tr>
+          <tr><td class="txt">Q3 2026 研发费用（IFRS）</td><td>€7.481 亿（调整后 €5.785 亿）；前九月 €18.561 亿</td><td class="txt">同上</td></tr>
+          <tr><td class="txt">FY2025 营收 / 净亏损</td><td>€28.699 亿 / <span class="negv">€(11.361) 亿</span>（每股亏损 €4.70；调整后净亏损 €1.171 亿）</td><td class="txt">全年新闻稿（2026-03-10）</td></tr>
+          <tr><td class="txt">现金 + 有价证券（2026-09-30）</td><td><b>€161.638 亿</b>（现金 €102.008 亿 + 流动证券 €43.902 亿 + 非流动证券 €15.728 亿）</td><td class="txt">Q3 2026 新闻稿</td></tr>
+          <tr><td class="txt">在外流通股</td><td>247,928,180 股（不含库存股 11,099,307 股）</td><td class="txt">同上</td></tr>
+          <tr><td class="txt">2026 全年营收指引</td><td>€17–19 亿（11 月 3 日更新；年初为 €20–23 亿）；调整后研发指引 €20–23 亿</td><td class="txt">同上</td></tr>
+          <tr><td class="txt">下次财报</td><td>Q4/全年 2026 业绩预定 2027 年 3 月 2 日（据媒体引 Q3 文件，未核实官网日历）</td><td class="txt">ad-hoc-news（2026-11-08）</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="sec-head"><span class="sec-no">02</span><h2>执行摘要</h2></div>
+      <p>BioNTech 正处在公司历史上最剧烈的一次身份切换中。新冠疫苗 Comirnaty 带来的收入从 2021 年峰值（当年总收入 €19.0bn 量级）一路滑落：2025 年总收入 €28.70 亿，2026 年指引仅 €17–19 亿，且其中越来越大的份额来自合作授权而非产品销售。公司把赌注押在三条肿瘤主线上——PD-L1×VEGF-A 双抗 <b>pumitamig（BNT327，与 BMS 合作）</b>、个体化 mRNA 新抗原疫苗 <b>BNT122</b>、以及与 DualityBio 合作的 <b>ADC 组合</b>——但三条线在 2026 年都经历了实质性挫折或仍远离读出：BNT122 结直肠癌 II 期因无效性与总生存失衡被终止、BNT113 头颈癌 PFS 未达终点、pumitamig 的关键肺癌读出要等到 2028–2029 年。</p>
+      <p>与此同时，治理层面发生了地震：<b>联合创始人 CEO Ugur Sahin 与 CMO Özlem Türeci 于 2026 年 3 月 10 日宣布将于 2026 年底离任</b>，另行创办一家新一代 mRNA 公司；继任者 Guido Oelkers（前 Sobi CEO）已于 2026 年 8 月 3 日获任命，最迟 2027 年 2 月 1 日上任。公司 2026 年 5 月宣布关闭德国三地及新加坡共四个站点、影响多达 1,860 个岗位（约占员工总数 22%），目标 2029 年前每年节省约 €5 亿，并推出 $10 亿回购计划。</p>
+      <p>支撑这一切的是资产负债表：<b>€161.6 亿现金及证券投资、几乎无债务</b>。扣除净现金后，市场给整个管线与经营业务的定价（企业价值）仅约 €58 亿至 $126 亿（各数据商口径差异很大，见估值章节）——换言之，当前股价的大部分由现金背书，管线只被赋予了有限的期权价值。这既是安全边际，也是市场对转型成功率的定价。</p>
+      <div class="two-col">
+        <div class="panel">
+          <h3>核心支撑因素</h3>
+          <ul>
+            <li><b>现金堡垒</b>：€16.16bn 现金及证券（折约 $18–19bn，约占市值八成以上），流动比率 8.55，下行保护强。</li>
+            <li><b>BMS 交易验证 pumitamig</b>：$15 亿预付款 + $20 亿无条件周年付款（至 2028 年）+ 最高 $76 亿里程碑，50:50 成本/利润分成；其中 €6.13 亿已在 2026 年 Q3 确认收入。</li>
+            <li><b>Gotistobart 亮眼数据</b>：PRESERVE-003 一阶段中位 OS 18.5 vs 10.0 个月（HR 0.56），鳞状 NSCLC 三期推进中。</li>
+            <li><b>专利战局势逆转</b>：Moderna 核心专利 EP'949 于 2026 年 9 月被欧洲专利局上诉委员会全额撤销，消除了其在英、德胜诉的基础。</li>
+            <li><b>资本返还</b>：$10 亿回购计划执行中（截至 2026-09-30 已回购 $4.633 亿）。</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>核心风险因素</h3>
+          <ul>
+            <li><b>收入悬崖</b>：2026 年指引收入较 2025 年低约 40%；Q3 收入中疫苗仅 €5.543 亿，最大贡献反而是 BMS 一次性确认的 €6.13 亿，不可持续。</li>
+            <li><b>持续亏损与烧钱</b>：2026 年前九个月净亏损 €11.682 亿，经营现金流转负（−€5.403 亿）。</li>
+            <li><b>管线接连受挫</b>：BNT122 结直肠癌终止、BNT113 PFS 未达终点、BNT323 乳腺癌 PFS 改善「有限」且 ILD 发生率偏高。</li>
+            <li><b>竞争被抢跑</b>：Moderna/Merck 的 intismeran 成为首个 III 期成功的个体化 mRNA 癌症疫苗；PD-(L)1×VEGF 赛道上 Summit/Akeso 的 ivonescimab 可能先行获批（FDA PDUFA 2026-11-14）。</li>
+            <li><b>创始人离场 + 领导层真空期</b>：新 CEO 2027 年 2 月才上任，CMO 继任者截至 2026 年 11 月 11 日未见官方任命。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout amber"><b class="tag">尽调提示</b>本报告多项关键数字存在来源口径冲突（企业价值、FY2025 资本开支、总债务），均在相应章节并列呈现并标注来源，不取单一数值。未能量化核实的事项（专利组合规模、诉讼拨备、FY2025 SG&amp;A 总额等）汇总在文末「未能核实 / 未决问题」一节。</div>
+    </section>
+
+    <section id="price">
+      <div class="sec-head"><span class="sec-no">03</span><h2>过去一年股价：走势与重大事件的冲击</h2></div>
+      <p>过去一年 BNTX 走完了一轮剧烈的过山车：从 $103.14 起步，2026 年 1 月冲上 52 周高点 $124.00，3 月 10 日单日暴跌约 22% 触及低点 $79.52，8 月又因竞争对手的利好一周暴涨约 22%，随后因自家管线终止回吐。全年收于 $87.21（2026-11-10），<b>一年回报 −15.15%</b>，Beta 1.41——波动显著高于大盘。下图为周频收盘价，标注了四个关键转折点。</p>
+      <div class="chart-box">
+        <div id="priceChart" role="img" aria-label="BNTX 过去一年周收盘价走势图，标注 2026 年 1 月高点、3 月暴跌低点、8 月大涨与 8 月底回落"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--chart-line)"></span>BNTX 周收盘价（USD，纳斯达克 ADS）</span>
+          <span><span class="dot" style="background:var(--red)"></span>重大下挫</span>
+          <span><span class="dot" style="background:var(--green)"></span>重大上涨</span>
+        </div>
+        <p class="tiny">数据：行情数据文件（2026-11-11 抓取，来源 Finnhub 日线序列）；52 周高/低 $124.00 / $79.52（Finnhub / StockScan）。</p>
+      </div>
+      <h3>重大事件与股价反应时间线</h3>
+      <ul class="timeline">
+        <li><span class="date">2026 年 1 月</span><span class="move pos">冲高 $124.00</span><span class="evt">年初反弹，1 月 22 日创 52 周高点，1 月 26 日收盘约 $118。高盛 1 月上调评级至「买入」、目标价 $142（据 TickerOn）。<b>来源中未发现单一公司事件驱动此次上涨。</b></span></li>
+        <li><span class="date">2026-03-10</span><span class="move neg">单日 −22%</span><span class="evt">FY2025 业绩发布：2026 年收入指引 €20–23 亿远低于市场一致预期，Q4 调整后 EPS −$0.33 差于预期的 −$0.19；同日<b>创始人 Sahin 与 Türeci 宣布年底离任</b>。收盘 $83.89，盘中低点 $79.52（52 周最低），前收 $102.16。</span></li>
+        <li><span class="date">2026-05-05</span><span class="move neg">当日 −3.9%</span><span class="evt">Q1 2026 业绩（收入 €1.181 亿、净亏损 €5.319 亿）+ 大重组：关闭 Idar-Oberstein、Marburg、Tübingen、新加坡四地，多达 1,860 个岗位受影响，目标 2029 年年省约 €5 亿；同时宣布 $10 亿回购。收盘 $95.50。</span></li>
+        <li><span class="date">2026-08-04</span><span class="move neg">当日约 −1.0%</span><span class="evt">Q2 2026 业绩 + <b>全年指引下调 €4 亿至 €16–19 亿</b>（新冠疫苗需求不及预期等，详见财务章节）。前一日（8 月 3 日）公司宣布 Guido Oelkers 将任下任 CEO。股价反应相对温和——下调已被 3 月的指引落差部分预演。</span></li>
+        <li><span class="date">2026-08-19</span><span class="move pos">一周约 +22%</span><span class="evt"><b>Moderna/Merck 的 INTerpath-001 III 期顶线成功</b>——个体化 mRNA 癌症疫苗史上首个 III 期阳性结果。BioNTech 自身未发布任何消息，纯靠「同类平台读穿」两日从 $91.60 涨至 $113.12（+23.5%），8 月 21 日达 $116.57；Moderna 当日涨 177%。讽刺的是，验证其核心平台的里程碑来自最大竞争对手。</span></li>
+        <li><span class="date">2026-08-28</span><span class="move neg">三日 −10.5%</span><span class="evt"><b>BNT122-01 结直肠癌 II 期终止</b>（无效性边界早在 2025 年 10 月已触发，DSMB 最新审查发现总生存数值失衡）。股价从 8 月 25 日 $114.05 跌至 $102.08，媒体口径当日跌约 7%。8 月 19 日的涨幅基本被自家坏消息回吐。</span></li>
+        <li><span class="date">2026-09-14</span><span class="move">数据发布</span><span class="evt">Gotistobart PRESERVE-003 一阶段 OS 数据在首尔 WCLC 发布（18.5 vs 10.0 个月）。来源中未发现股价出现持续性突破。</span></li>
+        <li><span class="date">2026 年 10 月</span><span class="move neg">$96.96 → $87.51</span><span class="evt">ESMO 大会（10 月 23–27 日）期间多空交织：INTerpath-001 详细数据公布（10 月 22 日，OS 无显著获益，Moderna 当日反跌 17.6%）、pumitamig ROSETTA Lung-107 数据、BNT113 PFS 未达终点、BNT323 乳腺癌 PFS 改善有限（10 月 26 日）、与 Gilead 合作（10 月 22 日）。股价全月阴跌；<b>来源未能确立 10 月下跌的单一归因</b>。</span></li>
+        <li><span class="date">2026-11-03</span><span class="move pos">次日 +4.35%</span><span class="evt">Q3 2026 业绩：收入 €12.892 亿超预期，指引下限上调至 €17 亿。当日收 $86.92（−0.7%），11 月 4 日涨至 $90.70。但随后一周 UBS、富国银行、摩根士丹利、HC Wainwright 纷纷下调目标价（至 $125 / $125 / $106 / $110），股价漂移回落至 11 月 10 日的 $87.21。</span></li>
+      </ul>
+      <div class="callout blue"><b class="tag">读图结论</b>过去一年的股价由三个变量主导：<b>指引</b>（3 月暴跌）、<b>平台验证</b>（8 月因对手成功而暴涨）、<b>自家管线兑现度</b>（8 月底终止、BNT113 落空后的阴跌）。财报本身的当期数字（收入、EPS）影响反而次之——市场交易的已不是疫苗销量，而是「2030 年多产品公司」这个叙事的可信度。</div>
+    </section>
+
+    <section id="financials">
+      <div class="sec-head"><span class="sec-no">04</span><h2>财务分析：收入结构已经变质，利润靠授权撑</h2></div>
+      <h3>最新季度：Q3 2026（2026 年 11 月 3 日发布）</h3>
+      <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>€m（EPS 除外）</th><th>Q3 2026</th><th>Q3 2025</th><th>2026 前九月</th><th>2025 前九月</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl" data-label="项目">总收入</td><td data-label="Q3 2026">1,289.2</td><td data-label="Q3 2025">1,518.9</td><td data-label="2026 前九月">1,512.9</td><td data-label="2025 前九月">1,962.5</td></tr>
+          <tr><td class="lbl" data-label="项目">净利润/(亏损) — IFRS</td><td data-label="Q3 2026">184.5</td><td data-label="Q3 2025" class="negv">(28.7)</td><td data-label="2026 前九月" class="negv">(1,168.2)</td><td data-label="2025 前九月" class="negv">(831.1)</td></tr>
+          <tr><td class="lbl" data-label="项目">净利润/(亏损) — 调整后</td><td data-label="Q3 2026">440.9</td><td data-label="Q3 2025">752.5</td><td data-label="2026 前九月" class="negv">(615.9)</td><td data-label="2025 前九月" class="negv">(27.1)</td></tr>
+          <tr><td class="lbl" data-label="项目">摊薄 EPS — IFRS（€）</td><td data-label="Q3 2026">0.73</td><td data-label="Q3 2025" class="negv">(0.12)</td><td data-label="2026 前九月" class="negv">(4.63)</td><td data-label="2025 前九月" class="negv">(3.45)</td></tr>
+          <tr><td class="lbl" data-label="项目">摊薄 EPS — 调整后（€）</td><td data-label="Q3 2026">1.76</td><td data-label="Q3 2025">3.11</td><td data-label="2026 前九月" class="negv">(2.44)</td><td data-label="2025 前九月" class="negv">(0.11)</td></tr>
+          <tr><td class="lbl" data-label="项目">研发费用 — IFRS</td><td data-label="Q3 2026">748.1</td><td data-label="Q3 2025">564.8</td><td data-label="2026 前九月">1,856.1</td><td data-label="2025 前九月">1,599.5</td></tr>
+          <tr><td class="lbl" data-label="项目">研发费用 — 调整后</td><td data-label="Q3 2026">578.5</td><td data-label="Q3 2025">479.4</td><td data-label="2026 前九月">1,582.7</td><td data-label="2025 前九月">1,514.1</td></tr>
+          <tr><td class="lbl" data-label="项目">SG&amp;A</td><td data-label="Q3 2026">178.5</td><td data-label="Q3 2025">148.5</td><td data-label="2026 前九月">527.1</td><td data-label="2025 前九月">406.5</td></tr>
+          <tr><td class="lbl" data-label="项目">其他经营成果</td><td data-label="Q3 2026" class="negv">(134.3)</td><td data-label="Q3 2025" class="negv">(704.2)</td><td data-label="2026 前九月" class="negv">(358.6)</td><td data-label="2025 前九月" class="negv">(730.1)</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">来源：BioNTech 2026 年 Q3 业绩新闻稿（2026-11-03）。Q3 加权平均股数 251m（2025 年同期 241m）。</p>
+      <p><b>Q3 收入结构是最重要的尽调发现。</b>€12.892 亿收入中：新冠疫苗仅 €5.543 亿；对外授权收入 €6.830 亿——其中 €6.130 亿来自 BMS pumitamig 合作（在 BMS 首个取消期权失效时一次性确认），另 €0.70 亿为一项对外授权项目的开发里程碑；其他收入 €0.519 亿。也就是说，<b>Q3 最大的收入来源不是卖疫苗，而是合作方的合同款项</b>。公司亦明确表示收入同比下滑「主要由新冠疫苗市场需求预期下降驱动」。</p>
+      <p><b>IFRS 利润转正、调整后利润下滑，两者并不矛盾</b>：2025 年 Q3 有大额一次性费用（其他经营成果 −€7.042 亿），2026 年 Q3 该项仅 −€1.343 亿，基数效应推高 IFRS 利润；而调整后利润从 €7.525 亿降至 €4.409 亿，真实反映了疫苗需求走弱与研发投入上升（后期肿瘤免疫与 ADC 项目，加上非战略聚焦无形资产的减值）。把视角拉到前九个月：公司仍净亏损 €11.682 亿（IFRS），每股亏损 €4.63。</p>
+      <p><b>2026 年上半年是收入的「空气口袋」</b>：Q1 收入 €1.181 亿、净亏损 €5.319 亿（EPS −€2.10）；Q2 收入仅 €1.056 亿、净亏损 €8.208 亿（EPS −€3.24）。疫苗收入高度集中于下半年（接种季 + 合作款确认），单季数字的年化解读会严重失真。</p>
+      <h3>全年 2025（2026 年 3 月 10 日发布）</h3>
+      <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>€m（EPS 除外）</th><th>FY2025</th><th>FY2024</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl" data-label="项目">收入</td><td data-label="FY2025">2,869.9</td><td data-label="FY2024">2,751.1</td></tr>
+          <tr><td class="lbl" data-label="项目">净利润/(亏损) — IFRS</td><td data-label="FY2025" class="negv">(1,136.1)</td><td data-label="FY2024" class="negv">(665.3)</td></tr>
+          <tr><td class="lbl" data-label="项目">净利润/(亏损) — 调整后</td><td data-label="FY2025" class="negv">(117.1)</td><td data-label="FY2024">121.7</td></tr>
+          <tr><td class="lbl" data-label="项目">摊薄 EPS — IFRS / 调整后（€）</td><td data-label="FY2025">(4.70) / (0.48)</td><td data-label="FY2024">(2.77) / 0.50</td></tr>
+          <tr><td class="lbl" data-label="项目">其中 Q4 收入 / 净亏损</td><td data-label="FY2025">907.4 / (305.0)</td><td data-label="FY2024">1,190.0 / +259.5</td></tr>
+          <tr><td class="lbl" data-label="项目">研发费用</td><td data-label="FY2025">2,100（约）</td><td data-label="FY2024">2,250（约）</td></tr>
+          <tr><td class="lbl" data-label="项目">年末现金 + 证券投资</td><td data-label="FY2025">17,240</td><td data-label="FY2024">—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">来源：BioNTech Q4/FY2025 业绩新闻稿（2026-03-10）。FY2025 研发费用 €21 亿为 MarketChameleon 对该新闻稿的二手汇总；FY2025 SG&amp;A 总额未能从已查阅的一手来源中提取（见未决问题）。2025 年收入同比 +约 4%，主要由 BMS 合作收入拉动，尽管新冠疫苗需求下降；IFRS 亏损扩大源于经营成本上升及全年其他经营成果 −€9.037 亿（2024 年：−€6.709 亿）。</p>
+      <h3>2026 年指引的三次变动</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">日期</th><th class="txt">收入指引</th><th class="txt">调整后研发</th><th class="txt">调整后 SG&amp;A</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">2026-03-10（FY2025 业绩）</td><td class="txt">€2.0–2.3bn</td><td class="txt">€2.2–2.5bn</td><td class="txt">€700–800m</td></tr>
+          <tr><td class="txt">2026-08-04（Q2 业绩）</td><td class="txt"><b>€1.6–1.9bn（两端各下调 €4 亿）</b></td><td class="txt">€2.0–2.3bn（下调 €2 亿）</td><td class="txt">€700–800m（不变）</td></tr>
+          <tr><td class="txt">2026-11-03（Q3 业绩）</td><td class="txt"><b>€1.7–1.9bn（下限上调 €1 亿）</b></td><td class="txt">€2.0–2.3bn（不变）</td><td class="txt">€700–800m（不变）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>8 月下调的官方理由：全球新冠疫苗需求低于预期、2026 季度德国将动用既有疫苗库存、以及一项对外授权研发项目的里程碑不再预期于 2026 年内达成。CFO Ramón Zapata 在 Q3 电话会上称，三季度表现使公司得以把全年收入指引「收窄至此前区间的上端」。Q3 电话会上<b>未给出 2027 年展望</b>（尚在规划中）——这本身就是 2027 年可见度低的一个信号。</p>
+      <h3>资产负债表（2026 年 9 月 30 日）</h3>
+      <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td class="txt">现金及现金等价物</td><td>€10,200.8m</td></tr>
+          <tr><td class="txt">流动证券投资</td><td>€4,390.2m</td></tr>
+          <tr><td class="txt">非流动证券投资</td><td>€1,572.8m</td></tr>
+          <tr class="rowhl"><td class="txt">现金 + 证券投资合计</td><td>€16,163.8m（2025 年末 €17.24bn；2026 年中 €16.6bn）</td></tr>
+          <tr><td class="txt">总债务</td><td>约 €360m（二手数据商口径，Q3 新闻稿未 headline 披露债务总额——使用时需谨慎）</td></tr>
+          <tr><td class="txt">债务/权益比 · 流动比率 · 速动比率</td><td>0.01–0.02 · 8.55 · 约 7.8–8.5（MarketBeat / StockAnalysis）</td></tr>
+          <tr><td class="txt">已发行股数</td><td>247,928,180 股（不含 11,099,307 股库存股，2026-09-30）</td></tr>
+          <tr><td class="txt">员工数</td><td>8,052（2025 年报，2025-12-31，应以此为准）；数据库口径 7,807 与之不一致，差异未核实；2026 年 5 月媒体引公司发言人约数约 8,400。详见公司介绍章节</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>资产负债表是这家公司最无可争议的强项：以当前烧钱速度（见下一节），现金储备可支撑多年高强度研发而无需融资。代价是资本效率——€162 亿低收益资产躺在账上，正是回购与持续并购（Biotheus、CureVac）的背景。</p>
+    </section>
+
+    <section id="cashflow">
+      <div class="sec-head"><span class="sec-no">05</span><h2>自由现金流与资本开支：2026 年由正转负</h2></div>
+      <div class="chart-box">
+        <div id="cfChart" role="img" aria-label="2025 年一季度至 2026 年三季度经营现金流与资本开支柱状图"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--accent)"></span>经营现金流（€m）</span>
+          <span><span class="dot" style="background:var(--amber)"></span>资本开支（€m，取绝对值）</span>
+        </div>
+        <p class="tiny">数据：StockAnalysis 季度现金流量表（欧元）。经营现金流季节性极强：Q3 为疫苗回款与合作款集中期。</p>
+      </div>
+      <div class="table-wrap">
+      <table class="stack">
+        <thead><tr><th>€m</th><th>Q1'25</th><th>Q2'25</th><th>Q3'25</th><th>Q4'25</th><th>FY2025</th><th>Q1'26</th><th>Q2'26</th><th>Q3'26</th></tr></thead>
+        <tbody>
+          <tr><td class="lbl" data-label="项目">经营现金流</td><td data-label="Q1'25" class="negv">(780.7)</td><td data-label="Q2'25">146.5</td><td data-label="Q3'25">780.7</td><td data-label="Q4'25">309.5</td><td data-label="FY2025"><b>456.0</b></td><td data-label="Q1'26" class="negv">(421.0)</td><td data-label="Q2'26">10.5</td><td data-label="Q3'26" class="negv">(129.8)</td></tr>
+          <tr><td class="lbl" data-label="项目">资本开支</td><td data-label="Q1'25" class="negv">(48.9)</td><td data-label="Q2'25" class="negv">(27.1)</td><td data-label="Q3'25" class="negv">(35.9)</td><td data-label="Q4'25" class="negv">(63.2)</td><td data-label="FY2025"><b>(175.1)*</b></td><td data-label="Q1'26" class="negv">(56.8)</td><td data-label="Q2'26" class="negv">(54.6)</td><td data-label="Q3'26" class="negv">(33.6)</td></tr>
+          <tr><td class="lbl" data-label="项目">自由现金流（经营 − 资本开支）</td><td data-label="Q1'25">—</td><td data-label="Q2'25">—</td><td data-label="Q3'25">—</td><td data-label="Q4'25">—</td><td data-label="FY2025"><b>约 +281（推导）</b></td><td data-label="Q1'26">—</td><td data-label="Q2'26">—</td><td data-label="Q3'26" class="negv"><b>(163.4)</b></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><b>趋势解读：</b>经营现金流在 FY2024（+€2.077 亿）、FY2025（+€4.560 亿）尚为正，2026 年转为净流出——前九个月经营现金流 −€5.403 亿（6-K 汇总口径），同期资本开支 €1.450 亿，推导前九个月自由现金流约 <b>−€6.85 亿</b>。转负的原因不是资本开支失控（capex 一直很轻，每季 €0.3–0.6 亿，典型的「轻资产研发」模式），而是上半年疫苗收入塌陷而研发支出维持高位。值得注意的是 Q2 2026：净亏损 €8.208 亿，经营现金流却勉强为正（+€0.105 亿），说明亏损中有大额非现金成分（减值等）。现金及证券总额从 2025 年末 €172.4 亿降至 2026 年 9 月末 €161.6 亿，九个月净消耗约 €10.8 亿——其中还包含 $4.633 亿回购支出，即经营性消耗实际小于表面数字。</p>
+      <div class="callout amber"><b class="tag">口径冲突</b>* FY2025 资本开支存在重大口径分歧：按 StockAnalysis 季度数加总约 €1.751 亿；Morningstar 则报告 FY2025 资本开支 €7.490 亿、「股东自由现金流」−€8.308 亿——其口径可能包含更广义的投资流出。FinanceCharts（美元 TTM 口径）又给出 2026-06-30 TTM FCF +$4.959 亿、2025-12-31 −$3.267 亿。<b>三组数字不可混用</b>；本报告正文采用季度现金流量表口径，Q3 2026 FCF −€1.634 亿为 TipRanks 直接披露值。</div>
+    </section>
+
+    <section id="valuation">
+      <div class="sec-head"><span class="sec-no">06</span><h2>估值：PE 不适用，股价 ≈ 现金 + 一张管线期权</h2></div>
+      <h3>估值倍数现状（2026 年 11 月 10–11 日）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">倍数</th><th class="txt">数值</th><th class="txt">口径 / 来源与说明</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>P/E（TTM）</b></td><td class="txt"><b>不适用（N/A）</b></td><td class="txt">公司 TTM 净亏损，TTM EPS 约 −$6.85（MarketBeat）/ −€5.99（StockAnalysis）；远期 P/E 在 MarketBeat 亦为 N/A。亏损期公司用 P/E 估值没有意义——这正是本次估值改用 SOTP 与现金锚的原因。</td></tr>
+          <tr><td class="txt"><b>P/B</b></td><td class="txt"><b>约 1.08–1.09</b></td><td class="txt">每股净资产约 $80.61（MarketBeat）/ $80.26（Kinfo）；另有一 StockCircle 快照为 1.23。股价仅略高于账面价值——而账面价值的大头本身就是现金与证券。</td></tr>
+          <tr><td class="txt"><b>P/S</b></td><td class="txt"><b>约 6.8–9.0</b></td><td class="txt">MarketBeat 6.78–6.81（按 $32.5 亿年收入，美元）；Kinfo 8.96；Stoculator 7.91；StockAnalysis（维也纳，欧元）8.01。区间差异来自 TTM 收入（€24.2 亿）与最近年报收入、以及汇率口径。</td></tr>
+          <tr><td class="txt"><b>企业价值 EV</b></td><td class="txt"><b>€58 亿 至 $122–126 亿</b></td><td class="txt">StockAnalysis（维也纳）：EV €58.1 亿、EV/S 2.36；Kinfo：$93.1 亿；Stoculator：$121.8 亿；StockCircle：约 $126 亿。<b>各源差异巨大</b>（净现金处理与日期不同），不可引用单一数值；方向性结论稳健：EV 远低于市值。</td></tr>
+          <tr><td class="txt"><b>现金占市值比</b></td><td class="txt"><b>约 82–88%</b></td><td class="txt">现金+证券 €161.6 亿，折约 $180–190 亿，对 $216 亿（计算）至 $228 亿（数据商）市值。注：个别二手来源直接以欧元金额比对美元市值、未做换算而得出约 75%，本报告按换算后口径计。</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>估值方法与过程</h3>
+      <p>对一家「当期亏损、收入处于悬崖期、价值集中在临床期资产」的公司，教科书式的三条路有两条走不通，本报告的估值过程如下：</p>
+      <ol class="steps">
+        <li><b>排除 P/E 与单阶段 DCF。</b>TTM 与 2026 年均为亏损，经营现金流刚转负，终值假设会主导一切，DCF 输出对折现率与峰值销售假设极端敏感，不具备尽调级的稳健性。同理，P/S 的分母正处在从 €28.7 亿向 €17–19 亿坠落的过程中，倍数随分母选择在 6.8–9.0 间漂移，只能作旁证。</li>
+        <li><b>以净现金为地板。</b>现金+证券 €161.64 亿，减去约 €3.6 亿债务（二手口径），净现金约 €158 亿（StockAnalysis 维也纳口径净现金 €133.4 亿——其现金口径较窄，差异见口径说明）。按市值计算值 $216 亿折算，<b>每股 $87.21 中约 $62–74 由净现金背书（视净现金口径）</b>。这是股价的硬地板，也是 2026 年 3 月暴跌在 $79.52 止住的经济学解释：跌破后股价将低于净现金+清算价值区间。</li>
+        <li><b>SOTP（分部加总）拆解隐含管线价值。</b>市值 − 净现金 = 市场为「全部经营业务 + 全部管线」支付的价格，约 $33–126 亿（随净现金与 EV 口径大幅波动）。再与已签约的合同价值对照：仅 BMS 一单的确定性付款（$15 亿预付款 + $20 亿无条件周年付款）即达 $35 亿，另有最高 $76 亿里程碑。换言之，市场给 pumitamig 之外的全部资产（BNT122、ADC 组合、gotistobart、FixVac、CAR-T、传染病业务、Comirnaty 残值）只留了有限的定价空间。</li>
+        <li><b>用 rNPV 逻辑对单品做敏感性检验，而非给出虚假精确值。</b>管线资产均未获批，峰值销售与成功概率无公司披露的统一假设；本报告只列出决定每个资产价值的三个变量（适应症人群、可及定价、成功概率与读出时间），并明确标注哪些数字是市场/分析师口径而非公司指引（见下「产品估值分析」）。</li>
+        <li><b>以分析师一致预期做市场校验。</b>MarketBeat 一致目标价 $122.27（「适度买入」，评分 2.68），隐含约 +40% 空间；但 Q3 后单家机构密集下修（UBS $135→125、富国 $140→125、摩根士丹利 $114→106、HC Wainwright $130→110，均为买入/增持评级下的下修），说明一致目标价的「锚」正在下移，$122.27 是滞后均值而非边际定价。</li>
+      </ol>
+      <h3>产品估值分析（SOTP 视角，定性 + 已披露合同价值）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">资产 / 业务</th><th class="txt">估值锚（已核实）</th><th class="txt">尽调判断</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>净现金</b></td><td class="txt">€161.6 亿现金+证券（2026-09-30）</td><td class="txt">价值确定性最高；回购以每股低于净现金+管线隐含值的方式持续增厚剩余股东权益。</td></tr>
+          <tr><td class="txt"><b>Pumitamig（BNT327）</b></td><td class="txt">BMS 交易：$15 亿预付 + $20 亿无条件周年付款 + 最高 $76 亿里程碑；收购 Biotheus 对价 $8 亿 + 最高 $1.5 亿</td><td class="txt">管线中唯一的「已被第三方用真金白银定价」的资产。关键读出在 2028–2029 年，当前价值主要是合同现金流 + 远期期权；ivonescimab 若先行获批将压缩其先发溢价（见竞争章节）。</td></tr>
+          <tr><td class="txt"><b>Comirnaty（新冠疫苗）</b></td><td class="txt">Q3 2026 收入 €5.543 亿，仍在下滑；2026 年起生产全部移交 Pfizer</td><td class="txt">按衰退期现金牛处理：贡献利润分成但增速为负，且 BioNTech 正主动退出自产。市场给予的倍数应接近低个位数 P/E 当量，不应按平台价值定价。</td></tr>
+          <tr><td class="txt"><b>BNT122（个体化 mRNA 疫苗）</b></td><td class="txt">无独立交易对价；2027 年起研发成本大部转由 Roche/Genentech 承担，BioNTech 保留成功后的特许权分成</td><td class="txt">结直肠癌终止后价值大幅缩水，剩余价值集中于胰腺癌 IMcode003 一项试验。成本转移安排实质上把下行风险转给了合作伙伴——对 BioNTech 股东是保护，对资产前景则是信心信号偏弱。</td></tr>
+          <tr><td class="txt"><b>ADC 组合（BNT324 / BNT323 等）</b></td><td class="txt">与 DualityBio 合作，具体交易额未在已查阅来源中重新披露</td><td class="txt">pumitamig + BNT324 联合在 SCLC 的 ORR 70.4%（初步，联合方案数据，非 BNT324 单药）与 mCRPC 三期 + 中国突破性疗法认定是亮点；BNT323 乳腺癌数据平淡。整体属早期期权价值。</td></tr>
+          <tr><td class="txt"><b>Gotistobart</b></td><td class="txt">与 OncoC4 合作；据汇总来源，2023 年 3 月 BioNTech 支付 $2 亿首付并持全球独家商业化权（需以原始协议复核）</td><td class="txt">PRESERVE-003 一阶段 OS 近乎翻倍是 2026 年最强单品数据；二阶段期中分析（2026 年底）是离价值重估最近的催化剂。</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <h3>估值结论</h3>
+      <div class="callout green"><b class="tag">结论</b>以 $87.21 计，BNTX 的定价结构是：<b>八成以上是现金，管线期权不足两成</b>。P/B 约 1.08 意味着市场几乎未为账面之外的平台价值付费；一致目标价 $122.27 与现价的缺口，本质是对 pumitamig 与 gotistobart 读出的概率定价分歧。估值的上行触发器是临床读出（2026 年底 gotistobart 期中、2027 年 BNT113 OS），下行保护是净现金与回购；最大的估值风险不是倍数收缩，而是<b>现金被持续投入低回报管线后的「现金地板」自身下移</b>——2026 年前九个月现金已净减少约 €10.8 亿（含回购）。本报告为事实性尽调，不构成投资建议。</div>
+    </section>
+
+    <section id="pipeline">
+      <div class="sec-head"><span class="sec-no">07</span><h2>管线深度分析：全部在研项目逐项核查</h2></div>
+      <p>本节以 <b>BioNTech 官网 2026 年 11 月版管线图</b>（Status: November 2026，标注日期 2026 年 10 月 31 日）为基准，辅以 Q3 2026 财报、公司新闻稿、ClinicalTrials.gov 注册信息与大会报告，逐项给出机制、适应症、关键试验（NCT 号）、设计、主要终点、状态、已公布数据与下一步。先说明三个口径问题：<b>(1)</b> 官网管线图是试验条目图，同一药物在不同适应症/组合下重复出现约 50 次，去重后肿瘤候选药物共 <b>14 个</b>，传染病 6 项；图上不标注靶点、且无临床前栏目。<b>(2)</b> 多个项目已改用通用名列示（BNT113→tenumomeran/raplemomeran、BNT323→trastuzumab pamirtecan、BNT324→elfetabart drozuntecan、BNT325→sacituzumab drozuntecan、BNT326→beruzatatug pelitecan），只按编号检索会误判下架。<b>(3) 「下架 ≠ 终止」</b>：公司自 2025 年 8 月起不在管线图中列示已对外许可或已停止的项目；凡无官方终止声明者，本节一律写「已从官网管线移除，去向未核实」。公司口径的 III 期数量亦有差异：ESMO 2026 新闻稿称「13 项正在进行的 Phase 3 试验」，管线图 Phase 3 栏约 17 条——后者含中国 only 试验及同一试验多适应症拆分，口径不同，不构成实质出入。</p>
+      <h3>肿瘤管线总览（去重后 14 个候选药物）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">项目</th><th class="txt">类型 / 靶点</th><th class="txt">最高分期</th><th class="txt">状态与下一里程碑</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>BNT327 pumitamig</b></td><td class="txt">双抗 / PD-L1×VEGF-A</td><td class="txt">Phase 3</td><td class="txt">ROSETTA 7 项关键试验在研；Lung-01 读出预计 2028 年、Lung-02 预计 2029 年，其余 5 项未披露</td></tr>
+          <tr><td class="txt"><b>BNT324 elfetabart drozuntecan</b></td><td class="txt">ADC / B7-H3</td><td class="txt">Phase 3</td><td class="txt">mCRPC III 期招募中；中国突破性疗法认定（2026-07-28）；读出时间未披露</td></tr>
+          <tr><td class="txt"><b>BNT323 trastuzumab pamirtecan</b></td><td class="txt">ADC / HER2</td><td class="txt">Phase 3</td><td class="txt">DYNASTY-Breast02 达 PFS 但获益有限；中国 BLA 2026-04-09 受理；美国 BLA 未定；Fern-EC-01 预计 2028 年主要完成</td></tr>
+          <tr><td class="txt"><b>BNT316 gotistobart</b></td><td class="txt">单抗 / CTLA-4</td><td class="txt">Phase 3</td><td class="txt">PRESERVE-003 Stage 1 OS 18.5 vs 10.0 个月（HR 0.56）；Stage 2 首次中期分析预计 2026 年内</td></tr>
+          <tr><td class="txt"><b>BNT122 autogene cevumeran</b></td><td class="txt">mRNA（iNeST 个体化）/ 患者特异性新抗原</td><td class="txt">Phase 2</td><td class="txt">IMcode003（胰腺癌）2026 年 8 月完成入组；DFS 读出预计 2028–2029 年（确切日期未核实）</td></tr>
+          <tr><td class="txt"><b>BNT113 tenumomeran/raplemomeran</b></td><td class="txt">mRNA（FixVac）/ HPV16 E6/E7</td><td class="txt">Phase 2/3</td><td class="txt">招募完成；PFS 未达（2026-10-13），OS 继续随访，时间未披露</td></tr>
+          <tr><td class="txt"><b>BNT116</b></td><td class="txt">mRNA（FixVac）/ 6 种 NSCLC 抗原</td><td class="txt">Phase 2</td><td class="txt">LuCa-MERIT-1 招募中；EMPOWERVAX Lung-1 已完成招募；多队列数据陆续读出</td></tr>
+          <tr><td class="txt"><b>BNT325 sacituzumab drozuntecan</b></td><td class="txt">ADC / TROP2</td><td class="txt">Phase 1/2</td><td class="txt">进行中；TNBC 确认 ORR 34.6%（ESMO 2025）；无 III 期</td></tr>
+          <tr><td class="txt"><b>BNT326 beruzatatug pelitecan</b></td><td class="txt">ADC / HER3</td><td class="txt">Phase 1/2</td><td class="txt">进行中；ELCC 2026 首次 NSCLC 数据（具体数值未核实）；无 III 期</td></tr>
+          <tr><td class="txt"><b>BNT314 / GEN1059</b></td><td class="txt">双抗 / EpCAM×4-1BB</td><td class="txt">Phase 1/2</td><td class="txt">进行中（含与 pumitamig + 化疗联用治疗 CRC）；无 III 期</td></tr>
+          <tr><td class="txt"><b>BNT211</b></td><td class="txt">细胞治疗 / CLDN6 CAR-T + CARVac</td><td class="txt">Phase 1/2</td><td class="txt">进行中，RP2D 未定；关键性 Phase 2（BNT211-02）已于 2025-07-02 入组前撤回</td></tr>
+          <tr><td class="txt"><b>BNT329</b></td><td class="txt">ADC / CA19-9</td><td class="txt">Phase 1/2</td><td class="txt">NCT07186842 正在招募，尚无临床数据</td></tr>
+          <tr><td class="txt"><b>BNT321</b></td><td class="txt">单抗/双抗（靶点存在歧义）</td><td class="txt">Phase 1/2</td><td class="txt">NCT07147348，2025 年 9 月首例入组；靶点待复核</td></tr>
+          <tr><td class="txt"><b>BNT317</b></td><td class="txt">双抗 / PD-1×CD39</td><td class="txt">临床前</td><td class="txt">ESMO 2026 摘要报告临床前抗肿瘤活性；进入 Phase 1 时间未核实</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">另：BNT312（CD40×4-1BB）已从官网管线移除、状态待确认；BNT311 已终止——详见下文与「已终止/已移除清单」。</p>
+
+      <h3>一、Pumitamig（BNT327）— PD-L1 × VEGF-A 双抗，当前第一支柱（与 BMS 合作）</h3>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">Pumitamig / BNT327（原 Biotheus PM8002）</span><span class="chip stage">7 项关键试验（ROSETTA）</span><span class="chip">与 BMS 共同开发/商业化</span></div>
+        <p><b>机制与差异化：</b>一端阻断 PD-L1 检查点、一端中和 VEGF-A 的双特异性免疫调节剂，旨在同时解除免疫抑制并抑制血管生成。它是该类别中<b>唯一靶向 PD-L1（而非 PD-1）</b>的分子——最直接竞品 ivonescimab 靶向 PD-1。<b>来源与交易：</b>中国 Biotheus 原研；BioNTech 2024 年 11 月 13 日宣布以 $8 亿首付 + 最高 $1.5 亿里程碑收购 Biotheus 100% 股权，<b>2025 年 2 月完成交割</b>（「2 月 3 日」这一具体日期未独立核实），获得 pumitamig 全球权利及双抗 ADC 内部能力。<b>BMS 合作（2025 年 6 月 2 日）</b>：$15 亿首付 + 至 2028 年合计 $20 亿非或有周年付款 + 最高 $76 亿里程碑，总额最高约 $111 亿；全球开发成本与损益 50:50 分成，BioNTech 负责美国销售、BMS 负责美国以外。Q3 2026 已因首个取消选择权失效确认 €6.13 亿收入。</p>
+        <p><b>ROSETTA 计划——全部 7 项关键试验</b>（Q3 2026 财报口径；2026 年新启动 5 项）：</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th class="txt">试验（NCT）</th><th class="txt">分期 / 适应症</th><th class="txt">设计与对照</th><th class="txt">入组与状态</th></tr></thead>
+          <tbody>
+            <tr><td class="txt"><b>ROSETTA Lung-01</b>（NCT06712355）</td><td class="txt">III 期 / 一线广泛期小细胞肺癌（ES-SCLC），初治</td><td class="txt">随机、双盲；pumitamig + 依托泊苷/卡铂 vs 阿替利珠单抗 + 依托泊苷/卡铂；分两阶段剂量探索 + 确证</td><td class="txt">预计 621 人；招募中。<b>预计读出 2028 年</b>（BMS Q3 2026 演示文稿）</td></tr>
+            <tr><td class="txt"><b>ROSETTA Lung-02</b>（NCT06712316）</td><td class="txt">II/III 期无缝主方案 / 一线晚期 NSCLC（无可靶向变异，任何 PD-L1 表达）</td><td class="txt">II 期部分：pumitamig 两剂量 + 化疗；III 期部分：pumitamig + 化疗 vs 帕博利珠单抗 + 化疗</td><td class="txt"><b>入组口径冲突</b>：ClinicalTrials.gov 登记 1,580 人，BMS Q3 2026 演示文稿标注 1,260 人，差异未解释，须以原始登记与公司澄清为准；II 期已完成入组，III 期部分招募中。<b>预计读出 2029 年</b></td></tr>
+            <tr><td class="txt"><b>ROSETTA Lung-201</b>（NCT07361497）</td><td class="txt">III 期 / 不可切除 III 期 NSCLC，同步放化疗后巩固</td><td class="txt">pumitamig 单药 vs 度伐利尤单抗，随机</td><td class="txt">850 人（BMS 演示文稿）；招募中（2026 年新启动）；读出时间未披露</td></tr>
+            <tr><td class="txt"><b>ROSETTA Lung-202</b>（NCT07361510）</td><td class="txt">III 期 / 一线晚期 NSCLC，PD-L1 TPS ≥50%</td><td class="txt">pumitamig 单药 vs 帕博利珠单抗单药，随机、双盲——头对头挑战 Keytruda</td><td class="txt">750 人；招募中（2026 年新启动）；读出时间未披露</td></tr>
+            <tr><td class="txt"><b>ROSETTA Breast-01</b>（NCT07173751）</td><td class="txt">III 期 / 一线局部晚期/转移性 TNBC，PD-L1 低表达或阴性（CPS &lt;10）</td><td class="txt">原设计 pumitamig + 化疗 vs 化疗；<b>2026 年 10 月 22 日改为 pumitamig + Gilead 的 Trodelvy（sacituzumab govitecan，TROP2 ADC）</b>，为首个 pumitamig 联合 ADC 的全球 III 期</td><td class="txt">558 人；进行中；新方案<b>待监管批准后</b>推进；读出时间未披露</td></tr>
+            <tr><td class="txt"><b>ROSETTA CRC-203</b>（NCT07221357）</td><td class="txt">II/III 期 / 一线微卫星稳定（MSS）结直肠癌</td><td class="txt">pumitamig + 化疗 vs 贝伐珠单抗 + 化疗，随机</td><td class="txt">招募中；<b>入组人数未核实</b>；读出时间未披露</td></tr>
+            <tr><td class="txt"><b>ROSETTA Gastric-204</b>（NCT07221149）</td><td class="txt">II/III 期 / 一线晚期/转移性胃癌、胃食管结合部或食管腺癌</td><td class="txt">pumitamig + 化疗 vs 纳武利尤单抗 + 化疗，随机</td><td class="txt">招募中；<b>入组人数未核实</b>；读出时间未披露</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small">注：FY2025 财报（2026-03-10）曾列第 8 项 ROSETTA HNSCC-205（一线头颈鳞癌，「计划 2026 年启动」）；Q3 2026 口径收窄为 7 项正在进行的关键试验，HNSCC-205 未列入，其 NCT 号与当前状态<b>未核实</b>，不计入 7 项。管线图上另有 pumitamig 的 HCC、GBM、PDAC、RCC 等 I/II 期与中国 only 条目，未标注 ROSETTA 命名，不逐项展开；其中 ROSETTA HCC-206（NCT07291076，Phase 1/2）与 RCC-208（NCT07293351，Phase 1/2）见于 ESMO 2026 新闻稿/BMS 演示文稿口径。</p>
+        <p><b>已公布数据（II 期）：</b></p>
+        <ul class="tight">
+          <li><b>ROSETTA Lung-02 II 期部分（ASCO 2026，2026-05-30，摘要 #8513）</b>：截至 2026 年 4 月 13 日，40 例可评估，中位随访 9.0 个月：非鳞 NSCLC 确认 ORR <b>57.1%</b>、鳞 NSCLC <b>68.4%</b>，DCR <b>100%</b>；低剂量组 cORR 更高（非鳞 63.6%、鳞 72.7%，高剂量组具体数字公司未在新闻稿中给出）；各 PD-L1 表达水平均见活性。公司定位：首个在 1L NSCLC 全球人群中公布 PD-(L)1×VEGF 双抗联合化疗数据的项目。</li>
+          <li><b>ROSETTA Lung-107（ESMO 2026，2026-10-25，摘要 LBA76）</b>：NCT06841055，II 期单臂，pumitamig 1400 mg + 多西他赛 Q3W 治疗二线转移性 NSCLC（入组 59 人）。截至 2026 年 7 月 10 日，50 例接受治疗，中位随访仅 12.2 周：30 例可评估者确认 ORR <b>36.7%</b>（11/30），DCR 90.0%；全治疗人群中位 PFS 6.9 个月（95% CI 4.2–未达到），6 个月 PFS 率 63.3%；≥3 级 pumitamig 相关 TRAE 18.0%，无 pumitamig 相关死亡。</li>
+          <li><b>NCT06449209 / NCT06449222（II 期）</b>：pumitamig + 化疗用于未治 ES-SCLC 及 SCLC/TNBC 经治人群；Q3 2026 披露 2026 年 10 月 ESMO 亚组分析显示基线脑转移患者全身与颅内均获益（具体人数与 ORR 未核实）。NCT05844150（中国/全球 II 期，一线 ES-SCLC）曾有中位 OS 16.8 个月的转引数据，本次未独立核实原始摘要，仅作线索。</li>
+          <li><b>pumitamig + elfe-D（BNT324）联合肺癌数据</b>：见 ADC 一节（WCLC 2026，SCLC 队列 ORR 70.4% 为<b>联合方案</b>数据）。</li>
+        </ul>
+        <div class="callout amber"><b class="tag">尽调要点</b>pumitamig 是唯一仍在全力推进的骨架资产，但<b>关键读出远在 2028–2029 年</b>（且仅 Lung-01/Lung-02 有官方预计时间），2026–2027 年只有 II 期与联合信号数据，无注册性催化剂；估值应按此节奏建模。在已查阅来源中未发现 pumitamig 获得 FDA 突破性疗法或快速通道认定，不应假设其存在。</div>
+      </div>
+
+      <h3>二、mRNA 肿瘤管线：两个平台，三条仍在推进的线</h3>
+      <p><b>平台说明。</b><b>iNeST</b>（个体化新抗原免疫治疗，BNT122 所属）：对每例患者肿瘤与血液测序，定制编码最多约 20 个患者特异性新抗原的尿苷 mRNA，以 RNA-LPX 静脉输注靶向脾脏树突状细胞，常与 PD-(L)1 抑制剂和/或化疗联用。<b>FixVac</b>（BNT111/112/113/114/115/116 所属）：现货型、固定组合的 mRNA 疫苗，针对某一癌种选用 3–6 个频繁表达的共享肿瘤相关抗原，尿苷 mRNA + RNA-LPX 静脉给药；BNT111/BNT116 的联用试验与 Regeneron 合作（联用 cemiplimab，双方均摊合作试验开发费用），BNT113 为 BioNTech 全资项目（联用 pembrolizumab）。<b>截至 2026 年 11 月 11 日，真正仍在推进的只有 BNT122-胰腺癌、BNT116-NSCLC、BNT113-头颈癌（靠 OS 续命）三条线</b>；旧版公司简介中「BNT111–BNT116 六个 FixVac 项目齐头并进」的表述已不成立。</p>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT122 / autogene cevumeran — 个体化新抗原 mRNA（iNeST）</span><span class="chip stage">Phase 2</span><span class="chip">与 Genentech/Roche 合作</span><span class="chip risk">结直肠癌试验已终止 · 黑色素瘤未达终点</span></div>
+        <p><b>合作结构变化（2026-11-03 披露）</b>：BioNTech 已行使与 Roche/Genentech 合作协议中的选择权，<b>自 2027 年 1 月 1 日起 BNT122 未来研发费用原则上由 Roche/Genentech 承担，BioNTech 保留成功开发/商业化后的特许权使用费资格</b>；胰腺癌试验不受影响、继续进行。这意味着 BioNTech 对 BNT122 的经济敞口与控制权均下降，其成败几乎完全系于 IMcode003 一项试验。</p>
+        <p><b>（a）IMcode003 — 胰腺癌（核心在研项目）</b></p>
+        <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td class="txt"><b>适应症 / 试验</b></td><td class="txt">手术切除后胰腺导管腺癌（PDAC）辅助治疗；<b>IMcode003，NCT05968326</b>，Phase 2，申办方 Genentech</td></tr>
+            <tr><td class="txt"><b>设计</b></td><td class="txt">随机、开放标签、两臂 1:1：A 臂 autogene cevumeran + atezolizumab + mFOLFIRINOX vs B 臂 mFOLFIRINOX 单药（标准治疗），按 R0/R1、N0/N1 分层；<b>计划入组 260 例</b>。（一篇会议幻灯片转述的给药时序细节未在公司新闻稿中核实，标注未核实，不采用。）</td></tr>
+            <tr><td class="txt"><b>主要终点</b></td><td class="txt">研究者评估的无病生存期（DFS）；次要终点含 12/24/26 个月 DFS、OS、安全性、免疫原性</td></tr>
+            <tr><td class="txt"><b>当前状态</b></td><td class="txt"><b>2026 年 8 月完成入组，试验继续按计划进行</b>。（个别注册库镜像站显示「Suspended」，与官方表述冲突，以 BioNTech 官方及 ClinicalTrials.gov 原站为准，该冲突标注未核实。）</td></tr>
+            <tr><td class="txt"><b>支撑数据</b></td><td class="txt">本随机试验<b>尚无疗效数据</b>。依据为 I 期单臂试验 NCT04161755（MSK）：Rojas et al., <i>Nature</i> 2023——16 例接种者中 8 例（50%）产生新抗原特异性 T 细胞应答；Sethna et al., <i>Nature</i> 2025——中位随访 3.2 年，应答者（n=8）中位无复发生存未达到 vs 非应答者（n=8）13.4 个月，P=0.007；疫苗诱导的 CD8+ 克隆约 86% 在接种后约 3 年仍可检出。<b>此为小样本、非随机 I 期数据，不能作为疗效证明。</b></td></tr>
+            <tr><td class="txt"><b>下一步</b></td><td class="txt">等待 DFS 事件驱动读出；综述预计结果在 <b>2028–2029 年</b>，确切主要完成日期未核实（个别镜像站所称 2031-01-01 与综述口径不一致，不采用）</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><b>（b）IMCODE001 — 黑色素瘤（已完成，主要终点未达）</b>：NCT03815058，随机 Phase 2，autogene cevumeran + pembrolizumab vs pembrolizumab 单药一线治疗初治晚期黑色素瘤，2:1 随机，<b>N=125，已完成</b>。ESMO 2025（柏林，2025 年 10 月）公布：<b>未达到主要终点——联合组 PFS 无统计学显著改善</b>；OS 与 PFS 数值上倾向联合组，免疫应答广度与联合组 PFS 延长相关，疫苗诱导的免疫应答停药后最长持续 1.5 年，耐受良好；事后亚组探索显示低 TMB 患者中联合组改善较明显。<b>具体 PFS/OS 的 HR、中位值未在公司新闻稿中披露（未核实/未披露）</b>。BioNTech 未宣布在晚期黑色素瘤推进 III 期，该适应症后续方向未核实。</p>
+        <p><b>（c）BNT122-01 — 结直肠癌（2026 年 8 月 28 日终止）</b>：NCT04486378，随机 Phase 2，疫苗<b>单药</b> vs 观察等待，治疗 ctDNA 阳性、切除后 II 期（高危）/III 期 CRC，计划入组约 327 例。终止经过：<b>2025 年 10 月已越过预设无效性边界</b>，当时 DSMB 认为随访不足以可靠评价疗效、无安全顾虑，公司按方案继续；<b>2026 年 8 月 DSMB 最新审查发现两组间总生存期存在数值不平衡</b>，并认为继续试验不太可能改变疗效结局，遂建议终止。BioNTech 与 Genentech 协商后终止。<b>未发现与疫苗相关的新安全信号；终止基于疗效而非安全性。不平衡的方向、幅度、死亡数、HR 均未披露</b>——个别媒体称方向为对照组占优，但官方新闻稿未写明方向，本报告只写「数值不平衡」，不写任何一方的死亡更多。IMcode003 胰腺癌试验不受影响。</p>
+        <div class="callout red"><b class="tag">关键未决风险</b>BNT122-01 的 OS 数值不平衡方向与幅度至今未披露，是 iNeST 平台的关键未决风险；叠加 IMCODE001 的 PFS 落空，个体化疫苗目前唯一的阳性希望只剩 IMcode003 的 DFS（预计 2028–2029 年）。另有 I 期试验 NCT03289962（实体瘤安全性/免疫原性）细节未核实。</div>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT113 / tenumomeran + raplemomeran — FixVac，HPV16+ 头颈癌</span><span class="chip stage">Phase 2/3</span><span class="chip">FDA 快速通道（2026-01-21）</span><span class="chip risk">PFS 未达终点</span></div>
+        <div class="table-wrap">
+        <table>
+          <tbody>
+            <tr><td class="txt"><b>机制</b></td><td class="txt">FixVac 现货 mRNA，编码 HPV16 的 E6 与 E7 两种癌蛋白，尿苷 mRNA-RNA-LPX 静脉给药。2026 年 11 月版管线图已改用通用名列示，BNT113 编号不再出现</td></tr>
+            <tr><td class="txt"><b>适应症 / 试验</b></td><td class="txt">一线不可切除复发或转移性 HPV16+ 头颈鳞癌（PD-L1 CPS ≥1）；<b>AHEAD-MERIT，NCT04534205</b>，Phase 2/3</td></tr>
+            <tr><td class="txt"><b>设计</b></td><td class="txt">开放标签、对照、多中心、两臂：BNT113 + pembrolizumab vs pembrolizumab 单药，最长治疗约 24 个月；Part A 为非随机安全性导入，Part B 为随机部分。<b>预计/实际入组 358 例，状态：招募完成</b>（旧估计称 Part B 约 285 例，与 358 例总数口径不同）。BNT113 的具体剂量与给药频率未在新闻稿中披露，未核实</td></tr>
+            <tr><td class="txt"><b>主要终点</b></td><td class="txt">Phase 3 部分<b>双主要终点：PFS 与 OS</b></td></tr>
+            <tr><td class="txt"><b>已公布数据（2026-10-13 topline）</b></td><td class="txt"><b>PFS 未达终点</b>——联合组在 PFS 分析时未显示出 vs pembrolizumab 单药的统计学显著改善。IDMC 建议试验按计划继续评估第二个双主要终点 OS；按预设统计设计，<b>即使 PFS 未达，若 OS 统计学显著改善，试验仍可判为阳性</b>。公司对进行中数据保持盲态；<b>中位 PFS、HR、CI、p 值、应答率均未披露</b>，无法独立判断效应大小。公司称数据「支持继续评估、显示疫苗正在作用于其预期机制」，属公司自身解读</td></tr>
+            <tr><td class="txt"><b>下一步</b></td><td class="txt">继续随访至 OS 分析；<b>OS 读出时间未披露</b>。监管：2026 年 1 月 21 日获 FDA 快速通道认定</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="small">尽调要点：BNT113 是 FixVac 平台目前唯一处于注册性试验的项目，PFS 失败后成败完全系于尚未成熟的 OS；试验为开放标签且 PFS 无任何数值披露，不得推断 OS 会成功。</p>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT111 — FixVac，黑色素瘤</span><span class="chip stage">Phase 2 已完成</span><span class="chip good">主要终点达到</span><span class="chip risk">公司决定不再推进该适应症</span></div>
+        <p><b>机制/试验：</b>编码 NY-ESO-1、MAGE-A3、酪氨酸酶、TPTE 四种黑色素瘤抗原。随机 Phase 2 <b>BNT111-01，NCT04526899</b>（与 Regeneron 合作，联用 cemiplimab），治疗抗 PD-(L)1 难治/复发、不可切除 III/IV 期非肢端皮肤黑色素瘤；三臂（联合 / BNT111 单药 / cemiplimab 单药，后两臂为校准臂），184 例随机、181 例治疗；<b>主要终点为盲态独立中心阅片的 ORR，对照为 10% 历史对照假设</b>。2021 年 11 月获 FDA 快速通道。</p>
+        <p><b>数据（ESMO 2025，摘要 1605MO；数据截止 2025-02-14，中位随访 15.7 个月）</b>：<b>主要终点达到——联合组 ORR 18.1%（17/94；11 例 CR + 6 例 PR；95% CI 10.9%–27.4%；p=0.0115 vs 10% 历史假设）</b>，DCR 55.3%，中位缓解持续时间未达到；中位 PFS 3.1 个月（95% CI 1.7–6.9），24 个月 PFS 率 24.9%；中位 OS 20.7 个月（95% CI 14.4–28.3），24 个月 OS 率 47.8%。校准单药臂（样本小、未设检验效能）：BNT111 单药 ORR 17.4%、中位 OS 13.7 个月；cemiplimab 单药 ORR 13.6%、中位 OS 22.3 个月。<b>关键限定：p 值仅针对历史对照假设，不证明联合优于任一单药；OS 在数值上联合组（20.7 个月）低于 cemiplimab 单药臂（22.3 个月）。</b></p>
+        <p><b>公司决定（2025 年 10 月 20 日）</b>：BioNTech 发言人向 Fierce Biotech/Endpoints News 确认「目前不计划在这一晚期、难治疾病环境中开展进一步的 BNT111 临床试验」，称符合战略、聚焦 BNT116 与 BNT113。该决定针对这一特定适应症，不等于分子在所有适应症终止；但截至 2026 年 11 月 11 日未见其他适应症新试验宣布（后续安排未核实）。试验已完成，项目已从 2026 年 6 月及 11 月版官网管线图移除，Q3 2026 财报未提及。</p>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT116 — FixVac，NSCLC（FixVac 现存最活跃项目）</span><span class="chip stage">Phase 1 / Phase 2</span><span class="chip">与 Regeneron 合作</span></div>
+        <p><b>机制：</b>编码 6 种 NSCLC 频繁表达抗原的 mRNA——MAGE-A3、CLDN6、KK-LC-1、PRAME、MAGE-A4、MAGEC1（个别文献称 7 种，存在出入，以 6 种为准）；公司 2022 年称该组合覆盖全部主要组织学亚型中高达 100% 的患者。</p>
+        <p><b>（a）LuCa-MERIT-1（NCT05142189，Phase 1，BioNTech 申办）</b>：首次人体、开放标签剂量确认试验，多队列覆盖晚期/转移性、不可切除 III 期、可切除 II/III 期及 EGFR 突变、ALK/RET 重排人群，BNT116 单药及与 cemiplimab、多西他赛、卡铂/紫杉醇、奥希替尼、TKI、BNT316、B7-H3 ADC、HER3 ADC、PD-L1×VEGF-A 双抗等联用。计划入组曾由约 130 例上调至 280 例（2025-09-23），另有英国汇总称 320 例——<b>两个数字口径/时点不同，未核实，以 ClinicalTrials.gov 原站为准</b>。状态：招募中。主要终点为安全性/耐受性与剂量确认。已公布数据：AACR 2024（BNT116 + 多西他赛在 IO + 铂类进展后患者中活性令人鼓舞）；ESMO 2024 摘要 1486（+ cemiplimab，PD-1 进展后、PD-L1 ≥50%，20 例，安全性可管理并见疗效信号）；WCLC 2025（不可切除 III 期放化疗后 + cemiplimab 队列，mini-oral）；<b>WCLC 2026（2026 年 9 月，首尔，摘要 MO06.03）新辅助队列</b>：BNT116 + cemiplimab + 卡铂 + 紫杉醇治疗可切除 NSCLC，20 例可评估者影像学 ORR 65%、DCR 100%；15 例有病理结果者 8 例（53%）主要病理缓解，其中 6 例（40%）病理完全缓解；中位随访 14.5 个月，估计 24 个月 EFS 率 50.8%；发热 80%、寒战 70%、CRS 30%，未延误手术、无治疗相关死亡。<b>该组数据来自会议报告与二手转述，未经 BioNTech 新闻稿全文核实</b>；AACR 2026 另有 ctDNA 生物标志物分析。后续读出时间未披露。</p>
+        <p><b>（b）EMPOWERVAX Lung-1（NCT05557591，Phase 2，Regeneron 申办）</b>：随机、平行分组，BNT116 + cemiplimab vs cemiplimab 单药，一线治疗晚期 NSCLC（PD-L1 ≥50%，无 EGFR/ALK/ROS1 改变）。状态：已完成招募、进行中（Active, not recruiting）；<b>尚无结果公布</b>。入组人数口径不一致（镜像一处称预计 100 例、另一处称实际 51 例），<b>主要终点未核实</b>，预计完成时间各镜像口径不一致，均标注未核实、不采用。</p>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">已停 / 已移除的 FixVac 项目：BNT112、BNT115、BNT114</span><span class="chip risk">均已不在官网管线</span></div>
+        <ul class="tight">
+          <li><b>BNT112（前列腺癌）</b>：编码 KLK2、KLK3/PSA、PAP/ACPP、HOXB13、NKX3-1 五种抗原（个别综述所列 PSA/PSMA/PAP/STEAP1 与权威清单冲突，不采用）。PRO-MERIT，<b>NCT04382898</b>，Phase 1/2a，BNT112 单药或 + cemiplimab。<b>已终止，原因为申办方决定</b>（具体终止日期未核实）。早期数据：所有患者均产生疫苗诱导免疫应答，约 40% 对全部 5 种抗原有应答；均为小样本、无随机对照疗效终点。</li>
+          <li><b>BNT115（卵巢癌）</b>：编码 3 种卵巢癌相关抗原（具体名称未核实）。<b>NCT04163094</b>，Phase 1，申办方为格罗宁根大学医学中心，BNT115 联合（新）辅助化疗。<b>招募已终止——因无法达到所需受试者数</b>（Frontiers in Immunology 2024 综述）；无疗效数据发表。</li>
+          <li><b>BNT114（三阴性乳腺癌）</b>：抗原组成未核实；<b>本轮检索未找到任何 ClinicalTrials.gov 注册试验</b>，疑似从未进入临床或临床前即停止，已从官网管线移除。（注意：NCT04625205 是 BNT221 的试验，不是 BNT114 的注册号。）公司当前 TNBC 布局已由 ROSETTA Breast-01 等双抗/ADC 项目承接，与 BNT114 无关。</li>
+        </ul>
+        <div class="callout amber"><b class="tag">尽调结论</b>BNT111（ORR 达标却因 PFS 仅 3.1 个月、OS 不优于单药而被放弃）与 BNT113（PFS 失败、OS 未卜）共同说明 FixVac 在晚期难治人群中的效应量有限；BNT122-01 则说明单药个体化疫苗在 ctDNA+ CRC 辅助场景未能越过无效边界。</div>
+      </div>
+
+      <h3>三、其他双特异性抗体与 CTLA-4</h3>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">Gotistobart（BNT316 / ONC-392）— pH 敏感抗 CTLA-4（与 OncoC4 合作）</span><span class="chip stage">Phase 3</span><span class="chip good">Stage 1 OS 近乎翻倍</span></div>
+        <p><b>机制：</b>在酸性肿瘤微环境中结合 CTLA-4 并清除调节性 T 细胞（Treg），在正常组织中快速解离以减少毒性，可循环利用设计。<b>合作</b>：2023 年 3 月战略合作，BioNTech 支付 $2 亿首付、持有全球独家商业化权（据汇总来源，需以原始协议复核）。适应症：PD-(L)1 + 铂类化疗进展后的转移性鳞状 NSCLC；另探索铂耐药卵巢癌、mCRPC 联合放疗等。</p>
+        <p><b>关键试验 PRESERVE-003（NCT05671510）</b>：III 期、两阶段、开放标签、随机、全球，gotistobart 单药 vs 多西他赛 75 mg/m²；主要终点 OS。<b>Stage 1 为非关键性，Stage 2 为关键性</b>，Stage 2 在全球 160+ 中心进行中。</p>
+        <p><b>Stage 1 数据（WCLC 2026，2026-09-14）</b>：截至 2026 年 7 月 17 日，中位随访 25.4 个月，87 例随机（gotistobart 6 mg/kg + 两次 10 mg/kg 负荷，n=45；多西他赛 n=42）：<b>中位 OS 18.5 vs 10.0 个月，HR 0.56，名义 p=0.0295</b>。≥3 级 TRAE：44.4% vs 48.8%，安全性可管理。（个别自媒体流传的 HR 0.58、p=0.0001、n=388 及「下季度提交 BLA」版本与官方新闻稿直接冲突，不采用。）</p>
+        <p><b>下一步</b>：据 Q3 2026 财报，基于当前事件累积预测，<b>Stage 2 首次中期分析预计在 2026 年内</b>，由 IDMC 决定揭盲或继续至下一次预设中期分析；<b>截至 2026 年 11 月 11 日未见中期分析结果公告</b>。目前无官方 BLA/MAA 提交时间表（未核实）。另：2026 年 1 月获 FDA 孤儿药认定（据汇总来源，适应症细节未核实）。</p>
+      </div>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">Genmab 合作双抗：BNT314 在研，BNT311 已终止，BNT312 状态待确认</span></div>
+        <ul class="tight">
+          <li><b>BNT314 / GEN1059（EpCAM×4-1BB DuoBody）</b>：EpCAM 依赖性条件激活 4-1BB，与 Genmab 50:50 共担。试验一 <b>NCT06150183</b>（I/II 期，首次人体）：BNT314 单药递增后与 pembrolizumab 联合；2024 年 Q1 首例入组，Genmab 2025 年 11 月投资者演示称 Active, not recruiting、n=41（2026 年 11 月当前状态未核实）。试验二 <b>NCT07079631</b>（I/II 期）：BNT314 + pumitamig + 化疗治疗晚期结直肠癌，2025 年 8 月首例入组，计划 482 人，预计完成 2030 年。无成熟疗效数据披露（未核实），无 III 期。</li>
+          <li><b>BNT311 / acasunlimab（GEN1046，PD-L1×4-1BB DuoBody）— 已终止</b>：BioNTech 已于 <b>2024 年 8 月</b>以组合战略为由退出共同开发（此后收取里程碑 + 分级个位数特许权使用费）；<b>Genmab 于 2025 年 12 月 29 日宣布全面终止 acasunlimab 开发</b>，理由为战略优先级与竞争格局，非安全性问题。关键试验包括 II 期 NCT05117242（+ pembrolizumab；ASCO 2024 数据：Q6W 组 12 个月 OS 率 69%、中位 OS 17.5 个月、ORR 30%）与 III 期 NCT06635824（实际入组 191 人，已随终止而失去意义）。<b>该项目在 BioNTech 层面已无在研价值，应标注「已终止」，而非「III 期在研」。</b></li>
+          <li><b>BNT312 / tecaginlimab（GEN1042，CD40×4-1BB DuoBody）— 状态待确认</b>：主试验 NCT04083599（I/II 期）当前状态与实际入组未核实；<b>NCT05491317（联合放疗）已于 2025 年 8 月 11 日在法国因缺乏疗效终止</b>；另有日本 I 期 NCT06057038（8 人）。本次未找到 BNT312 的成熟疗效数据，Q3 2026 财报全文未提及，项目已从 2026 年 11 月版官网管线图移除。<b>应列为「状态待确认/疑似搁置」，不可标注为积极推进。</b>邻近项目 BNT313/GEN1053、BNT322/GEN1056 已由 Genmab 于 2024 年因战略再评估终止；BNT315/GEN1055 疑似已终止（二手报道，未核实原文）。</li>
+        </ul>
+        <div class="callout amber"><b class="tag">分化信号</b>「Genmab 双抗组合」已非增长故事：BNT311 终止、BNT312 搁置、BNT313/BNT322 终止，仅 BNT314 仍在早期推进。不应再将 BNT311/BNT312 与 BNT327 并列为「双抗平台在研管线」。</div>
+      </div>
+
+      <h3>四、ADC 管线（主要与 DualityBio、MediLink 合作）</h3>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT324 / elfetabart drozuntecan（elfe-D，DB-1311）— B7-H3 ADC</span><span class="chip stage">Phase 3</span><span class="chip good">中国突破性疗法认定（2026-07-28）</span><span class="chip">DualityBio 合作</span></div>
+        <p><b>机制：</b>人源化 IgG1 单抗 + 可裂解连接子 + 拓扑异构酶 I 抑制剂载荷，DAR 约 6；B7-H3 在前列腺癌、NSCLC、SCLC 等多瘤种高表达。合作框架：2023 年 4 月获 DualityBio 大中华区以外独家许可，DualityBio 保留大中华区权利，并已于 <b>2026 年 8 月行使 elfe-D 的美国成本/利润分享选择权</b>。据 DualityBio 2026 年中报，elfe-D 已治疗超 1,000 例患者，其中超 500 例与 pumitamig 联用。此前已获 FDA 快速通道（晚期 CRPC）及孤儿药认定（食管鳞癌、SCLC）。</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th class="txt">试验（NCT）</th><th class="txt">设计与状态</th></tr></thead>
+          <tbody>
+            <tr><td class="txt"><b>III 期 mCRPC</b>（NCT07365995，BNT324-03）</td><td class="txt">随机、开放标签、全球：elfe-D vs 多西他赛 + 泼尼松，人群为 1–2 线 ARPI 经治、mCRPC 期未用过紫杉类者；<b>1:1 随机，计划入组 736 人；双主要终点为 BICR 评估的 rPFS 与 OS</b>。<b>2026 年 5 月首例入组</b>，预计试验期 2026 年 4 月–2031 年 2 月；无官方预计读出时间（未核实）</td></tr>
+            <tr><td class="txt"><b>单药泛瘤种</b>（NCT05914116）</td><td class="txt">I/II 期，开放标签、全球，晚期/转移性实体瘤剂量递增 + 扩展；mCRPC 剂量优化队列 6 或 9 mg/kg Q3W；进行中</td></tr>
+            <tr><td class="txt"><b>联合 pumitamig 泛瘤种</b>（NCT06953089）</td><td class="txt">II 期，全球：elfe-D + pumitamig 或 elfe-D + BNT325；2025 年 7 月首例入组；ESMO 2026 报告首批结果（摘要 #999O）称耐受良好、多瘤种见活性（具体 ORR 数值未获得完整摘要，未核实）</td></tr>
+            <tr><td class="txt"><b>联合 pumitamig 肺癌</b>（NCT06892548，BNT324-01）</td><td class="txt">I/II 期，全球，BioNTech 申办：晚期 SCLC 与 NSCLC；2025 年 5 月首例入组，招募中。数据见下</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><b>mCRPC 单药数据（ASCO GU 2026，2026 年 2 月）</b>：截至 2025 年 12 月 29 日，<b>n=129 可评估</b>的重度经治 mCRPC 患者（含既往 Lu-177 者）：<b>中位 rPFS 11.3 个月、中位 OS 22.5 个月</b>；安全性与既往一致，最常见 AE 为恶心与血液学事件，多为 1–2 级。（DualityBio 2025 年报称 2026 年 2 月更新 n=146 时两项中位值不变——n=129 与 n=146 为可评估 vs 已治疗的口径差异，需以摘要原文复核。）其他瘤种（ESMO Asia 2025，截至 2025-09-05）：宫颈癌确认 ORR 33.3%、中位 PFS 7.0 个月；铂耐药卵巢癌确认 ORR 58.3%、中位 PFS 8.2 个月。</p>
+        <div class="callout blue"><b class="tag">重要澄清</b><b>WCLC 2026 公布的「SCLC ORR 70.4%」是 pumitamig + elfe-D 联合方案的数据，不是 elfe-D 单药数据。</b>BNT324-01（NCT06892548）SCLC 队列：截至 2026 年 6 月 2 日，71 例可评估疗效者 ORR 70.4%（50/71；1 例 CR + 49 例 PR），DCR 93.0%；分线为 1L 92.3%、2L 77.3%（以 IASLC 官方新闻稿为准，另一会议报道作 76.2%，相差 1 例）、3L+ 52.4%；既往 DLL3 T 细胞接合剂经治者 ORR 88%。安全性：TRAE 75.6%，≥3 级 23.3%。NSCLC 数据尚不成熟。公司定位：首个 PD-(L)1×VEGF 双抗联合 ADC 的肺癌数据。</div>
+        <p class="small">竞争提示：B7-H3 ADC 赛道拥挤——WCLC 2026 上两项中国 III 期（翰森、MediLink）在复发 SCLC 中各将死亡风险较化疗降低 54%；默克/第一三共已在与 FDA 讨论后撤回其 B7-H3 ADC 的美国加速批准申请。elfe-D 的差异化在 pumitamig 联合与 mCRPC III 期 + 中国 BTD，而非 SCLC 单药首发。风险提示：mCRPC 单药数据来自单臂 II 期，III 期对照为多西他赛，存在回归均值风险；736 人的 III 期规模小于竞品同类试验，对效应量更敏感。</p>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT323 / trastuzumab pamirtecan（T-Pam，DB-1303）— HER2 ADC</span><span class="chip stage">Phase 3</span><span class="chip risk">美国 BLA 路径未定</span><span class="chip">DualityBio 合作</span></div>
+        <p><b>机制：</b>曲妥珠单抗 + DualityBio DITAC 平台 + pamirtecan 载荷的拓扑异构酶 I 抑制剂 ADC，覆盖 HER2+、HER2-low 及超低表达。此前已获 FDA 子宫内膜癌快速通道与突破性疗法认定、NMPA 突破性疗法认定。</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th class="txt">试验（NCT）</th><th class="txt">设计、状态与结果</th></tr></thead>
+          <tbody>
+            <tr><td class="txt"><b>DYNASTY-Breast02</b>（NCT06018337）</td><td class="txt">III 期，随机、开放标签、全球：T-Pam 8 mg/kg Q3W vs 研究者选择单药化疗，1:1，<b>541 人</b>，人群为化疗初治、内分泌治疗进展后的 HR+/HER2-low 转移性乳腺癌。2026 年 2 月完成入组。<b>2026 年 10 月 26 日结果：达到主要终点——PFS 统计学显著但改善「温和」（modest）；公司未披露中位 PFS、HR、CI、p 值。OS 中期数据不成熟。ILD 发生率高于既往 T-Pam 试验，多数 1–2 级，3–5 级（含致死性）占小比例（具体比例未披露）</b>；除 ILD 外安全性与既往一致。公司结论原文称，在 HR+/HER2-low 乳腺癌治疗格局中「潜在获益有限」</td></tr>
+            <tr><td class="txt"><b>Fern-EC-01</b>（NCT06340568）</td><td class="txt">III 期，随机、全球：T-Pam 单药 vs 研究者选择单药化疗，治疗既往治疗后的 HER2 表达晚期复发子宫内膜癌；招募中，预计主要完成 2028 年 3 月（计划入组人数未核实）。支撑数据：I/II 期 NCT05150691 子宫内膜癌 II 期队列（n=145）于 2026 年 4 月 11 日达到主要疗效终点（具体 ORR 数值未获得，未核实）</td></tr>
+            <tr><td class="txt"><b>中国 HER2+ 乳腺癌 III 期</b>（NCT06265428）</td><td class="txt">随机、开放标签（中国）：DB-1303 vs T-DM1，治疗既往曲妥珠单抗 + 紫杉类后的 HER2+ 不可切除/转移性乳腺癌；2025 年 9 月 IDMC 确认达到 PFS 主要终点（期中分析）。<b>2026 年 4 月 9 日 NMPA 受理 T-Pam 的 BLA</b>（该适应症），为 DualityBio 首个 BLA 受理；截至 2026 年 11 月 11 日未见批准或发补公告（未核实）</td></tr>
+            <tr><td class="txt"><b>泛瘤种 I/II 期</b>（NCT05150691）</td><td class="txt">全球多队列，晚期/转移性 HER2 表达实体瘤，剂量递增 + 扩展；进行中。另有 NCT06827236（I/II 期）：pumitamig + T-Pam 治疗 HER2-low/超低/阴性乳腺癌或 TNBC，2025 年 5 月首例入组，ESMO 2026 报告初步数据（具体数据未核实）</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><b>美国 BLA 状态</b>：双方原计划 2026 年内以子宫内膜癌数据为基础提交美国 BLA；Q3 2026 财报更新口径为正在讨论全部数据、治疗格局与未满足需求及 BLA 提交计划，将适时更新。<b>截至 2026 年 11 月 11 日未见美国 BLA 已提交公告</b>；DYNASTY-Breast02 的温和结果使美国路径成为本节最大的单项不确定性。竞争背景：HER2 ADC 由 trastuzumab deruxtecan（第一三共/阿斯利康）主导。</p>
+      </div>
+
+      <div class="asset">
+        <div class="a-head"><span class="a-name">其余 ADC：BNT325、BNT326、BNT321、BNT329 与临床前 BNT317</span></div>
+        <ul class="tight">
+          <li><b>BNT325 / sacituzumab drozuntecan（DB-1305，TROP2 ADC，DualityBio）</b>：人源化抗 TROP2 IgG1 + 可裂解连接子 + 拓扑异构酶 I 抑制剂载荷，DAR 约 4。注意与 Gilead 的 sacituzumab govitecan（Trodelvy）<b>不是同一药</b>，后者仅为 ROSETTA Breast-01 的联合用药。关键试验 <b>NCT05438329</b>（I/II 期，首次人体、多队列，登记 1,123 人，Active, not recruiting），含 BNT325 + pumitamig 联合队列。<b>TNBC 数据（ESMO 2025 摘要 557P / SABCS 2025）</b>：剂量扩展队列 n=26（中位既往 2 线）：确认 ORR <b>34.6%</b>（95% CI 17.2–55.7），DCR 80.8%，中位 PFS 5.55 个月，中位随访 12.3 个月；RP2D 3.5 mg/kg Q3W；≥3 级 TRAE 34.6%，无 TRAE 相关死亡。已获 FDA 快速通道（铂耐药卵巢上皮癌/输卵管癌）。<b>无 III 期</b>；联合 pumitamig 的 TNBC 数据与注册路径未披露（未核实）。</li>
+          <li><b>BNT326 / beruzatatug pelitecan（YL202，HER3 ADC，MediLink）</b>：重点 NSCLC（尤其 EGFR 突变 2L+）。试验：NCT07070232（I/II 期，单药及联合 pumitamig，2025 年 8 月首例入组）、NCT07111520（I/II 期，+ pumitamig 治疗晚期 NSCLC，2025 年 10 月首例入组）、NCT06107686（II 期，中国，YL202 单药 NSCLC 队列）。ELCC 2026（2026 年 3 月，摘要 #11MO）首次披露中国队列数据，公司称见抗肿瘤活性、安全性良好——<b>具体 ORR/PFS/n 数未获得摘要全文，未核实；载荷类型与 DAR 同样未核实，不作推断</b>。无 III 期。</li>
+          <li><b>BNT321 — 靶点存在歧义，未核实</b>：2026 年 11 月版管线图仅写「BNT321」（Phase 1/2，多发实体瘤；另有 pumitamig + BNT321 的 Phase 2 条目）；2025 年详细版曾分列 BNT3212（EGFR×HER3）与 BNT3213（TIGIT×PVRIG），简版图合并后靶点信息丢失；另有来源称 BNT321 为 CA19-9 全人源单抗，与 EGFR×HER3 表述冲突，<b>冲突未解决，本报告不取任一表述为定论</b>。可核实者仅试验 <b>NCT07147348</b>（I/II 期，BNT321 单药及联合 pumitamig，2025 年 9 月首例入组；入组人数与剂量未核实），及其与 DualityBio 代号 DB-1312 的对应关系未获官方文件确认。无已公布数据。</li>
+          <li><b>BNT329（CA19-9 ADC）— 刚进入临床</b>：靶向 CA19-9（唾液酸 Lewis A），重点胰腺导管腺癌。临床前依据（EORTC-NCI-AACR 2026 摘要）：小鼠模型剂量依赖抗肿瘤活性，食蟹猴中治疗相关 AE 可逆。首次人体 Phase 1/2 剂量递增与扩展试验 <b>NCT07186842 已启动、正在招募</b>；尚无临床数据。（BNT329 与 BNT321 的关系存在来源表述冲突，见上。）</li>
+          <li><b>BNT317（抗 PD-1×CD39 双抗）— 临床前</b>：ESMO 2026 摘要 420P 标题即为「demonstrating preclinical antitumor activity」，以临床前表述为准；2026 年 11 月管线图的栏位对应存在歧义，<b>其由临床前进入 Phase 1 的确切时间未核实</b>。适应症为多发实体瘤，全资拥有。</li>
+        </ul>
+      </div>
+
+      <h3>五、细胞治疗：只剩 BNT211，且关键试验路径断裂</h3>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT211 — CLDN6 CAR-T + CARVac mRNA</span><span class="chip stage">Phase 1/2</span><span class="chip">EMA PRIME（2022）· FDA RMAT（2025-01）</span><span class="chip risk">关键性 Phase 2 已撤回</span></div>
+        <p><b>机制（注意辨析）</b>：双组分组合——① <b>自体</b> CAR-T 细胞（靶向胚胎抗原 Claudin-6，需采集患者自身 T 细胞制备，<b>不是现货/异体产品</b>）；② 编码 CLDN6 的 mRNA 疫苗 CARVac，静脉注射后在体内扩增已回输的 CAR-T、延长其存续。CLDN6 在多数成人正常组织不表达、在多种实体瘤高表达。适应症为 CLDN6+ 多发实体瘤（睾丸生殖细胞瘤、卵巢癌、子宫内膜癌、NSCLC、胃癌等），重点方向为睾丸生殖细胞瘤。</p>
+        <p><b>关键试验 BNT211-01（NCT04503278）</b>：Phase 1/2，首次人体、开放标签、多中心，剂量递增 + 扩展；Part 1 为 CAR-T 单药递增，Part 2 为 CAR-T + CARVac 联合递增。主要终点为安全性/耐受性、MTD、RP2D。入组标准含 CLDN6 阳性阈值（50% 肿瘤细胞 ≥2+ 膜染色）。公司已改用自动化生产工艺替代早期手工工艺并重复剂量递增。</p>
+        <p><b>已公布数据（按时间）</b>：<i>Nature Medicine</i> 2023（手工工艺，数据截止 2021-11-05）：21 例可评估，未确认 ORR 33%（7/21，含 1 例 CR），DCR 67%；生殖细胞瘤高剂量组 ORR 57%（4/7）；高剂量组出现 2 例 DLT，均无后遗症缓解；MTD 与 RP2D 未确定。ASCO 2023（自动化工艺初步）：17 例，ORR 41%，DCR 65%（二手综述转引，原始摘要未单独调取）。ESMO 2023（自动化工艺，38 例）：ORR 45%，DCR 74%；1×10⁸ 剂量组（n=27）ORR 59%、DCR 95%。<b>ESMO 2024（摘要 611O，最新可核实的系统性更新）</b>：59 例已治疗（26 例单药、33 例联合）：<b>全体 ORR 38%，DCR 69%；高剂量 + 完全淋巴清除亚组 ORR 55%，DCR 86%</b>；CARVac 联合使 CAR-T 存续超过 90 天；88% 出现 TRAE，其中 64% 为 ≥3 级。ASCO 2024 具体数字未获得独立可核实摘要（未核实）。</p>
+        <div class="callout red"><b class="tag">最大单项风险</b><b>计划中的关键性 Phase 2（BNT211-02，NCT06940804）已在入组前撤回</b>：该试验原拟评估 CLDN6 CAR-T ± CARVac 治疗复发/难治 CLDN6+ 睾丸/性腺外生殖细胞瘤，原计划 2025 年 7 月启动；AdisInsight 记录其于 <b>2025 年 7 月 2 日由「not yet recruiting」转为「withdrawn prior to enrolment」</b>，公司临床试验患者站亦显示 Terminated/Withdrawn。这与公司 2024 年 8 月及 2025 年 3 月财报「关键性 Phase 2 预计 2025 年启动」的指引直接冲突；<b>撤回原因未在公开检索中披露，Q3 2026 财报/电话会未作解释</b>。主试验 NCT04503278 仍在进行（官网 2026 年 11 月管线图仍列 Phase 1；注册库最近更新 2026 年 6 月 18 日），但 <b>2025–2026 年未检索到新的疗效数据发布，RP2D 仍未确定，新的关键试验时间表未核实</b>。估值中应按「Phase 1、RP2D 未定、无关键试验时间表」处理。</div>
+        <ul class="tight">
+          <li><b>BNT221（个体化新抗原特异性 T 细胞）</b>：需纠正常见假设——它<b>不是 TCR-T、也不是 CAR-T</b>，而是非基因工程化的自体新抗原特异性 T 细胞（自 PBMC 体外针对多个新抗原扩增）。试验 <b>NCT04625205</b>（Phase 1，ICB 难治局部晚期/转移性黑色素瘤）。<i>Nature Medicine</i> 2025 发表单药臂最终结果：共 9 例，各剂量组耐受良好、无归因于产品的 ≥3 级 DLT；最佳总体缓解为 6 例疾病稳定（其中 4 例肿瘤缩小 ≤20%），无客观缓解。<b>BNT221 自 2025 年起不再列入官网管线图，但未找到公司宣布终止的声明——应表述为「已从管线移除、后续状态未核实」，不应直接写「已终止」</b>；联合抗 PD-1 臂状态及 NCT04625205 最新招募状态未核实。</li>
+          <li><b>BNT222</b>：临床前 KRAS 热点新抗原 T 细胞/TCR 发现研究（<i>Cell Reports Methods</i> 2025），无官网 listing、无 NCT 号、无可核实的适应症/分期，不应与 BNT221 混淆。除此之外未核实有其他具名 TCR-T 临床项目。</li>
+          <li><b>CureVac 并入资产</b>：CVGBM（mRNA 癌症疫苗，编码含 4 种胶质瘤抗原 8 个表位的融合蛋白）为 Phase 1（<b>NCT05938387</b>，Part A 剂量递增已完成、100 µg 选为扩展剂量，Part B 2024 年 8 月启动，ESMO 2024 报告免疫原性积极）；CVHNLC（鳞状 NSCLC 现货 mRNA 疫苗）为临床前向 Phase 1 过渡（CureVac 称已获 EMA CTA 批准，NCT 未核实）。<b>截至 2026 年 11 月 11 日，两者均未出现在 BioNTech 官网管线图中</b>，后续优先级与是否更名均未核实——应列为「已收购但整合/优先级未披露」，而非「已并入管线」。官网不设临床前栏目，不存在可核实的「完整临床前清单」；Biotheus 的双抗 ADC 能力亦未核实有具名临床前候选药。</li>
+        </ul>
+      </div>
+
+      <h3>六、传染病管线：6 个条目在册，真正活跃的只有一半</h3>
+      <p>官网 2026 年 11 月版管线图传染病部分共 6 个条目。需要先纠正一个流传说法：2026 年 5 月一篇行业文章称 BioNTech 公开管线「仅剩 CEPI 资助的 mpox 一项」——<b>与官方管线 PDF 不符</b>（2025 年 11 月版与 2026 年 11 月版均列 6 个条目），不应引用。准确表述是：战略重心已明确转向肿瘤，传染病以「聚焦式创新」维持——外部资助（盖茨/CEPI）+ 辉瑞合作，多个项目去优先化或终止，但并未「几乎完全退出」。</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">项目</th><th class="txt">类型 / 靶点</th><th class="txt">分期</th><th class="txt">状态与下一里程碑</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>BNT162 Comirnaty</b></td><td class="txt">mRNA 疫苗 / SARS-CoV-2 S 蛋白</td><td class="txt">已上市</td><td class="txt">XFG 配方：欧盟 2026-07-29 批准（≥6 月龄）；FDA 2026-08-27 批准 sBLA（人群显著更窄，见下）；生产已移交辉瑞</td></tr>
+          <tr><td class="txt"><b>BNT163</b></td><td class="txt">mRNA 疫苗 / HSV-2 gC2、gD2、gE2</td><td class="txt">Phase 1</td><td class="txt">Active, not recruiting；IDWeek 2025 数据支持继续开发；Phase 2 决定未核实</td></tr>
+          <tr><td class="txt"><b>BNT164</b></td><td class="txt">mRNA 疫苗 / 8 种结核抗原</td><td class="txt">Phase 1/2</td><td class="txt">南非/莫桑比克试验进行中；无人体数据公布；Phase 2b 决定未核实</td></tr>
+          <tr><td class="txt"><b>BNT166</b></td><td class="txt">mRNA 疫苗 / MPXV A35、B6、M1、H3</td><td class="txt">Phase 2</td><td class="txt">非洲 Phase 2 招募中（310 人）；读出预计 2027 年 6 月</td></tr>
+          <tr><td class="txt"><b>BNT351</b></td><td class="txt"><b>广谱中和抗体</b>（非疫苗）/ HIV-1 包膜</td><td class="txt">Phase 1</td><td class="txt">招募中，2026 年 2 月首例给药；读出预计 2027 年 6 月</td></tr>
+          <tr><td class="txt"><b>BNT168</b></td><td class="txt">mRNA 治疗性疫苗 / 抗原未披露</td><td class="txt">Phase 1</td><td class="txt">2026 年新增；招募中（126 人）；主要结果预计 2028 年初（口径不一致，未核实）</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">BNT162b2 / Comirnaty — 唯一上市产品（与辉瑞合作）</span><span class="chip stage">已上市</span></div>
+        <p><b>2026/27 季 XFG 变异株适配配方</b>：欧盟委员会于 <b>2026 年 7 月 29 日</b>授予上市许可，适用 <b>6 月龄及以上</b>人群（覆盖欧盟 27 国 + 冰岛、列支敦士登、挪威），批准后即开始发货；美国 FDA 于 <b>2026 年 8 月 27 日</b>批准 sBLA，但适用人群<b>显著窄于欧盟</b>：仅 <b>65 岁及以上成人，以及 5–64 岁至少患有一种重症高风险基础疾病者</b>，获批后立即发货。加拿大卫生部 2026 年 9 月 17 日批准（据二手报道，未直接核实官方公告原文）。美国人群收窄对 2026/27 季美国销量构成下行风险。BioNTech 为美、欧、英等多国上市许可持有人。<b>生产移交</b>：2026 年宣布并执行向辉瑞移交，德国与新加坡基地分阶段关闭，完全退出时点有 2027 年底与 2028 年底两说并存，最终时间表未核实。<b>复星医药在中国大陆的合作</b>：Q3 2026 管线图脚注仍标注 BNT162「Partnered with Fosun Pharma」，但 2026/27 季 XFG 配方在内地是否获批/上市、2026 年对华供货量与收入分成<b>均未核实</b>，不应写「内地已上市 XFG」或「合作已终止」。</p>
+      </div>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">在研传染病项目逐项</span></div>
+        <ul class="tight">
+          <li><b>BNT163（HSV 疫苗，与宾夕法尼亚大学合作）</b>：三价核苷修饰 mRNA，编码 HSV-2 糖蛋白 gC2、gD2、gE2（gD 介导入胞，gC/gE 为免疫逃逸蛋白，三价设计旨在克服既往仅靶向 gD 疫苗的失败）。Phase 1 <b>NCT05432583</b>：2022 年 12 月启动，注册入组 318 人（健康受试者剂量递增 3/10/30/60 µg 或安慰剂、3 剂 + 复发性生殖器疱疹患者队列），主要终点安全性。状态：Active, not recruiting（截至 2026 年 10 月 22 日注册更新）；预计主要完成日期 2026 年 10 月已过，但注册库未更新为完成、无结果发布，<b>完成状态未核实</b>。IDWeek 2025（摘要 P-105）盲态数据：第 2 剂后 28 天反应原性多为轻–中度，各剂量组对全部编码抗原的结合 IgG 呈上升趋势并诱导 HSV-2 中和滴度，结论为耐受良好、支持继续开发（会议摘要，未经完整同行评议，不证明预防有效）。无公开的 Phase 2 启动公告（未核实）。</li>
+          <li><b>BNT164（结核疫苗，盖茨基金会资助）</b>：两个候选物 BNT164a1（uRNA）与 BNT164b1（modRNA）编码相同的 8 种结核抗原（Ag85A、Hrp1、ESAT-6、RpfD、RpfA、HbhA、M72、VapB47）。试验：<b>NCT05537038</b>（Phase 1a，德国，BCG 接种志愿者）已于 2025 年 12 月完成；<b>NCT05547464</b>（Phase 1b/2a，南非与莫桑比克，IGRA 阳性/阴性成人）状态 Active, not recruiting（TAG 称入组 497 人）。主要终点为安全性/反应原性/免疫原性。<b>人体数据尚未公布</b>；临床前数据（<i>Nature Immunology</i> 2026）显示小鼠攻毒模型有效、与 CD8+ T 细胞浸润相关——动物数据不证明人体有效。读出时间与是否推进 Phase 2b 均未核实。</li>
+          <li><b>BNT166（mpox 疫苗，CEPI 资助）</b>：四价 mRNA BNT166a，编码 MPXV 抗原 A35、B6、M1、H3。试验：<b>NCT05988203</b>（Phase 1/2，首次人体，剂量递增）与 <b>NCT07379580</b>（Phase 2，随机、双盲、安慰剂对照，非洲健康受试者，2026 年 2 月 20 日启动，预计入组 310 人，预计 2027 年 6 月完成，招募中）。<b>同行评议数据</b>（Bäehner et al., <i>Lancet Infectious Diseases</i> 2026）：Phase 1 共 64 人（48 名初治 + 16 名既往暴露），<b>所有受试者对全部 4 种抗原产生结合抗体，第 2 剂后 2 周血清应答率 100%，滴度持续至第 2 剂后 12 个月</b>，支持推进 Phase 2。这是管线中唯一保留的「大流行潜力」疫苗。</li>
+          <li><b>BNT351（HIV 广谱中和抗体——非疫苗）</b>：由 bNAb 1-18 经 LS 突变改造（FcRn 亲和力增强 20 倍），靶向 HIV-1 包膜，预测人体半衰期约 50 天。Phase 1 <b>NCT07392372</b>：在 HIV 阴性与阳性成人中评估安全性、PK 与抗病毒活性，<b>2026 年 2 月首例给药</b>，招募中（美、德中心），预计完成 2027 年 6 月。临床前数据（<i>iScience</i> 2026）显示对 119 株多分支病毒株保持广谱中和、人源化小鼠中完全抑制病毒血症——动物/体外数据，人体数据尚未公布。</li>
+          <li><b>BNT168（HIV mRNA 治疗性疫苗，2026 年新增，盖茨基金会资助）</b>：旨在使 HIV 阳性者在停用 ART 后维持病毒抑制（ART-free 病毒控制），编码抗原未披露（未核实）。Phase 1 <b>NCT07698600</b>：随机、安慰剂对照，预计入组 126 人，预计试验期 2026 年 8 月–2028 年 2 月，招募中（HIV 阴性 3 队列各 3 剂、HIV 阳性 2 队列各 4 剂，阳性队列拟在治疗中断期评估病毒控制——该 ATI 设计细节来自二手报道，未直接核实注册库原文）。无已公布数据；主要结果预计 2028 年初（2028 年 1 月与 2 月两说，口径不一致，未核实）。BNT168 与 BNT351 是否同属一个 HIV 项目的两个候选，图上未说明（未核实）。</li>
+        </ul>
+      </div>
+      <div class="asset">
+        <div class="a-head"><span class="a-name">已消失 / 已终止的传染病项目</span><span class="chip risk">下架 ≠ 终止，逐项区分</span></div>
+        <ul class="tight">
+          <li><b>BNT162+BNT161（新冠–流感联合疫苗，与辉瑞）</b>：Phase 1/2。关键试验 <b>NCT06821061</b>（2025 年 2 月启动，单次肌注比较联合疫苗 vs 各单苗及已上市对照；计划入组 2,050 人与注册镜像 2,650 人两说，口径不一致）注册显示<b>已于 2025 年 12 月 16 日完成</b>，但<b>公司未公布结果</b>；前一轮试验 NCT06683352 于 2025 年 7 月完成，结果亦未披露。<b>该项目与 BNT161 单独条目均未进入 2026 年 11 月版管线图，去向未核实</b>——不应写「已终止」，也不应写「仍在研」。</li>
+          <li><b>BNT162b4（下一代新冠 T 细胞组分）</b>：与 BNT162b2 联用的 T 细胞导向组分，编码 N 蛋白 C 端、M 蛋白与 ORF1ab 的保守表位（Arieta et al., <i>Cell</i> 2023）。Phase 1 <b>NCT05541861</b>（计划 180 人）。<b>2024 年后无公开更新，未出现在最新管线图与财报中，当前状态未核实</b>；已公布者仅动物数据，无人体有效性数据。</li>
+          <li><b>BNT165（疟疾疫苗）</b>：候选物 BNT165b1（Phase 1，NCT05581641，公司称已完成）与 BNT165e（BNT165c+d 组合，Phase 1/2，<b>NCT06069544</b>，美国 177 名健康成人）。<b>2025 年 3 月 4 日 FDA 对 BNT165e 的 IND 及该试验实施临床暂停，原因未披露</b>；原定 2025 年 9 月主要读出推迟，公司此后仅称「正在评估下一步」，<b>截至 2026 年 11 月 11 日未见暂停解除公告</b>。项目已从最新管线图移除——应写「FDA 暂停后无解除公告，状态未核实」，不应写「已终止」。无人体有效性数据。</li>
+          <li><b>BNT167（带状疱疹疫苗，与辉瑞）— 已终止</b>：Phase 1/2 <b>NCT05703607</b>（50–69 岁健康志愿者，至多 900 人，2023 年 2 月启动）。《Sustainability Report 2025》明确：试验已终止，BioNTech 与辉瑞均决定不再继续开发；辉瑞 2025 年 11 月管线更新亦砍掉该项目，注册库 2026 年 2 月更新为已终止。<b>终止原因无公开说明（未核实），不作猜测。</b></li>
+          <li><b>BNT331（细菌性阴道病，内溶素蛋白疗法，非疫苗）</b>：Phase 1a/b <b>NCT06469164</b>（102 名女性）已于 2025 年 7 月 31 日按方案完成；结果显示安全且耐受良好（2026 年 6 月 lay summary）。<b>该摘要明确称无进一步临床试验计划</b>——应表述为「Phase 1 已完成、无后续计划，事实上已搁置」，而非「在研」；项目未列入官网传染病管线图。</li>
+        </ul>
+        <div class="callout amber"><b class="tag">传染病尽调要点</b>(1) 真正处于积极招募/读出阶段的仅 BNT166 Phase 2、BNT351 与 BNT168 Phase 1、BNT163 Phase 1 收尾；BNT164 仍在进行但无人体数据。(2) 收入仍依赖 Comirnaty 单一产品。(3) 制造退出不可逆——未来传染病疫苗供应完全依赖辉瑞/CDMO，突发疫情时的自主产能弹性下降，但释放约 €5 亿/年成本节约（目标 2029 年）。(4) BNT164、BNT166、BNT168 均依赖外部资助，资助方优先级变化即构成项目风险。(5) 官网当前管线无 RSV 项目（2023 年后已削减的方向为二手来源口径）。</div>
+      </div>
+
+      <h3>七、已终止 / 已从官网管线移除的项目清单</h3>
+      <p class="small">「已终止」仅用于有官方声明或注册库明确状态者；其余一律为「已从官网管线移除，去向未核实」。下架本身不等于公司已公告终止。</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">项目</th><th class="txt">类别</th><th class="txt">最后已知状态 / 依据</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">BNT122-01（结直肠癌）</td><td class="txt">mRNA 肿瘤</td><td class="txt"><b>已终止</b>：2026-08-28 协商终止；2025-10 越过无效边界；2026-08 DSMB 见 OS 数值不平衡</td></tr>
+          <tr><td class="txt">IMCODE001（黑色素瘤）</td><td class="txt">mRNA 肿瘤</td><td class="txt">已完成，PFS 主要终点未达（ESMO 2025）；无 III 期宣布</td></tr>
+          <tr><td class="txt">BNT111（晚期难治黑色素瘤适应症）</td><td class="txt">FixVac</td><td class="txt"><b>该适应症不再推进</b>：2025-10-20 公司发言人确认；其他适应症安排未核实</td></tr>
+          <tr><td class="txt">BNT112</td><td class="txt">FixVac</td><td class="txt"><b>已终止</b>：PRO-MERIT，申办方决定（具体日期未核实）</td></tr>
+          <tr><td class="txt">BNT115</td><td class="txt">FixVac</td><td class="txt"><b>招募已终止</b>：因无法达到所需受试者数；无疗效数据</td></tr>
+          <tr><td class="txt">BNT114</td><td class="txt">FixVac</td><td class="txt">已移除，去向未核实；无注册试验记录</td></tr>
+          <tr><td class="txt">BNT221</td><td class="txt">细胞治疗</td><td class="txt">已移除，去向未核实；单药臂已完成并发表，无终止声明</td></tr>
+          <tr><td class="txt">BNT211-02（关键性 Phase 2）</td><td class="txt">细胞治疗</td><td class="txt"><b>入组前撤回/终止</b>：2025-07-02 转为 withdrawn；原因未披露</td></tr>
+          <tr><td class="txt">BNT311 / acasunlimab</td><td class="txt">双抗</td><td class="txt"><b>已终止</b>：BioNTech 2024-08 退出；Genmab 2025-12-29 全面终止</td></tr>
+          <tr><td class="txt">BNT312</td><td class="txt">双抗</td><td class="txt">已移除，状态待确认；NCT05491317 于 2025-08-11 因缺乏疗效终止（法国）</td></tr>
+          <tr><td class="txt">BNT313 / GEN1053、BNT322 / GEN1056</td><td class="txt">双抗</td><td class="txt"><b>已终止</b>：Genmab 2024 年报，战略再评估</td></tr>
+          <tr><td class="txt">BNT315 / GEN1055</td><td class="txt">双抗</td><td class="txt">疑似已终止：二手报道称首次人体试验已终止（未核实原文）</td></tr>
+          <tr><td class="txt">BNT152 + BNT153</td><td class="txt">RiboCytokines</td><td class="txt">已移除，去向未核实（2025 年 8 月版在列，2026 年 6 月/11 月版均无）</td></tr>
+          <tr><td class="txt">BNT411（TLR7 小分子激动剂）</td><td class="txt">小分子</td><td class="txt">已移除，去向未核实（曾列于 2024 年管线图）</td></tr>
+          <tr><td class="txt">BNT331</td><td class="txt">蛋白疗法</td><td class="txt"><b>Phase 1 已完成、无后续计划，事实上已搁置</b>（2026-06-10 lay summary）</td></tr>
+          <tr><td class="txt">BNT162 + BNT161（联合疫苗）</td><td class="txt">传染病</td><td class="txt">已移除，去向未核实；NCT06821061 注册显示 2025-12-16 完成，结果未公布</td></tr>
+          <tr><td class="txt">BNT165（疟疾）</td><td class="txt">传染病</td><td class="txt">已移除；FDA 临床暂停自 2025-03-04 未见解除公告</td></tr>
+          <tr><td class="txt">BNT167（带状疱疹）</td><td class="txt">传染病</td><td class="txt"><b>已终止</b>：《Sustainability Report 2025》明确，双方决定不再开发</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout red"><b class="tag">管线风险总提示</b>(1) <b>读出节奏</b>：pumitamig 关键读出在 2028–2029 年，2026–2027 年无注册性催化剂；BNT122 的价值系于 IMcode003 一项 Phase 2。(2) <b>数据口径冲突</b>：ROSETTA Lung-02 入组数（1,580 vs 1,260）、LuCa-MERIT-1（280 vs 320）与 EMPOWERVAX（51 vs 100）入组数、CRC-203/Gastric-204 入组数未核实，均不可引用推测数字。(3) <b>未披露的关键数值</b>：BNT113 的 PFS/HR、DYNASTY-Breast02 的中位 PFS/HR 与 ILD 3–5 级比例、BNT122-01 的 OS 不平衡方向——公司均未披露，任何二手数字都不可作为尽调结论。(4) <b>BNT323 的美国路径</b>是 ADC 线最大不确定性。(5) <b>BNT211 的关键试验路径断裂</b>与 BNT312 的状态不明，需向公司/IR 直接核实。(6) 需复核事项：Biotheus 交割的具体日期、BNT321 的靶点与分子形式、BNT326 的载荷/DAR、ROSETTA HNSCC-205 是否仍在计划中。</div>
+    </section>
+
+    <section id="legal">
+      <div class="sec-head"><span class="sec-no">08</span><h2>专利与法务：EP'949 被撤销是年度最大变量</h2></div>
+      <h3>主战场：Moderna vs BioNTech/Pfizer 的 mRNA 专利战</h3>
+      <p><b>背景：</b>Moderna 于 2022 年 8 月在美国及欧洲多国起诉 Pfizer/BioNTech，指控 Comirnaty 侵犯其 mRNA 专利。核心专利：<b>EP 3,590,949（「EP'949」</b>——尿嘧啶 100% 被 N1-甲基假尿苷替换的 mRNA）与 <b>EP 3,718,565（「EP'565」</b>——β冠状病毒 mRNA-LNP 疫苗）；美国专利 10,702,600、10,898,574、10,933,127。Moderna 2020 年 10 月曾承诺疫情期间不执行新冠专利，2022 年 3 月收窄该承诺（92 个中低收入国家除外）。Pfizer 于 2022 年 9 月在英国反诉请求撤销 EP'949。</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">时间 / 法庭</th><th class="txt">裁决与影响</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">2024 年 7 月 · 英国高等法院</td><td class="txt">EP'949 有效且被 Comirnaty 侵权；EP'565 无效。</td></tr>
+          <tr><td class="txt">2025 年 3 月 5 日 · 德国杜塞尔多夫地方法院</td><td class="txt">判令 Pfizer/BioNTech 就 EP'949 的使用支付损害赔偿并披露使用范围、价格与利润；<b>赔偿金额尚未计算</b>。Pfizer 对法院未待 EPO 上诉结果即推进表示失望。</td></tr>
+          <tr><td class="txt">2025 年 3 月 5 日 · 美国 PTAB</td><td class="txt">在 Pfizer/BioNTech 提起的 IPR 中，裁定两件 Moderna 专利（US 10,702,600 与 10,933,127）的全部受挑战权利要求不可专利；最宽的 '574 专利未被挑战。已上诉至联邦巡回法院。</td></tr>
+          <tr><td class="txt">2025 年 5 月 · EPO 异议部</td><td class="txt">EP'949 以修改后形式维持有效（Pfizer 已上诉）。</td></tr>
+          <tr><td class="txt">2025 年 8 月 1 日 · 英国上诉法院</td><td class="txt">维持 EP'949 有效与侵权的认定。</td></tr>
+          <tr><td class="txt">2026 年 1 月 · EPO 上诉委员会</td><td class="txt">维持 EP'565 的撤销。</td></tr>
+          <tr class="rowhl"><td class="txt">2026 年 9 月 · EPO 上诉委员会 3.3.08</td><td class="txt"><b>EP'949 被全额撤销</b>（附加客体理由——权利要求范围超出原始申请），经两日口头审理。此举<b>抽掉了英国与杜塞尔多夫胜诉的根基</b>；比利时、爱尔兰、荷兰的国内程序已驳回，德国/英国程序待书面决定（据 Moderna 2026 年 Q3 10-Q，2026-11-06 提交）。</td></tr>
+          <tr><td class="txt">2026 年 10 月 · UPC 汉堡分庭</td><td class="txt">Moderna 另行起诉（UPC-CFI-0003215/2026），主张 <b>EP 3,981,437</b>（核酸疫苗，独立于 EP'949）——汉堡分庭首个重大 mRNA 案件。此外 EP'949 的分案申请仍然存续：EP 4,108,671 处于异议中、EP 4,435,100 处于审查中。CureVac（现为 BioNTech 所有）亦于 2026 年 4 月在 UPC 海牙起诉 Moderna（EP 4,108,769），BioNTech 非该案当事人。</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout red"><b class="tag">敞口提示</b>财务敞口在已查阅来源中<b>未被量化</b>：杜塞尔多夫赔偿未定数额；EP'949 撤销显著降低了以该专利为基础的欧洲敞口，但新的 UPC 案件、美国 '574 专利、分案申请及其他权利人（见下）使敞口仍然开放。已查阅来源中未提取到诉讼拨备数字。</div>
+      <h3>CureVac 纠纷：和解 + 收购，一揽子解决</h3>
+      <p>CureVac 于 2022 年在德国（及 2023 年 5 月在美国弗吉尼亚东区，案号 2:23-cv-222，主张 9–10 件美国专利，含 mRNA 纯化与分裂 poly-A 尾技术，EP 4,023,755）起诉 BioNTech/Pfizer。<b>2025 年 8 月 7 日和解</b>：美国诉讼带 prejudice 驳回；BioNTech/Pfizer 获得 mRNA 新冠/流感疫苗的美国非独占许可（含分许可权）；<b>BioNTech 同意分别向 GSK 与 CureVac 支付 $3.7 亿（合计 $7.4 亿，其中 GSK 的 $3.7 亿中 $3.2 亿为现金），并自 2025 年 1 月 1 日起就许可产品在美销售额各支付 1% 特许权使用费</b>。和解为非美诉讼的解决设定了框架，以 CureVac 收购交割为条件（英国高等法院曾在 2025 年 10 月判决两件 CureVac 英国专利无效，在和解之前）。<b>收购</b>：2025 年 6 月 12 日达成最终协议，约 <b>$12.5 亿全股票</b>；2025 年 12 月 18 日交割（&gt;86% 股份应约）；2026 年 1 月完成强制收购与纳斯达克退市。CureVac 在德国 Tübingen 的约 820 个岗位于 2026 年 5 月被列入关闭名单。</p>
+      <h3>其他重大诉讼</h3>
+      <ul class="tight">
+        <li><b>Bayer/Monsanto（2026 年 1 月）</b>：Bayer CropScience/Monsanto 在特拉华起诉 Pfizer/BioNTech（案号 1:26-cv-00013）及 Moderna（1:26-cv-00012）、在新泽西起诉强生，称新冠疫苗侵犯 <b>US 7,741,118</b>（结构基因制备方法，源自 Monsanto 1980 年代作物 mRNA 稳定化技术；<b>2027 年 6 月 22 日到期</b>）。Bayer 寻求赔偿/特许费而非禁令。<b>2026 年 9 月 28 日，法官 William Bryson 驳回了各被告的撤案动议</b>——案件继续；此仅为程序性裁定，不构成侵权或有效性认定。</li>
+        <li><b>BioNTech 反诉 Moderna（2026 年 2 月 19 日）</b>：BioNTech 在特拉华起诉 Moderna，称 mNEXSPIKE 侵犯 <b>US 12,133,899</b>（仅编码刺突片段——RBD、分泌信号、跨膜域——而非全长刺突的精简 mRNA 构建体）。BioNTech 仅求赔偿、不求禁令；据称 mNEXSPIKE 约占 Moderna 2025–26 季新冠收入的 55%。已查阅来源未见起诉后的进一步状态。</li>
+        <li><b>Arbutus/Genevant LNP 诉讼</b>：2023 年 4 月起诉 Pfizer/BioNTech（LNP/SM-102 专利）——<b>截至 2026 年 3 月仍在进行</b>。对照：Moderna 已于 2026 年 3 月 3 日以 <b>$22.5 亿</b>和解平行案件（$9.5 亿已于 2026 年 7 月支付 + 最高 $13 亿视 §1498 上诉结果），获得 Spikevax/mNEXSPIKE/mRESVIA 的全球非独占 LNP 许可。<b>该和解不解决 Pfizer/BioNTech 一案</b>，但给其潜在量级提供了一个昂贵的参照。</li>
+        <li><b>欧盟疫苗合同</b>：Pfizer（非 BioNTech 为具名原告）于 2023 年秋起诉波兰与罗马尼亚执行采购合同。布鲁塞尔法院 2026 年 4 月 1 日一审判令波兰支付约 €13 亿、罗马尼亚约 €6 亿（拒收剂量）；两国均表示将上诉/谈判。匈牙利相关案件（约 €0.6 亿）原定 2026 年 4 月 16 日开庭。另，欧盟普通法院 2025 年 5 月裁定委员会拒绝披露 von der Leyen–Bourla 短信违法，委员会未上诉。以上为 Pfizer/委员会纠纷，BioNTech 是商业伙伴而非具名当事人。</li>
+        <li><b>Sanofi（2026 年 7 月）</b>：Sanofi 以 10 件专利起诉 Moderna——非 BioNTech 案件，但显示 mRNA 专利丛林仍在变宽。</li>
+        <li>除上述诉讼外，<b>已查阅来源中未发现专门针对 BioNTech 的监管调查或政府问询</b>。</li>
+      </ul>
+      <h3>自有专利组合与实施自由度（FTO）</h3>
+      <p><b>组合规模：</b>已查阅来源中未找到权威总数（专利/专利族数）——见未决问题。定性上，公司及媒体描述其组合广泛，覆盖 mRNA 技术、LNP 递送、新抗原筛选、FixVac、CAR-T/CARVac 与双抗；并因 CureVac 收购（含 EP 4,023,755 等 CureVac 基础 mRNA 专利）与 Biotheus 抗体平台而显著扩充。<b>LNP：</b>BioNTech 新冠疫苗使用自有 LNP 配方，但仍暴露于第三方 LNP 主张（Arbutus/Genevant）以及 Moderna/宾大（Karikó/Weissman）核苷修饰专利丛林；宾大–BioNTech 纠纷被列入已披露的 $35 亿以上 mRNA 和解清单（DrugPatentWatch），具体条款未在此提取。BioNTech 已主张的关键专利：US 12,133,899（片段刺突 mRNA 构建体，2026 年 2 月用于起诉 Moderna 的 mNEXSPIKE）。</p>
+      <ul class="tight">
+        <li><b>新冠/疫苗 FTO</b>：历史上受制于 Moderna（EP'949——现已在 EPO 被撤销）、CureVac（已和解并获许可）、Arbutus/Genevant LNP（对 Pfizer/BioNTech 仍在诉讼）、Bayer '118（待审，2027 年 6 月到期）。2026 年 9 月 EP'949 撤销是最有利的单一 FTO 进展，但分案、新的 UPC EP 3,981,437 案件与美国 '574 专利仍在——不是一张干净的通行证。</li>
+        <li><b>肿瘤 FTO</b>：已查阅来源中<b>未发现针对肿瘤管线（BNT327、ADC、BNT122）的第三方专利案件</b>。主要肿瘤 IP 风险为：(i) 可能覆盖 BNT122/FixVac/CARVac 生产的 mRNA/LNP 平台专利；(ii) 竞争对手持有的双抗与 ADC 平台/载荷专利；(iii) BNT122 与 Roche/Genentech 的成本/特许权重分配——属合同问题而非 IP 问题。<i>以上为基于文献的评估，非法律意见。</i></li>
+      </ul>
+      <h3>2025–2026 年和解 / 许可一览</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">日期</th><th class="txt">当事方</th><th class="txt">条款</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">2025-08-07</td><td class="txt">BioNTech/Pfizer – CureVac/GSK</td><td class="txt">$7.4 亿（$3.7 亿 + $3.7 亿）+ 各 1% 美国特许权费；美国案件驳回；美国非独占许可</td></tr>
+          <tr><td class="txt">2026-03-03</td><td class="txt">Moderna – Arbutus/Genevant（非 BioNTech）</td><td class="txt">$22.5 亿（$9.5 亿 + $13 亿或有）；全球 LNP 许可——为仍未决的 Pfizer/BioNTech LNP 案提供量级参照</td></tr>
+          <tr><td class="txt">2026-10</td><td class="txt">Moderna – GSK</td><td class="txt">和解，无付款；传染病领域交叉许可（Moderna 10-Q）</td></tr>
+          <tr><td class="txt">2026-09</td><td class="txt">EPO 撤销 EP'949</td><td class="txt">无付款；消除了 Moderna 在欧洲对 BioNTech/Pfizer 胜诉的依据</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="industry">
+      <div class="sec-head"><span class="sec-no">09</span><h2>行业现状与竞争格局</h2></div>
+      <h3>市场规模：口径决定数量级</h3>
+      <p>第三方市场预测因定义差异悬殊，只能作指示性参考：mRNA 癌症疫苗约 <b>2024 年 $18 亿 → 2030 年 $73 亿，CAGR 约 25.8%</b>（Strategic Market Research）；更宽的「mRNA 癌症疫苗与疗法」口径为 <b>2025 年 $712 亿 → 2030 年 $1,415 亿，CAGR 14.4%</b>（The Business Research Company）——后者显然包含了更广的肿瘤疗法市场而非疫苗本身；全球 mRNA 疗法约 2023 年 $117 亿 → 2030 年 $313 亿，另一来源 2025 年 $128.5 亿 → 2034 年 $341.9 亿（CAGR 11.2%）。<b>个体化疗法的定价/报销尚无先例</b>：目前不存在已获批的个体化 mRNA 癌症疫苗，Moderna/Merck 亦未披露 intismeran 定价；生产周转、单患者成本与支付方为「一人一药」买单的意愿，是全行业共同的未决问题。行业层面还有政策逆风：2025 年 8 月，美国 HHS 部长小罗伯特·肯尼迪终止了 22 项 BARDA mRNA 疫苗开发投资——这是行业性而非 BioNTech 特定的压制因素。</p>
+      <h3>竞争主线一：个体化 mRNA 疫苗 — Moderna/Merck 已经抢跑</h3>
+      <div class="callout red"><b class="tag">INTerpath-001</b>Moderna/Merck 的 intismeran autogene（V940/mRNA-4157）III 期（NCT05933577，1,137 例，已切除高危 IIB–IV 期黑色素瘤，联合帕博利珠单抗 vs 帕博利珠单抗单药）：2026 年 8 月 19 日顶线达到主要终点 RFS 与关键次要终点 DMFS；<b>2026 年 10 月 22 日详细数据</b>（因禁运泄露提前发布，10 月 24 日 ESMO 主席团 LBA1 报告）：中位随访 24.6 个月，<b>RFS HR 0.58（95% CI 0.45–0.75，p&lt;0.001），复发风险降低 42%；2 年 RFS 82.2% vs 70.0%；DMFS HR 0.62（0.45–0.85，p=0.002），2 年 DMFS 88.5% vs 80.2%</b>。<b>总生存数据未成熟——未显示统计学显著 OS 获益，仅「有利趋势」</b>。论文已被《新英格兰医学杂志》接收；公司称正与监管机构沟通，未给出申报日期。Moderna 股价在 10 月 22 日反跌 17.6%（泄露、估值与 OS 缺位）。</div>
+      <p><b>对 BioNTech 的双重含义：</b>其一，这是个体化 mRNA 癌症疫苗史上首个阳性 III 期——平台层面的验证（也正是 8 月 19 日 BNTX 被「读穿」暴涨的原因）；其二，这是明确的竞争落后——Moderna/Merck 先拿到 III 期验证，BioNTech 的 BNT122 没有阳性 III 期，且其结直肠癌 II 期在 INTerpath 顶线 9 天后即告终止。BNT122 的剩余希望只剩胰腺癌 IMcode003；其黑色素瘤随机 II 期 IMCODE001 已完成但未达 PFS 主要终点（ESMO 2025，详见管线章节）。生产端两者都是全个体化（肿瘤测序 → BNT122 最多约 20 个新抗原；intismeran 据此前披露最多 34 个）——商业规模的放大、周转时间与成本/报销，对双方都未被证明。</p>
+      <p><b>其他玩家：</b>CureVac 已被 BioNTech 收购，不再独立；Gritstone bio 据报 2025 年已申请 Chapter 11 / 进入清盘（本次研究未重新核实）；Geneos Therapeutics 与 Nouscom 为早期个体化新抗原项目，来源中未见 2026 年 III 期数据；Immatics、Arcturus、eTheRNA 亦见于市场报告的 mRNA 癌症疫苗玩家名单。</p>
+      <h3>竞争主线二：PD-(L)1 × VEGF 双抗 — ivonescimab 可能先获批</h3>
+      <ul class="tight">
+        <li><b>Summit Therapeutics / 康方生物 ivonescimab（PD-1×VEGF）</b>是最领先的对手：<b>BLA 于 2026 年 1 月获 FDA 受理，PDUFA 目标日期 2026 年 11 月 14 日</b>——EGFR 突变非鳞 NSCLC 经 TKI 后联合化疗（HARMONi 试验，438 例）。但 <b>HARMONi 在 2025 年 4 月分析时未达主要 OS 终点（HR 0.79，p=0.057 vs 要求的 0.0448）</b>；更新分析（2026 年 6 月截止）ITT OS HR 0.76（名义 p=0.0151）、西方亚组 HR 0.76（95% CI 0.52–1.10），中位 OS 16.8 vs 14.0 个月；PFS 显著（中位 6.8 vs 4.4 个月，HR 0.52）。FDA 已表示需要统计学显著的 OS 获益——<b>11 月 14 日获批并不确定，收到 CRL 是真实可能</b>。该适应症有快速通道认定。Summit 2022 年 12 月以 $5 亿预付款自康方引进，2024 年再付 $0.15 亿扩展至拉美/中东/非洲。HARMONi-3（一线 NSCLC vs 帕博利珠单抗 + 化疗）已完成入组。</li>
+        <li><b>Pumitamig 的差异化：</b>它是<b>全球 III 期中唯一的 PD-L1（而非 PD-1）× VEGF 双抗</b>；最直接的正面交锋是 ROSETTA Lung-202（pumitamig 单药 vs 帕博利珠单抗，一线 NSCLC PD-L1 ≥50%）。它不是先发者——ivonescimab 可能在 pumitamig 肺癌关键读出（2028–2029）数年之前（或不）获批。它的护城河是广度（7 项关键试验 + ADC 联用），风险是必须正面击败以帕博利珠单抗为基础的标准疗法。</li>
+        <li><b>其余 PD-(L)1×VEGF 双抗</b>多为中国来源项目（康方及其他，Biopharma APAC 2026 年 10 月追踪）；截至 2026 年 9 月 1 日，该类别中除 ivonescimab 外无其他已获美国受理的申报（Prognyx 格局梳理）。</li>
+      </ul>
+      <h3>竞争主线三：ADC — B7-H3 拥挤，HER2 被 Enhertu 定义</h3>
+      <ul class="tight">
+        <li><b>B7-H3 ADC</b>：快速拥挤的赛道。WCLC 2026 年 9 月，两项中国 III 期（翰森制药与 MediLink）在复发 SCLC 中各把死亡风险较化疗降低 54%——迄今最强的 B7-H3 证据，但仅限中国且对照为拓扑替康。<b>默克/第一三共已在与 FDA 讨论后撤回其 B7-H3 ADC（ifinatamab deruxtecan）的美国加速批准申请。</b>GSK、罗氏、默克亦在布局。BioNTech 的 elfe-D 差异化在于与 pumitamig 联用（联合方案 SCLC ORR 70.4%，初步）与 mCRPC III 期 + 中国 BTD，而非 SCLC 单药先发。</li>
+        <li><b>HER2 ADC（BNT323）</b>：赛道由 trastuzumab deruxtecan（第一三共/阿斯利康）主导；trastuzumab pamirtecan 的 DYNASTY-Breast02 PFS 改善有限且 ILD 率偏高，定位未定（公司 2026 年 10 月自评）。</li>
+        <li><b>TROP2 ADC</b>：经由 Gilead 的 ROSETTA Breast-01 联用（戈沙妥珠单抗/Trodelvy）与 BioNTech 自家早期 HER3、EGFR×HER3 ADC 间接相关。</li>
+      </ul>
+      <h3>关键风险清单（行业层面）</h3>
+      <p>(i) 临床——BNT122 结直肠癌失败证明个体化疫苗在 II 期有前景后仍可死于疗效/OS；BNT113 PFS 落空同理；(ii) 个体化产品的生产放大；(iii) 监管——FDA 对 OS 显著性的坚持（见 ivonescimab）抬高了该类别加速批准的门槛；(iv) 知识产权（见法务章节）；(v) 关键读出期恰逢领导层交接；(vi) 收入悬崖——新冠收入消退的速度快于肿瘤收入接棒的速度（2026 指引收入较 2025 年低约 40%）。</p>
+    </section>
+
+    <section id="business">
+      <div class="sec-head"><span class="sec-no">10</span><h2>业务分析与经营状况：收缩旧业务，为肿瘤转型腾挪</h2></div>
+      <p><b>业务结构现状：</b>收入端只剩两个引擎——(1) 与 Pfizer 利润分成的 Comirnaty（衰退中，生产 2026 年全部移交 Pfizer）；(2) 合作/授权收入（BMS 的 pumitamig 交易为绝对主力，Q3 2026 单季确认 €6.13 亿）。管线端则按「两根泛肿瘤支柱 + 卫星资产」组织：mRNA 癌症免疫疗法（个体化 BNT122 + FixVac）与 pumitamig 联用骨干，外加 ADC（DualityBio）与新一代免疫调节剂（gotistobart）。这是一个典型的「单产品公司 → 平台型公司」转型，执行难度集中在：疫苗现金流的衰减曲线与肿瘤收入的爬坡曲线能否衔接——2026 年的指引下调说明目前衔接不上，缺口靠资产负债表（现金）填补。</p>
+      <h3>重组：从 2025 年 3 月计划到 2026 年 5 月扩大版</h3>
+      <ul class="tight">
+        <li>2025 年 3 月：宣布 2027 年前裁减 950–1,350 个岗位。</li>
+        <li><b>2026 年 5 月 5 日扩大</b>：关闭 <b>Idar-Oberstein（约 440 个岗位）、Marburg（约 540）、Tübingen（CureVac，约 820）与新加坡（约 60）</b>四个站点，<b>多达 1,860 个岗位受影响（约占约 8,400 名员工的 22%）</b>，2027 年底前退出（新加坡为 2027 年一季度）；新冠疫苗生产 2026 年全部转移至 Pfizer；<b>目标 2029 年起每年节省约 €5 亿</b>。2026 年 11 月有劳资委员会批评重组的报道（ad-hoc-news）。</li>
+        <li><b>2026 年 9 月后续</b>：出售探索期结束，未能为 Marburg、Idar-Oberstein、Tübingen 找到买家，公司决定关闭；JPT Peptide Technologies 已出售给 DUBAG 基金 advised fund（2026-08-27 宣布，全部员工留任）。修订后的关闭节奏据行业媒体报道为 Tübingen 2027 年底、Marburg 2028 年初、Idar-Oberstein 2028 年底（未核实官方后续公告原文）。详见公司介绍章节。</li>
+      </ul>
+      <h3>资本配置：研发、并购、回购三线并行</h3>
+      <ul class="tight">
+        <li><b>研发</b>：2026 年调整后研发指引 €20–23 亿，优先投向后期肿瘤项目。</li>
+        <li><b>并购</b>：Biotheus $8 亿 + 最高 $1.5 亿（2025 年 2 月交割）；CureVac 约 $12.5 亿全股票（2025 年 6 月签约、12 月 18 日交割、2026 年 1 月强制收购/退市）。两笔并购分别买入了「双抗平台」与「mRNA 专利+产能」，且 CureVac 交易同时消灭了一个诉讼对手。</li>
+        <li><b>回购</b>：$10 亿计划（2026 年 5 月–2027 年 5 月 6 日），截至 2026 年 9 月 30 日已执行 $4.633 亿。无股息。</li>
+        <li><b>外部输血</b>：BMS 交易（$15 亿预付 + $20 亿周年付款）是最大的单笔外部资金来源，其确定性现金流实质上在为 pumitamig 的全球 III 期项目买单。</li>
+      </ul>
+      <h3>主要合作伙伴与经济条款（已披露部分）</h3>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">伙伴</th><th class="txt">资产 / 领域</th><th class="txt">经济条款 / 状态</th></tr></thead>
+        <tbody>
+          <tr><td class="txt">Pfizer</td><td class="txt">Comirnaty 新冠疫苗（2019/2020 共同开发）</td><td class="txt">开发成本与商业化毛利 50/50 分成（中国除外；中国经复星合作，BioNTech 获约 35%–40% 毛利分成）；Pfizer 自 2026 年底起接管全部新冠疫苗生产。2025 年 11 月有报道称 Pfizer 考虑出售其 BioNTech 持股（Bloomberg 经 BioSpace）——未获证实。</td></tr>
+          <tr><td class="txt">Genentech/Roche</td><td class="txt">BNT122 autogene cevumeran</td><td class="txt">共同开发；自 2027-01-01 起研发成本大体归 Roche/Genentech，BioNTech 保留成功后的特许权（期权已行使，2026-11-03 宣布）。</td></tr>
+          <tr><td class="txt">Bristol Myers Squibb</td><td class="txt">BNT327 pumitamig</td><td class="txt">2025-06-02：$15 亿预付 + $20 亿周年付款（至 2028）+ 最高 $76 亿里程碑；成本/利润 50:50。</td></tr>
+          <tr><td class="txt">DualityBio</td><td class="txt">BNT324（B7-H3 ADC）、BNT323（HER2 ADC）</td><td class="txt">共同开发；DualityBio 已行使 elfe-D 的美国成本/利润分享期权（2026 年 8 月）。交易额未在已查阅来源中重新披露。</td></tr>
+          <tr><td class="txt">Genmab</td><td class="txt">BNT311/GEN1046（PD-L1×4-1BB DuoBody）</td><td class="txt">BNT311 已终止（BioNTech 2024 年 8 月退出共同开发，Genmab 2025-12-29 全面终止）；BNT314（EpCAM×4-1BB）I/II 期进行中；BNT312 状态待确认。详见管线章节。</td></tr>
+          <tr><td class="txt">Regeneron</td><td class="txt">FixVac BNT111/BNT116 II 期试验（联合开展）</td><td class="txt">合作；已查阅来源未披露经济条款。</td></tr>
+          <tr><td class="txt">OncoC4</td><td class="txt">Gotistobart（BNT316/ONC-392）</td><td class="txt">共同开发；经济条款未披露。</td></tr>
+          <tr><td class="txt">Gilead Sciences</td><td class="txt">Pumitamig + 戈沙妥珠单抗，ROSETTA Breast-01</td><td class="txt">临床试验合作与供药协议（2026-10-22）；待监管批准。</td></tr>
+          <tr><td class="txt">Biotheus</td><td class="txt">BNT327 原创方</td><td class="txt">已被收购（见管线章节）。</td></tr>
+          <tr><td class="txt">Fosun Pharma（复星医药）</td><td class="txt">Comirnaty 中国合作</td><td class="txt">伙伴（据公司管线脚注）。</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><b>经营状况小结：</b>经营杠杆正在反向作用——收入每季波动 €1 亿到 €13 亿之间，而调整后研发 + SG&amp;A 年化约 €27–31 亿的刚性支出压顶；公司对此的回应是关厂裁员（年省 €5 亿，2029 年才完全兑现）与把 BNT122 的成本转给 Roche。转型期利润表没有好看的解法，资产负债表的时间才是真正的战略资源。</p>
+    </section>
+
+    <section id="mgmt">
+      <div class="sec-head"><span class="sec-no">11</span><h2>管理层与前瞻：创始人离场，新帅 2027 年 2 月上任</h2></div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">人物</th><th class="txt">变动</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>Prof. Ugur Sahin, M.D.</b>（CEO、联合创始人，2008 年起任职）<br><b>Prof. Özlem Türeci, M.D.</b>（CMO、联合创始人）</td><td class="txt">2026 年 3 月 10 日宣布于合同期满 / 2026 年底卸任，<b>另行创办一家专注于下一代 mRNA 的独立公司</b>（将带入 BioNTech 的部分 mRNA 技术）。截至 2026 年 11 月 11 日，Türeci 的 CMO 继任者未见官方任命公告。</td></tr>
+          <tr><td class="txt"><b>Dr Guido Oelkers</b>（继任 CEO）</td><td class="txt">监事会 2026 年 8 月 3 日任命，<b>最迟 2027 年 2 月 1 日上任</b>。2017 年起任瑞典孤儿生物制药 Sobi 的 CEO，九个财年任内收入增长逾四倍（BioNTech 官方口径；Sobi 2025 年收入约 280 亿瑞典克朗、约 2,000 名员工为二手数据，未核实）；行业经验逾 30 年。其使命：把 BioNTech 在 2030 年前建成多产品商业化公司。</td></tr>
+          <tr><td class="txt"><b>Ramón Zapata</b>（CFO）</td><td class="txt">Q3 2026 表态：聚焦优先的后期肿瘤投资、强化效率与成本纪律、通过回购返还资本。</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><b>管理层前瞻表述（2026 年 11 月 3 日电话会）：</b>Sahin 重申中期目标——<b>2030 年成为多元化、多产品的生物制药公司</b>；称联合疗法战略「继续积聚势头」，且尽管 BNT122 结直肠癌终止与 Roche 成本转移，公司对肿瘤 mRNA 的投入「保持不变」。公司此前称目标 2026 年底有 15 项 III 期试验在进行、2026 年内有 7 项后期读出。<b>尽调注记</b>：上述均为公司前瞻性表述，非已实现结果；且管理层<b>未在 Q3 电话会上给出 2027 年展望</b>（称规划进行中）。</p>
+      <div class="callout amber"><b class="tag">治理观察</b>(1) 交接存在约三个月的「双头空窗」：创始人年底离任、新 CEO 最迟 2027 年 2 月 1 日才上任，且 CMO 人选未定——而同期正是 gotistobart 期中分析、BNT113 OS 等关键读出的窗口。(2) 内部人交易背景（非价值判断）：Sahin 于 2026 年 9 月按 2026 年 6 月设立的 Rule 10b5-1 计划出售股份（9 月 8–9 日分两笔卖出 76,500 股与 73,000 股，价格 $97.78–99.20；ad-hoc-news，2026-09-10）。属预设计划下的离任前减持，但时点上与股价高位区重合，值得在治理章节留痕。(3) 创始人新公司将带走「部分 mRNA 技术」——其与 BioNTech 之间的 IP 划界与竞业安排未在已查阅来源中披露，是后续尽调应追踪的事项。</div>
+    </section>
+
+    <section id="catalysts">
+      <div class="sec-head"><span class="sec-no">12</span><h2>未来关键时间点（2026 年底 – 2029 年）</h2></div>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th class="txt">预期时间</th><th class="txt">事件</th><th class="txt">重要性</th></tr></thead>
+        <tbody>
+          <tr><td class="txt"><b>2026-11-14</b></td><td class="txt">FDA 对 Summit/康方 ivonescimab 的 PDUFA 决定（非 BioNTech 事件，但定义整个 PD-(L)1×VEGF 类别）</td><td class="txt">若获批：pumitamig 面对已上市对手，且 FDA 的 OS 门槛被重新校准；若 CRL：全类别监管路径变难，但 pumitamig 相对位置改善。</td></tr>
+          <tr><td class="txt">2026 年底</td><td class="txt">Gotistobart PRESERVE-003 二阶段首次期中分析（IDMC 决定揭盲或继续）</td><td class="txt">离价值重估最近的自有催化剂；一阶段 OS 18.5 vs 10.0 个月的成色将在此接受检验。</td></tr>
+          <tr><td class="txt">2027 年 6 月（预计）</td><td class="txt">BNT166（mpox）非洲 Phase 2（NCT07379580）完成；BNT351（HIV 抗体）Phase 1 预计完成</td><td class="txt">传染病管线仅有的两个近期读出，验证「聚焦式创新」是否还有实质产出。</td></tr>
+          <tr><td class="txt">2028 年 3 月（预计）</td><td class="txt">BNT323 Fern-EC-01（子宫内膜癌 III 期）主要完成；同期中国 HER2+ 乳腺癌 BLA 审评结果待观察</td><td class="txt">决定 trastuzumab pamirtecan 与美国 BLA 路径的关键节点。</td></tr>
+          <tr><td class="txt">时间未披露</td><td class="txt">BNT113 AHEAD-MERIT 的 OS 双主要终点分析（PFS 已于 2026 年 10 月确认未达终点）</td><td class="txt">PFS 已落空，OS 是 BNT113 乃至 FixVac 平台的最后窗口。</td></tr>
+          <tr><td class="txt">2027-02-01（最迟）</td><td class="txt">Guido Oelkers 正式就任 CEO；同期创始人离任交接完成</td><td class="txt">新管理层的首份战略与成本表态将重新设定市场预期锚。</td></tr>
+          <tr><td class="txt">2027-03-02</td><td class="txt">Q4/FY2026 业绩（公司已排期）</td><td class="txt">预计同时给出 2027 年指引——Q3 电话会上缺席的展望将在此补齐。</td></tr>
+          <tr><td class="txt">2027 年</td><td class="txt">Pumitamig +「Alpha-D」新型联用的首批试验启动（据 TipRanks 对 Q3 电话会的汇总）；中国区一线 TNBC 数据</td><td class="txt">检验「pumitamig 作为联用骨干」叙事的扩展速度。</td></tr>
+          <tr><td class="txt">2027 年</td><td class="txt">ROSETTA Breast-01（pumitamig + Trodelvy）监管决定是否按适应方案推进</td><td class="txt">决定首个 pumitamig+ADC 全球 III 期能否落地。</td></tr>
+          <tr><td class="txt">2028–2029 年</td><td class="txt">Pumitamig 肺癌关键读出：ROSETTA Lung-01 预计 2028 年、Lung-02 预计 2029 年（BMS Q3 2026 演示文稿）；其余 5 项关键试验读出时间未披露</td><td class="txt">整个估值中权重最大的单一变量：ROSETTA Lung-202 等正面击败帕博利珠单抗标准与否，决定 pumitamig 是平台还是配角。</td></tr>
+          <tr><td class="txt">持续</td><td class="txt">UPC 汉堡 EP 3,981,437 新案、Arbutus/Genevant LNP 案、Bayer '118 案（2027-06-22 专利到期）进展</td><td class="txt">法务敞口的量级要等这些案件出现金额或和解信号才可建模。</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="open">
+      <div class="sec-head"><span class="sec-no">13</span><h2>未能核实 / 未决问题</h2></div>
+      <p>以下事项在本次尽调所依据的公开研究中未能核实，报告正文涉及处均已按「未知」处理，不得作为尽调结论引用；后续应通过 ClinicalTrials.gov 原站、BioNTech 2025 年 20-F、Q4 2026 财报（预定 2027 年 3 月 2 日）及公司投资者关系渠道逐项复核。</p>
+      <h3>公司层面</h3>
+      <ol class="steps">
+        <li><b>2026 年 6 月 30 日精确员工数</b>（仅有 2026 年 5 月媒体约数约 8,400 人）；2025 年末员工数年报 8,052 人 vs 数据库 7,807 人的差异原因。</li>
+        <li><b>创始人新公司</b>：「Arife」名称、约 16% 持股、与 BioNTech 的最终约束性协议——仅见 2026 年 9 月媒体报道，未见官方确认；少数股权比例未在 3 月 10 日公告摘要中核实。</li>
+        <li><b>Türeci 的 CMO 继任者</b>：截至 2026 年 11 月 11 日未见官方任命。</li>
+        <li><b>监事会主席 Helmut Jeggle 的任职起始年份</b>：FT（2021 年）与 GlobalData（2008 年）口径冲突；Oelkers 在 Sobi 的收入起止绝对值仅有官方「逾四倍」定性表述。</li>
+        <li><b>修订后的基地关闭时间表</b>（Marburg 2028 年初、Idar-Oberstein 2028 年底）：来自行业媒体报道，未核实公司官方后续公告；2025 年 3 月裁员计划（950–1,350 人）与 2026 年 5 月 1,860 人计划的包含/替代关系。</li>
+        <li><b>BMS 合作付款结构细节</b>（$15 亿首付 + 至 2028 年 $20 亿）来自行业媒体与公司公告汇总，未核实原始协议。</li>
+      </ol>
+      <h3>管线：mRNA 肿瘤与细胞治疗</h3>
+      <ol class="steps">
+        <li><b>BNT122</b>：IMcode003 的确切主要完成日期与给药细节（2028–2029 年为综述预计；注册镜像「Suspended」与官方「完成入组、继续进行」冲突）；IMCODE001 的具体 PFS/OS 数值（公司未披露）；<b>BNT122-01 的 OS 数值不平衡方向、幅度、死亡数、HR</b>（公司未披露）。</li>
+        <li><b>BNT113</b> 的剂量/给药频率；AHEAD-MERIT 的 OS 读出时间（公司未披露）。</li>
+        <li><b>BNT116</b>：LuCa-MERIT-1 计划入组数（280 vs 320 例）；EMPOWERVAX Lung-1 的主要终点与入组数（51 vs 100 例）；WCLC 2026 新辅助队列数据未经公司新闻稿全文核实。</li>
+        <li><b>BNT111</b> 在晚期难治黑色素瘤以外适应症的安排；BNT114 的注册号与抗原组成、BNT115 的 3 个抗原名称、BNT112 的确切终止日期。</li>
+        <li><b>BNT211</b>：BNT211-02 撤回原因（未披露）；新的关键试验设计/时间表；ASCO 2024 数据原始摘要。<b>BNT221</b> 联合臂与后续状态、NCT04625205 最新招募状态。<b>CVGBM/CVHNLC</b> 是否并入官网管线及优先级。官网不披露临床前清单，不存在可核实的完整临床前清单。</li>
+      </ol>
+      <h3>管线：双抗与 ADC</h3>
+      <ol class="steps">
+        <li><b>ROSETTA</b>：Lung-02 入组数口径冲突（1,580 vs 1,260 人）；CRC-203 / Gastric-204 入组数；Lung-201、Lung-202、Breast-01、CRC-203、Gastric-204 的预计读出时间；HNSCC-205 是否仍在计划中。</li>
+        <li><b>BNT312</b> 主试验 NCT04083599 的当前状态与入组数、是否继续推进；<b>BNT315</b> 终止记录仅见二手报道。</li>
+        <li><b>BNT323</b>：DYNASTY-Breast02 的中位 PFS、HR、CI、p 值与 ILD 3–5 级具体比例（公司未披露）；美国 BLA 是否/何时提交；Fern-EC-01 计划入组数；子宫内膜癌 I/II 期队列的具体 ORR。<b>BNT324</b> III 期预计读出时间与 ESMO 2026 泛瘤种 II 期具体 ORR；<b>BNT325</b> 联合 pumitamig 的 TNBC 数据与注册路径。</li>
+        <li><b>BNT321</b> 的靶点与分子形式（EGFR×HER3 vs CA19-9 表述冲突）及其与 DB-1312 的对应关系；<b>BNT326</b> 的载荷/DAR 与 ELCC 2026 数据具体数值；<b>BNT317</b> 进入 Phase 1 的时间；<b>gotistobart</b> Stage 2 首次中期分析结果（截至 2026-11-11 未见公告）与孤儿药认定适应症细节；Biotheus 交割的具体日期（仅核实 2025 年 2 月完成）。</li>
+      </ol>
+      <h3>管线：传染病</h3>
+      <ol class="steps">
+        <li><b>BNT161 / 联合疫苗</b>是否正式终止及 NCT06821061、NCT06683352 的结果（注册显示已完成，公司未公布）。</li>
+        <li><b>BNT165</b>：FDA 临床暂停是否解除（NCT06069544 状态）；<b>BNT162b4</b>（NCT05541861）当前状态；<b>BNT167</b> 终止原因（无公开说明）。</li>
+        <li><b>复星合作</b>：中国大陆 2026/27 季 XFG 配方获批与供货、2026 年对华供货量与收入分成。</li>
+        <li><b>BNT163</b> Phase 1 是否已完成及完整数据；<b>BNT164</b> 读出时间与 Phase 2b 决定；<b>BNT168</b> 的编码抗原、ATI 设计细节及其与 BNT351 的关系；各传染病试验的详细主要终点定义（除正文已注明者外）。</li>
+      </ol>
+      <h3>财务与估值（沿用此前未决项）</h3>
+      <ol class="steps">
+        <li><b>FY2025 SG&amp;A 总额（IFRS 口径）</b>与公司自有口径的 FY2025 现金流量表，未从一手新闻稿提取；FY2025 研发费用 €21 亿为二手汇总。</li>
+        <li><b>2026 年 9 月 30 日总债务/租赁负债</b>：Q3 新闻稿未 headline 债务总额，约 €3.6 亿为二手聚合数据，未能与 6-K 资产负债表核对。</li>
+        <li><b>单一企业价值（EV）</b>：数据商口径 €58 亿至 $126 亿不等，使用前应据 6-K 资产负债表重算。</li>
+        <li><b>分析师一致目标价的完整区间</b>与覆盖分析师数量未取得（仅 MarketBeat 一致值 $122.27）。</li>
+        <li><b>BioNTech 专利组合规模</b>（专利族/授权数）与任何已量化的诉讼拨备，所查来源中均未找到。</li>
+        <li><b>2026 年 1–2 月涨至 $124 的单一驱动事件</b>未识别；10 月跌幅与 ESMO 数据及 BNT113/DYNASTY 读出的因果归因未获来源确立。</li>
+      </ol>
+    </section>
+
+    <section id="sources">
+      <div class="sec-head"><span class="sec-no">14</span><h2>主要来源</h2></div>
+      <ul class="sources">
+        <li>BioNTech Q3 2026 业绩新闻稿（2026-11-03）— <a href="https://www.biontech.com/int/en/home/mediaroom/news/press-releases/2026/11/BioNTech-Announces-Third-Quarter-2026-Financial-Results-and-Corporate-Update.html">biontech.com</a></li>
+        <li>BioNTech Q2 2026 业绩新闻稿（2026-08-04）— <a href="https://www.biontech.com/int/en/home/mediaroom/news/press-releases/2026/08/BioNTech-Announces-Second-Quarter-2026-Financial-Results-and-Corporate-Update.html">biontech.com</a></li>
+        <li>BioNTech Q4/FY2025 业绩新闻稿（2026-03-10）— <a href="https://marketwirenews.com/stock/bntx/news/biontech-announces-fourth-quarter-and-full-year-2025-5524340523408351.html">marketwirenews.com</a>；汇总 <a href="https://marketchameleon.com/articles/b/2026/3/11/biontech-pipeline-expansion-2026-catalysts-strong-cash-financials">marketchameleon.com</a></li>
+        <li>BNT122-01 终止公告，SEC 6-K 附件（2026-08-28）— <a href="https://www.sec.gov/Archives/edgar/data/1776985/000177698526000061/a991260828_bntxxcrcxenxfin.htm">sec.gov</a></li>
+        <li>BioNTech/BMS pumitamig 合作演示（2025-06-02）— <a href="https://www.bms.com/assets/bms/us/en-us/pdf/investor-info/doc_presentations/2025/BioNTech-BMS-Partnership-Presentation.pdf">bms.com（PDF）</a></li>
+        <li>股价与行情数据（2026-11-11 抓取）：BNTX $87.21（2026-11-10）；52 周 $79.52–124.00；一年 −15.15%（自 2025-11-07 的 $103.14）；Finnhub / StockScan / Finviz / TickerOn 交叉核对。</li>
+        <li>现金流与估值倍数：<a href="https://stockanalysis.com/stocks/bntx/financials/cash-flow-statement/?p=quarterly">StockAnalysis 现金流量表</a>、<a href="https://stockanalysis.com/quote/vie/BNTX/statistics/">StockAnalysis 统计（维也纳）</a>、<a href="https://www.morningstar.com/stocks/xnas/bntx/key-metrics">Morningstar</a>、<a href="https://www.marketbeat.com/compare-stocks/?Symbols=NASDAQ:BNTX,NASDAQ:GMAB,NASDAQ:ROIV">MarketBeat 一致目标价</a>、<a href="https://kinfo.com/asset/BNTX.US.USD">Kinfo</a>、<a href="https://stoculator.com/stock/BNTX/statistics">Stoculator</a>、TipRanks。</li>
+        <li>CEO 任命：<a href="https://www.biopharmadive.com/news/biontech-ceo-guido-oelkers-sobi-ugur-sahin/826805/">BioPharmaDive（2026-08-03）</a>；重组：<a href="https://klse.i3investor.com/web/blog/detail/ceomorningbrief/2026-05-06-story-h501480001-BioNTech_to_Close_Sites_in_Germany_Singapore_Affecting_1_860_Staff">Reuters 经 i3investor（2026-05-06）</a>、<a href="https://www.drugdiscoverytrends.com/biontech-made-e19b-in-2021-this-quarter-e118m-now-its-cutting-1860-jobs-and-betting-e16-8b-in-cash-on-becoming-an-oncology-company/">Drug Discovery &amp; Development（2026-05-06）</a>。</li>
+        <li>INTerpath-001 详细数据（2026 年 10 月）：<a href="https://www.healio.com/news/hematology-oncology/20261023/personalized-mrna-vaccine-reduced-melanoma-recurrence-risk-42-after-surgery">Healio（2026-10-23）</a>、<a href="https://tickergrove.com/stories/moderna-merck-intismeran-phase3-melanoma-20261022">TickerGrove（2026-10-22）</a>。</li>
+        <li>Ivonescimab / HARMONi：<a href="https://smmttx.com/news/press-releases/news-details/2026/Summit-Therapeutics-Announces-U-S--FDA-Acceptance-of-Biologics-License-Application-BLA-Seeking-Approval-for-Ivonescimab-in-Combination-with-Chemotherapy-in-Treatment-of-Patients-with-EGFRm-NSCLC-Post-TKI-Therapy/default.aspx">Summit 新闻稿</a>、<a href="https://bioradar.io/summit-smmt-ivonescimab-fda-decision-november-2026/">BioRadar</a>、<a href="https://www.prognyx.com/landscapes/pd1-vegf-bispecifics">Prognyx 格局</a>、<a href="https://biopharmaapac.com/analysis/30/8569/the-pd-l1-x-vegf-bispecific-race-every-apac-programme-in-the-clinic-counted.html">Biopharma APAC</a>。</li>
+        <li>Gotistobart PRESERVE-003（2026-09-14）：<a href="https://ceo.ca/@GlobeNewswire/biontech-and-oncoc4-present-updated-data-showing-gotistobart">GlobeNewswire 经 ceo.ca</a>；elfe-D：<a href="https://en.dualitybiologics.com/news/611.html">DualityBio 新闻</a>、<a href="https://en.dualitybiologics.com/news/615.html">DualityBio（III 期）</a>；B7-H3 竞争：<a href="https://www.labiotech.eu/in-depth/b7-h3-adc/">Labiotech</a>。</li>
+        <li>专利诉讼：<a href="https://www.juve-patent.com/people-and-business/epo-revokes-key-moderna-patent-for-mrna-vaccines/">JUVE Patent（EPO 2026 年 9 月撤销 EP'949）</a>、<a href="https://www.juve-patent.com/cases/moderna-hits-back-against-biontech-and-pfizer-in-hamburg/">JUVE Patent（UPC 汉堡，2026 年 10 月）</a>、<a href="https://www.goodwinlaw.com/en/pdf/en/insights/blogs/2025/08/uk-court-of-appeal-upholds-moderna-mrna-patent-against-pfizerbiontech">Goodwin（英国上诉法院，2025 年 8 月）</a>、<a href="https://www.globallegalpost.com/news/covid-19-vaccine-battle-between-moderna-pfizer-and-biontech-heats-up-in-germany-and-us-1896454019">Global Legal Post（杜塞尔多夫，2025 年 3 月）</a>、<a href="https://patentdocs.org/2026/03/13/quo-vadis-mrna-vaccine-technology-the-state-of-the-ip-lawsuits/">PatentDocs（2026-03-13）</a>、<a href="https://www.drugpatentwatch.com/blog/mrna-platform-patents-are-colliding-here-is-what-that-means-for-the-next-filer/">DrugPatentWatch</a>。</li>
+        <li>CureVac/GSK 和解 Form 425（2025-08-11）：<a href="https://investors.biontech.de/static-files/76ba5daa-4ebc-4328-8757-26f364088629">investors.biontech.de（PDF）</a>；Bayer 案：<a href="https://www.reuters.com/legal/legalindustry/pfizer-moderna-lose-bids-escape-bayer-us-mrna-patent-lawsuit-2026-09-28/">Reuters（2026-09-28）</a>；欧盟合同裁决：<a href="https://actmedia.eu/daily/romania-to-start-vaccine-negotiation-with-pfizer-as-ill-considered-decisions-backfire/118954">ActMedia</a>、<a href="https://www.ad-hoc-news.de/boerse/news/ueberblick/pfizer-secures-major-legal-victory-in-eu-vaccine-contract-dispute/69053160">ad-hoc-news</a>。</li>
+        <li>市场规模预测：<a href="https://www.strategicmarketresearch.com/market-report/mrna-cancer-vaccines-market">Strategic Market Research</a>、<a href="https://www.thebusinessresearchcompany.com/report/mrna-cancer-vaccines-and-therapeutics-global-market-report">The Business Research Company</a>；管线：<a href="https://www.biontech.com/content/dam/biontech-corporate/global/pdf/home/pipeline-and-products/pipeline/assets/BioNTech_Pipeline-June2026_EN.pdf">BioNTech 2026 年 6 月管线（PDF）</a>；BNT111 暂停：<a href="https://delta.larvol.com/Products/?ProductId=1de29dcc-76b2-4ac2-a913-382838d8e3fe">Fierce Biotech 经 Larvol（2025 年 10 月）</a>；Biotheus 交割：<a href="http://www.stockwatch.com/news/item/u-z1001046318-u!bntx-20250203/u/bntx">Stockwatch（2025-02-03）</a>。</li>
+              <li>BioNTech 官网管线图 2026 年 11 月版（Status: November 2026，2026-10-31）— <a href="https://www.biontech.com/content/dam/biontech-corporate/global/pdf/home/pipeline-and-products/pipeline/assets/BioNTech_Pipeline-2026-Q3_EN.pdf">biontech.com（PDF）</a>；详细管线表 2025 年 8 月版（靶点信息）与 2025 年 11 月版管线图（对照下架项目）。</li>
+        <li>BioNTech 2025 年报（员工数、集团结构、管理委员会）；BioNTech 新闻稿：Q1 2026 业绩与重组（2026-05-05）、任命 Guido Oelkers（2026-08-03）、创始人新公司安排（2026-03-10，随 FY2025 业绩）、BNT122-01 终止（2026-08-28，SEC 6-K 附件）、BNT113 快速通道（2026-01-21）与 AHEAD-MERIT 更新（2026-10-13）、ROSETTA Breast-01 / Gilead 合作（2026-10-22）、ROSETTA Lung-107（2026-10-25）、DYNASTY-Breast02（2026-10-26）、gotistobart PRESERVE-003（2026-09-14）、ESMO 2026 参会总览（2026-10-19）、ELCC 2026（2026-03-24）。</li>
+        <li>临床试验注册：ClinicalTrials.gov（NCT 号见管线章节正文，含 NCT05968326、NCT06712355、NCT06712316、NCT07365995、NCT06018337、NCT05671510、NCT04503278 等）。</li>
+        <li>合作方披露：BMS Q3 2026 业绩演示文稿（2026-10-29，ROSETTA 入组与读出时间）；DualityBio 2026 年中报（2026-08-28）、突破性疗法认定公告（2026-07-28）、港交所 BLA 受理公告（2026-04-09）；Genmab 终止 acasunlimab 公告（2025-12-29）与 2024 年报；IASLC 新闻稿（WCLC 2026，pumitamig + elfe-D 数据）。</li>
+        <li>同行评议文献：Rojas et al., <i>Nature</i> 2023；Sethna et al., <i>Nature</i> 2025, 639:1042–1051；Mackensen et al., <i>Nature Medicine</i> 2023, 29:2844–2853；Haanen et al., <i>Nature Medicine</i> 2025, 31:881–893；Bäehner et al., <i>Lancet Infectious Diseases</i> 2026, 26:1045–1057；Li et al., <i>Nature Immunology</i> 2026, 27:1653–1665；Kratochvil et al., <i>iScience</i> 2026, 29:116022；Arieta et al., <i>Cell</i> 2023, 186:2392–2409。大会摘要：ESMO 2025 1605MO（BNT111）、ESMO 2026 LBA76 / 420P / 557P（ESMO 2025）、WCLC 2026 MO06.03（BNT116）、IDWeek 2025 P-105（BNT163）。</li>
+        <li>BioNTech《Sustainability Report 2025》（BNT167 终止、BNT164/BNT166/BNT351 进展）与《Sustainability Report 2024》（BNT162b4、BNT165b1）；Pharma Manufacturing（2026-09-29，重组后续）；创始人背景：Wikipedia「Uğur Şahin」「Özlem Türeci」及行业媒体（公开资料整理）。</li>
+</ul>
+    </section>
+
+    <footer>
+      <p>本报告基于截至 2026 年 11 月 11 日的公开信息编制，数据取自公司新闻稿、SEC 文件与公开市场数据（见「主要来源」）。文中带「约」「口径」字样处为多来源不一致或二手来源数据，请结合原文核对。本报告仅作尽职调查信息整理之用，不构成任何投资建议。</p>
+    </footer>
+  </div>
+
+  <script>
+  (function(){
+    "use strict";
+    var weekly = [["2025-10-28",105.03],["2025-11-04",104.83],["2025-11-11",108.65],["2025-11-18",102.53],["2025-11-25",99.71],["2025-12-03",96.73],["2025-12-10",95.73],["2025-12-17",91.6],["2025-12-24",95.03],["2026-01-02",96.69],["2026-01-09",99.85],["2026-01-16",109],["2026-01-26",118],["2026-02-02",108.88],["2026-02-09",110.34],["2026-02-17",106.99],["2026-02-24",110.89],["2026-03-03",100.76],["2026-03-10",83.89],["2026-03-17",94.86],["2026-03-24",86.81],["2026-03-31",88.88],["2026-04-08",92.08],["2026-04-15",99.47],["2026-04-22",108.6],["2026-04-29",101.57],["2026-05-06",95.26],["2026-05-13",92.23],["2026-05-20",90.36],["2026-05-28",93.44],["2026-06-04",89.59],["2026-06-11",89.54],["2026-06-18",90.89],["2026-06-26",91.22],["2026-07-06",93.93],["2026-07-13",90.07],["2026-07-20",92.16],["2026-07-27",91.09],["2026-08-03",92.25],["2026-08-10",92.8],["2026-08-17",91.6],["2026-08-24",112.82],["2026-08-31",101.61],["2026-09-08",98.66],["2026-09-15",96.69],["2026-09-22",100.87],["2026-09-29",98.57],["2026-10-06",95.73],["2026-10-13",89.01],["2026-10-20",91.17],["2026-10-27",87.06],["2026-11-03",86.92],["2026-11-09",87.51]];
+    var marks = [
+      {d:"2026-01-26", label:"1月高位区 $118–124", sub:"52周高点 $124（1/22）", color:"var(--green)", dy:-30},
+      {d:"2026-03-10", label:"3/10 暴跌 −22%", sub:"收 $83.89 · 盘中低 $79.52", color:"var(--red)", dy:34},
+      {d:"2026-08-24", label:"8月「读穿」大涨", sub:"8/21 达 $116.57", color:"var(--green)", dy:-30},
+      {d:"2026-08-31", label:"8/28 BNT122 终止", sub:"三日 −10.5%", color:"var(--red)", dy:38}
+    ];
+    function buildPrice(){
+      var el = document.getElementById("priceChart");
+      if(!el) return;
+      var W = 960, H = 380, padL = 46, padR = 14, padT = 34, padB = 34;
+      var iw = W - padL - padR, ih = H - padT - padB;
+      var min = 75, max = 130;
+      var t0 = new Date(weekly[0][0]).getTime(), t1 = new Date(weekly[weekly.length-1][0]).getTime();
+      function X(d){ return padL + (new Date(d).getTime() - t0) / (t1 - t0) * iw; }
+      function Y(v){ return padT + (max - v) / (max - min) * ih; }
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="inherit">';
+      // gridlines + y labels
+      [80,90,100,110,120].forEach(function(g){
+        s += '<line x1="'+padL+'" y1="'+Y(g)+'" x2="'+(W-padR)+'" y2="'+Y(g)+'" stroke="var(--chart-grid)" stroke-width="1"/>';
+        s += '<text x="'+(padL-8)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--ink3)">$'+g+'</text>';
+      });
+      // x labels (months)
+      [["2025-11-01","2025年11月"],["2026-01-01","1月"],["2026-03-01","3月"],["2026-05-01","5月"],["2026-07-01","7月"],["2026-09-01","9月"],["2026-11-01","11月"]].forEach(function(m){
+        s += '<text x="'+X(m[0])+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--ink3)">'+m[1]+'</text>';
+      });
+      // area + line
+      var pts = weekly.map(function(p){ return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); }).join(" ");
+      s += '<polygon points="'+padL+","+(padT+ih)+" "+pts+" "+(W-padR)+","+(padT+ih)+'" fill="var(--chart-line)" opacity="0.08"/>';
+      s += '<polyline points="'+pts+'" fill="none" stroke="var(--chart-line)" stroke-width="2.2" stroke-linejoin="round"/>';
+      // start / end labels
+      s += '<text x="'+X(weekly[0][0])+'" y="'+(Y(weekly[0][1])-10)+'" font-size="11.5" font-weight="600" fill="var(--ink2)">$103.14 起点（2025-11-07）</text>';
+      var last = weekly[weekly.length-1];
+      s += '<text x="'+X(last[0])+'" y="'+(Y(last[1])+22)+'" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink2)">$87.51（2026-11-09）</text>';
+      // markers
+      var byDate = {}; weekly.forEach(function(p){ byDate[p[0]] = p[1]; });
+      marks.forEach(function(m){
+        var v = byDate[m.d]; if(v == null) return;
+        var x = X(m.d), y = Y(v);
+        s += '<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+m.color+'" stroke="var(--surface)" stroke-width="2"/>';
+        var anchor = x > W-260 ? "end" : (x < 200 ? "start" : "middle");
+        s += '<text x="'+x+'" y="'+(y+m.dy)+'" text-anchor="'+anchor+'" font-size="12.5" font-weight="700" fill="'+m.color+'">'+m.label+'</text>';
+        s += '<text x="'+x+'" y="'+(y+m.dy+15)+'" text-anchor="'+anchor+'" font-size="11" fill="var(--ink2)">'+m.sub+'</text>';
+      });
+      s += '</svg>';
+      el.innerHTML = s;
+    }
+    function buildCF(){
+      var el = document.getElementById("cfChart");
+      if(!el) return;
+      var q = ["Q1'25","Q2'25","Q3'25","Q4'25","Q1'26","Q2'26","Q3'26"];
+      var ocf = [-780.7,146.5,780.7,309.5,-421.0,10.5,-129.8];
+      var cap = [48.9,27.1,35.9,63.2,56.8,54.6,33.6];
+      var W = 960, H = 340, padL = 52, padR = 14, padT = 18, padB = 32;
+      var iw = W - padL - padR, ih = H - padT - padB;
+      var vmax = 900;
+      function Y(v){ return padT + (vmax - v) / (2*vmax) * ih; }
+      var zero = Y(0);
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="inherit">';
+      [-800,-400,0,400,800].forEach(function(g){
+        s += '<line x1="'+padL+'" y1="'+Y(g)+'" x2="'+(W-padR)+'" y2="'+Y(g)+'" stroke="var(--chart-grid)" stroke-width="'+(g===0?1.6:1)+'"/>';
+        s += '<text x="'+(padL-8)+'" y="'+(Y(g)+4)+'" text-anchor="end" font-size="11" fill="var(--ink3)">'+g+'</text>';
+      });
+      var gw = iw / q.length, bw = Math.min(30, gw/4);
+      q.forEach(function(label,i){
+        var cx = padL + gw*i + gw/2;
+        var v = ocf[i], y = Y(Math.max(v,0)), h = Math.abs(Y(v)-zero);
+        s += '<rect x="'+(cx-bw-3)+'" y="'+(v>=0?Y(v):zero)+'" width="'+bw+'" height="'+h+'" rx="3" fill="var(--accent)" opacity="0.88"/>';
+        s += '<text x="'+(cx-bw/2-3)+'" y="'+(v>=0?Y(v)-6:zero+h+15)+'" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink2)">'+(v>0?"+":"")+Math.round(v)+'</text>';
+        var cv = cap[i], ch = Math.abs(Y(-cv)-zero);
+        s += '<rect x="'+(cx+3)+'" y="'+zero+'" width="'+bw+'" height="'+ch+'" rx="3" fill="var(--amber)" opacity="0.9"/>';
+        s += '<text x="'+cx+'" y="'+(H-10)+'" text-anchor="middle" font-size="11.5" fill="var(--ink3)">'+label+'</text>';
+      });
+      s += '</svg>';
+      el.innerHTML = s;
+    }
+    buildPrice();
+    buildCF();
+  })();
+  </script>
+  </body>
+</html>
