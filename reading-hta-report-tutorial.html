@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>如何读懂 HTA 报告详细教程</title>
+<style>
+  button, summary, input { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  :root{
+    --bg:#eef1f8; --panel:#ffffff; --panel2:#f6f8fd; --ink:#16213a; --muted:#55627d;
+    --line:#d8dfef; --navy:#101d3d; --navy2:#1b2f5e; --teal:#0e9f8a; --amber:#e8930c;
+    --red:#d64545; --green:#1d9e6c; --blue:#2f5cff; --violet:#7c4dff; --pink:#d63384;
+    --shadow:0 10px 30px rgba(16,29,61,.10); --radius:18px;
+    --serif:"Times New Roman", STKaiti, "华文楷体", KaiTi, "楷体", "LXGW WenKai", serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1222; --panel:#151e36; --panel2:#1a2542; --ink:#e8edf9; --muted:#a7b2cc;
+      --line:#2b3a63; --shadow:0 10px 30px rgba(0,0,0,.45); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);
+    font-size:18.5px;line-height:1.85;letter-spacing:.01em}
+  #progress{position:fixed;top:0;left:0;height:5px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--teal),var(--blue),var(--violet),var(--pink))}
+  /* ---------- hero ---------- */
+  .hero{background:
+      radial-gradient(700px 380px at 85% -10%, rgba(14,159,138,.55), transparent 60%),
+      radial-gradient(600px 340px at 8% 110%, rgba(124,77,255,.5), transparent 60%),
+      linear-gradient(135deg,var(--navy),var(--navy2) 60%,#123a4a);
+    color:#f2f5ff;padding:56px 20px 44px;position:relative;overflow:hidden}
+  .hero::after{content:"ICER = ΔC / ΔQALY";position:absolute;right:-10px;bottom:6px;
+    font-size:clamp(38px,7vw,84px);font-weight:700;color:rgba(255,255,255,.07);
+    white-space:nowrap;pointer-events:none}
+  .hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+  .hero .tag{display:inline-block;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;
+    padding:2px 16px;font-size:15.5px;letter-spacing:.18em}
+  .hero h1{font-size:clamp(30px,6vw,58px);line-height:1.25;margin:18px 0 10px;font-weight:700}
+  .hero h1 .hl{color:#ffd166;border-bottom:4px solid var(--teal)}
+  .hero p.lead{font-size:clamp(18px,2.6vw,22px);max-width:820px;margin:0 0 26px;color:#dbe4ff}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:14px}
+  .hstat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
+    border-radius:14px;padding:10px 20px;backdrop-filter:blur(4px)}
+  .hstat b{font-size:30px;display:block;line-height:1.2;color:#ffd166}
+  .hstat span{font-size:15.5px;color:#dbe4ff}
+  .steps-strip{max-width:1180px;margin:26px auto 0;padding:0 20px}
+  .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:12px 8px;text-align:center;text-decoration:none;color:var(--ink);
+    box-shadow:var(--shadow);transition:transform .2s, box-shadow .2s}
+  .step:hover{transform:translateY(-5px) rotate(-.6deg)}
+  .step .n{display:block;width:34px;height:34px;line-height:34px;margin:0 auto 4px;border-radius:50%;
+    color:#fff;font-weight:700;font-size:18px}
+  .step .t{font-size:16.5px;font-weight:700;line-height:1.35;display:block}
+  .step .s{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+  @media(max-width:900px){.steps{grid-template-columns:repeat(4,1fr)}}
+  @media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:span 2}}
+  /* ---------- layout ---------- */
+  .wrap{max-width:1040px;margin:0 auto;padding:30px 20px 70px}
+  /* Contents panel: directly under the title, scrolls away with the page */
+  .contents{max-width:1180px;margin:26px auto 0;padding:0 20px}
+  .contents-in{background:linear-gradient(135deg,var(--panel),var(--panel2));
+    border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:24px clamp(16px,3.5vw,34px) 14px}
+  .contents h2{margin:0 0 4px;font-size:clamp(22px,3.4vw,30px);letter-spacing:.06em}
+  .contents .c-sub{color:var(--muted);font-size:16px;margin:0 0 16px}
+  .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px}
+  @media(max-width:760px){.c-grid{grid-template-columns:1fr}}
+  .c-item{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);
+    padding:10px 12px;border-radius:14px;border:1px solid transparent;
+    transition:background .2s,border-color .2s,transform .2s}
+  .c-item:hover,.c-item:focus-visible{background:var(--panel);border-color:var(--line);
+    transform:translateX(5px);outline:none}
+  .c-num{flex:0 0 auto;width:40px;height:40px;border-radius:12px;color:#fff;font-weight:700;
+    font-size:18px;display:flex;align-items:center;justify-content:center;transform:rotate(-3deg)}
+  .c-item b{display:block;font-size:18px;line-height:1.4}
+  .c-item span.d{display:block;font-size:15px;color:var(--muted);line-height:1.5}
+  /* mouse-following tooltip */
+  #tooltip{position:fixed;z-index:90;pointer-events:none;max-width:300px;
+    background:var(--navy);color:#f2f5ff;border:1px solid rgba(255,255,255,.35);
+    border-radius:12px;padding:9px 14px;font-size:15.5px;line-height:1.55;
+    font-family:var(--serif);box-shadow:0 12px 28px rgba(0,0,0,.35);
+    opacity:0;transform:translateY(6px) scale(.96);transition:opacity .15s,transform .15s}
+  #tooltip.show{opacity:1;transform:none}
+  [data-tip]{cursor:help}
+  a[data-tip],button[data-tip]{cursor:pointer}
+  .tip-hl{filter:brightness(1.22) saturate(1.25);outline:2px solid var(--amber);outline-offset:2px}
+  svg .tip-hl{outline:none;stroke:var(--amber);stroke-width:3}
+  /* report-structure strip (map chapter visual) */
+  .report-map{display:flex;gap:5px;margin:20px 0 8px}
+  .report-map .seg{flex:1 1 0;min-width:0;border-radius:12px;color:#fff;padding:14px 6px;
+    text-align:center;font-size:15.5px;font-weight:700;line-height:1.45;
+    transition:flex-grow .35s ease,filter .2s}
+  .report-map .seg:hover,.report-map .seg:focus-visible{flex-grow:1.9;filter:brightness(1.15);outline:none}
+  .report-map .seg small{display:block;font-weight:400;font-size:13px;opacity:.9}
+  @media(max-width:620px){.report-map{flex-wrap:wrap}.report-map .seg{flex:1 1 30%}}
+  /* case chapter animated bars */
+  .case-bars{margin:22px 0;background:var(--panel2);border:1px solid var(--line);
+    border-radius:16px;padding:20px 22px}
+  .cb-row{display:grid;grid-template-columns:118px 1fr 96px;gap:12px;align-items:center;margin:12px 0}
+  .cb-track{height:30px;background:var(--line);border-radius:8px;position:relative}
+  .cb-fill{display:block;height:100%;width:0;border-radius:8px;
+    transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  section.card.in .cb-fill{width:var(--w)}
+  .cb-val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media(max-width:560px){.cb-row{grid-template-columns:86px 1fr 82px;font-size:15px}}
+  input,button,summary{font-family:var(--serif)}
+  section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px clamp(20px,4vw,44px);margin-bottom:30px;box-shadow:var(--shadow);
+    scroll-margin-top:22px}
+  h2.sec{font-size:clamp(26px,4vw,36px);line-height:1.35;margin:0 0 6px}
+  h3{font-size:22px;margin:30px 0 8px;line-height:1.45}
+  p{margin:10px 0}
+  .muted{color:var(--muted)} .small{font-size:15.5px}
+  .en{font-style:italic}
+  strong.key{background:linear-gradient(transparent 62%, rgba(255,209,102,.75) 62%);padding:0 2px}
+  @media (prefers-color-scheme: dark){strong.key{background:linear-gradient(transparent 62%, rgba(232,147,12,.55) 62%)}}
+  .ask{border-radius:14px;padding:16px 20px;margin:18px 0;font-size:19px;
+    background:var(--panel2);border:1.5px dashed var(--amber)}
+  .ask::before{content:"先问一句 · ";font-weight:700;color:var(--amber)}
+  .verdict{border-radius:14px;padding:16px 20px;margin:20px 0;
+    background:linear-gradient(120deg,rgba(14,159,138,.14),rgba(47,92,255,.12));
+    border-left:6px solid var(--teal)}
+  .warn{border-radius:14px;padding:16px 20px;margin:20px 0;
+    background:rgba(214,69,69,.09);border-left:6px solid var(--red)}
+  .quote{font-size:20px;font-style:italic;padding:6px 0 6px 22px;margin:20px 0;
+    border-left:5px solid var(--violet);color:var(--ink)}
+  .ch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:6px}
+  .ch-num{flex:0 0 auto;width:62px;height:62px;border-radius:18px;color:#fff;
+    font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;
+    transform:rotate(-4deg);box-shadow:var(--shadow)}
+  .ch-head h2{margin:2px 0 2px;font-size:clamp(25px,4vw,34px);line-height:1.35}
+  .ch-head .sub{color:var(--muted);font-size:17px;line-height:1.5}
+  .chip{display:inline-block;border-radius:999px;padding:1px 14px;font-size:15px;
+    border:1.5px solid var(--line);background:var(--panel2);margin:2px 4px 2px 0}
+  .chip.up{border-color:var(--red);color:var(--red);font-weight:700}
+  .chip.down{border-color:var(--green);color:var(--green);font-weight:700}
+  figure{margin:22px 0}
+  figure svg{width:100%;height:auto;display:block;background:var(--panel2);
+    border:1px solid var(--line);border-radius:14px}
+  figcaption{font-size:15.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+  .tablewrap{margin:20px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16.5px;line-height:1.6}
+  @media(max-width:620px){table{font-size:14.5px}th,td{padding:8px 8px}}
+  th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:var(--panel2);font-weight:700}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.ctr,th.ctr{text-align:center}
+  .formula{font-size:clamp(24px,4.5vw,38px);text-align:center;font-weight:700;
+    padding:22px 10px;margin:20px 0;border-radius:16px;color:#fff;
+    background:linear-gradient(120deg,var(--navy2),#123a4a)}
+  .formula .y{color:#ffd166}
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:8px}
+  @media(max-width:760px){.calc{grid-template-columns:1fr}}
+  .slider-row{margin:18px 0}
+  .slider-row label{display:flex;justify-content:space-between;font-size:17px;font-weight:700}
+  .slider-row label output{color:var(--blue);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--blue);height:36px;cursor:pointer}
+  .calc-out{background:var(--panel2);border:1px solid var(--line);border-radius:16px;
+    padding:20px;text-align:center}
+  .calc-out .big{font-size:clamp(38px,6vw,54px);font-weight:700;line-height:1.15;
+    font-variant-numeric:tabular-nums}
+  .gauge{height:26px;border-radius:999px;background:var(--line);position:relative;margin:16px 0 6px;overflow:visible}
+  .gauge .fill{height:100%;border-radius:999px;transition:width .35s, background .35s}
+  .gauge .mark{position:absolute;top:-7px;width:4px;height:40px;background:var(--ink);border-radius:2px}
+  .gauge .mark span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    font-size:14px;white-space:nowrap;font-weight:700}
+  .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  button.pill{font-family:var(--serif);font-size:16.5px;border-radius:999px;cursor:pointer;
+    border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 18px;
+    transition:transform .15s, background .15s}
+  button.pill:hover{transform:translateY(-2px)}
+  button.pill.on{background:var(--navy2);color:#fff;border-color:var(--navy2);font-weight:700}
+  button.pill.off{opacity:.45;text-decoration:line-through}
+  .readout{border-radius:14px;background:var(--panel2);border:1px solid var(--line);
+    padding:14px 18px;margin:14px 0;font-size:17.5px;min-height:60px}
+  /* tornado */
+  .trow{display:grid;grid-template-columns:150px 1fr 128px;gap:12px;align-items:center;
+    padding:7px 6px;border-radius:10px;cursor:pointer;border:none;background:none;
+    width:100%;text-align:left;font-family:var(--serif);color:var(--ink);font-size:16.5px}
+  .trow:hover,.trow.sel{background:var(--panel2)}
+  .ttrack{position:relative;height:24px;background:var(--panel2);border-radius:6px}
+  .tbar{position:absolute;top:3px;height:18px;border-radius:5px;width:0;
+    transition:width 1s cubic-bezier(.2,.8,.2,1), left 1s cubic-bezier(.2,.8,.2,1)}
+  .tbase{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--ink);z-index:2}
+  .tval{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  @media(max-width:620px){.trow{grid-template-columns:104px 1fr;font-size:15.5px}.tval{display:none}}
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .draw path.curve{stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.2s ease}
+  .draw.in path.curve{stroke-dashoffset:0}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .draw path.curve{stroke-dashoffset:0;transition:none}
+    html{scroll-behavior:auto}
+  }
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 50px;color:var(--muted);font-size:15.5px}
+  /* ---------- lively motion layer ---------- */
+  .hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+    right:-160px;top:-240px;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,209,102,.35),transparent 65%);
+    animation:drift 9s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-90px,70px) scale(1.25)}}
+  .hero h1{animation:riseIn .9s cubic-bezier(.2,.9,.3,1.2) both}
+  .hero p.lead{animation:riseIn .9s .15s cubic-bezier(.2,.9,.3,1.2) both}
+  .hstat{animation:riseIn .8s cubic-bezier(.2,.9,.3,1.3) both}
+  .hstat:nth-child(2){animation-delay:.12s}.hstat:nth-child(3){animation-delay:.24s}
+  .hstat:nth-child(4){animation-delay:.36s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+  .step{animation:popIn .7s cubic-bezier(.2,.9,.3,1.4) both}
+  .step:nth-child(2){animation-delay:.08s}.step:nth-child(3){animation-delay:.16s}
+  .step:nth-child(4){animation-delay:.24s}.step:nth-child(5){animation-delay:.32s}
+  .step:nth-child(6){animation-delay:.4s}.step:nth-child(7){animation-delay:.48s}
+  @keyframes popIn{from{opacity:0;transform:translateY(28px) scale(.85)}
+    to{opacity:1;transform:none}}
+  .step .n{transition:transform .25s}
+  .step:hover .n{transform:scale(1.25) rotate(-10deg)}
+  section.card.in .ch-num{animation:badgeIn .8s cubic-bezier(.2,.9,.3,1.5) both}
+  @keyframes badgeIn{0%{transform:rotate(-30deg) scale(.4);opacity:0}
+    60%{transform:rotate(6deg) scale(1.18)}100%{transform:rotate(-4deg) scale(1);opacity:1}}
+  .formula{background-size:220% 100%;animation:shine 6s linear infinite}
+  @keyframes shine{from{background-position:0% 0}to{background-position:220% 0}}
+  .ask{animation:none}
+  section.card.in .ask{animation:askPulse 1.6s ease .3s 2}
+  @keyframes askPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,147,12,0)}
+    50%{box-shadow:0 0 0 7px rgba(232,147,12,.28)}}
+  button.pill:active{transform:scale(.94)}
+  .calc-out .big{transition:color .3s}
+  @media (prefers-reduced-motion: reduce){
+    .hero::before,.hero h1,.hero p.lead,.hstat,.step,.formula,
+    section.card.in .ch-num,section.card.in .ask{animation:none}
+    .cb-fill{transition:none}section.card.in .cb-fill{width:var(--w)}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="tag">HTA 审阅实战 · 假设侦探手册</span>
+    <h1>如何读懂一份 <span style="white-space:nowrap">HTA 报告</span><br/>并<span class="hl">挑出它的假设问题</span></h1>
+    <p class="lead">HTA 报告的结论由假设决定，挑假设就是挑结论。一份报告几百页，真正决定
+      「报不报销」的往往只是六七个假设。这份教程教你按固定顺序逐个审问它们：
+      对照组、终点外推、效用值、成本口径、敏感性分析、亚组人群、谁出钱。</p>
+    <div class="hero-stats">
+      <div class="hstat"><b data-count="7" data-suffix=" 步">0 步</b><span>固定审阅顺序</span></div>
+      <div class="hstat"><b data-count="30000" data-prefix="£">£0</b><span>Drug X 示意门槛 /QALY</span></div>
+      <div class="hstat"><b data-count="24000" data-prefix="£">£0</b><span>药企提交版 ICER</span></div>
+      <div class="hstat"><b data-count="46000" data-prefix="£">£0</b><span>评审修正版 ICER</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="contents" aria-label="目录">
+  <div class="contents-in">
+    <h2>目录 · Contents</h2>
+    <p class="c-sub">先看地图与公式，再按七步逐个审问假设，最后走一遍综合案例。</p>
+    <div class="c-grid">
+      <a class="c-item" href="#map"><span class="c-num" style="background:#55627d">〇</span><span><b>先看地图：报告长什么样</b><span class="d">七个藏假设的章节位置，一眼定位</span></span></a>
+      <a class="c-item" href="#formula"><span class="c-num" style="background:#101d3d">一</span><span><b>核心公式与计算器</b><span class="d">ICER = ΔC ÷ ΔQALY，拖滑杆看结论翻面</span></span></a>
+      <a class="c-item" href="#ch1"><span class="c-num" style="background:#2f5cff">二</span><span><b>对照组：和谁比</b><span class="d">弱对照让新药显得好，结论地基先查</span></span></a>
+      <a class="c-item" href="#ch2"><span class="c-num" style="background:#d64545">三</span><span><b>终点外推：曲线怎么延</b><span class="d">四种分布、四种结论，最敏感的一步</span></span></a>
+      <a class="c-item" href="#ch3"><span class="c-num" style="background:#7c4dff">四</span><span><b>效用值：权重哪来的</b><span class="d">量表、价值集国家、副作用扣减</span></span></a>
+      <a class="c-item" href="#ch4"><span class="c-num" style="background:#e8930c">五</span><span><b>成本口径：算了哪些钱</b><span class="d">开关每一笔账，看漏算偏袒谁</span></span></a>
+      <a class="c-item" href="#ch5"><span class="c-num" style="background:#0e9f8a">六</span><span><b>敏感性分析：稳不稳</b><span class="d">龙卷风图与 PSA 概率，结论是否脆弱</span></span></a>
+      <a class="c-item" href="#ch6"><span class="c-num" style="background:#d63384">七</span><span><b>亚组与人群：对谁有效</b><span class="d">森林图查效应有没有借给未研究人群</span></span></a>
+      <a class="c-item" href="#ch7"><span class="c-num" style="background:#16213a">八</span><span><b>谁出钱：分歧即谈判点</b><span class="d">瀑布图分解药企版与评审版之差</span></span></a>
+      <a class="c-item" href="#case"><span class="c-num" style="background:#0e9f8a">九</span><span><b>综合案例：两种结论</b><span class="d">七步连走，£24,000 如何变成 £46,000</span></span></a>
+      <a class="c-item" href="#summary"><span class="c-num" style="background:#e8930c">十</span><span><b>一页审阅法</b><span class="d">七行问句表，拿到报告直接套用</span></span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="steps-strip">
+  <div class="steps">
+    <a class="step" href="#ch1" data-tip="第 1 步 · 对照组：对照不是当地标准治疗，ΔQALY 虚高（示意 ICER £23,684 vs 安慰剂）。"><span class="n" style="background:#2f5cff">1</span><span class="t">对照组</span><span class="s">和谁比？</span></a>
+    <a class="step" href="#ch2" data-tip="第 2 步 · 终点外推：分布选择让 ICER 在 £18,182–£42,857 间摆动，全篇最敏感。"><span class="n" style="background:#d64545">2</span><span class="t">终点外推</span><span class="s">曲线怎么延？</span></a>
+    <a class="step" href="#ch3" data-tip="第 3 步 · 效用值：借外国价值集 0.85 → ICER £26,786；本国 0.75 → £30,000。"><span class="n" style="background:#7c4dff">3</span><span class="t">效用值</span><span class="s">权重哪来的？</span></a>
+    <a class="step" href="#ch4" data-tip="第 4 步 · 成本口径：漏算方向决定偏袒方向，账本须双向完整。"><span class="n" style="background:#e8930c">4</span><span class="t">成本口径</span><span class="s">算了哪些钱？</span></a>
+    <a class="step" href="#ch5" data-tip="第 5 步 · 敏感性分析：点估计压线不算数，看 PSA 划算概率与龙卷风图。"><span class="n" style="background:#0e9f8a">5</span><span class="t">敏感性分析</span><span class="s">结论稳不稳？</span></a>
+    <a class="step" href="#ch6" data-tip="第 6 步 · 亚组人群：标志物阴性组 HR 0.95（0.74–1.22），效应未经证实。"><span class="n" style="background:#d63384">6</span><span class="t">亚组人群</span><span class="s">对谁有效？</span></a>
+    <a class="step" href="#ch7" data-tip="第 7 步 · 谁出钱：药企版 £24,000 vs 评审版 £46,000，分歧即谈判点。"><span class="n" style="background:#16213a">7</span><span class="t">谁出钱</span><span class="s">分歧在哪？</span></a>
+  </div>
+</div>
+
+<div class="wrap">
+  <main>
+  <!-- ============ 〇 地图 ============ -->
+  <section class="card reveal" id="map">
+    <h2 class="sec">〇、先看地图：HTA 报告长什么样</h2>
+    <p>第一次拿到一份 HTA 报告（比如英国 NICE 的技术评估报告、加拿大 CADTH 的评审报告），
+      最容易犯的错误是从第一页顺着读。几百页里大部分是背景和文献综述，
+      <strong class="key">真正决定结论的假设只藏在少数几个章节里</strong>。
+      先知道地图，再按顺序审问，效率完全不同。</p>
+    <p>一份典型的 HTA 报告大致包含以下部分。下表把每个部分和本教程的审阅步骤对应起来——
+      读报告时，你其实是在这张表里找七个藏假设的地方。</p>
+    <div class="report-map" role="group" aria-label="HTA 报告结构图">
+      <div class="seg" tabindex="0" style="background:#2f5cff" data-tip="决策问题（PICO）：人群、干预、对照、结局——整份报告的考题。对应第 1、6 步。">决策问题<small>PICO</small></div>
+      <div class="seg" tabindex="0" style="background:#0e9f8a" data-tip="临床证据：关键试验、网状 Meta 分析、亚组分析。对应第 1、6 步。">临床证据<small>clinical</small></div>
+      <div class="seg" tabindex="0" style="background:#d64545" data-tip="经济模型结构：模型类型、终身时间跨度、周期长度。对应第 2 步。">模型结构<small>structure</small></div>
+      <div class="seg" tabindex="0" style="background:#7c4dff" data-tip="模型参数：生存拟合、效用值、各项成本、折现率——每个数字的来源。对应第 2、3、4 步。">模型参数<small>parameters</small></div>
+      <div class="seg" tabindex="0" style="background:#e8930c" data-tip="基础情形结果：增量成本、增量 QALY、ICER 点估计。对应公式章。">基础情形<small>base case</small></div>
+      <div class="seg" tabindex="0" style="background:#d63384" data-tip="敏感性与情景分析：单因素、PSA、情景分析。对应第 5 步。">敏感性分析<small>sensitivity</small></div>
+      <div class="seg" tabindex="0" style="background:#16213a" data-tip="评审意见：独立评审组对药企模型的质疑与修正版结果。对应第 7 步。">评审意见<small>ERG 评论</small></div>
+    </div>
+    <p class="small muted">图 0：报告结构条——悬停或点按任意一段，看它藏的是哪一步的假设；段宽不代表页数，评审意见页数最少、分量最重。</p>
+    <div class="tablewrap"><table><colgroup><col style="width:30%"><col style="width:48%"><col style="width:22%"></colgroup>
+      <tr><th>报告部分</th><th>写的是什么</th><th class="ctr">假设藏在哪一步</th></tr>
+      <tr><td><strong>决策问题</strong>（decision problem / PICO）</td><td>人群、干预、对照、结局的定义——整份报告的「考题」</td><td class="ctr">第 1、6 步</td></tr>
+      <tr><td><strong>临床证据</strong>（clinical effectiveness）</td><td>关键试验、间接比较（network meta-analysis）、亚组分析</td><td class="ctr">第 1、6 步</td></tr>
+      <tr><td><strong>经济模型结构</strong>（model structure）</td><td>模型类型（Markov / partitioned survival）、时间跨度、周期长度</td><td class="ctr">第 2 步</td></tr>
+      <tr><td><strong>模型参数</strong>（parameters）</td><td>生存曲线拟合、效用值、各项成本、折现率——每个数字的来源</td><td class="ctr">第 2、3、4 步</td></tr>
+      <tr><td><strong>基础情形结果</strong>（base case）</td><td>增量成本、增量 QALY、ICER 点估计</td><td class="ctr">公式章</td></tr>
+      <tr><td><strong>敏感性与情景分析</strong></td><td>单因素、概率敏感性分析（PSA）、情景分析</td><td class="ctr">第 5 步</td></tr>
+      <tr><td><strong>评审意见</strong>（ERG / committee 评论）</td><td>独立评审组对药企模型的质疑与修正版结果</td><td class="ctr">第 7 步</td></tr>
+    </table></div>
+    <div class="verdict"><strong>阅读顺序建议：</strong>先看决策问题（考题对不对）→ 再看基础情形结果
+      （结论是什么）→ 然后倒着追问七个假设 → 最后看评审意见，验证你挑的问题和专家挑的是不是同一批。
+      专家没挑到、你挑到了，就是你的增量价值。</div>
+    <p class="small muted">本教程贯穿一个虚构示意药物「Drug X」：增量成本 ΔC = £45,000，
+      增量获益 ΔQALY = 1.50，ICER = £30,000/QALY，恰好压在 NICE 常用门槛区间
+      （£20,000–£30,000/QALY）的上沿。所有数字均为教学示意，不是任何真实药物的数据。
+      正因为它压线，任何一个假设动一动，结论就会翻面——这正是学挑假设的最好样本。</p>
+  </section>
+
+  <!-- ============ 一 公式 ============ -->
+  <section class="card reveal" id="formula">
+    <h2 class="sec">一、核心公式：一切假设最后都汇到一个分数</h2>
+    <p>HTA 的成本效果结论最终压缩成一个分数——<span class="en">ICER</span>
+      （incremental cost-effectiveness ratio，增量成本效果比）：</p>
+    <div class="formula">ICER = <span class="y">ΔC</span> ÷ <span class="y">ΔQALY</span>
+      <span style="font-size:.55em;font-weight:400">（每多获得 1 个 QALY 要多花多少钱）</span></div>
+    <p>分子 ΔC 是新药比对照多花的总成本；分母 ΔQALY 是新药比对照多带来的
+      <span class="en">QALY</span>（quality-adjusted life year，质量调整生命年：
+      一年完全健康 = 1，带病生存按效用值打折，例如效用值 0.75 的一年 = 0.75 个 QALY）。</p>
+    <p>挑假设的本质，就是看清每个假设在动分子还是分母、往哪个方向动、动多少：</p>
+    <div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:16%"><col style="width:16%"><col style="width:34%"></colgroup>
+      <tr><th>审阅步骤</th><th class="ctr">动分子 ΔC</th><th class="ctr">动分母 ΔQALY</th><th>乐观假设的效果</th></tr>
+      <tr><td>1 对照组选得弱</td><td class="ctr">—</td><td class="ctr">▲ 变大</td><td>ICER 被压低</td></tr>
+      <tr><td>2 外推选长尾分布</td><td class="ctr">▲ 略增</td><td class="ctr">▲▲ 大增</td><td>ICER 被大幅压低</td></tr>
+      <tr><td>3 效用值借高值</td><td class="ctr">—</td><td class="ctr">▲ 变大</td><td>ICER 被压低</td></tr>
+      <tr><td>4 成本漏算新药的账</td><td class="ctr">▼ 变小</td><td class="ctr">—</td><td>ICER 被压低</td></tr>
+      <tr><td>6 人群外推到未研究者</td><td class="ctr">▲ 变大</td><td class="ctr">假定同等获益</td><td>预算影响被放大</td></tr>
+    </table></div>
+
+    <h3>亲手试：拖动滑杆，看结论如何翻面</h3>
+    <p>下面这个计算器把 Drug X 的分母拆成三块：<strong>多活的年数 × 那段时间的效用值
+      + 原有生命里的生活质量改善</strong>。试着把「多活年数」从 1.8 年拖到 2.6 年
+      （这正是换一种外推分布函数的效果），或者把效用值从 0.75 拖到 0.85
+      （这正是借用外国高值数据的效果）——注意 ICER 如何跨过门槛线。</p>
+    <div class="calc">
+      <div>
+        <div class="slider-row">
+          <label>增量成本 ΔC <output id="o-cost">£45,000</output></label>
+          <input type="range" id="s-cost" min="20000" max="90000" step="1000" value="45000" aria-label="增量成本">
+        </div>
+        <div class="slider-row">
+          <label>多活的年数（外推决定） <output id="o-surv">1.8 年</output></label>
+          <input type="range" id="s-surv" min="0.4" max="3.4" step="0.1" value="1.8" aria-label="多活年数">
+        </div>
+        <div class="slider-row">
+          <label>效用值（生活质量权重） <output id="o-util">0.75</output></label>
+          <input type="range" id="s-util" min="0.45" max="1" step="0.01" value="0.75" aria-label="效用值">
+        </div>
+        <div class="slider-row">
+          <label>原有生命的质量改善 <output id="o-qol">0.15 QALY</output></label>
+          <input type="range" id="s-qol" min="0" max="0.6" step="0.05" value="0.15" aria-label="生活质量改善">
+        </div>
+        <div class="btnrow" role="group" aria-label="选择门槛">
+          <button class="pill thr" data-thr="20000">门槛 £20,000</button>
+          <button class="pill thr on" data-thr="30000">门槛 £30,000</button>
+        </div>
+      </div>
+      <div class="calc-out">
+        <div class="small muted">ΔQALY = <span id="dqaly">1.50</span> · ICER =</div>
+        <div class="big" id="icer-big">£30,000</div>
+        <div class="small muted">每 QALY</div>
+        <div class="gauge"><div class="fill" id="gauge-fill"></div>
+          <div class="mark" id="gauge-mark"><span id="gauge-mark-label">门槛 £30,000</span></div></div>
+        <div id="icer-verdict" style="font-weight:700;font-size:19px;margin-top:22px"></div>
+      </div>
+    </div>
+    <div class="warn"><strong>记住这个手感：</strong>ICER 不是测量出来的，是<strong>算</strong>出来的；
+      而计算的每个输入都是假设。后面七步，就是逐个审问这些输入。</div>
+  </section>
+
+  <!-- ============ 二 对照组 ============ -->
+  <section class="card reveal" id="ch1">
+    <div class="ch-head"><div class="ch-num" style="background:#2f5cff">1</div>
+      <div><h2>对照组：和谁比？</h2>
+      <div class="sub">Comparator —— 对照选得弱，新药显得好；对照不是当地标准治疗，结论就可疑。</div></div></div>
+    <div class="ask">报告里的对照，是这个国家医生今天实际会给病人用的治疗吗？</div>
+    <p>监管审批可以接受安慰剂对照——它只问「药有没有效」。HTA 问的是另一个问题：
+      「比我们现在用的治疗好多少，值不值这个价」。所以 HTA 的对照必须是
+      <strong class="key">当地现行标准治疗</strong>（standard of care），
+      而且要是临床上真正会被替代的那个方案。这是整份报告的地基：
+      对照错了，后面所有数字再精密都是在回答一道错题。</p>
+    <h3>弱对照的四种常见长相</h3>
+    <p><strong>（1）安慰剂或「最佳支持治疗」冒充标准治疗。</strong>明明已有获批且报销的同类药，
+      模型却只和安慰剂比——增量获益被系统性放大。</p>
+    <p><strong>（2）过时的标准治疗。</strong>试验设计时是标准，三年后报告提交时已被新疗法取代。
+      报告若不更新对照，就是在和一个已经退场的对手比赛。</p>
+    <p><strong>（3）剂量或疗程被削弱的对照。</strong>对照药用了低于说明书的剂量、或疗程被截短，
+      疗效自然打折。这类问题要去试验方案和模型参数表里逐项核对。</p>
+    <p><strong>（4）「一篮子」混合对照。</strong>把多种治疗按某种比例混合成一个虚拟对照
+      （blended comparator）。混合比例本身就是假设——把弱药的比例调高，新药立刻显得更好。
+      看到混合对照，先问比例的数据来源。</p>
+    <h3>没有头对头试验时：间接比较</h3>
+    <p>新药和标准治疗常常没有直接比较的试验（head-to-head trial），这时要用
+      <span class="en">network meta-analysis</span>（网状 Meta 分析）通过共同对照间接推算。
+      这本身合法，但多了一层假设：各试验的人群、剂量、终点定义要足够相似
+      （transitivity，可传递性）。挑问题的方法是看纳入的试验之间基线特征差多少、
+      网络图里有没有「借道」了不相干的治疗、以及作者有没有做不一致性检验
+      （inconsistency check）。</p>
+    <figure>
+      <svg viewBox="0 0 720 330" role="img" aria-label="三种对照下 ICER 对比条形图">
+        <text x="20" y="34" font-size="19" font-weight="700" fill="currentColor">换对照，结论全变（ΔC 固定 £45,000 示意）</text>
+        <!-- bars: scale 0-45000 -> x 210..660 (450px) -->
+        <text x="20" y="92" font-size="17" fill="currentColor">vs 安慰剂（弱对照）</text>
+        <rect x="210" y="70" width="237" height="34" rx="7" fill="#1d9e6c" tabindex="0" data-tip="vs 安慰剂（弱对照）：ΔQALY 1.90，ICER £23,684——在门槛以内，但对照不是标准治疗。"/>
+        <text x="458" y="93" font-size="17" font-weight="700" fill="currentColor">£23,684 · ΔQALY 1.90</text>
+        <text x="20" y="162" font-size="17" fill="currentColor">vs 当地标准治疗</text>
+        <rect x="210" y="140" width="300" height="34" rx="7" fill="#e8930c" tabindex="0" data-tip="vs 当地标准治疗：ΔQALY 1.50，ICER £30,000——恰好压在门槛上沿。"/>
+        <text x="521" y="163" font-size="17" font-weight="700" fill="currentColor">£30,000 · ΔQALY 1.50</text>
+        <text x="20" y="232" font-size="17" fill="currentColor">vs 最强在市竞品</text>
+        <rect x="210" y="210" width="409" height="34" rx="7" fill="#d64545" tabindex="0" data-tip="vs 最强在市竞品：ΔQALY 1.10，ICER £40,909——已越过 £30,000 门槛。"/>
+        <text x="210" y="272" font-size="17" font-weight="700" fill="currentColor">£40,909 · ΔQALY 1.10 —— 已越过门槛</text>
+        <line x1="510" y1="56" x2="510" y2="252" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/>
+        <text x="510" y="44" font-size="15.5" text-anchor="middle" font-weight="700" fill="currentColor">门槛 £30,000</text>
+        <text x="20" y="312" font-size="15.5" fill="currentColor" opacity=".65">药没变，只是「和谁比」变了：ICER £23,684 → £40,909。</text>
+      </svg>
+      <figcaption>图 1：对照选择对 ICER 的影响。审阅时先定位决策问题（PICO）里的对照定义，
+        再核对它与当地临床指南、报销目录是否一致。</figcaption>
+    </figure>
+    <p><span class="chip down">弱对照 → ΔQALY 虚高 → ICER 被压低</span>
+       <span class="chip">追问作者：「若换成指南推荐的一线方案，ICER 是多少？」</span></p>
+    <div class="verdict"><strong>判断标准：</strong>对照 = 当地医生今天的实际处方，且剂量疗程与说明书一致，
+      这一关才算过。任何偏离，作者必须给出理由并提供换对照的情景分析；给不出，结论直接打折。</div>
+  </section>
+
+  <!-- ============ 三 外推 ============ -->
+  <section class="card reveal" id="ch2">
+    <div class="ch-head"><div class="ch-num" style="background:#d64545">2</div>
+      <div><h2>终点外推：生存曲线怎么延？</h2>
+      <div class="sub">Extrapolation —— 试验只跟了 2 年，模型外推到终身。这是 ICER 最敏感的地方。</div></div></div>
+    <div class="ask">试验数据结束之后的那段曲线，是谁画的、用什么函数画的、凭什么？</div>
+    <p>临床试验随访通常只有 1–3 年，但成本效果模型的时间跨度常是
+      <strong class="key">终身</strong>（lifetime horizon）——因为新药的生存获益和后续成本
+      要算到病人生命结束。中间这段没人观测过的时间，只能靠数学函数把试验期的生存曲线
+      向外延长，这一步叫<span class="en">extrapolation</span>（外推）。</p>
+    <p>关键事实是：<strong>同一段 2 年数据，可以被很多种分布函数拟合得同样好，
+      但它们延长到第 10 年时天差地别。</strong>常用的候选分布包括 exponential（指数）、
+      Weibull、log-normal、log-logistic、Gompertz 等。长尾分布（log-normal、log-logistic）
+      意味着「有一批病人长期存活」，终身获益大，ICER 低；短尾分布则相反。
+      选哪个函数，某种程度上就是选哪个结论。</p>
+    <figure>
+      <svg class="draw" id="surv-svg" viewBox="0 0 720 430" role="img" aria-label="生存曲线外推示意图">
+        <rect x="192" y="40" width="488" height="320" fill="#e8930c" opacity=".10"/>
+        <text x="100" y="66" font-size="16" font-weight="700" fill="currentColor">试验观测期</text>
+        <text x="436" y="66" font-size="16" font-weight="700" fill="#e8930c" text-anchor="middle">外推区：没有数据，只有假设</text>
+        <line x1="70" y1="40" x2="70" y2="360" stroke="currentColor" stroke-width="2"/>
+        <line x1="70" y1="360" x2="680" y2="360" stroke="currentColor" stroke-width="2"/>
+        <line x1="192" y1="40" x2="192" y2="360" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+        <text x="192" y="384" font-size="15" text-anchor="middle" fill="currentColor">第 2 年</text>
+        <text x="375" y="384" font-size="15" text-anchor="middle" fill="currentColor">第 5 年</text>
+        <text x="680" y="384" font-size="15" text-anchor="middle" fill="currentColor">第 10 年</text>
+        <text x="58" y="46" font-size="15" text-anchor="end" fill="currentColor">1.0</text>
+        <text x="58" y="366" font-size="15" text-anchor="end" fill="currentColor">0</text>
+        <text x="24" y="200" font-size="16" fill="currentColor" transform="rotate(-90 24 200)" text-anchor="middle">生存率</text>
+        <!-- control -->
+        <path class="curve" d="M70,40 C120,110 160,160 192,194 C280,262 420,322 680,344"
+          fill="none" stroke="#8a94ad" stroke-width="3.5" stroke-dasharray="9 7"/>
+        <text x="300" y="300" font-size="16" fill="#8a94ad" font-weight="700">对照组</text>
+        <!-- KM observed treatment -->
+        <path class="curve" d="M70,40 C115,84 155,116 192,142" fill="none" stroke="#16213a" stroke-width="5"/>
+        <circle cx="192" cy="142" r="7" fill="#d64545"/>
+        <text x="96" y="112" font-size="16" font-weight="700" fill="currentColor">新药（实测）</text>
+        <!-- extrapolations -->
+        <path class="curve ext" data-k="exp" tabindex="0" data-tip="Exponential 分布：终身获益 1.2 年，ICER £42,857——最保守的下限。" d="M192,142 C300,214 460,300 680,334" fill="none" stroke="#d64545" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <path class="curve ext" data-k="wei" tabindex="0" data-tip="Weibull 分布：终身获益 1.8 年，ICER £30,000——基础情形，恰好压线。" d="M192,142 C310,190 480,262 680,302" fill="none" stroke="#e8930c" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <path class="curve ext" data-k="ln" tabindex="0" data-tip="Log-normal 分布：终身获益 2.6 年，ICER £22,167——需外部长期数据支撑。" d="M192,142 C320,172 500,222 680,258" fill="none" stroke="#2f5cff" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <path class="curve ext" data-k="ll" tabindex="0" data-tip="Log-logistic 分布：终身获益 3.1 年，ICER £18,182——尾巴最长，评审必查外部验证。" d="M192,142 C330,160 520,196 680,226" fill="none" stroke="#0e9f8a" stroke-width="3.5" stroke-dasharray="8 6"/>
+        <text x="20" y="418" font-size="15.5" fill="currentColor" opacity=".65">红点后四条虚线拟合同一段数据，终身获益差一倍以上。</text>
+      </svg>
+      <figcaption>图 2：生存外推示意。曲线下面积之差就是生存获益；外推区面积占总获益的比例越大，
+        结论越依赖假设而非数据。</figcaption>
+    </figure>
+    <div class="btnrow" role="group" aria-label="选择外推分布">
+      <button class="pill ext-btn" data-k="exp">Exponential</button>
+      <button class="pill ext-btn on" data-k="wei">Weibull</button>
+      <button class="pill ext-btn" data-k="ln">Log-normal</button>
+      <button class="pill ext-btn" data-k="ll">Log-logistic</button>
+    </div>
+    <div class="readout" id="ext-readout"></div>
+    <h3>专业评审怎么挑外推的毛病</h3>
+    <p><strong>看拟合优度之外的证据。</strong>作者通常报告 AIC/BIC（拟合优度指标），
+      但 AIC 最小的分布未必临床上合理。合格的报告还会拿外推结果和
+      <strong>外部数据</strong>对照：同类疾病的登记研究、上一代药物的长期随访、
+      一般人群死亡率——外推的第 10 年生存率若高于同龄健康人群，显然荒谬。</p>
+    <p><strong>看治疗效应是否被假定为永恒。</strong>试验里观察到的风险比（hazard ratio）
+      被假定终身不变，还是随时间衰减（treatment effect waning）？
+      假定「吃两年药、获益一辈子且不衰减」是最常见的乐观手法。
+      合格报告应提供效应衰减的情景分析。</p>
+    <p><strong>看替代终点到生存的桥梁。</strong>若试验主要终点是 PFS（无进展生存）
+      或缓解率，模型还要把替代终点翻译成 OS（总生存）。这座桥的证据
+      （surrogacy，替代关系验证）强不强，是另一层假设——PFS 改善不等于活得更久，
+      在肿瘤药里这是反复被验证的教训。</p>
+    <p><strong>看治愈假定。</strong>有些模型用 mixture cure model 假定一部分病人被「治愈」、
+      死亡率回到一般人群水平。若没有长期平台期数据支撑，治愈比例就是纯粹的乐观输入。</p>
+    <p><span class="chip down">长尾分布 → ΔQALY 大增 → ICER 大幅压低</span>
+       <span class="chip">追问作者：「换第二优拟合的分布、加效应衰减，ICER 分别是多少？」</span></p>
+    <div class="warn"><strong>红旗组合：</strong>只报一种分布 + 无外部数据验证 + 效应终身不衰减。
+      三者同时出现，基本可以断定 ICER 被系统性低估。</div>
+  </section>
+
+  <!-- ============ 四 效用值 ============ -->
+  <section class="card reveal" id="ch3">
+    <div class="ch-head"><div class="ch-num" style="background:#7c4dff">3</div>
+      <div><h2>效用值：生活质量权重哪来的？</h2>
+      <div class="sub">Utility values —— QALY 里的权重从哪来？本国人群测的，还是借的外国数据？量表对不对？</div></div></div>
+    <div class="ask">这个 0.75（或 0.85），是谁、在哪个国家、用哪张量表测出来的？</div>
+    <p>QALY = 生存年数 × 效用值。效用值（utility）是 0 到 1 之间的权重：
+      1 = 完全健康，0 = 死亡（少数状态甚至为负，即「比死亡更糟」）。
+      它通常用标准化量表测量，最常见的是 <span class="en">EQ-5D</span>：
+      病人回答五个维度的问题，再用一套「价值集」（value set / tariff）
+      把答案换算成效用值——而价值集来自<strong class="key">特定国家一般人群的偏好调查</strong>。
+      英国人的偏好和中国人、日本人的偏好并不相同，同一份健康状态答卷，
+      用不同国家的价值集算出的效用值可以差 0.05–0.10，足够让 ICER 跨过门槛。</p>
+    <figure>
+      <svg viewBox="0 0 720 300" role="img" aria-label="EQ-5D 五个维度示意图">
+        <text x="20" y="36" font-size="19" font-weight="700" fill="currentColor">EQ-5D 五维度 → 本国价值集 → 效用值</text>
+        <g font-size="17.5" font-weight="700" text-anchor="middle">
+          <rect x="20"  y="70" width="124" height="96" rx="14" fill="#2f5cff" opacity=".88" tabindex="0" data-tip="EQ-5D 维度 · 行动能力（mobility）：答卷经本国价值集换算成效用值，价值集国家不同，同一答卷差 0.05–0.10。"/>
+          <text x="82"  y="112" fill="#fff">行动能力</text><text x="82"  y="140" fill="#fff" font-size="14" font-weight="400">mobility</text>
+          <rect x="160" y="70" width="124" height="96" rx="14" fill="#0e9f8a" opacity=".9" tabindex="0" data-tip="EQ-5D 维度 · 自我照顾（self-care）：答卷经本国价值集换算成效用值，价值集国家不同，同一答卷差 0.05–0.10。"/>
+          <text x="222" y="112" fill="#fff">自我照顾</text><text x="222" y="140" fill="#fff" font-size="14" font-weight="400">self-care</text>
+          <rect x="300" y="70" width="124" height="96" rx="14" fill="#e8930c" opacity=".92" tabindex="0" data-tip="EQ-5D 维度 · 日常活动（usual activities）：答卷经本国价值集换算成效用值，价值集国家不同，同一答卷差 0.05–0.10。"/>
+          <text x="362" y="112" fill="#fff">日常活动</text><text x="362" y="140" fill="#fff" font-size="14" font-weight="400">usual activities</text>
+          <rect x="440" y="70" width="124" height="96" rx="14" fill="#d64545" opacity=".88" tabindex="0" data-tip="EQ-5D 维度 · 疼痛不适（pain / discomfort）：答卷经本国价值集换算成效用值，价值集国家不同，同一答卷差 0.05–0.10。"/>
+          <text x="502" y="112" fill="#fff">疼痛不适</text><text x="502" y="140" fill="#fff" font-size="14" font-weight="400">pain / discomfort</text>
+          <rect x="580" y="70" width="124" height="96" rx="14" fill="#7c4dff" opacity=".9" tabindex="0" data-tip="EQ-5D 维度 · 焦虑抑郁（anxiety）：答卷经本国价值集换算成效用值，价值集国家不同，同一答卷差 0.05–0.10。"/>
+          <text x="642" y="112" fill="#fff">焦虑抑郁</text><text x="642" y="140" fill="#fff" font-size="14" font-weight="400">anxiety</text>
+        </g>
+        <path d="M362,182 L362,214" stroke="currentColor" stroke-width="3"/>
+        <path d="M350,202 L362,218 L374,202" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="172" y="226" width="376" height="52" rx="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <text x="360" y="259" font-size="18" text-anchor="middle" fill="currentColor">同一份答卷 × 不同国家价值集 = 不同效用值</text>
+      </svg>
+      <figcaption>图 3：EQ-5D 测量路径。审阅点不在答卷，而在「用谁的价值集换算」。</figcaption>
+    </figure>
+    <h3>效用值的四种来源，可信度递减</h3>
+    <div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:16%"><col style="width:50%"></colgroup>
+      <tr><th>来源</th><th>可信度</th><th>挑什么</th></tr>
+      <tr><td>本试验内实测 + 本国价值集</td><td>最高</td><td>测量时点、缺失数据处理、是否按健康状态分层</td></tr>
+      <tr><td>本试验实测 + 外国价值集</td><td>中</td><td>为何不用本国价值集？换本国值 ICER 变多少？</td></tr>
+      <tr><td>文献借用（其他试验/疾病）</td><td>中低</td><td>人群是否可比？发表年份？量表版本（3L vs 5L）？</td></tr>
+      <tr><td>映射推算（mapping）或专家估计</td><td>最低</td><td>由疾病专用量表映射到 EQ-5D 的算法验证过吗？</td></tr>
+    </table></div>
+    <p>还要盯住两个细节。其一，<strong>副作用的效用损失</strong>（disutility）算了没有：
+      新药若毒性更大，每次不良事件都应扣减一段时间的效用值，漏扣就是偏袒新药。
+      其二，<strong>年龄相关效用衰减</strong>：模型外推到 80 岁时，效用值还停留在试验人群
+      （平均 60 岁）的水平，就是高估——健康人群的效用值本身随年龄下降，
+      合格模型会做年龄校正。</p>
+    <div class="tablewrap"><table><colgroup><col style="width:34%"><col style="width:20%"><col style="width:20%"><col style="width:26%"></colgroup>
+      <tr><th>Drug X 的效用值来源（示意）</th><th class="num">效用值</th><th class="num">ΔQALY</th><th class="num">ICER</th></tr>
+      <tr><td>借用外国价值集的高值</td><td class="num">0.85</td><td class="num">1.68</td><td class="num">£26,786</td></tr>
+      <tr><td>本国价值集（基础情形）</td><td class="num">0.75</td><td class="num">1.50</td><td class="num">£30,000</td></tr>
+      <tr><td>计入副作用扣减后</td><td class="num">0.65</td><td class="num">1.32</td><td class="num">£34,091</td></tr>
+    </table></div>
+    <p><span class="chip down">借高值 / 不扣副作用 → ΔQALY 虚高 → ICER 压低</span>
+       <span class="chip">追问作者：「效用值的量表、价值集国家、测量人群分别是什么？」</span></p>
+    <div class="verdict"><strong>判断标准：</strong>每个效用值都能回答「谁测的、哪国价值集、哪一年」，
+      且副作用扣减与年龄校正齐全。答不上来的效用值，按未核实处理。</div>
+  </section>
+
+  <!-- ============ 五 成本 ============ -->
+  <section class="card reveal" id="ch4">
+    <div class="ch-head"><div class="ch-num" style="background:#e8930c">4</div>
+      <div><h2>成本口径：算了哪些钱？</h2>
+      <div class="sub">Cost scope —— 只算药费，还是算了住院、副作用处理、后续治疗？漏算哪边，结论偏向哪边。</div></div></div>
+    <div class="ask">分子的账本里，每一笔钱的进出方向对谁有利？</div>
+    <p>ΔC 不是药价差，而是一本<strong class="key">全程账</strong>：新药的药费、给药与监测费用、
+      副作用处理费用，减去因疗效更好而省下的住院、急诊、后续治疗费用。
+      挑成本口径，就是逐项检查这本账：<strong>该记的记了没有，不该记的记了没有，
+      单价和数量的来源对不对</strong>。</p>
+    <p>先看视角（perspective）：多数 HTA 机构采用<strong>支付方视角</strong>
+      （只算医保/卫生系统承担的成本）；少数采用社会视角（再加上病人自付、照护者时间、
+      生产力损失）。视角不同，账本范围不同——报告若悄悄混入社会视角的「节省」
+      却不声明，就是口径偷换。</p>
+    <h3>亲手试：开关每一笔账，看 ICER 怎么动</h3>
+    <p>下面是 Drug X 的成本账本（ΔQALY 固定 1.50）。点任意一笔把它「漏算」掉，
+      观察 ICER 的变化——你会发现，漏算方向完全决定偏袒方向。</p>
+    <div class="btnrow" id="cost-btns" role="group" aria-label="成本项目开关">
+      <button class="pill cost on" data-v="52000">药费差 +£52,000</button>
+      <button class="pill cost on" data-v="3000">给药与监测 +£3,000</button>
+      <button class="pill cost on" data-v="2000">副作用处理 +£2,000</button>
+      <button class="pill cost on" data-v="-8000">住院减少 −£8,000</button>
+      <button class="pill cost on" data-v="-4000">后续治疗减少 −£4,000</button>
+    </div>
+    <div class="readout" id="cost-readout"></div>
+    <p>规律很直白：<strong>漏算新药的开支</strong>（给药、监测、副作用）→ ΔC 变小 → ICER 压低，偏袒新药；
+      <strong>漏算新药带来的节省</strong>（住院、后续治疗）→ ΔC 变大 → ICER 抬高，偏袒对照。
+      一份诚实的报告两边都算；一份有立场的报告，往往只「忘记」对自己不利的那边。</p>
+    <h3>单价与数量：两个更隐蔽的旋钮</h3>
+    <p><strong>单价来源。</strong>住院一天多少钱、一次门诊多少钱，应取本国官方价目或
+      参考成本（reference costs），并注明年份。借用他国单价、或用过时年份的价格，
+      都是常见问题。药品价格还要问：用的是标价（list price）还是扣除保密折扣后的
+      实际价（net price）？许多国家有保密折扣，公开报告用标价算出的 ICER
+      会高于真实值——这时结论对药企反而保守，评审时要意识到这一层。</p>
+    <p><strong>数量假定。</strong>疗程多长、剂量多大、停药率多少、浪费率（vial wastage，
+      整瓶药开封用不完的损耗）算不算、依从性按试验的理想状态还是真实世界水平——
+      每个数量假定都在动分子。特别是<strong>治疗持续时间</strong>：若模型假定病人
+      「进展即停药」，但真实临床中常超进展继续用药，药费就被低估。</p>
+    <p><strong>后续治疗与终末期成本。</strong>新药让病人活得更久，也意味着更多后续线治疗
+      和更晚的终末期照护费用。只算生存获益不算「多活那几年的账」，是分子分母不对称的典型。</p>
+    <p><span class="chip down">漏算新药开支 → ΔC 变小 → ICER 压低</span>
+       <span class="chip up">漏算新药节省 → ΔC 变大 → ICER 抬高</span></p>
+    <div class="verdict"><strong>判断标准：</strong>账本双向完整、单价有本国来源和年份、
+      数量假定与说明书及真实临床一致。任何单向漏算，都要问作者要补算结果。</div>
+  </section>
+
+  <!-- ============ 六 敏感性 ============ -->
+  <section class="card reveal" id="ch5">
+    <div class="ch-head"><div class="ch-num" style="background:#0e9f8a">5</div>
+      <div><h2>敏感性分析：结论稳不稳？</h2>
+      <div class="sub">Sensitivity analysis —— 作者自己测了哪些参数变化？ICER 在合理范围内是否跨过门槛？</div></div></div>
+    <div class="ask">这份报告的结论，是「稳稳成立」，还是「靠一组最乐观的假设勉强成立」？</div>
+    <p>前四步挑的是假设本身对不对；这一步挑的是<strong class="key">作者有没有诚实地展示
+      假设错了会怎样</strong>。只报点估计、不报区间的报告，直接打折——
+      因为 ICER 的每个输入都有不确定性，点估计只是无数可能结果中的一个。</p>
+    <h3>三种分析，各看什么</h3>
+    <p><strong>单因素敏感性分析</strong>（one-way sensitivity analysis）：一次只动一个参数，
+      看 ICER 摆动多大，结果画成龙卷风图（tornado diagram）。它告诉你
+      <strong>哪个假设最要命</strong>——也就是你最该回去深挖的那一步。</p>
+    <figure>
+      <div id="tornado" style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 16px"></div>
+      <figcaption>图 4：Drug X 的龙卷风图（示意）。竖线为基础情形 £30,000；条越长，该参数越能左右结论。
+        点任意一行看解读。</figcaption>
+    </figure>
+    <div class="readout" id="tornado-readout">点上面任意一行，这里会解读这个参数为什么重要、该回哪一步深挖。</div>
+    <p><strong>概率敏感性分析</strong>（PSA, probabilistic sensitivity analysis）：
+      给每个参数设一个分布，蒙特卡洛模拟几千次，得到 ICER 的分布和
+      「在某门槛下划算的概率」，画成成本效果可接受曲线（CEAC）。
+      挑 PSA 看三件事：参数分布选得合不合理（该用 log-normal 的用了正态分布会产生负成本）、
+      参数间的相关性处理没有、以及<strong>在门槛处划算的概率</strong>——
+      若基础情形 ICER £28,000（门槛 £30,000 以下），但 PSA 显示划算概率只有 48%，
+      这个「划算」结论本质上是抛硬币。</p>
+    <p><strong>情景分析</strong>（scenario analysis）：把一组假设整体换掉，
+      如「效应衰减情景」「换对照情景」「社会视角情景」。
+      它回答的是结构不确定性——龙卷风图和 PSA 都处理不了的「模型搭错了」的问题。
+      作者若只做参数敏感性、不做结构情景，往往是在回避最要命的问题。</p>
+    <div class="warn"><strong>最常见的藏拙手法：</strong>敏感性分析只测无关痛痒的参数
+      （如门诊单价 ±20%），却不测外推分布、对照选择这些真正能翻盘的假设；
+      或把参数变动范围设得很窄，让龙卷风图的条看起来都很短。
+      判断方法：对照前四步的要害假设，检查它们是否都出现在敏感性分析里、范围是否合理。</div>
+    <p><span class="chip">追问作者：「在门槛价下，PSA 划算概率是多少？哪三个参数最能翻盘？」</span></p>
+    <div class="verdict"><strong>判断标准：</strong>要害假设全部被测、范围合理、PSA 概率明示、
+      结构情景齐全。ICER 在合理参数范围内频繁跨线，结论就只能算「不确定」，
+      谈判桌上应按不确定性要求降价或附条件报销（如疗效挂钩的支付协议）。</div>
+  </section>
+
+  <!-- ============ 七 亚组 ============ -->
+  <section class="card reveal" id="ch6">
+    <div class="ch-head"><div class="ch-num" style="background:#d63384">6</div>
+      <div><h2>亚组与人群：对谁有效？</h2>
+      <div class="sub">Subgroups &amp; population —— 报销人群和试验人群一致吗？把效应外推到没研究过的人群是常见手法。</div></div></div>
+    <div class="ask">申请报销的这批病人，和试验里真正被研究的那批人，是同一批吗？</div>
+    <p>试验为了得出干净的结果，会严格筛选病人：年龄上限、器官功能达标、无严重合并症、
+      生物标志物阳性……而真实世界里用药的人老得多、病得多。HTA 审阅要盯住
+      <strong class="key">三个人群是否一致</strong>：试验人群、模型人群、申请报销人群。
+      任何一环放大，都是在把已证明的效应借给未证明的人。</p>
+    <figure>
+      <svg id="forest" viewBox="0 0 720 400" role="img" aria-label="亚组森林图示意"
+        style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;width:100%;height:auto"></svg>
+      <figcaption>图 5：Drug X 亚组森林图（示意）。风险比 HR &lt; 1 表示新药占优；
+        横线跨过 1.0 的亚组，效应未经证实。生物标志物阴性组 HR 0.95 且区间跨 1——
+        若报销范围包含这组人，就是把阳性组的效应借给了阴性组。</figcaption>
+    </figure>
+    <h3>四种人群手法</h3>
+    <p><strong>（1）全人群申请，亚组效应。</strong>试验总体结果不显著、某个亚组显著，
+      却按全人群申请报销。或者反过来：效应主要来自标志物阳性亚组，
+      申请范围却不设标志物限制。评审的正确动作是把报销范围收窄到有效亚组
+      （restricted recommendation），这在 NICE 决策里非常常见。</p>
+    <p><strong>（2）事后亚组冒充预设亚组。</strong>预设亚组（pre-specified）在试验方案里
+      提前写明，有统计学信度；事后亚组（post-hoc）是看到数据后切出来的，
+      切得越多越容易撞出假阳性。挑问题：这个亚组在方案里吗？交互检验
+      （interaction test）显著吗？还是只报了亚组内的 p 值？</p>
+    <p><strong>（3）模型人群比试验更健康。</strong>模型起始年龄更小、基线风险更低，
+      终身获益自然更大。核对模型基线特征表与试验基线表是否一致，
+      是五分钟就能做完、却经常抓到问题的检查。</p>
+    <p><strong>（4）预算影响的人群悄悄放大。</strong>成本效果按窄人群算（ICER 好看），
+      预算影响却按宽人群算，或者反过来。两个分析的人群口径必须对齐，
+      否则就是拿窄人群的「划算」去批宽人群的「花钱」。</p>
+    <p>还要看<strong>公平性维度</strong>：某些 HTA 机构会考虑疾病严重程度、未满足需求、
+      对弱势群体的影响，并给予权重（如 NICE 的 severity modifier）。
+      这类权重是价值判断而非科学事实——审阅时要把它们和疗效证据分开看，
+      这正是「事实与判断分离」原则的应用。</p>
+    <p><span class="chip up">人群放大 → 预算影响膨胀，真实 ICER 恶化</span>
+       <span class="chip">追问作者：「报销人群中，试验实际覆盖的比例是多少？」</span></p>
+    <div class="verdict"><strong>判断标准：</strong>三个人群口径一致；亚组为预设且有交互检验；
+      效应未被借给未研究人群。做不到，报销范围就应收窄到证据覆盖的人群。</div>
+  </section>
+
+  <!-- ============ 八 谁出钱 ============ -->
+  <section class="card reveal" id="ch7">
+    <div class="ch-head"><div class="ch-num" style="background:#16213a">7</div>
+      <div><h2>谁出钱：分歧点就是谈判点</h2>
+      <div class="sub">Who pays —— 药企提交的模型和 HTA 机构自己的模型结论差多少，差在哪几个假设上？</div></div></div>
+    <div class="ask">这份模型是谁做的？独立评审改了哪几个假设，结论就变了多少？</div>
+    <p>绝大多数 HTA 流程里，经济模型由<strong class="key">药企提交</strong>，
+      再由独立评审组（如 NICE 的 ERG / EAG）审查、修正，甚至重建。
+      这不是阴谋论，而是制度设计：出钱做模型的人有明确的利益方向，
+      所以制度安排了对家来挑假设。你审阅时要做的，是把两边的分歧逐项对齐——
+      <strong>分歧点就是谈判点</strong>：每一个被评审改掉的假设，
+      都对应着价格谈判桌上的一块筹码。</p>
+    <figure>
+      <svg id="waterfall" viewBox="0 0 720 400" role="img" aria-label="药企模型到评审修正模型的 ICER 瀑布图"
+        style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;width:100%;height:auto"></svg>
+      <figcaption>图 6：从药企提交的 ICER 到评审修正版的瀑布图（示意）。每根浮动柱是一处被改掉的假设；
+        柱子越高，那处假设在谈判中的分量越重。</figcaption>
+    </figure>
+    <h3>怎么读两边的分歧</h3>
+    <p><strong>先找评审的「修正版基础情形」。</strong>正规报告会给出评审组偏好的假设组合
+      及其 ICER，并逐项列出每处修正的影响（类似上图的瀑布分解）。
+      若报告只有药企版本、没有独立修正版，本身就是信息缺失。</p>
+    <p><strong>再看分歧集中在科学还是价值判断。</strong>外推分布选哪个、效用值用谁的，
+      是证据问题，可以用更多数据解决；门槛定多高、严重程度权重给多少，
+      是价值判断，只能靠谈判和政治过程解决。把两类分歧分开，
+      才知道哪些能靠「补数据」消除、哪些必须靠「降价格」买单。</p>
+    <p><strong>最后看利益披露与模型可得性。</strong>作者的资助来源、咨询关系是否披露；
+      模型是否可供评审实际运行（executable model），还是只给了一份 PDF 结果。
+      不能运行、不能改参数的模型，等于拒绝被挑假设——可信度直接降级。</p>
+    <div class="quote">「每个数字要来源和日期、事实与判断分离」——你的 DD 模板规则，
+      用在 HTA 上完全成立。效用值没来源，就是未核实；门槛权重是判断，就不能伪装成事实。</div>
+    <p><span class="chip">追问作者：「评审修正版的 ICER 是多少？与提交版的差，分解到哪几个假设？」</span></p>
+    <div class="verdict"><strong>判断标准：</strong>有独立评审、有修正版结果、有逐项分解、
+      利益关系披露完整。四者齐全，分歧就透明，谈判就有据可依。</div>
+  </section>
+
+  <!-- ============ 九 综合案例 ============ -->
+  <section class="card reveal" id="case">
+    <h2 class="sec">九、综合案例：同一款药，两种结论</h2>
+    <p>把七步连起来走一遍。假设你拿到 Drug X 的 HTA 报告，药企提交的结论是
+      ICER £24,000/QALY，低于 £30,000 门槛，「建议报销」。你按顺序审问：</p>
+    <div class="tablewrap"><table><colgroup><col style="width:18%"><col style="width:52%"><col style="width:30%"></colgroup>
+      <tr><th class="ctr">步</th><th>你查到什么</th><th class="num">修正后 ICER</th></tr>
+      <tr><td class="ctr">1 对照</td><td>模型对照是已被指南降级的旧方案；换成现行一线标准治疗</td><td class="num">£30,000</td></tr>
+      <tr><td class="ctr">2 外推</td><td>用了 log-logistic 长尾且效应终身不衰减；评审改 Weibull + 5 年后效应衰减</td><td class="num">£39,000</td></tr>
+      <tr><td class="ctr">3 效用</td><td>借用外国价值集且未扣副作用；换本国价值集并计入 disutility</td><td class="num">£43,000</td></tr>
+      <tr><td class="ctr">4 成本</td><td>漏算给药监测与副作用处理；补全账本</td><td class="num">£46,000</td></tr>
+      <tr><td class="ctr">5 敏感性</td><td>PSA 显示在 £30,000 门槛下划算概率仅 22%；龙卷风图未测外推分布</td><td class="num">结论不稳</td></tr>
+      <tr><td class="ctr">6 人群</td><td>效应集中于标志物阳性亚组，申请却覆盖全人群；建议收窄报销范围</td><td class="num">范围收窄</td></tr>
+      <tr><td class="ctr">7 谁出钱</td><td>评审修正版 £46,000 与提交版 £24,000 的差，全部来自上述假设</td><td class="num">分歧透明</td></tr>
+    </table></div>
+    <div class="case-bars" role="group" aria-label="药企版与评审版 ICER 对比">
+      <div class="cb-row"><span>药企提交版</span><span class="cb-track"><span class="cb-fill" tabindex="0" style="--w:52%;background:#0e9f8a" data-tip="药企提交版 ICER £24,000/QALY——低于门槛，结论建议报销。"></span></span><span class="cb-val">£24,000</span></div>
+      <div class="cb-row"><span>报销门槛</span><span class="cb-track"><span class="cb-fill" tabindex="0" style="--w:65%;background:#e8930c" data-tip="示意门槛 £30,000/QALY（NICE 常用区间 £20,000–£30,000 上沿）。"></span></span><span class="cb-val">£30,000</span></div>
+      <div class="cb-row"><span>评审修正版</span><span class="cb-track"><span class="cb-fill" tabindex="0" style="--w:100%;background:#d64545" data-tip="评审修正版 ICER £46,000/QALY——贵了 53%，差额全部来自七个假设的修正。"></span></span><span class="cb-val">£46,000</span></div>
+    </div>
+    <p>注意：<strong class="key">没有任何一步质疑试验数据造假</strong>。
+      每一步动的都是假设，而七个假设叠加，结论从「划算」翻成「贵了 53%」。
+      这正是 HTA 审阅的日常——战场不在数据，在假设。</p>
+    <p>接下来是谈判的算术：若要把修正版 ICER 拉回 £30,000 门槛，
+      在 ΔQALY 不变的前提下，ΔC 需从约 £69,000（£46,000 × 1.50）降到 £45,000，
+      即药价需让出约 £24,000/人。这就是「分歧点即谈判点」的具体含义：
+      <strong>挑假设的最终产出，是一个可以谈的价格</strong>。
+      或者换一种成交方式：先按窄人群（标志物阳性）报销、附带真实世界疗效收集，
+      证据补齐后再扩围——附条件报销（managed entry agreement）。</p>
+  </section>
+
+  <!-- ============ 十 一页审阅法 ============ -->
+  <section class="card reveal" id="summary">
+    <h2 class="sec">十、一页审阅法</h2>
+    <p>把七步压缩成一张表。下次拿到任何一份 HTA 报告，按行往下问，
+      每行答不上来，就在那一行打一个问号——问号集中的地方，就是结论最虚的地方。</p>
+    <div class="tablewrap"><table><colgroup><col style="width:18%"><col style="width:42%"><col style="width:40%"></colgroup>
+      <tr><th class="ctr">步</th><th>问一句</th><th>过关标准</th></tr>
+      <tr><td class="ctr">1 对照组</td><td>和谁比？是当地现行标准治疗吗？</td><td>对照 = 指南一线方案，剂量疗程无削弱</td></tr>
+      <tr><td class="ctr">2 外推</td><td>曲线怎么延？哪种分布？验证过吗？</td><td>多分布对比 + 外部数据验证 + 效应衰减情景</td></tr>
+      <tr><td class="ctr">3 效用值</td><td>权重谁测的？哪国价值集？</td><td>本国价值集、扣副作用、年龄校正</td></tr>
+      <tr><td class="ctr">4 成本</td><td>账本双向完整吗？单价哪年的？</td><td>开支与节省都算，单价有本国来源与年份</td></tr>
+      <tr><td class="ctr">5 敏感性</td><td>要害假设都测了吗？PSA 概率多少？</td><td>龙卷风含要害参数，概率明示，结构情景齐全</td></tr>
+      <tr><td class="ctr">6 人群</td><td>报销人群 = 试验人群吗？</td><td>三个人群口径一致，亚组预设且有交互检验</td></tr>
+      <tr><td class="ctr">7 谁出钱</td><td>评审修正版多少？差在哪？</td><td>有独立评审与逐项分解，利益披露完整</td></tr>
+    </table></div>
+    <div class="formula">HTA 报告的结论由假设决定<br/><span class="y">挑假设，就是挑结论</span></div>
+    <p>最后把这套方法接回你自己的工作：DD 模板里的两条铁律——
+      <strong class="key">每个数字要来源和日期、事实与判断分离</strong>——
+      在 HTA 审阅里逐字成立。效用值、单价、外推参数是「数字」，要来源和日期；
+      门槛、严重程度权重是「判断」，要与疗效事实分开陈述。
+      一份经得起这两条铁律检验的 HTA 报告，才值得它的结论；
+      经不起的，你挑出的每一个问号，都是谈判桌上的筹码。</p>
+  </section>
+  </main>
+</div>
+
+<footer>
+  <p>本页为教学教程：Drug X 及全部数字均为虚构示意，不对应任何真实药物或真实 HTA 报告；
+    门槛 £20,000–£30,000/QALY 为英国 NICE 常用参考区间。实际审阅请以目标国家
+    HTA 机构的现行方法学指南为准。</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var fmt = function(n){ return "£" + Math.round(n).toLocaleString("en-GB"); };
+
+  /* ---------- progress bar + TOC active ---------- */
+  var bar = document.getElementById("progress");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.08});
+  document.querySelectorAll(".reveal, .draw").forEach(function(el){ io.observe(el); });
+
+  /* ---------- ICER calculator ---------- */
+  var thr = 30000;
+  var sCost = document.getElementById("s-cost"), sSurv = document.getElementById("s-surv"),
+      sUtil = document.getElementById("s-util"), sQol = document.getElementById("s-qol");
+  function calc(){
+    var cost = +sCost.value, surv = +sSurv.value, util = +sUtil.value, qol = +sQol.value;
+    var dq = surv * util + qol;
+    var icer = cost / dq;
+    document.getElementById("o-cost").textContent = fmt(cost);
+    document.getElementById("o-surv").textContent = surv.toFixed(1) + " 年";
+    document.getElementById("o-util").textContent = util.toFixed(2);
+    document.getElementById("o-qol").textContent = qol.toFixed(2) + " QALY";
+    document.getElementById("dqaly").textContent = dq.toFixed(2);
+    var big = document.getElementById("icer-big");
+    big.textContent = fmt(icer);
+    var pct = Math.min(icer / 60000 * 100, 100);
+    var fill = document.getElementById("gauge-fill");
+    fill.style.width = pct + "%";
+    var ok = icer <= thr;
+    fill.style.background = ok ? "linear-gradient(90deg,#0e9f8a,#1d9e6c)"
+                               : "linear-gradient(90deg,#e8930c,#d64545)";
+    big.style.color = ok ? "#1d9e6c" : "#d64545";
+    var mark = document.getElementById("gauge-mark");
+    mark.style.left = "calc(" + (thr / 60000 * 100) + "% - 2px)";
+    document.getElementById("gauge-mark-label").textContent = "门槛 " + fmt(thr);
+    document.getElementById("icer-verdict").textContent = ok
+      ? "✓ 在门槛以内 —— 按此组假设，具成本效果"
+      : "✗ 越过门槛 —— 按此组假设，不具成本效果，需降价或补证据";
+    document.getElementById("icer-verdict").style.color = ok ? "#1d9e6c" : "#d64545";
+  }
+  [sCost, sSurv, sUtil, sQol].forEach(function(s){ s.addEventListener("input", calc); });
+  document.querySelectorAll(".thr").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".thr").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); thr = +b.dataset.thr; calc();
+    });
+  });
+  calc();
+
+  /* ---------- extrapolation explorer ---------- */
+  var extData = {
+    exp: {name:"Exponential（指数分布）", surv:"1.2 年", dq:"1.05", icer:"£42,857",
+      note:"假定死亡风险恒定不变，尾巴最短、最保守。若真实疾病有长期存活者，它会低估获益——评审常用它做压力测试的下限。"},
+    wei: {name:"Weibull 分布", surv:"1.8 年", dq:"1.50", icer:"£30,000",
+      note:"风险随时间单调变化，是肿瘤模型最常用的折中选择，也是本教程的基础情形。恰好压在门槛上——任何一步假设松动都会翻盘。"},
+    ln:  {name:"Log-normal 分布", surv:"2.6 年", dq:"2.03", icer:"£22,167",
+      note:"风险先升后降，尾巴明显变长，意味着一批病人长期存活。需要外部长期随访数据支撑，否则就是乐观假定。"},
+    ll:  {name:"Log-logistic 分布", surv:"3.1 年", dq:"2.48", icer:"£18,182",
+      note:"四者中尾巴最长，终身获益比 exponential 高出一倍多。药企模型偏爱它；评审的第一反应是要求外部验证与效应衰减情景。"}
+  };
+  var extReadout = document.getElementById("ext-readout");
+  function showExt(k){
+    document.querySelectorAll("#surv-svg .ext").forEach(function(p){
+      var on = p.dataset.k === k;
+      p.style.opacity = on ? "1" : "0.14";
+      p.style.strokeWidth = on ? "6" : "3.5";
+    });
+    document.querySelectorAll(".ext-btn").forEach(function(b){
+      b.classList.toggle("on", b.dataset.k === k);
+    });
+    var d = extData[k];
+    extReadout.innerHTML = "<strong>" + d.name + "</strong>：终身生存获益 " + d.surv +
+      "，ΔQALY " + d.dq + "，ICER <strong>" + d.icer + "/QALY</strong>。" + d.note;
+  }
+  document.querySelectorAll(".ext-btn").forEach(function(b){
+    b.addEventListener("click", function(){ showExt(b.dataset.k); });
+  });
+  showExt("wei");
+
+  /* ---------- cost ledger toggles ---------- */
+  var costReadout = document.getElementById("cost-readout");
+  function costCalc(){
+    var total = 0, omitted = [];
+    document.querySelectorAll(".cost").forEach(function(b){
+      if (b.classList.contains("on")) total += +b.dataset.v;
+      else omitted.push(b.textContent.trim());
+    });
+    var icer = total / 1.5;
+    var msg = "当前账本 ΔC = <strong>" + fmt(total) + "</strong>，ICER = <strong>" +
+      fmt(icer) + "/QALY</strong>。";
+    if (omitted.length === 0) msg += "账本完整，这正是基础情形 £30,000。试着漏算任意一笔。";
+    else msg += "已漏算：" + omitted.join("、") + "。" +
+      (icer < 30000 ? "ICER 被压低了——漏算的方向在偏袒新药。"
+                    : "ICER 被抬高了——漏算的方向在偏袒对照。");
+    costReadout.innerHTML = msg;
+  }
+  document.querySelectorAll(".cost").forEach(function(b){
+    b.addEventListener("click", function(){
+      b.classList.toggle("on"); b.classList.toggle("off"); costCalc();
+    });
+  });
+  costCalc();
+
+  /* ---------- tornado ---------- */
+  var tornadoData = [
+    {label:"外推分布选择", lo:18200, hi:52000, color:"#d64545",
+     note:"摆动最大：£18,200–£52,000。龙卷风图的第一行永远先看——它直接告诉你回第 2 步深挖。"},
+    {label:"对照组选择", lo:23700, hi:44000, color:"#2f5cff",
+     note:"£23,700–£44,000。换对照能翻盘，说明结论的地基（第 1 步）不稳。"},
+    {label:"效用值来源", lo:24000, hi:41000, color:"#7c4dff",
+     note:"£24,000–£41,000。借外国高值与本国实测之差，足够跨线——回第 3 步核对价值集。"},
+    {label:"药品价格 ±20%", lo:24000, hi:36000, color:"#e8930c",
+     note:"£24,000–£36,000。价格是谈判变量：这条的宽度就是降价能买到的 ICER 空间。"},
+    {label:"成本口径完整性", lo:27000, hi:38000, color:"#0e9f8a",
+     note:"£27,000–£38,000。漏算方向决定偏袒方向——回第 4 步逐项对账。"},
+    {label:"折现率 0–5%", lo:26500, hi:34500, color:"#d63384",
+     note:"£26,500–£34,500。折现率由各国指南规定（如 NICE 3.5%），作者无权自选；报告若用了非指南值，直接质疑。"}
+  ];
+  var tBox = document.getElementById("tornado");
+  var tRead = document.getElementById("tornado-readout");
+  var T_MIN = 10000, T_MAX = 60000;
+  function tPct(v){ return (v - T_MIN) / (T_MAX - T_MIN) * 100; }
+  tornadoData.forEach(function(d, i){
+    var row = document.createElement("button");
+    row.className = "trow"; row.type = "button";
+    row.setAttribute("data-tip", d.label + "：ICER £" + d.lo.toLocaleString("en-GB") + "–£" + d.hi.toLocaleString("en-GB") + "（基础情形 £30,000）。" + d.note);
+    row.innerHTML = "<span>" + d.label + "</span>" +
+      "<span class='ttrack'><span class='tbase' style='left:" + tPct(30000) + "%'></span>" +
+      "<span class='tbar' data-lo='" + tPct(d.lo) + "' data-w='" + (tPct(d.hi) - tPct(d.lo)) +
+      "' style='background:" + d.color + "'></span></span>" +
+      "<span class='tval'>£" + (d.lo/1000) + "k–£" + (d.hi/1000) + "k</span>";
+    row.addEventListener("click", function(){
+      document.querySelectorAll(".trow").forEach(function(r){ r.classList.remove("sel"); });
+      row.classList.add("sel");
+      tRead.innerHTML = "<strong>" + d.label + "</strong>：" + d.note;
+    });
+    tBox.appendChild(row);
+  });
+  var tIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        document.querySelectorAll(".tbar").forEach(function(b, i){
+          setTimeout(function(){
+            b.style.left = b.dataset.lo + "%"; b.style.width = b.dataset.w + "%";
+          }, i * 160);
+        });
+        tIo.disconnect();
+      }
+    });
+  }, {threshold: 0.25});
+  tIo.observe(tBox);
+
+  /* ---------- forest plot ---------- */
+  var forestData = [
+    {label:"总体人群", hr:0.72, lo:0.61, hi:0.85, bold:true},
+    {label:"生物标志物阳性", hr:0.55, lo:0.42, hi:0.72},
+    {label:"生物标志物阴性", hr:0.95, lo:0.74, hi:1.22, flag:true},
+    {label:"年龄 < 65 岁", hr:0.68, lo:0.54, hi:0.86},
+    {label:"年龄 ≥ 65 岁", hr:0.81, lo:0.63, hi:1.04},
+    {label:"ECOG 0 分", hr:0.66, lo:0.52, hi:0.84},
+    {label:"ECOG 1 分", hr:0.79, lo:0.62, hi:1.01},
+    {label:"合并症患者（试验排除）", hr:null}
+  ];
+  var fSvg = document.getElementById("forest");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(name, attrs, text){
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text) n.textContent = text;
+    fSvg.appendChild(n); return n;
+  }
+  function fx(hr){ return 250 + (Math.log(hr) - Math.log(0.3)) / (Math.log(1.7) - Math.log(0.3)) * 330; }
+  el("text", {x:20, y:34, "font-size":19, "font-weight":700, fill:"currentColor"},
+     "亚组风险比 HR（< 1 新药占优）");
+  el("line", {x1:fx(1), y1:52, x2:fx(1), y2:352, stroke:"#d64545", "stroke-width":2.5, "stroke-dasharray":"7 6"});
+  [0.4, 0.6, 0.8, 1.0, 1.4].forEach(function(v){
+    el("text", {x:fx(v), y:376, "font-size":15, "text-anchor":"middle", fill:"currentColor"}, v.toFixed(1));
+  });
+  forestData.forEach(function(d, i){
+    var y = 78 + i * 36;
+    el("text", {x:20, y:y + 6, "font-size":16.5, fill:"currentColor",
+      "font-weight": d.bold ? 700 : 400}, d.label);
+    if (d.hr === null){
+      el("rect", {x:8, y:y - 16, width:704, height:32, rx:8, fill:"transparent",
+        tabindex:"0", "data-tip": d.label + "：试验排除、无数据——若报销覆盖这类病人，效应纯属假定。"});
+      el("text", {x:fx(1), y:y + 6, "font-size":16, "text-anchor":"middle",
+        fill:"#d64545", "font-weight":700}, "无数据 —— 效应纯属假定");
+      return;
+    }
+    var hit = el("rect", {x:8, y:y - 16, width:704, height:32, rx:8, fill:"transparent",
+      tabindex:"0", "data-tip": d.label + "：HR " + d.hr.toFixed(2) + "（95% CI " +
+      d.lo.toFixed(2) + "–" + d.hi.toFixed(2) + "）" +
+      (d.hi >= 1 ? "——区间跨过 1.0，效应未经证实。" : "——区间不跨 1.0，效应成立。")});
+    var col = d.flag ? "#d64545" : (d.bold ? "#16213a" : "#2f5cff");
+    el("line", {x1:fx(d.lo), y1:y, x2:fx(d.hi), y2:y, stroke:col, "stroke-width":3.5,
+      "stroke-linecap":"round"});
+    el("line", {x1:fx(d.lo), y1:y - 7, x2:fx(d.lo), y2:y + 7, stroke:col, "stroke-width":3});
+    el("line", {x1:fx(d.hi), y1:y - 7, x2:fx(d.hi), y2:y + 7, stroke:col, "stroke-width":3});
+    var sq = d.bold ? 13 : 10;
+    el("rect", {x:fx(d.hr) - sq/2, y:y - sq/2, width:sq, height:sq, fill:col,
+      transform:"rotate(45 " + fx(d.hr) + " " + y + ")"});
+    el("text", {x:596, y:y + 6, "font-size":15.5, fill:"currentColor"},
+       d.hr.toFixed(2) + " (" + d.lo.toFixed(2) + "–" + d.hi.toFixed(2) + ")");
+  });
+
+  /* ---------- waterfall ---------- */
+  var wf = [
+    {label:"药企提交版", val:24000, from:0, color:"#0e9f8a"},
+    {label:"+换标准对照", val:6000, from:24000, color:"#2f5cff"},
+    {label:"+外推修正", val:9000, from:30000, color:"#d64545"},
+    {label:"+效用值修正", val:4000, from:39000, color:"#7c4dff"},
+    {label:"+补全成本账", val:3000, from:43000, color:"#e8930c"},
+    {label:"评审修正版", val:46000, from:0, color:"#16213a"}
+  ];
+  var wSvg = document.getElementById("waterfall");
+  function wel(name, attrs, text){
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text) n.textContent = text;
+    wSvg.appendChild(n); return n;
+  }
+  wel("text", {x:20, y:34, "font-size":19, "font-weight":700, fill:"currentColor"},
+      "药企版 £24,000 → 评审版 £46,000");
+  var W_TOP = 60, W_BOT = 330, W_MAX = 52000;
+  function wy(v){ return W_BOT - v / W_MAX * (W_BOT - W_TOP); }
+  wel("line", {x1:40, y1:wy(30000), x2:700, y2:wy(30000), stroke:"#d64545",
+    "stroke-width":2.5, "stroke-dasharray":"8 6"});
+  wel("text", {x:700, y:wy(30000) - 8, "font-size":15.5, "text-anchor":"end",
+    fill:"#d64545", "font-weight":700}, "门槛 £30,000");
+  var wfBars = [];
+  wf.forEach(function(d, i){
+    var x = 56 + i * 108, w = 78;
+    var yTop = wy(d.from + d.val), yBot = wy(d.from);
+    var r = wel("rect", {x:x, y:W_BOT, width:w, height:0, rx:8, fill:d.color, tabindex:"0",
+      "data-tip": d.label + "：" + ((i === 0 || i === wf.length - 1)
+        ? "ICER " + fmt(d.val) + "/QALY。"
+        : "此项修正使 ICER 增加 " + fmt(d.val) + "，累计 " + fmt(d.from + d.val) + "/QALY。")});
+    wfBars.push({r:r, yTop:yTop, h:yBot - yTop});
+    if (i > 0 && i < wf.length - 1){
+      wel("line", {x1:x - 30, y1:wy(d.from), x2:x, y2:wy(d.from),
+        stroke:"currentColor", "stroke-width":2, "stroke-dasharray":"4 4", opacity:.55});
+    }
+    wel("text", {x:x + w/2, y:yTop - 10, "font-size":16.5, "text-anchor":"middle",
+      "font-weight":700, fill:"currentColor"},
+      (i === 0 || i === wf.length - 1) ? fmt(d.val) : "+" + fmt(d.val));
+    wel("text", {x:x + w/2, y:W_BOT + 28, "font-size":15.5, "text-anchor":"middle",
+      fill:"currentColor"}, d.label);
+  });
+  var wIo = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        wfBars.forEach(function(b, i){
+          setTimeout(function(){
+            b.r.style.transition = "y 0.9s cubic-bezier(.2,.8,.2,1), height 0.9s cubic-bezier(.2,.8,.2,1)";
+            b.r.setAttribute("y", b.yTop); b.r.setAttribute("height", b.h);
+          }, i * 220);
+        });
+        wIo.disconnect();
+      }
+    });
+  }, {threshold: 0.3});
+  wIo.observe(wSvg);
+
+  /* ---------- four count-up key figures ---------- */
+  (function(){
+    var els = document.querySelectorAll("[data-count]");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.forEach(function(elm, idx){
+      var target = +elm.dataset.count, pre = elm.dataset.prefix || "",
+          suf = elm.dataset.suffix || "";
+      function render(v){ elm.textContent = pre + Math.round(v).toLocaleString("en-GB") + suf; }
+      if (reduced){ render(target); return; }
+      var t0 = null;
+      function tick(ts){
+        if (!t0) t0 = ts + idx * 160;
+        var p = Math.min(Math.max((ts - t0) / 1500, 0), 1);
+        render(target * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  })();
+
+  /* ---------- mouse-following tooltip (hover / tap / focus) ---------- */
+  (function(){
+    var tip = document.createElement("div");
+    tip.id = "tooltip"; tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+    var current = null;
+    function place(x, y){
+      var pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+      var left = Math.min(x + pad, window.innerWidth - w - 8);
+      var top = y + pad;
+      if (top + h > window.innerHeight - 8) top = y - h - pad;
+      tip.style.left = Math.max(8, left) + "px";
+      tip.style.top = Math.max(8, top) + "px";
+    }
+    function show(elm, x, y){
+      if (current && current !== elm) current.classList.remove("tip-hl");
+      current = elm;
+      tip.textContent = elm.getAttribute("data-tip");
+      tip.classList.add("show");
+      elm.classList.add("tip-hl");
+      if (x === undefined){
+        var r = elm.getBoundingClientRect();
+        x = r.left + r.width / 2; y = r.top;
+        place(x, y - tip.offsetHeight - 4);
+      } else place(x, y);
+    }
+    function hide(){
+      tip.classList.remove("show");
+      if (current) current.classList.remove("tip-hl");
+      current = null;
+    }
+    document.querySelectorAll("[data-tip]").forEach(function(elm){
+      elm.addEventListener("mouseenter", function(e){ show(elm, e.clientX, e.clientY); });
+      elm.addEventListener("mousemove", function(e){ if (current === elm) place(e.clientX, e.clientY); });
+      elm.addEventListener("mouseleave", hide);
+      elm.addEventListener("focus", function(){ show(elm); });
+      elm.addEventListener("blur", hide);
+      elm.addEventListener("click", function(e){
+        if (elm.tagName === "A") return;
+        if (current === elm && tip.classList.contains("show") && e.detail === 0) return;
+        show(elm, e.clientX || undefined, e.clientY || undefined);
+      });
+    });
+    window.addEventListener("scroll", hide, {passive:true});
+  })();
+})();
+</script>
+</body>
+</html>
