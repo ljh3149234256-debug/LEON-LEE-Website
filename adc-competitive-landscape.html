@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ADCs: the leaderboard is a platform, not a trial count</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f8f7f3;
+        --surface: #ffffff;
+        --surface-2: #f1efe8;
+        --ink: #1c1e2a;
+        --ink-soft: #454a5e;
+        --line: #ddd9cc;
+        --navy: #262664;
+        --navy-soft: #e6e6f2;
+        --teal: #22707f;
+        --teal-soft: #e0eef0;
+        --amber: #c7740d;
+        --amber-soft: #faecd7;
+        --warn-bg: #fdf3e0;
+        --warn-line: #e3b96a;
+        --warn-ink: #6d4b08;
+        --shadow: 0 1px 3px rgba(28, 30, 42, .08), 0 6px 20px rgba(28, 30, 42, .05);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131520;
+          --surface: #1d202e;
+          --surface-2: #262a3b;
+          --ink: #eceaf2;
+          --ink-soft: #b3b7c9;
+          --line: #363b52;
+          --navy: #a5a8e8;
+          --navy-soft: #2b2c52;
+          --teal: #6fc3d1;
+          --teal-soft: #1d3742;
+          --amber: #eda33f;
+          --amber-soft: #423214;
+          --warn-bg: #33270e;
+          --warn-line: #8a6a25;
+          --warn-ink: #f0cf8d;
+          --shadow: 0 1px 3px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Times New Roman", Times, "Liberation Serif", serif;
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+      /* ---- article head + contents (non-sticky) ---- */
+      .article-head {
+        padding: 1.1rem 0 0;
+      }
+      .article-head .kicker {
+        font-size: .82rem; letter-spacing: .22em; text-transform: uppercase;
+        color: var(--teal); margin: 0 0 .9rem;
+      }
+      .toc-wrap {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        padding: 1.35rem 1.5rem 1.15rem;
+        position: relative;
+        overflow: hidden;
+        margin: 0 0 2.2rem;
+      }
+      .toc-wrap::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--teal) 0 62%, var(--amber) 62% 100%);
+      }
+      .toc-head {
+        display: flex; align-items: baseline; justify-content: space-between;
+        gap: 1rem; flex-wrap: wrap;
+        padding-bottom: .85rem; margin-bottom: .55rem;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+      .toc-head::after {
+        content: ""; position: absolute; left: 0; bottom: -1px;
+        width: 3.25rem; height: 2px; background: var(--amber);
+      }
+      .toc-head-left { display: flex; align-items: center; gap: .7rem; }
+      .toc-diamond {
+        width: 7px; height: 7px; flex: 0 0 auto;
+        background: var(--teal); transform: rotate(45deg);
+        box-shadow: 0 0 0 3px var(--teal-soft);
+      }
+      .toc-label {
+        font-size: .82rem; font-weight: bold; letter-spacing: .30em; text-transform: uppercase;
+        color: var(--navy); margin: 0; line-height: 1.2;
+      }
+      .toc-meta {
+        font-size: .95rem; font-style: italic; color: var(--ink-soft);
+        margin: 0; line-height: 1.3; white-space: nowrap;
+      }
+      .toc-meta em { color: var(--amber); font-style: normal; font-weight: bold; }
+      nav.toc {
+        display: grid; grid-template-columns: 1fr 1fr;
+        column-gap: 1.6rem; row-gap: .15rem;
+      }
+      nav.toc a {
+        color: var(--ink); text-decoration: none;
+        display: grid; grid-template-columns: 2.35rem 1fr 1.1rem;
+        column-gap: .85rem; align-items: start;
+        padding: .8rem .7rem .75rem; border-radius: 5px;
+        border: 1px solid transparent;
+        transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+      }
+      nav.toc a .toc-num {
+        font-size: 1.12rem; font-weight: bold; line-height: 1.25;
+        color: var(--teal); letter-spacing: .04em;
+        padding-bottom: .28rem; text-align: left;
+        border-bottom: 2px solid var(--amber-soft);
+        transition: color .18s ease, border-color .18s ease;
+      }
+      nav.toc a .toc-body { display: block; min-width: 0; }
+      nav.toc a .toc-name {
+        display: block; font-size: 1.09rem; font-weight: bold; line-height: 1.3;
+        color: var(--ink);
+        text-decoration: underline; text-decoration-color: transparent;
+        text-decoration-thickness: 1px; text-underline-offset: 4px;
+        transition: color .18s ease, text-decoration-color .18s ease;
+      }
+      nav.toc a .toc-desc {
+        display: block; font-size: .93rem; line-height: 1.42;
+        color: var(--ink-soft); margin-top: .18rem;
+      }
+      nav.toc a .toc-arrow {
+        font-size: 1.05rem; line-height: 1.35; color: var(--amber);
+        text-align: right; opacity: 0; transform: translateX(-3px);
+        transition: opacity .18s ease, transform .18s ease;
+      }
+      nav.toc a:hover, nav.toc a:focus-visible {
+        background: var(--surface-2); border-color: var(--line);
+        box-shadow: 0 1px 4px rgba(28, 30, 42, .06);
+      }
+      nav.toc a:hover .toc-name, nav.toc a:focus-visible .toc-name {
+        color: var(--navy); text-decoration-color: var(--teal);
+      }
+      nav.toc a:hover .toc-num, nav.toc a:focus-visible .toc-num {
+        color: var(--amber); border-bottom-color: var(--amber);
+      }
+      nav.toc a:hover .toc-arrow, nav.toc a:focus-visible .toc-arrow {
+        opacity: 1; transform: translateX(0);
+      }
+      nav.toc a:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .toc-foot {
+        margin: .7rem 0 0; padding-top: .7rem;
+        border-top: 1px solid var(--line);
+        font-size: .92rem; font-style: italic; color: var(--ink-soft);
+        display: flex; align-items: center; gap: .6rem; line-height: 1.4;
+      }
+      .toc-foot::before {
+        content: ""; width: 1.6rem; height: 1px; background: var(--amber); flex: 0 0 auto;
+      }
+
+      /* ---- hero ---- */
+      h1 {
+        font-size: clamp(2rem, 6vw, 3.1rem);
+        line-height: 1.12; font-weight: bold; margin: 0 0 1rem;
+      }
+      .standfirst { font-size: 1.28rem; line-height: 1.5; color: var(--ink); margin: 0 0 .6rem; }
+      .standfirst strong { color: var(--navy); }
+      .dateline { color: var(--ink-soft); font-style: italic; margin: 0 0 1.4rem; font-size: 1.02rem; }
+      figure { margin: 0 0 1.6rem; }
+      figure img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+      figcaption { font-size: .98rem; color: var(--ink-soft); font-style: italic; margin-top: .45rem; }
+
+      .stat-strip {
+        display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 0 0 2.4rem;
+      }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        padding: .85rem .9rem .7rem; box-shadow: var(--shadow);
+      }
+      .stat .num { font-size: 1.9rem; font-weight: bold; line-height: 1.05; color: var(--navy); display: block; }
+      .stat .lbl { font-size: .98rem; color: var(--ink-soft); line-height: 1.35; display: block; margin-top: .3rem; }
+
+      /* ---- sections ---- */
+      section { margin: 0 0 2.8rem; }
+      h2 {
+        font-size: 1.65rem; line-height: 1.25; margin: 0 0 .9rem;
+        padding-bottom: .4rem; border-bottom: 2px solid var(--navy);
+      }
+      h2 .sec-num { color: var(--teal); margin-right: .5rem; }
+      h3 { font-size: 1.3rem; margin: 1.6rem 0 .5rem; }
+      p { margin: 0 0 .95rem; }
+      a { color: var(--navy); }
+      .small { font-size: .98rem; color: var(--ink-soft); }
+
+      /* ---- funnel ---- */
+      .funnel {
+        display: flex; align-items: stretch; gap: .6rem; flex-wrap: wrap; margin: 1.1rem 0 .4rem;
+      }
+      .funnel .step {
+        flex: 1 1 150px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 6px; padding: .8rem .9rem; box-shadow: var(--shadow);
+      }
+      .funnel .step .n { font-size: 1.7rem; font-weight: bold; display: block; line-height: 1.1; }
+      .funnel .step .t { font-size: .98rem; color: var(--ink-soft); display: block; line-height: 1.35; }
+      .funnel .arrow { align-self: center; font-size: 1.4rem; color: var(--teal); flex: 0 0 auto; }
+      .funnel .step.removed { border-color: var(--warn-line); background: var(--warn-bg); }
+      .funnel .step.removed .n { color: var(--warn-ink); }
+      .funnel .step.final { border-color: var(--teal); }
+      .funnel .step.final .n { color: var(--teal); }
+
+      /* ---- bar charts ---- */
+      .chart-card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        box-shadow: var(--shadow); padding: 1.1rem 1.2rem 1rem; margin: 1.2rem 0;
+      }
+      .chart-card h3 { margin-top: 0; }
+      .bar-row { display: grid; grid-template-columns: 11.5rem 1fr 2.6rem; align-items: center; gap: .7rem; margin: .55rem 0; }
+      .bar-row .name { font-size: 1.05rem; line-height: 1.25; }
+      .bar-row .name .tag { display: block; font-size: .88rem; color: var(--ink-soft); font-style: italic; }
+      .bar-track { background: var(--surface-2); border-radius: 3px; height: 1.55rem; position: relative; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 3px; width: 0; transition: width .8s ease; }
+      .bar-fill.navy { background: var(--navy); }
+      .bar-fill.teal { background: var(--teal); }
+      .bar-fill.amber { background: var(--amber); }
+      .bar-fill.ghost { background: repeating-linear-gradient(45deg, var(--amber) 0 6px, transparent 6px, transparent 12px); opacity: .55; }
+      .bar-row .val { font-size: 1.2rem; font-weight: bold; text-align: right; }
+      .toggle-row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .4rem 0 .8rem; }
+      .toggle-btn {
+        font-family: inherit; font-size: 1rem; cursor: pointer;
+        border: 1px solid var(--navy); color: var(--navy); background: transparent;
+        border-radius: 999px; padding: .35rem 1rem;
+      }
+      .toggle-btn[aria-pressed="true"] { background: var(--navy); color: var(--bg); }
+      .toggle-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .artefact-note { display: none; }
+      .artefact-note.show { display: block; }
+
+      /* ---- trial / asset cards ---- */
+      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin: 1.1rem 0; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        box-shadow: var(--shadow); padding: 1rem 1.1rem .85rem;
+      }
+      .card h4 { margin: 0 0 .3rem; font-size: 1.18rem; line-height: 1.3; }
+      .card p { font-size: 1.02rem; margin: 0 0 .5rem; }
+      .card p:last-child { margin-bottom: 0; }
+      .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .55rem; }
+      .chip {
+        font-size: .9rem; border-radius: 999px; padding: .12rem .6rem; line-height: 1.5;
+        background: var(--navy-soft); color: var(--navy);
+      }
+      .chip.teal { background: var(--teal-soft); color: var(--teal); }
+      .chip.amber { background: var(--amber-soft); color: var(--amber); }
+      .nct { font-size: .95rem; color: var(--ink-soft); }
+
+      /* ---- BioNTech bench selector ---- */
+      .bench { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1.1rem 0 .9rem; }
+      .bench button {
+        font-family: inherit; text-align: left; cursor: pointer;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+        box-shadow: var(--shadow); padding: .75rem .85rem; color: var(--ink);
+      }
+      .bench button .code { font-size: 1.25rem; font-weight: bold; color: var(--navy); display: block; line-height: 1.15; }
+      .bench button .drug { font-size: .98rem; display: block; line-height: 1.3; margin-top: .15rem; }
+      .bench button .target { font-size: .9rem; color: var(--teal); font-style: italic; display: block; margin-top: .2rem; }
+      .bench button[aria-pressed="true"] { border-color: var(--navy); outline: 2px solid var(--navy); outline-offset: -1px; }
+      .bench button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+      .bench-detail {
+        background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px;
+        padding: 1rem 1.15rem .8rem; margin: 0 0 1.1rem;
+      }
+      .bench-detail h4 { margin: 0 0 .35rem; font-size: 1.2rem; }
+      .bench-detail p { margin: 0 0 .6rem; font-size: 1.03rem; }
+      .bench-detail p:last-child { margin-bottom: 0; }
+
+      .callout {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 6px;
+        padding: 1rem 1.15rem .8rem; margin: 1.2rem 0;
+      }
+      .callout p { color: var(--warn-ink); margin: 0 0 .5rem; }
+      .callout p:last-child { margin-bottom: 0; }
+      .callout strong { color: var(--warn-ink); }
+
+      /* ---- reading / watch lists ---- */
+      ol.reading { padding-left: 1.4rem; margin: .6rem 0; }
+      ol.reading li { margin-bottom: .8rem; }
+      ul.watch { list-style: none; padding: 0; margin: .6rem 0; }
+      ul.watch li {
+        padding: .65rem 0 .65rem 1.6rem; position: relative; border-bottom: 1px solid var(--line);
+      }
+      ul.watch li:last-child { border-bottom: none; }
+      ul.watch li::before { content: "▸"; position: absolute; left: .3rem; color: var(--teal); }
+
+      /* ---- caveats & sources ---- */
+      .caveats { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); padding: 1.1rem 1.25rem .9rem; }
+      .caveats ul { margin: .4rem 0 .8rem; padding-left: 1.3rem; }
+      .caveats li { margin-bottom: .55rem; font-size: 1.03rem; }
+      .disclaimer { font-style: italic; color: var(--ink-soft); }
+      footer { border-top: 3px double var(--line); margin-top: 2.6rem; padding-top: 1rem; }
+      footer p { font-size: .98rem; color: var(--ink-soft); }
+
+      @media (max-width: 640px) {
+        body { font-size: 1.06rem; }
+        .stat-strip { grid-template-columns: 1fr 1fr; }
+        .cards { grid-template-columns: 1fr; }
+        .bench { grid-template-columns: 1fr 1fr; }
+        .bar-row { grid-template-columns: 8.2rem 1fr 2.2rem; gap: .5rem; }
+        .funnel .arrow { transform: rotate(90deg); margin: 0 auto; }
+        .funnel { flex-direction: column; }
+        .toc-wrap { padding: 1.15rem 1rem .95rem; }
+        nav.toc { grid-template-columns: 1fr; row-gap: .1rem; }
+        nav.toc a { padding: .7rem .55rem .65rem; column-gap: .7rem; }
+        .toc-meta { white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="article-head">
+        <p class="kicker">Biotech analysis · Antibody-drug conjugates</p>
+        <h1>ADCs: the leaderboard is a platform, not a trial count</h1>
+        <p class="standfirst">In antibody-drug conjugates (ADCs), the company with the most trials is not the leader. <strong>Daiichi Sankyo and AstraZeneca lead through a single shared platform</strong>, trastuzumab deruxtecan, while <strong>BioNTech</strong> — which has no trial at all in this sample — <strong>is quietly building the broadest ADC bench of the three</strong>. Trial counts measure activity; platforms and approvals measure position.</p>
+        <p class="dateline">Analysis based on a cleaned sample of 162 ADC trials from ClinicalTrials.gov; counts re-checked 29 November 2026. This is an analysis draft, not investment advice.</p>
+      </header>
+
+      <main>
+        <div class="toc-wrap">
+          <div class="toc-head">
+            <div class="toc-head-left">
+              <span class="toc-diamond" aria-hidden="true"></span>
+              <p class="toc-label" id="toc-label">Contents</p>
+            </div>
+            <p class="toc-meta"><em>Six</em> sections &middot; in this analysis</p>
+          </div>
+          <nav class="toc" aria-labelledby="toc-label">
+            <a href="#sample"><span class="toc-num">01</span><span class="toc-body"><span class="toc-name">The sample</span><span class="toc-desc">From 1,584 hits to 162 real trials — and why the cleaning matters.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#platform"><span class="toc-num">02</span><span class="toc-body"><span class="toc-name">One platform, two companies</span><span class="toc-desc">Trastuzumab deruxtecan, counted twice, leads as one shared chemistry.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#bench"><span class="toc-num">03</span><span class="toc-body"><span class="toc-name">BioNTech's bench</span><span class="toc-desc">Zero in the sample, six candidates in the pipeline.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#reading"><span class="toc-num">04</span><span class="toc-body"><span class="toc-name">Commercial reading</span><span class="toc-desc">Why a proven platform beats a long, early pipeline.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#watch"><span class="toc-num">05</span><span class="toc-body"><span class="toc-name">What to watch next</span><span class="toc-desc">Phase 3 readouts and filings that could change the ranking.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#caveats"><span class="toc-num">06</span><span class="toc-body"><span class="toc-name">Caveats &amp; sources</span><span class="toc-desc">Sample limits, overlaps, and where every number comes from.</span></span><span class="toc-arrow" aria-hidden="true">&rarr;</span></a>
+          </nav>
+          <p class="toc-foot">Sections 01–04 carry the argument; 05–06 carry the catalysts and the limits.</p>
+        </div>
+
+        <figure>
+          <img src="data:image/webp;base64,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" alt="Illustration of an antibody-drug conjugate: a navy Y-shaped antibody linked by a chain to amber payload molecules, approaching a teal tumour cell covered in receptors" />
+          <figcaption>An antibody-drug conjugate in outline: an antibody (left) carries a cytotoxic payload (amber) on a linker chain to a tumour cell (right). The argument of this analysis is that the linker–payload chemistry — the platform — is where the competitive position sits.</figcaption>
+        </figure>
+
+        <div class="stat-strip" aria-label="Key figures from the cleaned sample">
+          <div class="stat"><span class="num">162</span><span class="lbl">real ADC trials after cleaning (200 downloaded)</span></div>
+          <div class="stat"><span class="num">16</span><span class="lbl">of 162 are Phase 3 — the pipeline is early</span></div>
+          <div class="stat"><span class="num">43%</span><span class="lbl">recruiting — 70 of 162 trials</span></div>
+          <div class="stat"><span class="num">33</span><span class="lbl">trials touch breast cancer, the crowded centre</span></div>
+        </div>
+
+        <section id="sample">
+          <h2><span class="sec-num">1</span>What the cleaned sample actually says</h2>
+          <p>The sample is small and must be read as such. A search of ClinicalTrials.gov for “antibody-drug conjugate” returned 1,584 hits; the first 200 in the API's default order were downloaded. Of those, 38 turned out to be conjugate-<em>vaccine</em> trials — a text-search artefact, because the word “conjugate” also matches vaccines — and were removed, leaving <strong>162 real ADC trials</strong>.</p>
+
+          <div class="funnel" aria-label="How the sample was cleaned">
+            <div class="step"><span class="n">1,584</span><span class="t">hits for “antibody-drug conjugate” on ClinicalTrials.gov</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="step"><span class="n">200</span><span class="t">trials downloaded — the first 200 in API default order</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="step removed"><span class="n">−38</span><span class="t">conjugate-vaccine trials removed</span></div>
+            <span class="arrow" aria-hidden="true">→</span>
+            <div class="step final"><span class="n">162</span><span class="t">real ADC trials in the cleaned sample</span></div>
+          </div>
+
+          <p>After cleaning, no company dominates by volume. AstraZeneca leads the three names examined here with <strong>6 trials</strong>, Daiichi Sankyo has <strong>5</strong>, and <strong>BioNTech has 0</strong>. The largest sponsor overall is the National Cancer Institute, with 7 — academic, not commercial. The honest headline is fragmentation: most sponsors hold a handful of trials around one or two assets.</p>
+
+          <div class="chart-card">
+            <h3>Trials per sponsor, cleaned sample (n = 162)</h3>
+            <div class="toggle-row">
+              <button type="button" class="toggle-btn" id="btn-cleaned" aria-pressed="true">Cleaned sample</button>
+              <button type="button" class="toggle-btn" id="btn-artefact" aria-pressed="false">Show the vaccine artefact</button>
+            </div>
+            <div id="sponsor-chart" role="img" aria-label="Bar chart of trials per sponsor in the cleaned sample: National Cancer Institute 7, AstraZeneca 6, Daiichi Sankyo 5, GSK 5, BioNTech 0"></div>
+            <p class="small artefact-note" id="artefact-note">Before cleaning, the 38 conjugate-vaccine trials made <strong>GSK look like the runaway leader with 22 trials</strong>. Cleaned, GSK falls to 5 — four of them the same drug, belantamab mafodotin. One text-search artefact was enough to invert the leaderboard.</p>
+            <p class="small">Sponsor names are as recorded in the data and are not normalised, so the same sponsor can in principle appear under more than one name.</p>
+          </div>
+
+          <h3>An early, active pipeline</h3>
+          <p>Two structural facts matter more than the ranking. The pipeline is early: only <strong>16 of 162 trials are Phase 3</strong>, against 84 at Phase 1/1–2 and 84 at Phase 2. And it is active: <strong>70 of 162 (43%) are recruiting</strong>. The crowded centre is breast cancer — <strong>33 trials</strong> touch it, with HER2 mentioned in 29 titles or interventions, though that count mixes HER2-positive, HER2-low and HER2-negative contexts, so it shows attention, not a single target.</p>
+
+          <div class="chart-card">
+            <h3>Trials by phase (of 162)</h3>
+            <div id="phase-chart" role="img" aria-label="Bar chart of trials by phase: Phase 1 and 1–2, 84; Phase 2, 84; Phase 3, 16"></div>
+            <p class="small">Phase labels overlap in the source data — a trial tagged with a combined phase (for example Phase 2/3) is counted under each phase it carries — so the three bars sum to more than 162. The Phase 3 bar of 16 comprises 13 Phase 3 trials and 3 Phase 2/3 trials.</p>
+          </div>
+        </section>
+
+        <section id="platform">
+          <h2><span class="sec-num">2</span>Daiichi Sankyo + AstraZeneca: one platform, two companies</h2>
+          <p>Daiichi Sankyo and AstraZeneca cannot be ranked separately, because their lead asset is the same drug. Trastuzumab deruxtecan (T-DXd) appears under both names. Counting trials therefore double-counts the shared platform — and understates it, because one approved drug with expanding indications is worth more than five early-stage trials.</p>
+
+          <figure>
+            <img src="data:image/webp;base64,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" alt="Illustration of a single amber molecular platform core connected by linker chains to three separate tumour cells, suggesting one payload-linker chemistry reaching multiple targets" loading="lazy" />
+            <figcaption>The deruxtecan pattern: one payload–linker chemistry, pushed into new targets and new combinations.</figcaption>
+          </figure>
+
+          <div class="cards">
+            <article class="card">
+              <h4>DESTINY-Breast03</h4>
+              <div class="chips"><span class="chip">Phase 3</span><span class="chip teal">Daiichi Sankyo</span><span class="chip amber">HER2-positive breast cancer</span></div>
+              <p>T-DXd versus T-DM1 in HER2-positive breast cancer.</p>
+              <p class="nct">NCT03529110</p>
+            </article>
+            <article class="card">
+              <h4>DESTINY-Breast04</h4>
+              <div class="chips"><span class="chip">Phase 3</span><span class="chip teal">Daiichi Sankyo</span><span class="chip amber">HER2-low breast cancer</span></div>
+              <p>T-DXd in HER2-low breast cancer — the study that extended the drug beyond HER2-positive disease.</p>
+              <p class="nct">NCT03734029</p>
+            </article>
+            <article class="card">
+              <h4>DESTINY-Endometrial01</h4>
+              <div class="chips"><span class="chip">Phase 3</span><span class="chip teal">AstraZeneca</span><span class="chip amber">Endometrial cancer</span></div>
+              <p>T-DXd plus rilvegostomig or pembrolizumab — the platform moving beyond breast cancer, in combination with immunotherapy.</p>
+              <p class="nct">NCT06989112</p>
+            </article>
+            <article class="card">
+              <h4>T-DXd combination study</h4>
+              <div class="chips"><span class="chip">Phase 1b</span><span class="chip teal">AstraZeneca</span></div>
+              <p>An AstraZeneca-sponsored Phase 1b study of T-DXd in combination — one of AstraZeneca's six trials in the sample.</p>
+              <p class="nct">NCT04556773</p>
+            </article>
+            <article class="card">
+              <h4>Dato-DXd + durvalumab</h4>
+              <div class="chips"><span class="chip">Phase 3</span><span class="chip teal">AstraZeneca</span><span class="chip amber">TROP2 · breast cancer</span></div>
+              <p>Datopotamab deruxtecan (Dato-DXd), aimed at TROP2, combined with the immunotherapy durvalumab in a Phase 3 breast cancer trial — the same deruxtecan chemistry on a new target.</p>
+              <p class="nct">NCT06112379</p>
+            </article>
+            <article class="card">
+              <h4>HER3-DXd (U3-1402)</h4>
+              <div class="chips"><span class="chip teal">Daiichi Sankyo</span><span class="chip amber">HER3 · lung cancer</span></div>
+              <p>Daiichi Sankyo's HER3-directed deruxtecan ADC, in lung cancer — the platform reaching a third target.</p>
+              <p class="nct">NCT03260491</p>
+            </article>
+          </div>
+
+          <p>AstraZeneca's remaining entries in the sample are two earlier-stage assets, <strong>AZD4360</strong> and <strong>AZD4512</strong>. The pattern across all of this is consistent: Daiichi Sankyo invents the deruxtecan platform, AstraZeneca co-develops and commercialises it, and both push the same payload–linker chemistry into new targets (TROP2, HER3) and new combinations with immunotherapy.</p>
+        </section>
+
+        <section id="bench">
+          <h2><span class="sec-num">3</span>BioNTech: zero trials in the sample, six ADCs in the pipeline</h2>
+          <p>BioNTech's zero is the most instructive number in this analysis — and the easiest to misread. Its pipeline notes list <strong>six ADC candidates</strong>, mostly built with DualityBio. Select a candidate to see what is known about it:</p>
+
+          <div class="bench" role="group" aria-label="BioNTech ADC candidates">
+            <button type="button" data-candidate="bnt323" aria-pressed="true"><span class="code">BNT323</span><span class="drug">Trastuzumab pamirtecan</span><span class="target">Target: HER2</span></button>
+            <button type="button" data-candidate="bnt324" aria-pressed="false"><span class="code">BNT324</span><span class="drug">Elfetabart drozuntecan</span><span class="target">Target: B7-H3</span></button>
+            <button type="button" data-candidate="bnt325" aria-pressed="false"><span class="code">BNT325</span><span class="drug">Sacituzumab drozuntecan</span><span class="target">Target: TROP2</span></button>
+            <button type="button" data-candidate="bnt326" aria-pressed="false"><span class="code">BNT326</span><span class="drug">Beruzatatug pelitecan</span><span class="target">Target: HER3</span></button>
+            <button type="button" data-candidate="bnt321" aria-pressed="false"><span class="code">BNT321</span><span class="drug">ADC candidate</span><span class="target">Built with DualityBio</span></button>
+            <button type="button" data-candidate="bnt329" aria-pressed="false"><span class="code">BNT329</span><span class="drug">ADC candidate</span><span class="target">Built with DualityBio</span></button>
+          </div>
+
+          <div class="bench-detail" id="bench-detail" aria-live="polite"></div>
+
+          <p>What the pipeline shows is a different strategy from Daiichi Sankyo/AstraZeneca: breadth over a single platform. Where the leaders go deep on one proven chemistry, BioNTech holds six candidates across four named targets — HER2, B7-H3, TROP2 and HER3. None of this shows up in a trial-count table, which is exactly the point.</p>
+
+          <div class="callout">
+            <p><strong>Read the zero correctly.</strong> BioNTech's zero is a property of this 200-trial sample — the first 200 of 1,584 hits, in API default order — not of BioNTech. Its trials may sit beyond that cut-off or be registered under a partner's name. It would be wrong to write “BioNTech has no ADC trials”: its six ADC candidates and the DYNASTY-Breast02 trial (NCT06018337) are documented in its pipeline notes.</p>
+          </div>
+        </section>
+
+        <section id="reading">
+          <h2><span class="sec-num">4</span>Commercial reading</h2>
+          <ol class="reading">
+            <li><strong>A proven payload–linker platform beats a long early pipeline.</strong> Daiichi Sankyo/AstraZeneca's position rests on deruxtecan working across HER2-positive, HER2-low and now endometrial cancer. BioNTech's six candidates are all still proving themselves; breadth is an option, not yet a position.</li>
+            <li><strong>The crowded centre is HER2 breast cancer — and the escape routes are combinations and new indications.</strong> T-DXd plus immunotherapy, Dato-DXd plus durvalumab, and even pumitamig (BNT327) plus trastuzumab pamirtecan (NCT06827236) all point the same way: the next differentiation is not a new antibody alone, it is what you combine it with.</li>
+            <li><strong>Trial counts are a weak proxy for strength, and this sample proves it three ways.</strong> The same drug counted twice (T-DXd under two sponsors), a real pipeline counted zero times (BioNTech), and a vaccine artefact that once made GSK look like the leader with 22 trials — cleaned to 5, four of them the same drug, belantamab mafodotin. Anyone valuing an ADC company on trial volume alone will be misled.</li>
+          </ol>
+        </section>
+
+        <section id="watch">
+          <h2>What to watch next</h2>
+          <ul class="watch">
+            <li>DESTINY-Endometrial01 and the Dato-DXd + durvalumab Phase 3 — whether deruxtecan expands beyond breast cancer.</li>
+            <li>BNT324 Phase 3 enrolment in prostate cancer, and any BNT323 BLA (Biologics License Application) decision in the US or China.</li>
+            <li>Whether BioNTech's DualityBio ADCs appear in a full 1,584-trial pull — the re-run that would test this analysis's “zero is a sample artefact” claim.</li>
+          </ul>
+        </section>
+
+        <section id="caveats">
+          <h2>Caveats &amp; sources</h2>
+          <div class="caveats">
+            <h3 style="margin-top:0">Read the numbers with these limits</h3>
+            <ul>
+              <li><strong>BioNTech's zero is a property of this 200-trial sample, not of BioNTech.</strong> Do not read it as “BioNTech has no ADC trials” — its six ADC candidates and DYNASTY-Breast02 (NCT06018337) are documented in the 11 November 2026 pipeline notes.</li>
+              <li><strong>The sample is the first 200 of 1,584 hits</strong> in the ClinicalTrials.gov API's default order. A full pull could change the ranking; state the sample limits whenever the numbers are quoted.</li>
+              <li><strong>HER2's 29 mentions mix contexts</strong> — HER2-positive, HER2-low and HER2-negative. The count measures attention, not a single target.</li>
+              <li><strong>Sponsor names are not normalised</strong> in the source data, and the shared T-DXd platform is counted under both Daiichi Sankyo and AstraZeneca.</li>
+              <li><strong>Phase labels overlap:</strong> the phase counts (84 Phase 1/1–2, 84 Phase 2, 16 Phase 3) sum to more than 162 because combined-phase trials are counted under each phase they carry.</li>
+            </ul>
+            <h3>Sources</h3>
+            <ul>
+              <li>Leon's ADC tracker — ClinicalTrials.gov API v2, retrieved 7 November 2026 (first 200 of 1,584 hits for “antibody-drug conjugate”); cleaned to 162 by removing 38 conjugate-vaccine trials; counts re-checked 29 November 2026.</li>
+              <li>BioNTech pipeline research notes, 11 November 2026 — the six ADC candidates, DYNASTY-Breast02 outcome, BNT323 China BLA acceptance (9 April 2026), and BNT324 Phase 3 start (May 2026) and NMPA Breakthrough Therapy designation (July 2026).</li>
+            </ul>
+            <p class="disclaimer">This page is an analysis draft prepared for review. It is not investment advice.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>ADCs: the leaderboard is a platform, not a trial count · English analysis #3 · Draft prepared 29 November 2026 · Illustrations are decorative schematics, not molecular structures.</p>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- sponsor chart ---------- */
+        var cleaned = [
+          { name: "National Cancer Institute", tag: "academic, not commercial", val: 7, cls: "teal" },
+          { name: "AstraZeneca", tag: "", val: 6, cls: "navy" },
+          { name: "Daiichi Sankyo", tag: "", val: 5, cls: "navy" },
+          { name: "GSK", tag: "four of five are belantamab mafodotin", val: 5, cls: "navy", gsk: true },
+          { name: "BioNTech", tag: "zero in this sample — see §3", val: 0, cls: "amber" }
+        ];
+        var chart = document.getElementById("sponsor-chart");
+        var note = document.getElementById("artefact-note");
+        var btnClean = document.getElementById("btn-cleaned");
+        var btnArt = document.getElementById("btn-artefact");
+
+        function renderChart(showArtefact) {
+          var max = showArtefact ? 22 : 7;
+          chart.innerHTML = "";
+          cleaned.forEach(function (d) {
+            if (showArtefact && d.gsk) {
+              chart.appendChild(makeRow({ name: d.name, tag: "before cleaning — vaccine trials included", val: 22, cls: "ghost" }, max));
+            }
+            chart.appendChild(makeRow(d, max));
+          });
+          requestAnimationFrame(function () {
+            var fills = chart.querySelectorAll(".bar-fill");
+            fills.forEach(function (f) {
+              f.style.width = f.getAttribute("data-w") + "%";
+            });
+          });
+        }
+        function makeRow(d, max) {
+          var row = document.createElement("div");
+          row.className = "bar-row";
+          var pct = max === 0 ? 0 : Math.round((d.val / max) * 100);
+          if (d.val > 0 && pct < 4) pct = 4;
+          row.innerHTML =
+            '<span class="name">' + d.name + (d.tag ? '<span class="tag">' + d.tag + "</span>" : "") + "</span>" +
+            '<span class="bar-track"><span class="bar-fill ' + d.cls + '" data-w="' + pct + '" style="display:block"></span></span>' +
+            '<span class="val">' + d.val + "</span>";
+          return row;
+        }
+        function setMode(artefact) {
+          btnClean.setAttribute("aria-pressed", String(!artefact));
+          btnArt.setAttribute("aria-pressed", String(artefact));
+          note.classList.toggle("show", artefact);
+          renderChart(artefact);
+        }
+        btnClean.addEventListener("click", function () { setMode(false); });
+        btnArt.addEventListener("click", function () { setMode(true); });
+        renderChart(false);
+
+        /* ---------- phase chart ---------- */
+        var phases = [
+          { name: "Phase 1 / 1–2", val: 84, cls: "teal" },
+          { name: "Phase 2", val: 84, cls: "teal" },
+          { name: "Phase 3", val: 16, cls: "amber" }
+        ];
+        var pchart = document.getElementById("phase-chart");
+        phases.forEach(function (d) {
+          var row = document.createElement("div");
+          row.className = "bar-row";
+          var pct = Math.round((d.val / 84) * 100);
+          row.innerHTML =
+            '<span class="name">' + d.name + "</span>" +
+            '<span class="bar-track"><span class="bar-fill ' + d.cls + '" data-w="' + pct + '" style="display:block"></span></span>' +
+            '<span class="val">' + d.val + "</span>";
+          pchart.appendChild(row);
+        });
+
+        /* animate bars when they scroll into view */
+        function animate(container) {
+          container.querySelectorAll(".bar-fill").forEach(function (f) {
+            f.style.width = f.getAttribute("data-w") + "%";
+          });
+        }
+        if ("IntersectionObserver" in window && !reduceMotion) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { animate(e.target); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.25 });
+          io.observe(pchart);
+        } else {
+          animate(pchart);
+        }
+
+        /* ---------- BioNTech bench ---------- */
+        var candidates = {
+          bnt323: {
+            title: "BNT323 — trastuzumab pamirtecan (HER2)",
+            body: [
+              "The most advanced of the six. In DYNASTY-Breast02 (NCT06018337, 541 patients, HR-positive/HER2-low breast cancer), BNT323 met its progression-free-survival (PFS) endpoint — but BioNTech itself called the benefit \u201Cmodest\u201D, and interstitial lung disease was higher than in earlier trials.",
+              "Registration is nearer in China than in the US: the China BLA was accepted on 9 April 2026, while the US BLA path is undecided."
+            ]
+          },
+          bnt324: {
+            title: "BNT324 — elfetabart drozuntecan (B7-H3)",
+            body: [
+              "Further along than its position in the list suggests. Its Phase 3 trial in metastatic castration-resistant prostate cancer started enrolling in May 2026, and it received NMPA (China's National Medical Products Administration) Breakthrough Therapy designation in July 2026."
+            ]
+          },
+          bnt325: {
+            title: "BNT325 — sacituzumab drozuntecan (TROP2)",
+            body: [
+              "BioNTech's TROP2 candidate, built with DualityBio. It aims at the same target as Daiichi Sankyo/AstraZeneca's Dato-DXd — a direct test of whether a second platform can contest ground the deruxtecan chemistry already holds. Still proving itself; no Phase 3 readout is in the pipeline notes."
+            ]
+          },
+          bnt326: {
+            title: "BNT326 — beruzatatug pelitecan (HER3)",
+            body: [
+              "BioNTech's HER3 candidate, built with DualityBio — the same target as Daiichi Sankyo's HER3-DXd (U3-1402). Still proving itself; the pipeline notes record the candidate and its target, not a late-stage readout."
+            ]
+          },
+          bnt321: {
+            title: "BNT321 — ADC candidate",
+            body: [
+              "One of the six ADC candidates in BioNTech's pipeline notes, mostly built with DualityBio. The notes name the candidate without a disclosed target in this set — part of the bench's breadth, and still unproven."
+            ]
+          },
+          bnt329: {
+            title: "BNT329 — ADC candidate",
+            body: [
+              "One of the six ADC candidates in BioNTech's pipeline notes, mostly built with DualityBio. The notes name the candidate without a disclosed target in this set — part of the bench's breadth, and still unproven."
+            ]
+          }
+        };
+        var detail = document.getElementById("bench-detail");
+        var benchBtns = document.querySelectorAll(".bench button");
+        function showCandidate(key) {
+          var c = candidates[key];
+          if (!c) return;
+          detail.innerHTML = "<h4>" + c.title + "</h4>" + c.body.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+          benchBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-candidate") === key));
+          });
+        }
+        benchBtns.forEach(function (b) {
+          b.addEventListener("click", function () { showCandidate(b.getAttribute("data-candidate")); });
+        });
+        showCandidate("bnt323");
+      })();
+    </script>
+  </body>
+</html>

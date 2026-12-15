@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>生物科技 / 制药行业并购交易 2021–2026：每年金额前 10 与趋势分析</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#f3f5f8; --surface:#ffffff; --surface2:#eef2f8;
+  --ink:#1a2433; --muted:#5b6b7f; --line:#d7dee9;
+  --navy:#1f3864; --navy2:#2f5597; --gold:#c9a227; --gold-deep:#a8861b;
+  --bar:#2f5597; --bar-peak:#c9a227; --hero-bg:#16294d; --hero-ink:#f2f5fa;
+  --chip:#eef2f8; --shadow:0 1px 3px rgba(31,56,100,.10),0 8px 24px rgba(31,56,100,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1220; --surface:#131f36;
+    --surface2:#182540; --ink:#e9eef6; --muted:#9db0c8; --line:#2b3c5c;
+    --navy:#9db9e8; --navy2:#7ea6e8; --gold:#d9b23c; --gold-deep:#d9b23c;
+    --bar:#6f97d8; --bar-peak:#d9b23c; --hero-bg:#0e1a30; --hero-ink:#eef2f9;
+    --chip:#182540; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Times New Roman","STKaiti","KaiTi SC","KaiTi",serif;
+  font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--navy2);text-underline-offset:2px}
+strong{color:inherit}
+.hero{background:var(--hero-bg);color:var(--hero-ink);border-bottom:4px solid var(--gold)}
+.hero-in{max-width:1180px;margin:0 auto;padding:44px 22px 36px}
+.hero .kicker{color:var(--gold);font-size:15px;letter-spacing:.35em;margin:0 0 10px}
+.hero h1{font-size:34px;line-height:1.35;margin:0 0 12px;font-weight:700}
+.hero .sub{font-size:17px;color:#c9d6ea;margin:0;max-width:860px}
+@media (prefers-color-scheme: dark){.hero .sub{color:#a9bedd}}
+.hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,39,.45);border-radius:10px;padding:12px 18px;min-width:150px;flex:1}
+.hstat .n{font-size:30px;font-weight:700;color:#fff;line-height:1.15}
+.hstat .n .u{font-size:17px;color:var(--gold)}
+.hstat .l{font-size:13.5px;color:#c9d6ea;line-height:1.5}
+.layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;padding:26px 22px 60px}
+nav.toc{position:sticky;top:18px;align-self:start;font-size:15.5px}
+nav.toc .toc-t{font-weight:700;color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:6px;margin-bottom:8px}
+nav.toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:6px;line-height:1.45}
+nav.toc a:hover{background:var(--chip)}
+nav.toc a.active{background:var(--navy);color:#fff}
+nav.toc a.sub2{padding-left:22px;font-size:14.5px;color:var(--muted)}
+nav.toc a.sub2.active{color:#fff}
+main{min-width:0}
+section{margin-bottom:44px;scroll-margin-top:16px}
+h2.sec{font-size:26px;color:var(--navy);margin:0 0 4px;line-height:1.4;border-bottom:2px solid var(--gold);padding-bottom:8px}
+.sec-sub{color:var(--muted);font-size:15.5px;margin:6px 0 14px}
+p{margin:0 0 12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:20px 22px;margin-bottom:20px}
+.card h3{margin:0 0 10px;font-size:19px;color:var(--navy)}
+.method{border:2px solid var(--gold)}
+.method h3{color:var(--navy)}
+.method ul{margin:6px 0 6px;padding-left:22px}
+.method li{margin-bottom:7px}
+.warn{background:var(--surface2);border-radius:8px;padding:12px 16px;margin-top:12px}
+.gloss{font-size:15px;color:var(--muted)}
+/* charts */
+.chart{padding:6px 2px 0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:230px;border-bottom:2px solid var(--line);padding:0 4px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar-val{font-weight:700;font-size:16.5px;color:var(--navy);margin-bottom:5px;white-space:nowrap}
+.bar-track{width:min(58px,72%);display:flex;align-items:flex-end;height:172px}
+.bar-fill{width:100%;height:var(--h);background:var(--bar);border-radius:5px 5px 0 0;transition:height 1.1s cubic-bezier(.22,.8,.3,1)}
+.bar-fill.peak{background:var(--bar-peak)}
+.bar-lab{font-size:15px;color:var(--muted);padding-top:7px}
+.chart .bars-wrap{position:relative}
+.chart-note{font-size:14.5px;color:var(--muted);margin-top:10px}
+.chart:not(.in) .bar-fill{height:0}
+.hbars{display:flex;flex-direction:column;gap:9px;padding-top:4px}
+.hbar-row{display:grid;grid-template-columns:158px 1fr 74px;align-items:center;gap:10px}
+.hbar-name{font-size:15.5px;text-align:right}
+.hbar-track{background:var(--surface2);border-radius:5px;height:20px;overflow:hidden}
+.hbar-fill{display:block;height:100%;width:var(--w);background:var(--bar);border-radius:5px;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
+.hbar-fill.gold{background:var(--bar-peak)}
+.chart:not(.in) .hbar-fill,.hbars-wrap:not(.in) .hbar-fill{width:0}
+.hbar-val{font-weight:700;color:var(--navy);font-size:16px}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.toggle button{font:inherit;font-size:15px;padding:8px 16px;min-height:40px;background:var(--surface);color:var(--muted);border:0;cursor:pointer}
+.toggle button.on{background:var(--navy);color:#fff;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid2 .card{margin-bottom:0}
+.charts-row{margin-bottom:20px}
+/* tables */
+.tbl-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px;overflow:hidden}
+table.deals{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.8px;line-height:1.55}
+table.deals th,table.deals td{padding:8px 8px;vertical-align:top;word-break:break-word;overflow-wrap:anywhere}
+table.deals thead th{background:var(--navy);color:#fff;font-weight:700;text-align:left;font-size:14.5px}
+@media (prefers-color-scheme: dark){table.deals thead th{background:#1d3055}}
+table.deals tbody tr{border-bottom:1px solid var(--line)}
+table.deals tbody tr:last-child{border-bottom:0}
+table.deals tbody tr:hover{background:var(--chip)}
+table.deals .num{text-align:right}
+table.deals td.num{font-weight:700;color:var(--navy)}
+.note{font-size:15px;color:var(--muted)}
+.note p{margin-bottom:8px}
+.src-line{font-size:13.5px;color:var(--muted);margin-top:2px}
+.lic-card{background:var(--surface);border:1px solid var(--gold);border-radius:12px;padding:16px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+.lic-card .lic-t{font-weight:700;color:var(--gold-deep);font-size:16px;margin-bottom:6px}
+.lic-card p{margin:0;font-size:15.8px}
+/* notable cards */
+.nc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nc{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 20px}
+.nc .nc-head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.nc .nc-no{font-size:22px;color:var(--gold-deep);font-weight:700}
+.nc h3{font-size:18.5px;margin:0;color:var(--navy);line-height:1.45}
+.nc .nc-meta{font-size:14.5px;color:var(--muted);margin:6px 0 8px}
+.nc .nc-amt{font-weight:700;color:var(--navy)}
+.nc .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:13.5px;color:var(--navy2);margin-left:6px}
+.nc p{font-size:15.8px;margin:0 0 8px}
+.nc .outcome{background:var(--surface2);border-radius:8px;padding:9px 13px;font-size:15.3px}
+.nc .outcome b{color:var(--gold-deep)}
+/* trends */
+.trend{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:18px 22px;margin-bottom:16px}
+.trend h3{margin:0 0 8px;font-size:19px;color:var(--navy)}
+.trend h3 .tn{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:14.5px;padding:1px 9px;margin-right:9px;vertical-align:2px}
+.trend p{margin:0;font-size:16px}
+/* disputes */
+.disp{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px 22px}
+.disp .d-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.disp .d-item:last-child{border-bottom:0}
+.disp h3{margin:0 0 4px;font-size:17px;color:var(--navy)}
+.disp p{margin:0;font-size:15.8px}
+ul.srcs{padding-left:22px;margin:6px 0}
+ul.srcs li{margin-bottom:6px;font-size:16px}
+footer{border-top:1px solid var(--line);padding:18px 22px 34px;max-width:1180px;margin:0 auto;color:var(--muted);font-size:14.5px}
+/* company logos & drug visuals (injected by script) */
+.co-logo{height:20px;max-width:76px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 4px;vertical-align:-5px;margin-right:6px}
+.co-chip{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;line-height:1;vertical-align:-5px;margin-right:6px}
+.drug-img{height:34px;max-width:66px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 3px;vertical-align:-10px;margin:0 2px}
+.drug-img.photo{height:40px;max-width:76px}
+.mod-badge{display:inline-block;font-size:11.5px;font-weight:700;line-height:1.35;padding:1px 7px;border-radius:10px;vertical-align:2px;margin:0 2px;color:#fff;background:#68707c;white-space:nowrap}
+.mod-badge.b-adc{background:#7a4fa3}
+.mod-badge.b-mab{background:#2f5597}
+.mod-badge.b-fusion{background:#0e7c7b}
+.mod-badge.b-rnai{background:#3e7d3a}
+.mod-badge.b-enzyme{background:#a8641b}
+.mod-badge.b-aptamer{background:#8a6d1f}
+.mod-badge.b-iron{background:#8c4a2f}
+.mod-badge.b-dx{background:#68707c}
+.mod-badge.b-device{background:#43484f}
+.hbar-name .co-logo{height:17px;vertical-align:-4px;margin-right:5px}
+.nc h3 .co-logo{height:19px;vertical-align:-4px}
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .bar-fill,.hbar-fill{transition:none}
+  .chart:not(.in) .bar-fill{height:var(--h)}
+  .chart:not(.in) .hbar-fill,.hbars-wrap:not(.in) .hbar-fill{width:var(--w)}
+}
+@media (max-width:900px){ .grid2{grid-template-columns:1fr} .nc-grid{grid-template-columns:1fr} }
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;padding:18px 14px 44px;gap:14px}
+  nav.toc{position:static;display:flex;flex-wrap:wrap;gap:6px;font-size:14.5px}
+  nav.toc .toc-t{width:100%;margin-bottom:2px}
+  nav.toc a{background:var(--surface);border:1px solid var(--line);padding:7px 12px;min-height:36px}
+  nav.toc a.sub2{padding-left:12px;font-size:14px}
+  .hero-in{padding:32px 16px 28px}
+  .hero h1{font-size:26px}
+  .hstat{min-width:128px;padding:10px 13px}
+  .hstat .n{font-size:24px}
+  body{font-size:16px}
+  .bars{height:200px}.bar-track{height:142px}
+  .bar-val{font-size:13.5px}
+  .hbar-row{grid-template-columns:104px 1fr 62px;gap:7px}
+  .hbar-name{font-size:13.8px}
+  /* tables become stacked cards */
+  .tbl-wrap{padding:10px 12px}
+  table.deals,table.deals tbody,table.deals tr,table.deals td{display:block;width:100%}
+  table.deals thead{display:none}
+  table.deals colgroup{display:none}
+  table.deals tbody tr{padding:10px 2px;border-bottom:2px solid var(--line)}
+  table.deals td{padding:3px 2px;font-size:15px}
+  table.deals td::before{content:attr(data-label);display:block;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  table.deals td.num{text-align:left;font-size:17px}
+  table.deals td:first-child::before{display:none}
+  table.deals td:first-child{font-weight:700;color:var(--gold-deep);font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <p class="kicker">M&amp;A REVIEW · 2021–2026</p>
+    <h1>生物科技 / 制药行业并购交易 2021–2026：每年金额前 10 与趋势分析</h1>
+    <p class="sub">统计范围：宣布日期 2021 年 1 月 1 日至 2026 年 12 月 1 日的生物科技 / 制药并购交易，年份按<strong>宣布日期</strong>归属；2026 年截至 12 月 1 日，该年尚未结束。金额、日期与排名均经公司新闻稿与 SEC 文件核对。</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">$<span class="cnt" data-count="485.5" data-dec="1">485.5</span><span class="u">B</span></div><div class="l">六年 Top 10 合计（混合口径，仅供量级参考）</div></div>
+      <div class="hstat"><div class="n"><span class="cnt" data-count="60">60</span><span class="u"> 笔</span></div><div class="l">六年上榜交易（每年 Top 10）</div></div>
+      <div class="hstat"><div class="n"><span class="cnt" data-count="19">19</span><span class="u"> 笔</span></div><div class="l">$10B+ 超级交易</div></div>
+      <div class="hstat"><div class="n">$<span class="cnt" data-count="43.0" data-dec="1">43.0</span><span class="u">B</span></div><div class="l">最大单笔：Pfizer 收购 Seagen（2023）</div></div>
+      <div class="hstat"><div class="n"><span class="cnt" data-count="32">32</span><span class="u">%</span></div><div class="l">肿瘤领域占六年前 10 的比例（19/60）</div></div>
+    </div>
+  </div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="目录">
+  <div class="toc-t">目录</div>
+  <a href="#method">方法与口径（先读）</a>
+  <a href="#overview">六年总览</a>
+  <a href="#y2021" class="sub2">2021 年 Top 10</a>
+  <a href="#y2022" class="sub2">2022 年 Top 10</a>
+  <a href="#y2023" class="sub2">2023 年 Top 10</a>
+  <a href="#y2024" class="sub2">2024 年 Top 10</a>
+  <a href="#y2025" class="sub2">2025 年 Top 10</a>
+  <a href="#y2026" class="sub2">2026 年 Top 10</a>
+  <a href="#devices">重磅医疗器械交易</a>
+  <a href="#notable">值得单独介绍的交易</a>
+  <a href="#trends">趋势分析（11 条）</a>
+  <a href="#disputes">争议与口径说明</a>
+  <a href="#sources">来源</a>
+</nav>
+<main>
+
+<section id="method" class="reveal">
+  <h2 class="sec">方法与口径（先读，否则排名会误读）</h2>
+  <div class="card method">
+    <h3>排名规则</h3>
+    <ul>
+      <li><strong>只统计并购 / 收购（M&amp;A）</strong>：以整家公司收购为主；业务单元 / 子公司收购、资产收购在表中注明（如 2024 年 Sanofi–Inhibrx 为资产 + 分拆结构）。</li>
+      <li><strong>排名基准</strong>：宣布的股权价值（equity value）。只披露企业价值（EV）的交易按 EV 计入并注明。</li>
+      <li><strong>年份归属按宣布日期</strong>，不按完成日期。如 Amgen–Horizon 宣布于 2022 年 12 月、完成于 2023 年 10 月，计入 2022 年；AstraZeneca–Alexion 宣布于 2020 年 12 月，不计入 2021 年。</li>
+      <li><strong>排除</strong>：纯医疗器械交易（单独成节展示）；授权 / 合作交易（不计入排名，各年小节末尾单列对比）；CRO / 研究工具 / 诊断类非药物资产一般排除，但 CDMO / 工具类若进入金额前 10 则列入并标注“非药物资产”（2024 年 Catalent、2026 年 Bio-Techne）。</li>
+      <li><strong>溢价</strong>：各公司新闻稿的溢价基准不一（前一日收盘、30 / 60 日 VWAP、未受影响股价），表中注明基准，不可直接横向比较。</li>
+    </ul>
+    <div class="warn">
+      <strong>重点披露——各年金额口径不完全一致：</strong>2021 / 2022 / 2023 / 2026 年主榜按<strong>预付 / 确定性股权价值</strong>（不含 CVR / 里程碑）；2024 年按新闻稿 <strong>headline 总额</strong>（含 CVR，如 Fusion $2.4B）；2025 年按<strong>最高值</strong>（现金 + CVR 上限）。因此跨年合计比较时必须注明口径：<strong>六年合计约 $485.5B 是混合口径求和，仅供量级参考</strong>；确定性口径合计约 $476.6B。下文总览表两种口径并列，总览图可切换口径查看。
+    </div>
+    <div class="warn">
+      <strong>一个最常见的误读：</strong>Sun Pharma–Organon 媒体多以 <strong>$11.75B</strong> 列为 2026 年年度第 2，但那是 <strong>EV</strong>，股权价值仅约 <strong>$3.99B</strong>（$14/股，其余为约 $80 亿净债务），按股权价值口径约排第 12 位，因此不进 2026 年前 10。
+    </div>
+    <p class="gloss">术语：<strong>CVR</strong>（contingent value right，或有价值权）——与未来里程碑挂钩的或有对价，达成才付；<strong>EV</strong>（enterprise value，企业价值）——股权价值加净债务；<strong>VWAP</strong>——成交量加权平均价；<strong>headline 总额</strong>——新闻稿标题口径的总对价，通常含未兑现的或有部分。</p>
+    <p class="gloss"><strong>表格视觉标识：</strong>收购方与标的公司名旁附其官方 logo（取自 Wikimedia Commons）；暂无公开可用 logo 的公司以公司名首字母色块代替。核心资产一栏中，小分子药物名旁附其分子结构图（Cologuard 为检测盒实物照片）；单抗、ADC 等生物药及器械、诊断产品没有分子结构图，改以类型徽章标注（ADC、mAb、Fusion、RNAi、Dx、Device 等）。</p>
+  </div>
+</section>
+
+<section id="overview" class="reveal">
+  <h2 class="sec">六年总览</h2>
+  <p class="sec-sub">一句话总览：六年 Top 10 合计约 $485B，走势呈“两峰一谷”——2023 年 $115.8B 首峰、2024 年 $44.4B 深谷、2026 年 $124.0B 再创新高；肿瘤始终是最大主题（19/60，32%），但 2021 与 2025 年仅占 20%，神经科学与代谢在那两年抢了风头。</p>
+  <div class="card charts-row">
+    <h3>每年 Top 10 合计（可切换口径）</h3>
+    <div class="chart" id="chart-total"><div class="toggle" role="group" aria-label="口径切换"><button type="button" class="on" data-mode="head">headline 口径</button><button type="button" data-mode="alt">确定性 / 预付口径</button></div><div class="bars"><div class="bar-col"><div class="bar-val" data-head="$52.7B" data-alt="$52.7B">$52.7B</div><div class="bar-track"><div class="bar-fill" style="--h:40.5%" data-v="52.7" data-altv="52.7"></div></div><div class="bar-lab">2021</div></div><div class="bar-col"><div class="bar-val" data-head="$61.4B" data-alt="$61.4B">$61.4B</div><div class="bar-track"><div class="bar-fill" style="--h:47.2%" data-v="61.4" data-altv="61.4"></div></div><div class="bar-lab">2022</div></div><div class="bar-col"><div class="bar-val" data-head="$115.8B" data-alt="$115.8B">$115.8B</div><div class="bar-track"><div class="bar-fill peak" style="--h:89.1%" data-v="115.8" data-altv="115.8"></div></div><div class="bar-lab">2023</div></div><div class="bar-col"><div class="bar-val" data-head="$44.4B" data-alt="$39.4B">$44.4B</div><div class="bar-track"><div class="bar-fill" style="--h:34.2%" data-v="44.4" data-altv="39.4"></div></div><div class="bar-lab">2024</div></div><div class="bar-col"><div class="bar-val" data-head="$87.2B" data-alt="约 $83.3B">$87.2B</div><div class="bar-track"><div class="bar-fill" style="--h:67.1%" data-v="87.2" data-altv="83.3"></div></div><div class="bar-lab">2025</div></div><div class="bar-col"><div class="bar-val" data-head="约 $124.0B" data-alt="约 $124.0B">约 $124.0B</div><div class="bar-track"><div class="bar-fill peak" style="--h:95.4%" data-v="124.0" data-altv="124.0"></div></div><div class="bar-lab">2026</div></div></div><p class="chart-note">单位：$B。金色为两个峰值年（2023、2026）。两种口径仅 2024、2025 两年不同：2024 年 headline $44.4B vs 确定性 $39.4B（Catalent 按股权价值 $11.5B）；2025 年 headline $87.2B vs 交割现金约 $83.3B。六年合计：headline 约 $485.5B，确定性约 $476.6B——均为混合口径，仅供量级参考。</p></div>
+  </div>
+  <div class="grid2 charts-row">
+    <div class="card"><h3>$10B+ 超级交易数量</h3><div class="chart" id="chart-cnt10"><div class="bars"><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">2 笔</div><div class="bar-track"><div class="bar-fill" style="--h:30.3%" data-v="2"></div></div><div class="bar-lab">2021</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">2 笔</div><div class="bar-track"><div class="bar-fill" style="--h:30.3%" data-v="2"></div></div><div class="bar-lab">2022</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">4 笔</div><div class="bar-track"><div class="bar-fill" style="--h:60.6%" data-v="4"></div></div><div class="bar-lab">2023</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">1 笔</div><div class="bar-track"><div class="bar-fill" style="--h:15.2%" data-v="1"></div></div><div class="bar-lab">2024</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">4 笔</div><div class="bar-track"><div class="bar-fill" style="--h:60.6%" data-v="4"></div></div><div class="bar-lab">2025</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">6 笔</div><div class="bar-track"><div class="bar-fill" style="--h:90.9%" data-v="6"></div></div><div class="bar-lab">2026</div></div></div><p class="chart-note">单位：笔。2024 年唯一的 1 笔还是非药物资产 Catalent（CDMO）；2026 年 6 笔为六年最多。</p></div></div>
+    <div class="card"><h3>肿瘤领域占比</h3><div class="chart" id="chart-onc"><div class="bars"><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">20%</div><div class="bar-track"><div class="bar-fill" style="--h:40.0%" data-v="20"></div></div><div class="bar-lab">2021</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">40%</div><div class="bar-track"><div class="bar-fill" style="--h:80.0%" data-v="40"></div></div><div class="bar-lab">2022</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">40%</div><div class="bar-track"><div class="bar-fill" style="--h:80.0%" data-v="40"></div></div><div class="bar-lab">2023</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">30%</div><div class="bar-track"><div class="bar-fill" style="--h:60.0%" data-v="30"></div></div><div class="bar-lab">2024</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">20%</div><div class="bar-track"><div class="bar-fill" style="--h:40.0%" data-v="20"></div></div><div class="bar-lab">2025</div></div><div class="bar-col"><div class="bar-val" data-fmt="<function <lambda> at 0x77d40f9d2ac0>">40%</div><div class="bar-track"><div class="bar-fill" style="--h:80.0%" data-v="40"></div></div><div class="bar-lab">2026</div></div></div><p class="chart-note">肿瘤交易占当年 Top 10 的笔数比例。六年合计 19/60（32%）；2021 与 2025 年仅 20%，是神经科学与代谢 / 肥胖抢位的两年。</p></div></div>
+  </div>
+  <div class="grid2 charts-row">
+    <div class="card hbars-wrap"><h3>买方排行榜 · 上榜笔数（2021–2026）</h3><div class="hbars"><div class="hbar-row"><span class="hbar-name">Merck（MSD）</span><span class="hbar-track"><span class="hbar-fill " style="--w:90.9%"></span></span><span class="hbar-val">7 笔</span></div><div class="hbar-row"><span class="hbar-name">Pfizer（辉瑞）</span><span class="hbar-track"><span class="hbar-fill " style="--w:77.9%"></span></span><span class="hbar-val">6 笔</span></div><div class="hbar-row"><span class="hbar-name">Sanofi（赛诺菲）</span><span class="hbar-track"><span class="hbar-fill " style="--w:64.9%"></span></span><span class="hbar-val">5 笔</span></div><div class="hbar-row"><span class="hbar-name">BMS（百时美施贵宝）</span><span class="hbar-track"><span class="hbar-fill " style="--w:51.9%"></span></span><span class="hbar-val">4 笔</span></div><div class="hbar-row"><span class="hbar-name">Amgen（安进）</span><span class="hbar-track"><span class="hbar-fill " style="--w:39.0%"></span></span><span class="hbar-val">3 笔</span></div><div class="hbar-row"><span class="hbar-name">AbbVie（艾伯维）</span><span class="hbar-track"><span class="hbar-fill " style="--w:39.0%"></span></span><span class="hbar-val">3 笔</span></div><div class="hbar-row"><span class="hbar-name">GSK</span><span class="hbar-track"><span class="hbar-fill " style="--w:39.0%"></span></span><span class="hbar-val">3 笔</span></div></div>
+      <p class="chart-note">Merck（MSD）以 7 笔居首；其余 16 笔由 16 家不同买方各贡献 1 笔，长尾极分散。</p></div>
+    <div class="card hbars-wrap"><h3>买方排行榜 · 上榜交易合计金额</h3><div class="hbars"><div class="hbar-row"><span class="hbar-name">Pfizer（辉瑞）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:90.8%"></span></span><span class="hbar-val">$79B</span></div><div class="hbar-row"><span class="hbar-name">Sanofi（赛诺菲）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:66.4%"></span></span><span class="hbar-val">$57.8B</span></div><div class="hbar-row"><span class="hbar-name">Merck（MSD）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:60.5%"></span></span><span class="hbar-val">$52.6B</span></div><div class="hbar-row"><span class="hbar-name">Amgen（安进）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:38.4%"></span></span><span class="hbar-val">$33.4B</span></div><div class="hbar-row"><span class="hbar-name">AbbVie（艾伯维）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:34.1%"></span></span><span class="hbar-val">$29.7B</span></div><div class="hbar-row"><span class="hbar-name">BMS（百时美施贵宝）</span><span class="hbar-track"><span class="hbar-fill gold" style="--w:31.0%"></span></span><span class="hbar-val">$27B</span></div></div>
+      <p class="chart-note">花钱最多的是 Pfizer（6 笔，约 $79.0B），其中 Seagen 一笔 $43.0B；Sanofi 靠 2026 年 Insmed $41.0B 一笔升至第二。</p></div>
+  </div>
+  <div class="tbl-wrap"><table class="deals" id="tbl-overview"><colgroup><col style="width:10%"><col style="width:20%"><col style="width:22%"><col style="width:26%"><col style="width:10%"><col style="width:12%"></colgroup><thead><tr><th class="">年份</th><th class="num">Top 10 合计（headline 口径）</th><th class="num">Top 10 合计（确定性/预付口径）</th><th class="">单年最大交易</th><th class="num">$10B+ 笔数</th><th class="">肿瘤占比</th></tr></thead><tbody><tr><td class="" data-label="年份">2021</td><td class="num" data-label="Top 10 合计（headline 口径）">$52.7B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">$52.7B</td><td class="" data-label="单年最大交易">CSL–Vifor $11.7B</td><td class="num" data-label="$10B+ 笔数">2</td><td class="" data-label="肿瘤占比">2/10（20%）</td></tr><tr><td class="" data-label="年份">2022</td><td class="num" data-label="Top 10 合计（headline 口径）">$61.4B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">$61.4B</td><td class="" data-label="单年最大交易">Amgen–Horizon $27.8B</td><td class="num" data-label="$10B+ 笔数">2</td><td class="" data-label="肿瘤占比">4/10（40%）</td></tr><tr><td class="" data-label="年份">2023</td><td class="num" data-label="Top 10 合计（headline 口径）">$115.8B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">$115.8B</td><td class="" data-label="单年最大交易">Pfizer–Seagen $43.0B（EV）</td><td class="num" data-label="$10B+ 笔数">4</td><td class="" data-label="肿瘤占比">4/10（40%）</td></tr><tr><td class="" data-label="年份">2024</td><td class="num" data-label="Top 10 合计（headline 口径）">$44.4B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">$39.4B（Catalent 按股权价值 $11.5B）</td><td class="" data-label="单年最大交易">Novo Holdings–Catalent $16.5B（EV，CDMO）</td><td class="num" data-label="$10B+ 笔数">1</td><td class="" data-label="肿瘤占比">3/10（30%）</td></tr><tr><td class="" data-label="年份">2025</td><td class="num" data-label="Top 10 合计（headline 口径）">$87.2B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">~$83.3B（交割现金）</td><td class="" data-label="单年最大交易">J&amp;J–Intra-Cellular $14.6B</td><td class="num" data-label="$10B+ 笔数">4（按现金计 3）</td><td class="" data-label="肿瘤占比">2/10（20%）</td></tr><tr><td class="" data-label="年份">2026*</td><td class="num" data-label="Top 10 合计（headline 口径）">~$124.0B</td><td class="num" data-label="Top 10 合计（确定性/预付口径）">~$124.0B</td><td class="" data-label="单年最大交易">Sanofi–Insmed $41.0B</td><td class="num" data-label="$10B+ 笔数">6</td><td class="" data-label="肿瘤占比">4/10（40%）</td></tr><tr><td class="" data-label="年份"><strong>六年合计</strong></td><td class="num" data-label="Top 10 合计（headline 口径）"><strong>约 $485.5B</strong></td><td class="num" data-label="Top 10 合计（确定性/预付口径）"><strong>约 $476.6B</strong></td><td class="" data-label="单年最大交易">—</td><td class="num" data-label="$10B+ 笔数"><strong>19 笔</strong></td><td class="" data-label="肿瘤占比"><strong>19/60（32%）</strong></td></tr></tbody></table></div>
+  <p class="note">* 2026 年截至 12 月 1 日。六年合计为混合口径求和，仅供量级参考（见“方法与口径”）。</p>
+</section>
+
+<section id="y2021" class="reveal">
+  <h2 class="sec">2021 年 Top 10</h2>
+  <p class="sec-sub">股权价值口径，不含里程碑；合计 $52.7B</p>
+  <p>2021 年是疫情后现金充裕的一年：Pfizer 靠新冠疫苗收入连做两笔，Sanofi 连做两笔；但没有超级交易，前两名仅 $11.7B 与 $11.5B。肿瘤只占 2 席，RNA/mRNA 平台交易占 2 席（Dicerna、Translate Bio）。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2021"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2021-12-14</td><td class="" data-label="收购方 → 标的">CSL → Vifor Pharma</td><td class="num" data-label="金额">$11.7B（equity value）</td><td class="" data-label="每股价格 / 溢价">CHF 179.25/股；较未受影响收盘价溢价约 61%</td><td class="" data-label="核心资产与阶段">Ferinject（铁缺乏）、Veltassa（高钾血症）等 10 个已上市肾病/铁缺乏产品；在研 vadadustat、vamifeport</td><td class="" data-label="领域 / 状态">肾病 / 已完成（2022-08-09）</td><td class="" data-label="战略逻辑">用现金流稳定的肾病业务分散 CSL 对疫情受冲击的血浆业务的依赖，CSL 史上最大收购</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2021-09-30</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Acceleron Pharma</td><td class="num" data-label="金额">$11.5B（equity value）</td><td class="" data-label="每股价格 / 溢价">$180/股；较 8 月 31 日收盘价溢价约 34%（因传闻推高，较前一日仅约 2.6%）</td><td class="" data-label="核心资产与阶段">sotatercept（III 期，PAH，2024 年获批 Winrevair）；Reblozyl（已上市，罕见血液病）</td><td class="" data-label="领域 / 状态">心肺/血液 / 已完成（2021-11）</td><td class="" data-label="战略逻辑">在 Keytruda 之外买增长，补强心血管与血液管线</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2021-02-03</td><td class="" data-label="收购方 → 标的">Jazz Pharmaceuticals → GW Pharmaceuticals</td><td class="num" data-label="金额">$7.2B（equity value；扣除 GW 现金后净额 $6.7B）</td><td class="" data-label="每股价格 / 溢价">$220/ADS（$200 现金 + $20 Jazz 股票）；溢价约 50%</td><td class="" data-label="核心资产与阶段">Epidiolex（大麻二酚，已上市，罕见癫痫，2020 年销售额约 $5.1 亿）；Sativex</td><td class="" data-label="领域 / 状态">神经/罕见癫痫 / 已完成（2021-05）</td><td class="" data-label="战略逻辑">买入近重磅的已上市癫痫产品，打造 Jazz 第三个高增长支柱</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2021-12-13</td><td class="" data-label="收购方 → 标的">Pfizer → Arena Pharmaceuticals</td><td class="num" data-label="金额">$6.7B（equity value）</td><td class="" data-label="每股价格 / 溢价">$100/股；约为宣布前收盘价的两倍（溢价约 100%）</td><td class="" data-label="核心资产与阶段">etrasimod（S1P 调节剂，III 期，溃疡性结肠炎，2023 年获批 Velsipity）；olorinab、APD418</td><td class="" data-label="领域 / 状态">免疫炎症 / 已完成（2022-03-11）</td><td class="" data-label="战略逻辑">用新冠疫苗现金补强炎症管线，etrasimod 为 Xeljanz 之后的下一代口服药</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2021-11-18</td><td class="" data-label="收购方 → 标的">Novo Nordisk → Dicerna Pharmaceuticals</td><td class="num" data-label="金额">$3.3B（equity value）</td><td class="" data-label="每股价格 / 溢价">$38.25/股；溢价 80%</td><td class="" data-label="核心资产与阶段">GalXC RNAi 平台；nedosiran（III 期，原发性高草酸尿症，2023 年获批 Rivfloza）；RG6346（II 期，慢性乙肝）</td><td class="" data-label="领域 / 状态">RNAi/肝脏代谢 / 已完成（2021-12）</td><td class="" data-label="战略逻辑">买入 RNAi 平台，把 Novo 版图从糖尿病扩展到肝脏与罕见病</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2021-08-03</td><td class="" data-label="收购方 → 标的">Sanofi → Translate Bio</td><td class="num" data-label="金额">$3.2B（equity value）</td><td class="" data-label="每股价格 / 溢价">$38/股；溢价 30%（较 60 日 VWAP 56%）</td><td class="" data-label="核心资产与阶段">MRT mRNA 平台；MRT5005（囊性纤维化 mRNA，临床阶段）；与 Sanofi 合作的 mRNA 疫苗管线</td><td class="" data-label="领域 / 状态">mRNA 平台 / 已完成（2021-09）</td><td class="" data-label="战略逻辑">新冠疫苗落后之后直接买断 mRNA 合作方，建设 Sanofi mRNA 卓越中心</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2021-02-01</td><td class="" data-label="收购方 → 标的">Horizon Therapeutics → Viela Bio</td><td class="num" data-label="金额">$3.05B（equity value；扣除现金后净额 $2.67B）</td><td class="" data-label="每股价格 / 溢价">$53/股；溢价约 53%</td><td class="" data-label="核心资产与阶段">Uplizna（已上市，NMOSD）；III 期（重症肌无力、IgG4 相关疾病）、II 期 VIB4920、VIB7734</td><td class="" data-label="领域 / 状态">自身免疫/罕见病 / 已完成（2021-03）</td><td class="" data-label="战略逻辑">买入已上市罕见病药 Uplizna 及自身免疫管线，扩张罕见病组合</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2021-08-23</td><td class="" data-label="收购方 → 标的">Pfizer → Trillium Therapeutics</td><td class="num" data-label="金额">$2.26B（equity value；交割时实际支付约 $2.22B）</td><td class="" data-label="每股价格 / 溢价">$18.50/股；较 60 日 VWAP 溢价 118%</td><td class="" data-label="核心资产与阶段">TTI-622、TTI-621（SIRPα-Fc 融合蛋白，CD47 通路），Ib/II 期，血液肿瘤</td><td class="" data-label="领域 / 状态">肿瘤（血液） / 已完成（2021-11-17）</td><td class="" data-label="战略逻辑">补强血液肿瘤管线，押注 CD47/SIRPα 新兴免疫检查点</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2021-03-04</td><td class="" data-label="收购方 → 标的">Amgen → Five Prime Therapeutics</td><td class="num" data-label="金额">$1.9B（equity value）</td><td class="" data-label="每股价格 / 溢价">$38/股；溢价约 78–79%</td><td class="" data-label="核心资产与阶段">bemarituzumab（首创 anti-FGFR2b 抗体，II 期积极、III 期就绪，胃癌）</td><td class="" data-label="领域 / 状态">肿瘤（胃癌） / 已完成（2021-04-16）</td><td class="" data-label="战略逻辑">买入后期首创胃癌资产补强肿瘤管线</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2021-09-08</td><td class="" data-label="收购方 → 标的">Sanofi → Kadmon Holdings</td><td class="num" data-label="金额">$1.9B（equity value）</td><td class="" data-label="每股价格 / 溢价">$9.50/股；溢价 79%（较 60 日 VWAP 约 113%）</td><td class="" data-label="核心资产与阶段">Rezurock（belumosudil，ROCK2 抑制剂，2021 年 7 月获批，慢性 GVHD）；系统性硬化症 II 期</td><td class="" data-label="领域 / 状态">移植/免疫 / 已完成（2021-11）</td><td class="" data-label="战略逻辑">买入刚获批的首创移植药物，立即充实移植业务</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 Merck–Pandion $1.85B；第 12 名 MorphoSys–Constellation $1.7B。其后 Bayer–Vividion 首付仅 $1.5B（总额 $2.0B）、Sanofi–Kymab 首付 $1.1B、Amgen–Teneobio 首付 $0.9B（总额 $2.5B）、Novartis–Gyroscope 首付 $0.8B（总额 $1.5B）——按总额口径 Teneobio 与 Vividion 会进前 10，见 §10 口径争议。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> Fierce Pharma Top 10 2021（合计&quot;略低于 $53B&quot;）<a href="https://www.fiercepharma.com/special-report/top-10-biopharma-m-a-deals-2021" target="_blank" rel="noopener">https://www.fiercepharma.com/special-report/top-10-biopharma-m-a-deals-2021</a> ；PharmaShots Top 20 <a href="https://pharmashots.com/8420/top-20-biopharma-ma-of-2021-by-total-deal-value/" target="_blank" rel="noopener">https://pharmashots.com/8420/top-20-biopharma-ma-of-2021-by-total-deal-value/</a> ；各笔 SEC 8-K/新闻稿见 deals.json。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2021 年最大授权/合作（对比，不计入 M&amp;A）：</strong> Genentech（Roche）–Adaptimmune，2021-09-07 宣布，Nature 测算总额 $3.65B（首付仅 $1.5 亿 + 5 年内另付 $1.5 亿 + 超 $30 亿里程碑），合作开发至多 5 个靶点的现货型同种异体 T 细胞疗法。<strong>该合作已于 2024 年被 Genentech 终止</strong>，Adaptimmune 仅收到首付与 $3,500 万里程碑——$3.65B 是纸面总额。按首付口径，2021 年最大授权首付是 BeiGene–Novartis tislelizumab（$6.5 亿首付，2021-01）。</p></div>
+</section>
+
+<section id="y2022" class="reveal">
+  <h2 class="sec">2022 年 Top 10</h2>
+  <p class="sec-sub">预付/股权价值口径，不含 CVR/里程碑；合计约 $61.4B</p>
+  <p>2022 年是&quot;一笔撑起一年&quot;：Amgen–Horizon $27.8B 占 Top 10 总额的 45%，其余 9 笔合计仅 $33.6B。高利率与 IRA 不确定性压住了整体交易量，但优质后期资产的溢价依然极高（Turning Point 122%、ChemoCentryx 116%、Imago 107%）。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2022"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2022-12-12</td><td class="" data-label="收购方 → 标的">Amgen → Horizon Therapeutics</td><td class="num" data-label="金额">$27.8B（equity value；EV 约 $28.3B）</td><td class="" data-label="每股价格 / 溢价">$116.50/股；较 12 月 9 日收盘价溢价约 19.7%，较洽谈披露前收盘价溢价约 48%</td><td class="" data-label="核心资产与阶段">Tepezza（已上市，甲状腺眼病）、Krystexxa（已上市，慢性痛风）、Uplizna（已上市，NMOSD）+ 20 多个在研项目</td><td class="" data-label="领域 / 状态">罕见病/自身免疫 / 已完成（2023-10，FTC 和解后）</td><td class="" data-label="战略逻辑">一举买入 12 个已上市药的罕见病现金流，对冲 Enbrel 等专利悬崖</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2022-05-10</td><td class="" data-label="收购方 → 标的">Pfizer → Biohaven Pharmaceuticals</td><td class="num" data-label="金额">$11.6B（equity value）</td><td class="" data-label="每股价格 / 溢价">$148.50/股 + 每股 0.5 股分拆出的 New Biohaven；较 3 个月 VWAP 溢价约 33%</td><td class="" data-label="核心资产与阶段">Nurtec ODT（已上市，偏头痛）及整个 CGRP 管线；非 CGRP 管线分拆留给 New Biohaven</td><td class="" data-label="领域 / 状态">神经/偏头痛 / 已完成（2022-10-03）</td><td class="" data-label="战略逻辑">把 2021 年的 CGRP 境外合作升级为全资收购，锁定偏头痛重磅品类</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2022-08-08</td><td class="" data-label="收购方 → 标的">Pfizer → Global Blood Therapeutics（GBT）</td><td class="num" data-label="金额">$5.4B（仅披露 EV，按 EV 计入）</td><td class="" data-label="每股价格 / 溢价">$68.50/股；较传闻前股价溢价约 102%</td><td class="" data-label="核心资产与阶段">Oxbryta（已上市，镰状细胞病）；inclacumab（III 期）、GBT601（II/III 期）</td><td class="" data-label="领域 / 状态">罕见血液病 / 已完成（2022-10-05）</td><td class="" data-label="战略逻辑">补强罕见血液病，获得已上市的 SCD 基石产品。<strong>事后注：Oxbryta 于 2024 年 9 月被 Pfizer 全球撤市</strong></td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2022-06-03</td><td class="" data-label="收购方 → 标的">BMS → Turning Point Therapeutics</td><td class="num" data-label="金额">$4.1B（equity value）</td><td class="" data-label="每股价格 / 溢价">$76/股；溢价 122%</td><td class="" data-label="核心资产与阶段">repotrectinib（下一代 ROS1/NTRK TKI，注册性 II 期；2023 年 11 月获批 Augtyro）</td><td class="" data-label="领域 / 状态">肿瘤（精准肿瘤） / 已完成（2022-08）</td><td class="" data-label="战略逻辑">补强精准肿瘤，押注潜在同类最优 ROS1 抑制剂</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2022-08-04</td><td class="" data-label="收购方 → 标的">Amgen → ChemoCentryx</td><td class="num" data-label="金额">$3.7B（EV；新闻稿标题约数 $4B）</td><td class="" data-label="每股价格 / 溢价">$52/股；溢价 116%</td><td class="" data-label="核心资产与阶段">TAVNEOS（avacopan，已上市，ANCA 相关血管炎）；早期炎症管线</td><td class="" data-label="领域 / 状态">自身免疫/肾病 / 已完成（2022-10-20）</td><td class="" data-label="战略逻辑">补强炎症与肾病组合，获得首创口服补体药物</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2022-05-31</td><td class="" data-label="收购方 → 标的">GSK → Affinivax</td><td class="num" data-label="金额">$2.1B 首付，最高 $3.3B（含 2 笔各 $0.6B 里程碑）</td><td class="" data-label="每股价格 / 溢价">私有公司，无每股/溢价</td><td class="" data-label="核心资产与阶段">AFX3772（24 价肺炎球菌疫苗候选，II 期，MAPS 平台）+ 30 价以上临床前候选</td><td class="" data-label="领域 / 状态">疫苗 / 已完成（2022-08-16）</td><td class="" data-label="战略逻辑">分拆消费者健康业务前加码疫苗，用 MAPS 平台做更高价肺炎球菌疫苗</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2022-04-13</td><td class="" data-label="收购方 → 标的">GSK → Sierra Oncology</td><td class="num" data-label="金额">$1.9B（equity value）</td><td class="" data-label="每股价格 / 溢价">$55/股；溢价约 39%（较 30 日 VWAP 约 63%）</td><td class="" data-label="核心资产与阶段">momelotinib（JAK1/2 + ACVR1，骨髓纤维化，III 期 MOMENTUM 阳性；2023 年 9 月获批 Ojjaara）</td><td class="" data-label="领域 / 状态">肿瘤（血液） / 已完成（2022-07-01）</td><td class="" data-label="战略逻辑">补强血液学特药，获得可解决贫血问题的差异化骨髓纤维化药物</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2022-01-19</td><td class="" data-label="收购方 → 标的">UCB → Zogenix</td><td class="num" data-label="金额">$1.76B 首付，最高约 $1.9B（含 $2/股 CVR）</td><td class="" data-label="每股价格 / 溢价">$26/股 + $2 CVR；首付溢价为 30 日 VWAP 的 72%</td><td class="" data-label="核心资产与阶段">FINTEPLA（已上市，Dravet 综合征）；LGS 适应症在研</td><td class="" data-label="领域 / 状态">神经/罕见癫痫 / 已完成（2022-03-07）</td><td class="" data-label="战略逻辑">巩固癫痫龙头地位，买入已上市罕见癫痫药 + 适应症扩展期权</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2022-10-23</td><td class="" data-label="收购方 → 标的">Sumitovant / 住友制药 → Myovant Sciences（剩余股份）</td><td class="num" data-label="金额">$1.7B（剩余 48% 股份对价；公司整体价值 $2.9B）</td><td class="" data-label="每股价格 / 溢价">$27/股；溢价约 50%</td><td class="" data-label="核心资产与阶段">Orgovyx（已上市，前列腺癌）、Myfembree（已上市，子宫肌瘤/子宫内膜异位症）</td><td class="" data-label="领域 / 状态">肿瘤（前列腺癌）+ 妇科 / 已完成（2023-03-10）</td><td class="" data-label="战略逻辑">将持股过半的妇科/前列腺癌资产全资收回</td></tr><tr><td class="num" data-label="#">10</td><td class="" data-label="宣布日期">2022-11-21</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Imago BioSciences</td><td class="num" data-label="金额">$1.35B（equity value）</td><td class="" data-label="每股价格 / 溢价">$36/股；溢价约 107%</td><td class="" data-label="核心资产与阶段">bomedemstat（口服 LSD1 抑制剂，II 期，骨髓增殖性肿瘤）</td><td class="" data-label="领域 / 状态">肿瘤（血液） / 已完成（2023-01-11）</td><td class="" data-label="战略逻辑">扩充血液学管线，押注 LSD1 机制作为 JAK 抑制剂之外的 MPN 路径</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 Novo Nordisk–Forma Therapeutics $1.1B。口径敏感性：若把业务线/子公司出售也算进来，Takeda–Nimbus Lakshmi（$4.0B 首付，最高 $6.0B，单资产子公司）会排第 5，Biocon–Viatris 生物类似药业务（交割时 $3.0B）会排第 7——主榜按整家公司口径不计入。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> HBM Biopharma M&amp;A Report 2022 <a href="https://hbmpartners.com/system/files/files/news/hbmpartners-m-and-a-report/HBM-Biopharma-M-A-Report-2022.pdf" target="_blank" rel="noopener">https://hbmpartners.com/system/files/files/news/hbmpartners-m-and-a-report/HBM-Biopharma-M-A-Report-2022.pdf</a> ；EY Firepower 2023；各笔 SEC 8-K 见 deals.json。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2022 年最大授权/合作（对比）：</strong> Sanofi–IGM Biosciences，2022-03-29，最高约 $6.27B（<strong>首付仅 $1.5 亿</strong>），合作开发 IgM 抗体激动剂（3 个肿瘤靶点 + 3 个免疫/炎症靶点）；第二名 Poseida–Roche 最高约 $6.22B（同种异体 CAR-T）。另有 Summit–Akeso ivonescimab 授权（2022-12-06，最高 $5.0B，首付 $5 亿）。按最高总价算，IGM–Sanofi 超过主榜除前两名外的所有并购；按首付算则远小于任何一笔 Top 10 并购。</p></div>
+</section>
+
+<section id="y2023" class="reveal">
+  <h2 class="sec">2023 年 Top 10</h2>
+  <p class="sec-sub">预付/股权价值口径，不含 CVR/里程碑；合计 $115.8B</p>
+  <p>2023 年是六年中的第一个峰值：Top 10 合计 $115.8B，几乎是 2022 年的两倍。Pfizer–Seagen $43B 一家占 37%。神经科学爆发（Karuna、Cerevel、Reata 三笔进前 10），TL1A 成为最热靶点（Merck–Prometheus $10.8B、Roche–Telavant $7.1B 先后争夺），ADC 继续领跑（Seagen、ImmunoGen），放射性药物首次进前 10（RayzeBio）。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2023"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2023-03-13</td><td class="" data-label="收购方 → 标的">Pfizer → Seagen</td><td class="num" data-label="金额">$43.0B（企业价值 EV，非股权价值口径）</td><td class="" data-label="每股价格 / 溢价">$229/股；溢价 33%</td><td class="" data-label="核心资产与阶段">Adcetris、Padcev、Tivdak（均为已上市 ADC）+ Tukysa；另有 ADC 在研管线</td><td class="" data-label="领域 / 状态">肿瘤 / 已完成（2023-12-14，FTC 审查后让渡 Bavencio 美国权益才放行）</td><td class="" data-label="战略逻辑">用新冠收入转化的现金买下 ADC 龙头，对冲专利悬崖，目标 2030 年 Seagen 贡献风险调整后收入 &gt;$100 亿</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2023-12-22</td><td class="" data-label="收购方 → 标的">BMS → Karuna Therapeutics</td><td class="num" data-label="金额">$14.0B（equity value；扣除现金后约 $12.7B）</td><td class="" data-label="每股价格 / 溢价">$330/股；溢价 53%</td><td class="" data-label="核心资产与阶段">KarXT（M1/M4 毒蕈碱激动剂，NDA 已递交，PDUFA 2024-09-26；2024 年 9 月获批 Cobenfy，50 年来精神分裂症首个新机制）</td><td class="" data-label="领域 / 状态">神经/精神 / 已完成（2024-03-18）</td><td class="" data-label="战略逻辑">在 Opdivo/Eliquis 专利悬崖前锁定潜在重磅、首创机制的抗精神病药</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2023-04-16</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Prometheus Biosciences</td><td class="num" data-label="金额">$10.8B（equity value）</td><td class="" data-label="每股价格 / 溢价">$200/股；溢价约 75%</td><td class="" data-label="核心资产与阶段">PRA023/tulisokibart（抗 TL1A 单抗，II 期阳性，III 期就绪）；精准医疗平台</td><td class="" data-label="领域 / 状态">免疫/IBD / 已完成（2023-06-16）</td><td class="" data-label="战略逻辑">在 Keytruda 专利悬崖前抢下最热门的 TL1A 靶点（竞购 Seagen 失利后的转向）</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2023-11-30</td><td class="" data-label="收购方 → 标的">AbbVie → ImmunoGen</td><td class="num" data-label="金额">$10.1B（equity value）</td><td class="" data-label="每股价格 / 溢价">$31.26/股；溢价 95%</td><td class="" data-label="核心资产与阶段">Elahere（FRα ADC，2022 年 11 月加速批准，2024 年 3 月完全批准，铂耐药卵巢癌）；IMGN-151（I 期）</td><td class="" data-label="领域 / 状态">肿瘤（实体瘤） / 已完成（2024-02-12）</td><td class="" data-label="战略逻辑">以一个已上市 ADC 一举进入实体瘤市场，对冲 Humira 生物类似药冲击</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2023-12-06</td><td class="" data-label="收购方 → 标的">AbbVie → Cerevel Therapeutics</td><td class="num" data-label="金额">$8.7B（equity value）</td><td class="" data-label="每股价格 / 溢价">$45/股；较当日收盘溢价约 22%（消息提前泄露推高股价）</td><td class="" data-label="核心资产与阶段">emraclidine（M4 PAM，II 期，精神分裂症）；tavapadon（D1/D5 激动剂，帕金森病 III 期）</td><td class="" data-label="领域 / 状态">神经/精神 / 已完成（2024-08-01）</td><td class="" data-label="战略逻辑">一周内第二笔大收购，与 Karuna 案同押毒蕈碱机制。<strong>事后注：emraclidine II 期于 2024 年 11 月失败；tavapadon 于 2026 年 9 月获批（Juvmo）</strong></td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2023-07-28</td><td class="" data-label="收购方 → 标的">Biogen → Reata Pharmaceuticals</td><td class="num" data-label="金额">$7.3B（equity value；个别来源称股东所得现金约 $6.6B，见 §10）</td><td class="" data-label="每股价格 / 溢价">$172.50/股；溢价 59%（竞价后从 $150 抬价）</td><td class="" data-label="核心资产与阶段">Skyclarys（已上市，首个 Friedreich 共济失调治疗药）；cemdomespib（II 期）</td><td class="" data-label="领域 / 状态">神经/罕见病 / 已完成（2023-09-26）</td><td class="" data-label="战略逻辑">Aduhelm 失利、Tecfidera 仿制药冲击后，买入已上市罕见病药</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2023-10-23</td><td class="" data-label="收购方 → 标的">Roche → Telavant Holdings</td><td class="num" data-label="金额">$7.1B 首付款（总价最高 $7.25B）</td><td class="" data-label="每股价格 / 溢价">不适用（非上市公司，Roivant 持股 75% + Pfizer 25% 的合资子公司）</td><td class="" data-label="核心资产与阶段">RVT-3101（抗 TL1A 单抗，IIb 期阳性，III 期就绪）；另获与 Pfizer 合作下一代 p40/TL1A 双抗的选择权</td><td class="" data-label="领域 / 状态">免疫/IBD / 已完成（2023-12-14）</td><td class="" data-label="战略逻辑">与 Merck–Prometheus 争夺同一 TL1A 赛道，快速推进 III 期</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2023-04-30</td><td class="" data-label="收购方 → 标的">Astellas → Iveric Bio</td><td class="num" data-label="金额">$5.9B（equity value）</td><td class="" data-label="每股价格 / 溢价">$40/股；较未受影响收盘价溢价 64%</td><td class="" data-label="核心资产与阶段">Izervay（补体 C5 抑制剂，PDUFA 2023-08-19，地图样萎缩；2023 年 8 月获批）</td><td class="" data-label="领域 / 状态">眼科 / 已完成（2023-07-11）</td><td class="" data-label="战略逻辑">围绕&quot;失明与再生&quot;主攻方向，一步建成世界级眼科业务</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2023-10-08</td><td class="" data-label="收购方 → 标的">BMS → Mirati Therapeutics</td><td class="num" data-label="金额">$4.8B（equity value；另每股 $12 CVR，合计最高 $5.8B）</td><td class="" data-label="每股价格 / 溢价">$58/股 + $12 CVR；较传闻前 30 日均价溢价 52%</td><td class="" data-label="核心资产与阶段">Krazati（KRAS G12C 抑制剂，已上市，NSCLC）；MRTX1719（PRMT5/MTA，I 期）；MRTX1133（KRAS G12D，I 期）</td><td class="" data-label="领域 / 状态">肿瘤 / 已完成（2024-01）</td><td class="" data-label="战略逻辑">补强肿瘤管线，获得已上市肺癌药 + KRAS 后续管线</td></tr><tr><td class="num" data-label="#">10</td><td class="" data-label="宣布日期">2023-12-26</td><td class="" data-label="收购方 → 标的">BMS → RayzeBio</td><td class="num" data-label="金额">$4.1B（equity value）</td><td class="" data-label="每股价格 / 溢价">$62.50/股；溢价 104%</td><td class="" data-label="核心资产与阶段">RYZ101（锕-225 放射性药物，靶向 SSTR，胃肠胰神经内分泌肿瘤，III 期就绪）；在建印第安纳生产基地</td><td class="" data-label="领域 / 状态">肿瘤（放射性药物） / 已完成（2024-02-26）</td><td class="" data-label="战略逻辑">BMS 年内第三笔收购，卡位放射性药物赛道并获得自有产能</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 Novartis–Chinook $3.2B 首付（+$0.3B CVR = 最高 $3.5B）。若把 Mirati 的 $1.0B CVR 与 Telavant 的 $0.15B 里程碑也计入，Top 10 合计约 $117.0B，排名不变。<strong>买方集中度：</strong> BMS 独占 3 笔（合计 $22.9B），AbbVie 2 笔（合计 $18.8B）。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> Fierce Pharma Top 10 2023（合计 $115.8B）<a href="https://www.fiercepharma.com/special-reports/top-10-biopharma-ma-deals-2023" target="_blank" rel="noopener">https://www.fiercepharma.com/special-reports/top-10-biopharma-ma-deals-2023</a> ；Hardman &amp; Co Review of 2023；EY Firepower 2024（2023 全年 M&amp;A 总额 $213B，平均溢价 77%）；各笔 SEC 8-K 见 deals.json。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2023 年最大授权/合作（对比）：</strong> ① Merck–Daiichi Sankyo DXd ADC 合作，2023-10-20，<strong>首付款 $4.0B</strong> + 24 个月内 $1.5B 延续付款 + 最高 $16.5B 销售里程碑 = <strong>总潜在对价最高 $22.0B</strong>（3 个 DXd ADC：HER3-DXd、I-DXd、B7-H3、R-DXd）。仅首付款就接近 Top 10 门槛（RayzeBio $4.1B）；总潜在价值超过除 Seagen 外全部 M&amp;A 单笔。② BMS–SystImmune 双抗 ADC（BL-B01D1，EGFR×HER3），2023-12-11，总潜在价值 $8.4B（首付款 $8 亿）。</p></div>
+</section>
+
+<section id="y2024" class="reveal">
+  <h2 class="sec">2024 年 Top 10</h2>
+  <p class="sec-sub">新闻稿 headline 总额口径；合计 $44.4B</p>
+  <p>2024 年是六年谷底：Top 10 合计仅 $44.4B，不到 2023 年的四成；<strong>治疗性生物制药收购无一超过 $5B</strong>（IQVIA 结论），最大一笔是 CDMO Catalent。没有 $10B+ 的药物交易，全年 10 笔合计还不到 2023 年 Seagen 一笔的规模。高利率、IRA 药价谈判与 FTC 审查三重压制下，大药企转向小额补强。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2024"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2024-02-05</td><td class="" data-label="收购方 → 标的">Novo Holdings → Catalent ⚠️非药物资产（CDMO）</td><td class="num" data-label="金额">$16.5B（企业价值 EV；股权价值约 $11.5B）</td><td class="" data-label="每股价格 / 溢价">$63.50/股；溢价 16.5%（较 60 日 VWAP 47.5%）</td><td class="" data-label="核心资产与阶段">全球 CDMO，50+ 生产基地（生物药、无菌灌装、口服制剂）；无单一药物资产</td><td class="" data-label="领域 / 状态">CDMO/制造 / 已完成（2024-12-18）</td><td class="" data-label="战略逻辑">为 Novo Nordisk 的 GLP-1 药物（Wegovy 等）锁定灌装产能，解决供应瓶颈。Novo Nordisk 随后以 $11B 从 Novo Holdings 收购其中 3 个灌装工厂（单独交易）</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2024-04-10</td><td class="" data-label="收购方 → 标的">Vertex → Alpine Immune Sciences</td><td class="num" data-label="金额">$4.9B（equity value；扣除现金净额约 $4.6B）</td><td class="" data-label="每股价格 / 溢价">$65/股；溢价约 67%</td><td class="" data-label="核心资产与阶段">povetacicept（BAFF/APRIL 双重拮抗剂，IgA 肾病 II 期完成、III 期就绪）</td><td class="" data-label="领域 / 状态">免疫/肾病 / 已完成（2024-05-20）</td><td class="" data-label="战略逻辑">Vertex 最大一笔收购，切入免疫学，对冲囊性纤维化业务集中度</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2024-02-12</td><td class="" data-label="收购方 → 标的">Gilead → CymaBay Therapeutics</td><td class="num" data-label="金额">$4.3B（equity value）</td><td class="" data-label="每股价格 / 溢价">$32.50/股；溢价 27%</td><td class="" data-label="核心资产与阶段">seladelpar（PPARδ 激动剂，PBC，NDA 已递交、优先审评；2024 年 8 月获批 Livdelzi）</td><td class="" data-label="领域 / 状态">肝病/罕见病 / 已完成（2024-03-22）</td><td class="" data-label="战略逻辑">补强 Gilead 20 余年的肝病版图，获得接近获批的 PBC 药物</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2024-07-08</td><td class="" data-label="收购方 → 标的">Eli Lilly → Morphic Holding</td><td class="num" data-label="金额">$3.2B（equity value）</td><td class="" data-label="每股价格 / 溢价">$57/股；溢价约 79%（较 30 日 VWAP 87.2%）</td><td class="" data-label="核心资产与阶段">MORF-057（口服 α4β7 整合素小分子，IBD，II 期）；临床前整合素管线</td><td class="" data-label="领域 / 状态">免疫/胃肠 / 已完成（2024-08-16）</td><td class="" data-label="战略逻辑">为免疫学管线补进口服整合素机制，提供可替代注射给药的口服 IBD 选择</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2024-05-29</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ EyeBio</td><td class="num" data-label="金额">最高 $3.0B（$1.3B 首付 + 最高 $1.7B 里程碑）</td><td class="" data-label="每股价格 / 溢价">私有公司，无每股/溢价</td><td class="" data-label="核心资产与阶段">Restoret/EYE103（四价三特异性 Wnt 激动剂抗体，DME/nAMD，Ib/IIa 阳性，IIb/III 期就绪）</td><td class="" data-label="领域 / 状态">眼科 / 已完成（2024-07-12）</td><td class="" data-label="战略逻辑">Merck 重返眼科，以 Wnt 通路新生物学实现差异化</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2024-02-05</td><td class="" data-label="收购方 → 标的">Novartis → MorphoSys</td><td class="num" data-label="金额">€2.7B，约 $2.9B（equity value）</td><td class="" data-label="每股价格 / 溢价">€68/股；较传闻前 1 个月 VWAP 溢价 94%</td><td class="" data-label="核心资产与阶段">pelabresib（BET 抑制剂，III 期，骨髓纤维化）；tulmimetostat（EZH1/EZH2，早期临床）</td><td class="" data-label="领域 / 状态">肿瘤（血液） / 已完成（2024-05-23 要约结算）</td><td class="" data-label="战略逻辑">补强肿瘤管线后期资产，获得骨髓纤维化潜在变革性疗法</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2024-10-14</td><td class="" data-label="收购方 → 标的">Lundbeck → Longboard Pharmaceuticals</td><td class="num" data-label="金额">$2.6B（equity value；扣除现金净额约 $2.5B）</td><td class="" data-label="每股价格 / 溢价">$60/股；溢价 54.2%</td><td class="" data-label="核心资产与阶段">bexicaserin（5-HT2C 超级激动剂，DEE 癫痫，III 期已启动；预计 2028 年上市，峰值 $15–20 亿）</td><td class="" data-label="领域 / 状态">神经/罕见病 / 已完成（2024-12-02）</td><td class="" data-label="战略逻辑">Lundbeck&quot;Focused Innovator&quot;战略下最大手笔，押注神经罕见病后期资产</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2024-04-29</td><td class="" data-label="收购方 → 标的">小野制药（ONO）→ Deciphera Pharmaceuticals</td><td class="num" data-label="金额">$2.4B（equity value）</td><td class="" data-label="每股价格 / 溢价">$25.60/股；溢价 74.7%</td><td class="" data-label="核心资产与阶段">QINLOCK（已上市，GIST）；vimseltinib（CSF1R 抑制剂，III 期 TGCT；2025 年 2 月获批 Romvimza）</td><td class="" data-label="领域 / 状态">肿瘤 / 已完成（2024-06-11）</td><td class="" data-label="战略逻辑">一次性获得美国/欧洲商业团队与上市产品，加速全球化与肿瘤布局</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2024-03-19</td><td class="" data-label="收购方 → 标的">AstraZeneca → Fusion Pharmaceuticals</td><td class="num" data-label="金额">$2.4B 含 CVR（$2.0B 首付 + 约 $0.4B CVR）</td><td class="" data-label="每股价格 / 溢价">$21/股 + $3 CVR；首付溢价 97%（含 CVR 总价溢价 126%）</td><td class="" data-label="核心资产与阶段">FPI-2265（锕-225 PSMA 放射性偶联物，II 期，mCRPC）；加拿大/美国研发与生产设施</td><td class="" data-label="领域 / 状态">肿瘤（放射性药物） / 已完成（2024-06-04）</td><td class="" data-label="战略逻辑">继 Gracell 后继续加码肿瘤新 modality，抢占 PSMA 放射性偶联物赛道</td></tr><tr><td class="num" data-label="#">10</td><td class="" data-label="宣布日期">2024-01-23</td><td class="" data-label="收购方 → 标的">Sanofi → Inhibrx（INBRX-101 资产交易）</td><td class="num" data-label="金额">$2.2B（aggregate transaction value；$30/股 + $5 CVR + 承担债务）</td><td class="" data-label="每股价格 / 溢价">$30 现金 + $5 CVR + 0.25 股新 Inhibrx 股票；溢价未披露</td><td class="" data-label="核心资产与阶段">INBRX-101（优化重组 α-1 抗胰蛋白酶，AATD，注册性试验阶段）</td><td class="" data-label="领域 / 状态">罕见病 / 已完成（2024-05-30）</td><td class="" data-label="战略逻辑"><strong>结构特殊</strong>：非整家收购——非 101 资产分拆为新上市公司 Inhibrx Biosciences，Sanofi 注资 $2 亿并保留 8% 股权</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 J&amp;J–Ambrx $2.0B（ADC ARX517，I/II 期，mCRPC）。其后 Genmab–ProfoundBio 约 $1.8B、Biogen–Human Immunology Biosciences 最高 $1.8B、Novartis–Mariana Oncology 最高 $1.75B、Roche–Poseida 约 $1.5B。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> EY Beyond Borders 2025；IQVIA Pharma Deals Review 2024；各笔 SEC 8-K 见 deals.json。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2024 年最大授权/合作（对比）：</strong> Arrowhead → Sarepta，2024-11-26，潜在总额约 <strong>$11.4B</strong>（交割时到账 $8.25 亿：$5 亿现金 + $3.25 亿股权投资；另 $2.5 亿分 5 年支付 + $3 亿近期里程碑 + 最高约 $100 亿未来里程碑），TRiM RNAi 平台多个罕见遗传病项目。其 headline 总额超过 2024 年除 Catalent 外的全部 M&amp;A，但实际到账首付仅 $8.25 亿——这正是授权交易与并购不可直接比较的原因。</p></div>
+</section>
+
+<section id="y2025" class="reveal">
+  <h2 class="sec">2025 年 Top 10</h2>
+  <p class="sec-sub">最高值口径，现金+CVR 上限；合计 $87.2B</p>
+  <p>2025 年回暖：Top 10 合计 $87.2B，$10B+ 交易 4 笔。神经科学登顶（J&amp;J–Intra-Cellular $14.6B 为全年最大），代谢/肥胖成为新主题（Pfizer–Metsera 竞价战、Novo–Akero FGF21），RNA 递送平台受追捧（Novartis–Avidity $12.0B）。但肿瘤占比跌至六年最低的 20%。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2025"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2025-01-13</td><td class="" data-label="收购方 → 标的">Johnson &amp; Johnson → Intra-Cellular Therapies</td><td class="num" data-label="金额">$14.6B（equity value，全现金）</td><td class="" data-label="每股价格 / 溢价">$132/股；溢价约 39%</td><td class="" data-label="核心资产与阶段">CAPLYTA（lumateperone，已上市，精神分裂症及双相抑郁；MDD 辅助治疗 sNDA 已递交）；ITI-1284（II 期）</td><td class="" data-label="领域 / 状态">中枢神经/精神 / 已完成（2025-04-02）</td><td class="" data-label="战略逻辑">J&amp;J 两年来行业最大一单，重押神经科学，买入已上市、专利期至 2040 年左右的重磅精神科产品</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2025-10-26</td><td class="" data-label="收购方 → 标的">Novartis → Avidity Biosciences</td><td class="num" data-label="金额">$12.0B（equity value；EV 约 $11B）</td><td class="" data-label="每股价格 / 溢价">$72/股；溢价 46%</td><td class="" data-label="核心资产与阶段">AOC 抗体-寡核苷酸偶联物平台 + 3 个后期项目：del-zota（DMD44，pre-BLA）、del-desiran（DM1，III 期）、del-brax（FSHD，III 期）</td><td class="" data-label="领域 / 状态">神经肌肉/罕见病、RNA / 已完成（2026-02-27）</td><td class="" data-label="战略逻辑">Novartis 十余年来最大收购，买入肌肉靶向 RNA 递送平台及三个临近上市的罕见神经肌肉资产</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2025-07-09</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Verona Pharma</td><td class="num" data-label="金额">$10.0B（total transaction value，全现金）</td><td class="" data-label="每股价格 / 溢价">$107/ADS（每 ADS=8 股）；溢价约 23%</td><td class="" data-label="核心资产与阶段">Ohtuvayre（ensifentrine，PDE3/4 双重抑制剂，已上市，COPD 维持治疗，首创机制）</td><td class="" data-label="领域 / 状态">呼吸/心肺 / 已完成（2025-10-07）</td><td class="" data-label="战略逻辑">Keytruda 专利悬崖前买入已上市、可立即贡献收入的 COPD 重磅产品</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2025-09-22</td><td class="" data-label="收购方 → 标的">Pfizer → Metsera</td><td class="num" data-label="金额">最高约 $10.0B（最终条款；初始宣布仅 $7.3B）</td><td class="" data-label="每股价格 / 溢价">最终 $65.60/股现金（EV 约 $7.0B）+ CVR 最高 $20.65/股 = $86.25/股</td><td class="" data-label="核心资产与阶段">MET-097i（每月一次 GLP-1，II 期）、MET-233i（每月一次 amylin 类似物）及口服项目，共 4 个临床阶段项目</td><td class="" data-label="领域 / 状态">肥胖/心血管代谢 / 已完成（2025-11-13）</td><td class="" data-label="战略逻辑">Pfizer 多次自研减肥药失败后，以竞价战高价买入差异化每月一次 GLP-1 管线，强行挤进 GLP-1 赛道。Novo Nordisk 介入竞价后价格从 $47.50 抬至 $65.60</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2025-06-02</td><td class="" data-label="收购方 → 标的">Sanofi → Blueprint Medicines</td><td class="num" data-label="金额">最高 $9.5B（交割现金 $9.1B）</td><td class="" data-label="每股价格 / 溢价">$129/股现金，溢价 27%；另加 CVR（BLU-808 里程碑 $2+$4/股）</td><td class="" data-label="核心资产与阶段">Ayvakit（avapritinib，已上市，系统性肥大细胞增多症唯一获批药及 GIST）；elenestinib（III 期）、BLU-808（II 期）</td><td class="" data-label="领域 / 状态">罕见免疫学（兼肿瘤 GIST） / 已完成（2025-07）</td><td class="" data-label="战略逻辑">Sanofi 七年来最大交易，买入罕见免疫学中快速增长的已上市产品及 KIT 靶向管线，对冲 Dupixent 依赖</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2025-11-14</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Cidara Therapeutics</td><td class="num" data-label="金额">$9.2B（total transaction value，全现金）</td><td class="" data-label="每股价格 / 溢价">$221.50/股；溢价 109%</td><td class="" data-label="核心资产与阶段">CD388（III 期，长效广谱流感预防用药，FDA 突破性疗法认定；单剂保护可达 24 周）</td><td class="" data-label="领域 / 状态">感染/抗病毒 / 已完成（2026-01-07）</td><td class="" data-label="战略逻辑">Merck 年内第二笔近百亿收购，押注&quot;通用流感预防&quot;潜在 &gt;$50 亿市场，分散 Keytruda 悬崖风险</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2025-09-29</td><td class="" data-label="收购方 → 标的">Genmab → Merus</td><td class="num" data-label="金额">$8.0B（transaction value，全现金）</td><td class="" data-label="每股价格 / 溢价">$97/股；溢价 41%</td><td class="" data-label="核心资产与阶段">petosemtamab（EGFR×LGR5 双特异性抗体，III 期，头颈鳞癌，FDA 突破性疗法认定）；多特异性抗体平台</td><td class="" data-label="领域 / 状态">肿瘤 / 已完成（2025-12-30）</td><td class="" data-label="战略逻辑">Genmab 史上最大收购，从合作分成转向全资拥有，买入后期肿瘤重磅资产</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2025-10-09</td><td class="" data-label="收购方 → 标的">Novo Nordisk → Akero Therapeutics</td><td class="num" data-label="金额">最高 $5.2B（交割现金 $4.7B）</td><td class="" data-label="每股价格 / 溢价">$54/股现金 + $6 CVR（EFX 获批用于 MASH 代偿性肝硬化）；溢价 16%（较传闻前收盘价 57%）</td><td class="" data-label="核心资产与阶段">efruxifermin（EFX，FGF21 类似物，III 期，MASH F2–F4）</td><td class="" data-label="领域 / 状态">代谢/肝病（MASH） / 已完成（2025-12-09）</td><td class="" data-label="战略逻辑">Novo 在 GLP-1 之外补强 MASH，与 Roche–89bio 形成 FGF21 赛道对决；EFX 是唯一在 II 期显示 F4 肝硬化纤维化显著逆转的药物</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2025-12-19</td><td class="" data-label="收购方 → 标的">BioMarin → Amicus Therapeutics</td><td class="num" data-label="金额">$4.8B（total equity value，全现金）</td><td class="" data-label="每股价格 / 溢价">$14.50/股；溢价 33%（较 30 日 VWAP 46%）</td><td class="" data-label="核心资产与阶段">Galafold（已上市，Fabry 病）+ Pombiliti + Opfolda（已上市，Pompe 病）；DMX-200（III 期）</td><td class="" data-label="领域 / 状态">罕见病 / 已完成（2026-04-27）</td><td class="" data-label="战略逻辑">BioMarin 史上最大收购，买入两个已上市、各自峰值有望达 $10 亿的罕见病产品，立即增厚收入</td></tr><tr><td class="num" data-label="#">10</td><td class="" data-label="宣布日期">2025-04-28</td><td class="" data-label="收购方 → 标的">Merck KGaA（德国默克）→ SpringWorks Therapeutics</td><td class="num" data-label="金额">$3.9B（equity value；EV $3.4B）</td><td class="" data-label="每股价格 / 溢价">$47/股；溢价 26%（较传闻前 20 日 VWAP）</td><td class="" data-label="核心资产与阶段">Ogsiveo（已上市，硬纤维瘤）+ Gomekli（已上市，NF1 相关丛状神经纤维瘤，2025 年 2 月获批）</td><td class="" data-label="领域 / 状态">罕见肿瘤 / 已完成（2025-07-01）</td><td class="" data-label="战略逻辑">为医疗保健业务买入两个已上市罕见肿瘤产品，立即贡献收入并扩大美国版图</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 Roche–89bio 最高 $3.5B（$2.4B 现金 + CVR）；第 12 名 Novartis–Anthos 最高 $3.1B（<strong>首付仅 $0.925B</strong>，不进前 10）；第 13 名 J&amp;J–Halda $3.05B 现金。其后 Lilly–Scorpion STX-478 最高 $2.5B（资产收购）、Sanofi–Dynavax $2.2B、AbbVie–Capstan 最高 $2.1B。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> BioBucks 年终 Top 10 2025 <a href="https://www.biobucks.co/research-hub/biopharma-ma-top-10-2025" target="_blank" rel="noopener">https://www.biobucks.co/research-hub/biopharma-ma-top-10-2025</a> ；BioXconomy Top 10 2025 <a href="https://www.bioxconomy.com/partnering/bioxconomy-s-top-10-m-a-deals-of-2025" target="_blank" rel="noopener">https://www.bioxconomy.com/partnering/bioxconomy-s-top-10-m-a-deals-of-2025</a> ；各笔 SEC 8-K 见 deals.json。<strong>注意：</strong> BioBucks 与 BioXconomy 的前 9 名与本表一致，但两者均漏了 12 月 19 日的 BioMarin–Amicus（成稿早），故其第 10 名误为 89bio。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2025 年最大授权/合作（对比）：</strong> ① BMS–BioNTech（BNT327），2025-06-02，<strong>首付款 $15 亿 + 非或有周年付款 $20 亿（2026–2028 年）+ 里程碑最高 $76 亿 = $111 亿</strong>，50:50 分担成本；BNT327 为 PD-L1×VEGF-A 双特异性抗体（III 期）。数字已核实无误。② GSK–恒瑞，2025-07-28，首付款 $5 亿 + 里程碑约 $120 亿 = 最高约 $125 亿（12 个项目，核心 HRS-9821 PDE3/4 抑制剂 COPD），按最高值计是 2025 年最大授权交易，但确定性现金仅 $5 亿。③ 阿斯利康–石药（CSPC），2025-06-13，首付款 $1.1 亿 + 里程碑约 $52 亿 = 最高约 $53 亿（AI 药物发现合作）。注意 AZ–CSPC 另有一笔 2026 年 1 月的肥胖症交易（最高 $185 亿），属 2026 年。</p></div>
+</section>
+
+<section id="y2026" class="reveal">
+  <h2 class="sec">2026 年 Top 10</h2>
+  <p class="sec-sub">预付/股权价值口径，不含 CVR/里程碑；合计约 $124.0B，截至 12 月 1 日</p>
+  <p>2026 年是六年新高：Top 10 合计约 $124.0B，前 6 名全部 ≥$10B。Sanofi–Insmed $41B 是 2023 年 Seagen 以来最大药企收购。肿瘤回升至 40%，免疫（Apogee）、罕见内分泌（Crinetics）、放射性药物（Lantheus）多点开花。<strong>注意：</strong> 2026 年 12 月剩余 30 天内若有新宣布的大额交易，本榜单需更新。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-2026"><colgroup><col style="width:4%"><col style="width:9%"><col style="width:16%"><col style="width:11%"><col style="width:15%"><col style="width:20%"><col style="width:11%"><col style="width:14%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">核心资产与阶段</th><th class="">领域 / 状态</th><th class="">战略逻辑</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2026-11-24</td><td class="" data-label="收购方 → 标的">Sanofi → Insmed</td><td class="num" data-label="金额">$41.0B（equity value）</td><td class="" data-label="每股价格 / 溢价">$175/股全现金；较前一日收盘价溢价约 17%，较消息泄露前未受影响收盘价溢价约 46%</td><td class="" data-label="核心资产与阶段">Brinsupri（brensocatib，已在美/欧/英/日获批）、Arikayce（已上市）；TPIP（吸入性 treprostinil，III 期）</td><td class="" data-label="领域 / 状态">呼吸/罕见病 / 进行中，预计 2027 年上半年完成</td><td class="" data-label="战略逻辑">Sanofi 以 2023 年以来最大一笔药企收购对冲 Dupixent 专利悬崖，一次性买入两款已上市呼吸罕见病产品 + III 期管线</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2026-05-22</td><td class="" data-label="收购方 → 标的">CVC / GBL 财团 → Recordati</td><td class="num" data-label="金额">$12.4B（equity value，约 €10.73B）</td><td class="" data-label="每股价格 / 溢价">€51.29/股现金；溢价约 12.9%（要约价 10 月上调至 €53/股，最终约 $12.8B）</td><td class="" data-label="核心资产与阶段">已上市专科药企，70+ 成熟产品；罕见病业务增长最快（2026 年前三季度罕见病收入 €9.28 亿，+18.7%），代表产品 Isturisa</td><td class="" data-label="领域 / 状态">专科/罕见病 / 已完成（2026-11-24 退市）</td><td class="" data-label="战略逻辑">PE 私有化接力：CVC 2018 年入主的旧基金到期退出，由新基金 + GBL 接盘，加大研发投入与并购</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2026-06-25</td><td class="" data-label="收购方 → 标的">Merck KGaA（德国默克）→ Bio-Techne ⚠️非药物资产（生命科学工具）</td><td class="num" data-label="金额">$11.3B（仅披露 EV）</td><td class="" data-label="每股价格 / 溢价">$73/股现金；较 1 个月 VWAP 溢价 36%</td><td class="" data-label="核心资产与阶段">生命科学工具/试剂与仪器（ProteinSimple、RNAscope 空间生物学等），已商业化</td><td class="" data-label="领域 / 状态">工具/诊断 / 进行中，预计 2026 年底或 2027 年初完成</td><td class="" data-label="战略逻辑">德国默克 2015 年收购 Sigma-Aldrich 以来最大生命科学交易，补强多组学、空间生物学与细胞基因治疗工具链</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2026-06-22</td><td class="" data-label="收购方 → 标的">AbbVie → Apogee Therapeutics</td><td class="num" data-label="金额">$10.9B（equity value；扣除现金后净投资约 $10.1B）</td><td class="" data-label="每股价格 / 溢价">$135.11/股；溢价约 49%</td><td class="" data-label="核心资产与阶段">zumilokibart（长效抗 IL-13 单抗，II 期阳性，III 期 2026 年内启动；特应性皮炎/哮喘/嗜酸性食管炎）+ APG273（I 期）</td><td class="" data-label="领域 / 状态">免疫/炎症 / 已完成（2026-09-03）</td><td class="" data-label="战略逻辑">为 Skyrizi/Rinvoq 之后再布局免疫接班资产，对标 Dupixent 的长效竞品（每 3–6 个月给药一次）</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2026-06-09</td><td class="" data-label="收购方 → 标的">GSK → Nuvalent</td><td class="num" data-label="金额">$10.6B（equity value；扣除现金后净投资约 $9.4B）</td><td class="" data-label="每股价格 / 溢价">$124/股；溢价 40%（较 30 日 VWAP 26%）</td><td class="" data-label="核心资产与阶段">zidesamtinib（ROS1 抑制剂，NDA 审评中）与 neladalkib（ALK 抑制剂，NDA 审评中）；<strong>两款药均在收购后获批</strong>：Jideytro 2026-07-22、Nelkarmi 2026-11-17</td><td class="" data-label="领域 / 状态">肿瘤（精准肿瘤） / 已完成（2026-07-15）</td><td class="" data-label="战略逻辑">新 CEO Luke Miels 上任后首笔大交易、GSK 十余年来最大收购，一举切入肺癌精准治疗并获得当年即可上市的产品</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2026-07-06</td><td class="" data-label="收购方 → 标的">Vertex → Crinetics Pharmaceuticals</td><td class="num" data-label="金额">$10.0B（equity value；扣除现金后净投资约 $8.8B）</td><td class="" data-label="每股价格 / 溢价">$85/股；溢价约 100%</td><td class="" data-label="核心资产与阶段">PALSONIFY（paltusotine，口服 SST2 激动剂，肢端肥大症，2025 年 9 月 FDA 批准，已上市）+ atumelnant（口服 ACTH 受体拮抗剂，III 期）</td><td class="" data-label="领域 / 状态">罕见内分泌 / 已完成（2026-09-01）</td><td class="" data-label="战略逻辑">Vertex 史上最大收购，用囊性纤维化利润开辟罕见内分泌第二增长支柱</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2026-02-23</td><td class="" data-label="收购方 → 标的">Gilead（Kite）→ Arcellx</td><td class="num" data-label="金额">$7.8B（宣布时隐含股权价值；另每股 $5 CVR）</td><td class="" data-label="每股价格 / 溢价">$115/股现金 + $5 CVR；现金价较 30 日 VWAP 溢价 68%</td><td class="" data-label="核心资产与阶段">anito-cel（BCMA CAR-T，多发性骨髓瘤；BLA 已受理，PDUFA 2026-12-23）+ D-Domain 平台</td><td class="" data-label="领域 / 状态">肿瘤（血液/CAR-T） / 已完成（2026-04-28）</td><td class="" data-label="战略逻辑">将 2022 年以来的合作转为全资拥有，消除利润分成与里程碑，押注下一代 BCMA CAR-T 对标 Carvykti</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2026-08-03</td><td class="" data-label="收购方 → 标的">Curium（CapVest 支持）→ Lantheus Holdings</td><td class="num" data-label="金额">预付约 $7.0B（测算值），总额最高约 $8.0B</td><td class="" data-label="每股价格 / 溢价">$102.50/股现金 + 最高 $12/股 CVR；溢价 38%（60 日 VWAP）</td><td class="" data-label="核心资产与阶段">Pylarify（PSMA PET 前列腺癌显像，已上市）、Definity、Neuraceq 等放射性诊断产品 + 治疗性放射配体管线</td><td class="" data-label="领域 / 状态">肿瘤（放射性药物/诊疗，诊断为主） / 进行中（股东已批准；FTC 二次问询；预计 2027 年上半年完成）</td><td class="" data-label="战略逻辑">欧洲放射性药物龙头并购美国 PSMA 显像龙头，打造&quot;诊断 + 治疗&quot;一体化核医学平台</td></tr><tr><td class="num" data-label="#">9</td><td class="" data-label="宣布日期">2026-03-25</td><td class="" data-label="收购方 → 标的">Merck（MSD）→ Terns Pharmaceuticals</td><td class="num" data-label="金额">$6.7B（equity value；扣除现金后净值约 $5.7B）</td><td class="" data-label="每股价格 / 溢价">$53/股；溢价约 31%（60 日 VWAP）/ 42%（90 日 VWAP）</td><td class="" data-label="核心资产与阶段">TERN-701（口服变构 BCR::ABL1 抑制剂，I/II 期，CML；FDA 孤儿药资格，收购后获突破性疗法认定）</td><td class="" data-label="领域 / 状态">肿瘤（血液/CML） / 已完成（2026-05-05）</td><td class="" data-label="战略逻辑">为 Keytruda 专利悬崖（2028 年起）提前补血液肿瘤管线，买入对标诺华 Scemblix 的差异化 CML 药物</td></tr><tr><td class="num" data-label="#">10</td><td class="" data-label="宣布日期">2026-03-31</td><td class="" data-label="收购方 → 标的">Eli Lilly → Centessa Pharmaceuticals</td><td class="num" data-label="金额">$6.3B 预付（总额最高约 $7.8B）</td><td class="" data-label="每股价格 / 溢价">$38/股现金 + 最高 $9/股 CVR；现金价较 30 日 VWAP 溢价 40.5%</td><td class="" data-label="核心资产与阶段">cleminorexton（OX2R 激动剂，IIa 期，发作性睡病与特发性嗜睡）+ ORX142；无已上市产品</td><td class="" data-label="领域 / 状态">神经/睡眠 / 已完成（2026-06-24）</td><td class="" data-label="战略逻辑">Lilly 用 GLP-1 利润向神经科学多元化，抢占 orexin 赛道（Takeda 的 oveporexton 已获优先审评，竞争在先）</td></tr></tbody></table></div>
+  <div class="note"><p><strong>门槛线：</strong> 第 11 名 Biogen–Apellis $5.6B；其后 Angelini–Catalyst $4.1B；Lilly–Kelonia 总额最高 $7.0B 但预付仅 $3.25B，按预付口径不进前 10。</p><p><strong>按宣布日期排除（最易误入榜单）：</strong> Novartis–Avidity $12.0B（2025-10-26 宣布）；Pfizer–Metsera（2025-09-22 宣布）；Abbott–Exact Sciences $21.0B（2025-11-20 宣布，诊断交易）；Thermo Fisher–Clario $8.875B（2025-10-29 宣布）；Sanofi–Blueprint 约 $9.5B、Novo–Akero 约 $5.1B、BioMarin–Amicus $4.8B（均为 2025 年宣布）。<strong>按规则排除：</strong> Boston Scientific–Penumbra EV 约 $14.5B（纯医疗器械，见 §7）；KKR–Integer $5.7B（器械 CDMO）；Sun Pharma–Organon——媒体多以 <strong>$11.75B</strong> 列为年度第 2，但那是 <strong>EV</strong>，股权价值仅约 <strong>$3.99B</strong>（$14/股，其余为约 $80 亿净债务），按股权价值口径约排第 12 位。<strong>大药企空白点：</strong> J&amp;J（最大为 Ollin，最高 $3.325B）、Amgen、BMS、Roche、AstraZeneca、Pfizer 在 2026 年 1–11 月均无宣布金额超过 $6.3B 的并购；AZ 与 Roche 的大额动作均为授权合作。</p></div>
+  <p class="src-line"><strong>主要来源：</strong> BioBucks 2026 M&amp;A Tracker（82 笔，截至 11 月 30 日）<a href="https://www.biobucks.co/biotech-ma-tracker-2026" target="_blank" rel="noopener">https://www.biobucks.co/biotech-ma-tracker-2026</a> ；GeneOnline 半年盘点；各笔公司新闻稿/SEC 8-K 见 deals.json。</p>
+  <div class="lic-card"><div class="lic-t">当年最大授权 / 合作（对比，不计入 M&amp;A 排名）</div><p><strong>2026 年最大授权/合作（对比）：</strong> ① AstraZeneca–CSPC（石药），2026-01-30，<strong>总额最高 $18.5B</strong>：AZ 获得 CSPC 8 个减重/糖尿病项目（领头 SYH2082，长效 GLP-1R/GIPR 激动剂，I 期）的大中华区以外全球独家授权 + AI 多肽设计与 LiquidGel 月给药平台合作；<strong>预付仅 $12 亿</strong>，开发/监管里程碑最高 $35 亿，销售里程碑最高 $138 亿——总额的 93.5% 为或有里程碑。② Roche–Hansoh Pharma ADC 平台合作，2026-10-17/19，里程碑超 $15B（预付 $4 亿 + 一周年付款 $1.1 亿）。对比意义：最大授权交易的标题总额（$18.5B）超过除 Insmed 外所有并购，但确定性现金仅 $12 亿，远低于 Top 10 中任何一笔并购的预付金额。</p></div>
+</section>
+
+<section id="devices" class="reveal">
+  <h2 class="sec">重磅医疗器械交易（单独展示）</h2>
+  <p class="sec-sub">纯医疗器械交易不计入制药前 10 排名，本节单独展示 2021–2026 年最重磅的 8 笔。</p>
+  <p>2021–2026 年纯医疗器械最大 8 笔（按宣布日期；headline 口径，股权价值优先，只披露 EV 的注明）。<strong>表中金额合计约 $117.2B</strong>（Abbott–Exact Sciences 按股权价值 $21B；若按 EV $23B 计约 $119.2B）。<strong>2023 年是空缺年</strong>：当年最大纯器械交易仅约 $3.1B（Globus–NuVasive），无一笔进入前 8。</p>
+  <div class="tbl-wrap"><table class="deals" id="tbl-devices"><colgroup><col style="width:4%"><col style="width:10%"><col style="width:17%"><col style="width:14%"><col style="width:18%"><col style="width:25%"><col style="width:12%"></colgroup><thead><tr><th class="num">#</th><th class="">宣布日期</th><th class="">收购方 → 标的</th><th class="num">金额</th><th class="">每股价格 / 溢价</th><th class="">标的业务</th><th class="">状态</th></tr></thead><tbody><tr><td class="num" data-label="#">1</td><td class="" data-label="宣布日期">2025-11-20</td><td class="" data-label="收购方 → 标的">Abbott → Exact Sciences</td><td class="num" data-label="金额">股权价值约 $21B / EV 约 $23B</td><td class="" data-label="每股价格 / 溢价">$105/股；较宣布前收盘价溢价约 21.8%（较未受影响股价近 50%，基准不同）</td><td class="" data-label="标的业务">癌症筛查与精准肿瘤诊断：Cologuard（结直肠癌筛查）、Oncotype DX（乳腺癌）、MRD 检测</td><td class="" data-label="状态">已完成（2026-03-23）</td></tr><tr><td class="num" data-label="#">2</td><td class="" data-label="宣布日期">2025-10-21</td><td class="" data-label="收购方 → 标的">Blackstone / TPG → Hologic</td><td class="num" data-label="金额">EV 高至 $18.3B（含 CVR 上限；未单独披露股权价值）</td><td class="" data-label="每股价格 / 溢价">$76/股现金 + 最高 $3/股 CVR；现金部分较宣布前收盘价仅溢价约 6%（较 2025 年 5 月传闻前股价溢价约 46%）</td><td class="" data-label="标的业务">女性健康医疗技术：乳腺健康（3D 钼靶）、分子诊断（Panther 系统）、妇科手术</td><td class="" data-label="状态">已完成（2026-04-07 私有化退市）</td></tr><tr><td class="num" data-label="#">3</td><td class="" data-label="宣布日期">2025-07-14</td><td class="" data-label="收购方 → 标的">Waters → BD Biosciences &amp; Diagnostic Solutions（业务单元，非整家公司）</td><td class="num" data-label="金额">约 $17.5B（Reverse Morris Trust 交易价值）</td><td class="" data-label="每股价格 / 溢价">不适用（换股分拆合并结构）</td><td class="" data-label="标的业务">流式细胞仪及试剂、单细胞多组学、微生物诊断；2025 年预计收入约 $34 亿</td><td class="" data-label="状态">已完成（2026-02-09；完成日重估值 $18.8B，排名仍按宣布日 $17.5B）</td></tr><tr><td class="num" data-label="#">4</td><td class="" data-label="宣布日期">2022-11-01</td><td class="" data-label="收购方 → 标的">Johnson &amp; Johnson → Abiomed</td><td class="num" data-label="金额">EV 约 $16.6B（非股权价值）</td><td class="" data-label="每股价格 / 溢价">$380/股 + CVR 最高 $35/股；溢价约 50%</td><td class="" data-label="标的业务">心脏支持技术：Impella 系列心脏泵（高危冠脉介入与心源性休克）</td><td class="" data-label="状态">已完成（2022-12-22）</td></tr><tr><td class="num" data-label="#">5</td><td class="" data-label="宣布日期">2026-01-15</td><td class="" data-label="收购方 → 标的">Boston Scientific → Penumbra</td><td class="num" data-label="金额">EV 约 $14.5B（隐含股权价值约 $13.4B，二级测算）</td><td class="" data-label="每股价格 / 溢价">$374/股（73% 现金 + 27% 股票）；溢价约 19.3%</td><td class="" data-label="标的业务">计算机辅助真空血栓切除（缺血性卒中、肺栓塞、外周血栓）</td><td class="" data-label="状态"><strong>进行中</strong>（股东已批准；公司指引 2026 年下半年完成；截至 12 月 1 日未见完成公告）</td></tr><tr><td class="num" data-label="#">6</td><td class="" data-label="宣布日期">2024-04-05</td><td class="" data-label="收购方 → 标的">Johnson &amp; Johnson → Shockwave Medical</td><td class="num" data-label="金额">EV 约 $13.1B（股权价值约 $12.5B）</td><td class="" data-label="每股价格 / 溢价">$335/股；溢价约 17%</td><td class="" data-label="标的业务">血管内碎石术 IVL（钙化冠心病与外周动脉疾病）</td><td class="" data-label="状态">已完成（2024-05-31）</td></tr><tr><td class="num" data-label="#">7</td><td class="" data-label="宣布日期">2021-09-02</td><td class="" data-label="收购方 → 标的">Baxter → Hillrom</td><td class="num" data-label="金额">股权价值约 $10.5B / EV 约 $12.4B</td><td class="" data-label="每股价格 / 溢价">$156/股；较传闻前收盘价溢价 26%</td><td class="" data-label="标的业务">智能医院病床、患者监护、Welch Allyn 诊断设备、医护通讯与连接护理平台</td><td class="" data-label="状态">已完成（2021-12-13）</td></tr><tr><td class="num" data-label="#">8</td><td class="" data-label="宣布日期">2026-08-03</td><td class="" data-label="收购方 → 标的">KKR → Integer Holdings ⚠️标的是器械 CDMO，非自有品牌器械公司</td><td class="num" data-label="金额">EV 约 $5.7B</td><td class="" data-label="每股价格 / 溢价">$127/股；溢价仅约 4.8%（4 月 30 日已宣布战略评估，股价提前上涨）</td><td class="" data-label="标的业务">医疗器械合同研发制造（心血管、神经调控、心律管理：导管、电池/电源、组件）</td><td class="" data-label="状态">已完成（2026-11-17 退市）</td></tr></tbody></table></div>
+  <div class="note"><p><strong>第一顺位递补：</strong> Stryker–Inari Medical $4.9B（2025-01-06，$80/股，静脉血栓切除器械），低于 $5B 门槛；若剔除 Waters–BD（业务单元）或 Integer（CDMO）任一，本笔即入选。其后 Boston Scientific–Axonics $3.7B（2024-01-08）、STERIS–Cantel $3.6B 股权价值/$4.6B EV（2021-01-12）、Globus–NuVasive $3.1B（2023-02-09，全股票）。</p><p><strong>器械 vs 制药对比：</strong> 规模上，器械最大单笔（Abbott–Exact Sciences EV $23B）约为制药最大单笔（Pfizer–Seagen $43B）的一半；制药在 $25B+ 档有两笔，器械在 $20B+ 档仅一笔（且为诊断）。节奏上，器械最集中在 <strong>2025 年</strong>（前 8 中 3 笔），其次是 2026 年（2 笔），<strong>2023 年为零</strong>；制药高峰在 2022–2023 年与 2026 年——两赛道高峰错位约两年，器械回暖晚于制药。买方上，<strong>J&amp;J 是唯一在两个赛道同时大手笔出手的买方</strong>（器械端 Abiomed + Shockwave 合计约 $29.7B EV，均聚焦心血管；制药端 2025 年 Intra-Cellular $14.6B）；其余器械大买方均为纯器械/诊断玩家（Boston Scientific、Abbott、Baxter、Waters）或 PE（Blackstone/TPG、KKR），与制药大买方基本不重叠。PE 在器械前 8 中占 2 席（均为 2025–2026 年私有化），同期制药前列几乎全为战略买方。结构上，器械前 8 中诊断占 3 席、心血管占 3 席，集中度极高，基本是&quot;心血管 + 诊断&quot;两个主题；制药大交易则分散于肿瘤、罕见病、神经/精神、免疫等多个管线主题。</p></div>
+</section>
+
+<section id="notable" class="reveal">
+  <h2 class="sec">值得单独介绍的交易（12 笔）</h2>
+  <p class="sec-sub">入选标准：首创性、战略信号、结构特殊、著名失败 / 终止、小金额但影响大。以下 12 笔均未进入当年 Top 10（已与前 10 名单交叉核对），按年份排列。</p>
+  <div class="nc-grid">
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">①</span><h3>Bayer → Vividion Therapeutics</h3></div>
+      <p class="nc-meta">2021-08-05 宣布<span class="tag">首创性 / 战略信号</span></p>
+      <p class="nc-amt">最高 $2.0B（$1.5B 首付 + 最高 $0.5B 里程碑）</p>
+      <p>Vividion 当时没有任何候选药进入临床，Bayer 却以 $1.5B 现金首付买下其“成药不可成药靶点”的共价小分子发现平台（化学蛋白质组学筛选 + 数据门户 + 专有化合物库），是当年为一个纯早期平台付出的最高价之一；Vividion 刚在一个多月前提交 IPO 申请，Bayer 截胡上市。</p>
+      <p class="outcome"><b>后续：</b>回报很慢：首个项目 VVD-130037（KEAP1 激活剂）2023 年 7 月才进入 Phase 1，截至 2025 年 10 月仍列在 Phase 1，平台价值尚未兑现。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">②</span><h3>Biogen 行使期权收购 TMS-007 / BIIB131</h3></div>
+      <p class="nc-meta">2021-05-12<span class="tag">小金额大影响 / 有名的失败</span></p>
+      <p class="nc-amt">$18M 一次性付款 + 最高 $335M 里程碑，合计最高约 $0.35B</p>
+      <p>这不是并购整家公司，而是 Biogen 行使 2018 年合作中的独家期权，买断一个急性缺血性卒中溶栓药——其 Phase 2a 达到安全性终点，血管再通与 90 天功能恢复均有积极信号。</p>
+      <p class="outcome"><b>后续：</b>后续黄了：2023 年 4 月 Biogen 在管线重组中暂停启动 Phase 2b 并重新评估；2024 年 1 月把期权协议转让给 Ji Xing Pharmaceuticals，由后者主导除日本外的全球开发。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">③</span><h3>Eli Lilly → Akouos</h3></div>
+      <p class="nc-meta">2022-10-18 宣布，2023 年 1 月完成<span class="tag">首创性</span></p>
+      <p class="nc-amt">最高约 $0.61B（约 $0.487B 首付 + 里程碑）；$12.50/股</p>
+      <p>标的 AK-OTOF 是首个针对 OTOF 基因突变所致遗传性听力损失的 AAV 基因疗法（I/II 期），Lilly 由此进入听力损失基因治疗这一全新赛道——小金额买的是一个 first-in-class 的临床概念验证机会。</p>
+      <p class="outcome"><b>后续：</b>Lilly 借此进入听力损失基因治疗赛道，AK-OTOF 仍是该领域的标杆项目。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">④</span><h3>Eli Lilly → DICE Therapeutics</h3></div>
+      <p class="nc-meta">2023-06-20 宣布，8 月完成<span class="tag">首创性 / 战略信号</span></p>
+      <p class="nc-amt">约 $2.4B；$48/股全现金</p>
+      <p>DICE 的 DELSCAPE 平台专做可调控蛋白–蛋白相互作用的口服小分子，头号资产是口服 IL-17 抑制剂 DC-806（Phase 2b，中重度银屑病）。IL-17 是已验证靶点（Cosentyx、Lilly 自家 Taltz 均为注射抗体），口服版若疗效相当，意味着更方便、更便宜、更易联合用药；Lilly 此前自研口服 IL-17 因肝毒性失败，等于外购补课。</p>
+      <p class="outcome"><b>后续：</b>后续半失败：2024 年 Q3 Lilly 砍掉 DC-806（疗效/安全性未达推进标准），转向后备 DC-853，其 220 人 Phase 2 试验已启动，关键读数预计 2027 年。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑤</span><h3>AstraZeneca → Gracell Biotechnologies</h3></div>
+      <p class="nc-meta">2023-12-26 宣布，2024-02-22 完成<span class="tag">结构特殊（CVR）/ 战略信号</span></p>
+      <p class="nc-amt">最高 $1.2B（约 $1.0B 首付 + 非交易型 CVR 最高 $0.30/普通股）</p>
+      <p>核心是 FasTCAR 平台的 BCMA/CD19 双靶自体 CAR-T——GC012F（现 AZD0120），特点是次日即可完成制造（传统 CAR-T 需数周），适应症横跨多发性骨髓瘤和系统性红斑狼疮等自免病。AZ 此前细胞治疗布局集中在实体瘤，Gracell 补上血液瘤 + 自免 + 快速制造 + 中国研发制造基地。</p>
+      <p class="outcome"><b>后续：</b>后续在推进：GC012F 已更名 AZD0120，截至 2026 年 11 月多发性骨髓瘤已进入 Phase 3，SLE 等处于 Phase 1/2。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑥</span><h3>Johnson &amp; Johnson → Proteologix</h3></div>
+      <p class="nc-meta">2024-05-16 宣布，6 月 21 日完成<span class="tag">战略信号</span></p>
+      <p class="nc-amt">$0.85B 现金 + 未披露金额的额外里程碑</p>
+      <p>买的是两个临床前 / Phase 1-ready 双抗：PX128（IL-13+TSLP，特应性皮炎和哮喘）和 PX130（IL-13+IL-22，特应性皮炎），外加另外 8 个双抗项目。逻辑是单靶点 IL-13 或 IL-4Rα 已验证，双靶点可能在异质性患者中实现“同类最佳”疗效且给药间隔可拉长。这是 J&amp;J 2024 年内第三笔大收购，同年还以约 $1.25B 拿下 Numab 的 NM26（IL-4Rα+IL-31 双抗）——双抗成其免疫学主线。</p>
+      <p class="outcome"><b>后续：</b>PX128 已进入 Phase 1，截至 2026 年 12 月 1 日未见公开数据。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑦</span><h3>Roche → Poseida Therapeutics</h3></div>
+      <p class="nc-meta">2024-11-26 宣布，2025-01-08 完成<span class="tag">结构特殊（CVR 占 1/3 对价）/ 首创性</span></p>
+      <p class="nc-amt">最高 $1.5B（$9.00/股现金约 $1.0B + CVR 最高 $4.00/股约 $0.5B）</p>
+      <p>Poseida 做“现货型”异体 CAR-T，用非病毒 piggyBac 基因递送 + Cas-CLOVER 编辑，避开自体 CAR-T 的个性化制造和等待；$9/股较前收盘溢价约 215%。Roche 此前在 2022 年已与 Poseida 有 $110M 合作，收购是合作转所有权。</p>
+      <p class="outcome"><b>后续：</b>有喜有忧：核心 P-BCMA-ALLO1（现 RG6538）仍在 Phase 1，关键数据预计 2029 年；但 Roche 在 2026 年 10 月的管线调整中砍掉了另一资产 RG6540（P-CD19CD20-ALLO1），其 Phase 1 试验已终止；CVR 的三笔里程碑均未见兑现披露。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑧</span><h3>Eli Lilly → Scorpion Therapeutics 的 STX-478 项目</h3></div>
+      <p class="nc-meta">2025-01-13 宣布，3 月完成出售<span class="tag">结构特殊（资产剥离 + 分拆 + 少数股权）</span></p>
+      <p class="nc-amt">最高 $2.5B（首付未披露 + 监管/销售里程碑）</p>
+      <p>Lilly 只买 STX-478（口服、突变选择性 PI3Kα 抑制剂，Phase 1/2，乳腺癌），Scorpion 其余资产和员工分拆为新公司 Antares Therapeutics，Lilly 持有新公司少数股权。STX-478 只抑制突变型 PI3Kα、不碰野生型，旨在绕开老一代 PI3Kα 药（Piqray、Itovebi）的毒性，可覆盖 30–40% 的激素受体阳性乳腺癌患者。</p>
+      <p class="outcome"><b>后续：</b>后续在推进：STX-478 已更名 tersolisib / LY4064809，继续 Phase 1/2。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑨</span><h3>Sanofi → Vigil Neuroscience</h3></div>
+      <p class="nc-meta">2025-05-21 宣布，8 月 6 日完成<span class="tag">结构特殊（资产切分）/ 首创性</span></p>
+      <p class="nc-amt">$0.47B 首付 + CVR $2.00/股，合计最高约 $0.6B</p>
+      <p>Sanofi 只买 VG-3927（口服小分子 TREM2 激动剂，阿尔茨海默病），不买 Vigil 的第二个项目 VGL101 / iluzanebart（TREM2 单抗，罕见病 ALSP）——后者在交割前归还给原始许可方 Amgen。这是一笔“挑资产、不买公司”的交易；Sanofi 在 2024 年 6 月已投 $4,000 万并持有 Vigil 约 12% 股权、获得优先谈判权。TREM2 激活旨在恢复小胶质细胞清除淀粉样蛋白的功能，是抗淀粉样蛋白之外的另一机制。</p>
+      <p class="outcome"><b>后续：</b>VG-3927 已更名 SAR448851，Phase 1 显示高 CNS 穿透、CSF 可溶性 TREM2 最多下降约 50%，数据发表于《Science Translational Medicine》；Phase 2 TREMHANCE 于 2026 年进入 / 筹备入组。反观被排除的 VGL101，其 Phase 2 未显示获益、长期扩展研究已停——Sanofi 的切分事后看是对的。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑩</span><h3>Eli Lilly → Verve Therapeutics</h3></div>
+      <p class="nc-meta">2025-06-17 宣布，7 月 25 日完成<span class="tag">首创性 / 结构特殊（超长 CVR）</span></p>
+      <p class="nc-amt">最高 $1.3B（约 $1.0B 首付 $10.50/股 + CVR 最高 $3.00/股）</p>
+      <p>Verve 的 VERVE-102 是体内碱基编辑药，一次静脉输注即可永久关闭肝脏 PCSK9 基因、降低 LDL 胆固醇，把心血管病从终身服药变为“一次治疗”——这是首个针对大人群的体内碱基编辑疗法，也是 Lilly 从 GLP-1 / 代谢龙头向基因编辑心血管的跨界。前一代 VERVE-101 曾因安全性问题停掉，VERVE-102 是改进版。</p>
+      <p class="outcome"><b>后续：</b>后续迄今最亮眼：2026 年 5 月 25 日，Lilly 在 EAS 大会公布并同步发表于《NEJM》的 Heart-2 Phase 1b 中期数据（35 人）：单次输注最高剂量组 PCSK9 下降 88%、LDL-C 下降 62%，效果最长维持 18 个月，无治疗相关严重不良事件；Lilly 计划 2026 年底前启动 Phase 2。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑪</span><h3>Merck KGaA（德国默克）→ Silence Therapeutics</h3></div>
+      <p class="nc-meta">2026-10-19 宣布，预计 2027 年 Q1 交割<span class="tag">战略信号 / 小金额但影响大</span></p>
+      <p class="nc-amt">股权价值约 $1.3B（企业价值 $1.1B）；$20.00/ADS，溢价 130%</p>
+      <p>核心是 divesiran（mRNAi GOLD 平台 siRNA），沉默肝脏 TMPRSS6、升高铁调素，用于依赖放血的真性红细胞增多症（PV，一种罕见血癌），每 3 个月皮下注射一次，Phase 2 数据被称“潜在同类最佳”、已具备进 Phase 3 条件。背景是 Takeda 的同机制竞品刚在 2026 年 8 月获批打开 PV 市场，Merck 以 130% 溢价抢第二名。Silence 此前另两个 siRNA 项目接连受挫（Hansoh 退出合作、AZ 归还 SLN312 权利），divesiran 几乎是唯一扛鼎资产。</p>
+      <p class="outcome"><b>后续：</b>预计 2027 年 Q1 交割；divesiran 已具备进入 Phase 3 的条件。</p>
+    </article>
+    <article class="nc">
+      <div class="nc-head"><span class="nc-no">⑫</span><h3>argenx → Unnatural Products</h3></div>
+      <p class="nc-meta">2026-11-09 宣布，预计 2026 年底前交割<span class="tag">首创性 / 战略信号</span></p>
+      <p class="nc-amt">最高约 $1.15B（$550M 首付 + 最高 $595M 里程碑）</p>
+      <p>UNP 的平台用平行实验 + 机器学习解决大环肽的药物化学难题，针对传统难成药靶点开发口服大环肽。argenx 以 FcRn 抗体 Vyvgart 起家，全是注射抗体；买下 UNP 等于给免疫学管线加一条口服 / 长效路线。交易建立在双方两年多的多靶点合作基础上，交割后 UNP 团队留在圣克鲁斯，作为 argenx 专属的大环肽发现中心。时点上有监管背书：FDA 在 2026 年 7 月批准了 Merck 的口服大环肽 Lipfendra（enlicitide），证明该类药物形态可成药。</p>
+      <p class="outcome"><b>后续：</b>截至 2026 年 12 月 1 日尚未交割；新闻稿未披露 UNP 的具体项目、靶点或临床阶段，$595M 里程碑能否兑现完全未知——这是一笔纯平台赌注。</p>
+    </article>
+  </div>
+  <p class="note" style="margin-top:14px">备选（未计入 12 笔）：AZ–EsoBiotec，2025 年 3 月宣布，最高 $1.0B（$425M 首付 + $575M 里程碑），体内 CAR-T（ENaBL 慢病毒平台），与 AbbVie–Capstan（最高 $2.1B）、BMS–Orbital（$1.5B）同属 2025 年体内 CAR-T 收购潮。</p>
+</section>
+
+<section id="trends" class="reveal">
+  <h2 class="sec">趋势分析：11 条结论</h2>
+  <p class="sec-sub">每条结论均有上文数据支撑；金额口径以各年小节标注为准。</p>
+  <div class="trend"><h3><span class="tn">1</span>规模：两峰一谷，2026 年创新高</h3><p>Top 10 合计（headline 口径）：2021 年 $52.7B → 2022 年 $61.4B → 2023 年 $115.8B（首峰）→ 2024 年 $44.4B（深谷，不到 2023 年的四成）→ 2025 年 $87.2B → 2026 年约 $124.0B（六年最高）；六年合计约 $485B。需要纠正一个常见说法：“2022 年是低谷”——按 Top 10 合计看 2022 年并不低，低的是交易宗数与中段交易（全年仅 2 笔 $10B+，除 Horizon 外没有一笔超过 $11.6B）。真正的谷底是 2024 年。2023 年的峰值几乎全靠 Seagen 一笔（$43B，占当年 Top 10 的 37%）；2026 年的峰值更扎实——前 6 名全部 ≥$10B。</p></div><div class="trend"><h3><span class="tn">2</span>超级交易回归，但 2024 年证明“大交易不是常态”</h3><p>$10B+ 交易数量：2021 年 2 笔、2022 年 2 笔、2023 年 4 笔、2024 年 1 笔（且是非药物资产 Catalent）、2025 年 4 笔（按确定性现金计 3 笔）、2026 年 6 笔；六年共 19 笔。2024 年的断档与高利率、IRA 药价谈判不确定性、FTC 加强审查（Seagen 案让渡 Bavencio、Horizon 案 FTC 和解）直接相关；2025–2026 年的回升则对应利率见顶回落、药企现金储备回升与专利悬崖临近的三重推动。</p></div><div class="trend"><h3><span class="tn">3</span>治疗领域：肿瘤始终第一，但 2021 与 2025 年被“偷走”</h3><p>肿瘤占比：2021 年 2/10（20%）→ 2022 年 4/10（40%）→ 2023 年 4/10（40%）→ 2024 年 3/10（30%）→ 2025 年 2/10（20%）→ 2026 年 4/10（40%）；六年合计 19/60（32%）。肿瘤是唯一每年都有 2 笔以上进前 10 的领域，但王位并不稳：2021 年 RNA/mRNA 平台（Dicerna、Translate Bio）与肾病（Vifor）分流了资金；2025 年神经科学（Intra-Cellular 全年最大 $14.6B）与代谢 / 肥胖（Metsera、Akero）把肿瘤压到六年最低的 20%。</p></div><div class="trend"><h3><span class="tn">4</span>神经科学是第二赛道，且在 2023 年集中爆发</h3><p>神经 / 精神领域进前 10 的笔数：2021 年 1 笔（Jazz–GW）、2022 年 2 笔（Biohaven、Zogenix）、2023 年 3 笔（Karuna、Cerevel、Reata，合计 $30.0B）、2024 年 1 笔（Longboard）、2025 年 1 笔（但它是全年最大的 Intra-Cellular $14.6B）、2026 年 1 笔（Centessa 睡眠）；六年合计 9/60（15%）。2023 年的集中爆发有共同逻辑：毒蕈碱机制与罕见神经退行性疾病同时被验证为可成药、可定价的赛道。事后分化明显：KarXT 获批成 Cobenfy，Cerevel 的 emraclidine 却在 II 期失败——同一机制、两种结局。</p></div><div class="trend"><h3><span class="tn">5</span>免疫 / 炎症是“永远的配角”，代谢是 2025–2026 年的新主角</h3><p>免疫 / IBD 进前 10：2021 年 1 笔（Arena）、2022 年 1 笔（ChemoCentryx）、2023 年 2 笔（Prometheus、Telavant，TL1A 双雄合计 $17.9B）、2024 年 2 笔（Alpine、Morphic）、2025 年 1 笔（Blueprint 罕见免疫）、2026 年 1 笔（Apogee），六年 8/60（13%），每年都有但从未登顶。代谢 / 肥胖则相反：2021–2024 年前 10 中一笔都没有，2025 年突然出现 2 笔（Metsera、Akero，合计最高 $15.2B），2026 年授权端爆发（AZ–CSPC $18.5B、Roche–Hansoh ADC 超 $15B 里程碑）——GLP-1 浪潮在并购端来得晚、在授权端来得猛，因为头部资产（诺和、礼来）不卖，只能买二线与合作。</p></div><div class="trend"><h3><span class="tn">6</span>技术平台变迁：ADC 领跑、放射性药物入场、RNA 从平台走向产品</h3><p>ADC：2023 年是 ADC 之年——Seagen $43B + ImmunoGen $10.1B 合计 $53.1B，占当年 Top 10 的 46%；授权端 Merck–Daiichi $22B 同年宣布。放射性药物：2023 年 RayzeBio $4.1B 首次进前 10，2024 年 Fusion $2.4B，2026 年 Lantheus $7.0B（诊断为主）——Novartis 验证商业模式后，放射性药物成为大药企的标配赛道。RNA / 寡核苷酸：2021 年 Dicerna（RNAi 平台 $3.3B）与 Translate Bio（mRNA $3.2B）是“买平台”；2025 年 Avidity（AOC 平台 $12.0B）是“买平台 + 三个后期产品”；RNA 从平台故事走向了可定价的后期资产。细胞与基因治疗：六年前 10 中只有 2026 年 Arcellx（CAR-T $7.8B）一笔，CGT 的并购价值在缩水。双抗 / 多特异性：2025 年 Genmab–Merus $8.0B 与 2026 年 Arcellx 的 D-Domain 平台，双抗从概念走向 III 期重磅资产。</p></div><div class="trend"><h3><span class="tn">7</span>交易结构：全现金是常态，CVR 是估值分歧的缓冲器</h3><p>六年前 10 几乎全部是全现金收购（例外：Jazz–GW 为现金 + 股票；Recordati 为现金要约；器械端 Penumbra 为 73% 现金 + 27% 股票）。全现金反映大药企的资产负债表实力，也意味着卖方股东不分享整合后的上行。CVR（或有价值权）越来越常见：2023 年 Mirati（每股 $12）、2024 年 Fusion（每股 $3）与 Inhibrx（每股 $5）、2025 年 Metsera（每股最高 $20.65）、Blueprint、Akero、2026 年 Arcellx（每股 $5）、Lantheus（最高 $12/股）、Centessa（最高 $9/股）——CVR 集中在二元性最强的资产（早期管线、待获批产品、销售里程碑），是买卖双方对估值分歧的标准解法。2026 年前 10 中 3 笔含 CVR，为六年最多。</p></div><div class="trend"><h3><span class="tn">8</span>溢价：优质后期资产永远是卖方市场</h3><p>各年代表性溢价：2021 年 Arena 约 100%、Trillium 约 118%、Five Prime 约 79%；2022 年 Turning Point 122%、ChemoCentryx 116%、Imago 107%；2023 年 ImmunoGen 95%、RayzeBio 104%、Prometheus 约 75%；2024 年 Morphic 约 79%、Fusion 首付 97%、Deciphera 74.7%；2025 年 Cidara 109%、Avidity 46%、Verona 23%（已上市资产溢价低）；2026 年 Crinetics 约 100%、Silence 130%、Poseida 约 215%（2024 年）。即使在 2024 年的谷底，优质后期资产的溢价仍在 70–100% 区间——买方为确定性支付的溢价没有因为交易总量下滑而打折；溢价低的只有两类：已上市大资产与消息提前泄露的（Acceleron 较前一日仅 2.6%、Cerevel 22%）。</p></div><div class="trend"><h3><span class="tn">9</span>买方格局：Merck 最活跃，Pfizer 花钱最多，Sanofi 一笔翻身</h3><p>前 10 出场次数（2021–2026）：Merck（MSD）7 笔（Acceleron、Imago、Prometheus、EyeBio、Verona、Cidara、Terns，合计 $52.6B）&gt; Pfizer 6 笔（Arena、Trillium、Biohaven、GBT、Seagen、Metsera，合计约 $79.0B，六年花钱最多）&gt; Sanofi 5 笔（Translate Bio、Kadmon、Inhibrx、Blueprint、Insmed，合计 $57.8B）&gt; BMS 4 笔（$27.0B）&gt; Amgen、AbbVie、GSK 各 3 笔；其余 16 笔由 16 家不同买方各贡献 1 笔。驱动因素：专利悬崖是第一驱动（Keytruda 2028、Humira 生物类似药 2023、Dupixent 2031、Opdivo / Eliquis）；新冠现金是 2021–2023 年的燃料；IRA（2022 年）通过药价谈判压制了超级交易、推高了生物药与罕见病资产的相对价值；利率是周期放大器。</p></div><div class="trend"><h3><span class="tn">10</span>授权交易的“纸面总额”膨胀——标题数字不可与并购直接比较</h3><p>每年最大授权交易的最高总价 vs 当年最大并购：2021 年 Adaptimmune–Genentech $3.65B vs CSL–Vifor $11.7B；2022 年 Sanofi–IGM $6.27B vs Horizon $27.8B；2023 年 Merck–Daiichi $22.0B vs Seagen $43B；2024 年 Arrowhead–Sarepta $11.4B vs Catalent $16.5B；2025 年 GSK–恒瑞约 $12.5B vs Intra-Cellular $14.6B；2026 年 AZ–CSPC $18.5B vs Insmed $41B。规律：授权交易的首付只占总额的 3–18%（AZ–CSPC 首付 $12 亿仅占 6.5%；GSK–恒瑞首付 $5 亿仅占 4%；Sanofi–IGM 首付 $1.5 亿仅占 2.4%），而并购是交割时全额现金——应比较首付：2023 年 Merck–Daiichi 首付 $40 亿是六年最大授权首付。另一个趋势是中国创新药授权成为新变量：2025 年 GSK–恒瑞、AZ–石药，2026 年 AZ–CSPC、Roche–Hansoh——中国 biotech 从“被收购标的”变成了“授权方”。</p></div><div class="trend"><h3><span class="tn">11</span>医疗器械：错峰回暖，J&amp;J 是唯一双赛道买方</h3><p>器械前 8 表中金额合计约 $117.2B（EV 口径约 $119.2B），最大单笔 Abbott–Exact Sciences EV $23B（2025 年 11 月）；器械高峰在 2025 年（前 8 中 3 笔），2023 年零大交易——与制药的 2022–2023 年高峰错位约两年。J&amp;J 是唯一在两个赛道同时大手笔出手的买方（器械端 Abiomed + Shockwave 合计约 $29.7B EV，制药端 Intra-Cellular $14.6B）。PE 在器械前 8 中占 2 席（Hologic、Integer，均为 2025–2026 年私有化），而制药前列几乎全为战略买方。</p></div>
+</section>
+
+<section id="disputes" class="reveal">
+  <h2 class="sec">争议与口径说明</h2>
+  <p class="sec-sub">研究底稿共记录 20 项未核实 / 有争议 / 口径敏感事项，以下为对排名与引用影响最大的 8 项；引用单笔交易前请先看这一节。</p>
+  <div class="disp"><div class="d-item"><h3>各年口径不统一（最重要）</h3><p>2021 / 2022 / 2023 / 2026 主榜按预付股权价值；2024 按 headline 总额（含 CVR）；2025 按最高值（含 CVR 上限）。趋势图用 headline 合计时，2024 年（$44.4B）与 2025 年（$87.2B）均含未兑现的或有对价；确定性口径分别为 $39.4B 与约 $83.3B。趋势形状两种口径下相同，但引用合计数字时必须注明口径。</p></div><div class="d-item"><h3>2025 年第 10 名的口径敏感性</h3><p>按最高值口径第 10 名是 Merck KGaA–SpringWorks $3.9B；2025 年研究员另称“按交割现金口径第 10 名应为 J&amp;J–Halda（$3.05B 现金）”——该说法与 SpringWorks 本身即为 $3.9B 全现金的事实冲突，未采纳，以 SpringWorks 为第 10 名为准，Halda 列第 13 名。</p></div><div class="d-item"><h3>Biogen–Reata：$7.3B vs $6.6B</h3><p>公司新闻稿与 Fierce 均作 $7.3B，个别二次来源称股东所得现金约 $6.6B。若按 $6.6B，Reata 将跌至第 7 名、Telavant 升至第 6 名。引用时标注“约 $7.3B（公司口径）”。</p></div><div class="d-item"><h3>Amgen–ChemoCentryx：$3.7B vs $4B vs $3.9B</h3><p>宣布稿标题写“$4 BILLION”，正文称 EV 约 $3.7B；Amgen 10-K 称总对价 $3.9B（含股权奖励结算）。本页用宣布的 EV $3.7B。</p></div><div class="d-item"><h3>Novo Holdings–Catalent：EV 与股权价值混用</h3><p>新闻稿原文为 EV $16.5B，股权价值约 $11.5B。两种口径下排名第 1 不变，但 2024 年 Top 10 合计相差 $5.0B（$44.4B vs $39.4B）。</p></div><div class="d-item"><h3>2026 年 Lantheus 预付为测算值</h3><p>公司仅披露“总额最高约 $8.0B”，未单独披露现金股权价值；$7.0B 为按 $102.50 × 约 6,820 万摊薄股数测算（个别二手来源称约 $6.7B）。若取 $6.7B，2026 年 Top 10 合计变为约 $123.7B，排名不变。</p></div><div class="d-item"><h3>Sun Pharma–Organon 的口径误读</h3><p>媒体多以 $11.75B 列为 2026 年年度第 2，但那是 EV，股权价值仅约 $3.99B（$14/股，其余为约 $80 亿净债务），按股权价值口径约排第 12 位，不进前 10。</p></div><div class="d-item"><h3>2026 年 12 月剩余时间需更新</h3><p>本榜单截至 2026 年 12 月 1 日；12 月内若有新宣布的大额交易，需更新 2026 年榜单与六年趋势。</p></div></div>
+</section>
+
+<section id="sources" class="reveal">
+  <h2 class="sec">来源</h2>
+  <div class="card">
+    <h3>主要综合来源</h3>
+    <ul class="srcs">
+      <li>Fierce Pharma《The top 10 biopharma M&amp;A deals of 2021 / 2023》</li>
+      <li>HBM Biopharma M&amp;A Report 2022</li>
+      <li>EY Firepower 2023 / Beyond Borders 2025</li>
+      <li>IQVIA Pharma Deals Review 2024</li>
+      <li>BioBucks 2025 / 2026 M&amp;A Tracker；BioXconomy Top 10 M&amp;A 2025</li>
+      <li>PharmaShots / DealForma Top 20（2021、2023）；Hardman &amp; Co Review of 2023</li>
+      <li>Nature Reviews Drug Discovery 年度交易榜单</li>
+      <li>医疗器械：SEC 8-K、公司新闻稿、Reuters、MedTech Dive、BioWorld</li>
+    </ul>
+    <p class="note">每笔交易的公司新闻稿与 SEC 8-K / 10-K 原始链接，见研究底稿的结构化数据文件 deals.json 各条目的 source 字段；各年小节末尾亦列出该年的主要来源链接。</p>
+    <h3>图片来源</h3>
+    <p class="note">公司 logo 与药物分子结构图均取自 Wikimedia Commons 并逐个核对（其中 Gilead logo 为英文维基百科合理使用文件；Seagen 采用其前身 Seattle Genetics 时期 logo，因现行 logo 未在 Commons 找到）；Cologuard 检测盒照片同出 Wikimedia Commons。没有可用图片的公司与药物未使用任何生成图片替代：公司以首字母色块、药物以类型徽章标注。</p>
+  </div>
+</section>
+</main>
+</div>
+<footer>生物科技 / 制药行业并购交易 2021–2026 · 研究底稿整理 · 数据截至 2026 年 12 月 1 日 · 金额口径以“方法与口径”一节为准，引用前请核对“争议与口径说明”。</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // reveal + chart animation
+  var io = ("IntersectionObserver" in window) && !reduce ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.03,rootMargin:"0px 0px -6% 0px"}) : null;
+  document.querySelectorAll(".reveal,.chart,.hbars-wrap").forEach(function(el){
+    if(io){ io.observe(el); } else { el.classList.add("in"); }
+  });
+  setTimeout(function(){ document.querySelectorAll(".reveal,.chart,.hbars-wrap").forEach(function(el){ el.classList.add("in"); }); }, 3500);
+  // hero stats show final verified values at all times (no count-up, so a
+  // mid-animation frame can never display a wrong figure)
+  // chart 1 basis toggle
+  var chart = document.getElementById("chart-total");
+  if(chart){
+    var btns = chart.querySelectorAll(".toggle button");
+    btns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        btns.forEach(function(b){ b.classList.remove("on"); });
+        btn.classList.add("on");
+        var alt = btn.getAttribute("data-mode") === "alt";
+        chart.querySelectorAll(".bar-fill").forEach(function(f){
+          var v = parseFloat(alt ? f.getAttribute("data-altv") : f.getAttribute("data-v"));
+          f.style.setProperty("--h", (v/130*100).toFixed(1)+"%");
+        });
+        chart.querySelectorAll(".bar-val").forEach(function(l){
+          l.textContent = alt ? l.getAttribute("data-alt") : l.getAttribute("data-head");
+        });
+      });
+    });
+  }
+  // scrollspy
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute("href").slice(1)] = a; });
+  if("IntersectionObserver" in window){
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove("active"); });
+          var a = map[e.target.id]; if(a) a.classList.add("active");
+        }
+      });
+    },{rootMargin:"-18% 0px -70% 0px"});
+    document.querySelectorAll("main section").forEach(function(s){ sio.observe(s); });
+  }
+})();
+</script>
+<script>
+(function(){
+  // ---- company logos: [match string, asset slug, alt name], longest match first ----
+  var ALIASES = [
+    ["Merck KGaA（德国默克）","merckkgaa","Merck KGaA"],
+    ["Acceleron Pharma","acceleron","Acceleron Pharma"],
+    ["Arena Pharmaceuticals","arena","Arena Pharmaceuticals"],
+    ["Amicus Therapeutics","amicus","Amicus Therapeutics"],
+    ["Johnson & Johnson","jnj","Johnson & Johnson"],
+    ["Boston Scientific","bostonscientific","Boston Scientific"],
+    ["Horizon Therapeutics","horizon","Horizon Therapeutics"],
+    ["小野制药（ONO）","ono","小野制药 ONO Pharmaceutical"],
+    ["BD Biosciences","bd","BD (Becton Dickinson)"],
+    ["Novo Holdings","novoholdings","Novo Holdings"],
+    ["Merck（MSD）","merck","Merck & Co. (MSD)"],
+    ["Eli Lilly","lilly","Eli Lilly"],
+    ["Blackstone","blackstone","Blackstone"],
+    ["Bio-Techne","biotechne","Bio-Techne"],
+    ["住友制药","sumitomo","住友制药 Sumitomo Pharma"],
+    ["Astellas","astellas","Astellas"],
+    ["MorphoSys","morphosys","MorphoSys"],
+    ["Novartis","novartis","Novartis"],
+    ["Recordati","recordati","Recordati"],
+    ["Catalent","catalent","Catalent"],
+    ["BioMarin","biomarin","BioMarin"],
+    ["Abiomed","abiomed","Abiomed"],
+    ["Hologic","hologic","Hologic"],
+    ["Hillrom","hillrom","Hillrom"],
+    ["Lundbeck","lundbeck","Lundbeck"],
+    ["Waters","waters","Waters Corporation"],
+    ["Vertex","vertex","Vertex Pharmaceuticals"],
+    ["Horizon","horizon","Horizon Therapeutics"],
+    ["Amgen","amgen","Amgen"],
+    ["Bayer","bayer","Bayer"],
+    ["Baxter","baxter","Baxter"],
+    ["Biogen","biogen","Biogen"],
+    ["AbbVie","abbvie","AbbVie"],
+    ["Abbott","abbott","Abbott"],
+    ["Pfizer","pfizer","Pfizer"],
+    ["Sanofi","sanofi","Sanofi"],
+    ["Seagen","seagen","Seagen (Seattle Genetics)"],
+    ["Genmab","genmab","Genmab"],
+    ["Gilead","gilead","Gilead Sciences"],
+    ["Roche","roche","Roche"],
+    ["argenx","argenx","argenx"],
+    ["Merck","merck","Merck & Co. (MSD)"],
+    ["BMS","bms","Bristol Myers Squibb"],
+    ["CVC","cvc","CVC Capital Partners"],
+    ["GBL","gbl","Groupe Bruxelles Lambert (GBL)"],
+    ["TPG","tpg","TPG"],
+    ["KKR","kkr","KKR"],
+    ["GSK","gsk","GSK"],
+    ["CSL","csl","CSL"],
+    ["UCB","ucb","UCB"],
+    ["J&J","jnj","Johnson & Johnson"]
+  ];
+  var CHIP_COLORS = ["#2f5597","#0e7c7b","#7a4fa3","#a8641b","#3e7d3a","#8c3b54","#4a5d23","#5b6b7f","#94590f","#33658a"];
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function segHTML(seg){
+    for(var i=0;i<ALIASES.length;i++){
+      var a=ALIASES[i][0];
+      if(seg===a || (seg.indexOf(a)===0 && "（( ⚠".indexOf(seg.charAt(a.length))>=0)){
+        return '<img class="co-logo" src="assets/logos/'+ALIASES[i][1]+'.png" alt="'+ALIASES[i][2]+' logo">'+esc(seg);
+      }
+    }
+    var disp=seg.split("（")[0].split("⚠")[0].replace(/\s+$/,"");
+    var m=disp.match(/[A-Za-z]/);
+    var letter=m?m[0].toUpperCase():(disp.charAt(0)||"?");
+    var h=0; for(var j=0;j<disp.length;j++){ h=(h*31+disp.charCodeAt(j))>>>0; }
+    return '<span class="co-chip" style="background:'+CHIP_COLORS[h%CHIP_COLORS.length]+'" aria-hidden="true">'+letter+'</span>'+esc(seg);
+  }
+  function decorateCompany(el){
+    if(!el || el.children.length || el.getAttribute("data-logo-done")) return;
+    var text=el.textContent;
+    if(!text || !text.replace(/\s/g,"")) return;
+    var sides=text.split("→");
+    var html;
+    if(sides.length===2){
+      html=sides.map(function(side){
+        return side.split("/").map(function(s){ return segHTML(s.replace(/^\s+|\s+$/g,"")); }).join(" / ");
+      }).join(' <span aria-hidden="true">→</span> ');
+    }else{
+      html=segHTML(text.replace(/^\s+|\s+$/g,""));
+    }
+    el.innerHTML=html;
+    el.setAttribute("data-logo-done","1");
+  }
+  document.querySelectorAll('table.deals td[data-label="收购方 → 标的"]').forEach(decorateCompany);
+  document.querySelectorAll(".nc h3, .hbar-name").forEach(decorateCompany);
+
+  // ---- drug structure images & modality badges ----
+  var DRUGS = [
+    {id:"brinsupri", keys:["Brinsupri","brensocatib"], img:"brensocatib", label:"Brinsupri 分子结构图"},
+    {id:"arikayce", keys:["Arikayce"], img:"amikacin", label:"Arikayce 活性成分阿米卡星结构图"},
+    {id:"augtyro", keys:["Augtyro","repotrectinib"], img:"repotrectinib", label:"Augtyro 分子结构图"},
+    {id:"ayvakit", keys:["Ayvakit","avapritinib"], img:"avapritinib", label:"Ayvakit 分子结构图"},
+    {id:"caplyta", keys:["CAPLYTA","Caplyta","lumateperone"], img:"lumateperone", label:"Caplyta 分子结构图"},
+    {id:"cobenfy", keys:["Cobenfy","KarXT"], img:"xanomeline", label:"Cobenfy 成分 xanomeline 结构图"},
+    {id:"elahere", keys:["Elahere"], img:"mirvetuximab", label:"Elahere ADC 结构示意图"},
+    {id:"epidiolex", keys:["Epidiolex"], img:"cannabidiol", label:"Epidiolex 活性成分大麻二酚结构图"},
+    {id:"sativex", keys:["Sativex"], img:"thc", label:"Sativex 成分 THC 结构图"},
+    {id:"velsipity", keys:["Velsipity","etrasimod"], img:"etrasimod", label:"Velsipity 分子结构图"},
+    {id:"fintepla", keys:["FINTEPLA","Fintepla"], img:"fenfluramine", label:"Fintepla 分子结构图"},
+    {id:"galafold", keys:["Galafold"], img:"migalastat", label:"Galafold 分子结构图"},
+    {id:"opfolda", keys:["Opfolda"], img:"miglustat", label:"Opfolda 分子结构图"},
+    {id:"gomekli", keys:["Gomekli"], img:"mirdametinib", label:"Gomekli 分子结构图"},
+    {id:"ogsiveo", keys:["Ogsiveo"], img:"nirogacestat", label:"Ogsiveo 分子结构图"},
+    {id:"isturisa", keys:["Isturisa"], img:"osilodrostat", label:"Isturisa 分子结构图"},
+    {id:"krazati", keys:["Krazati"], img:"adagrasib", label:"Krazati 分子结构图"},
+    {id:"livdelzi", keys:["Livdelzi","seladelpar"], img:"seladelpar", label:"Livdelzi 分子结构图"},
+    {id:"orgovyx", keys:["Orgovyx"], img:"relugolix", label:"Orgovyx 分子结构图"},
+    {id:"myfembree", keys:["Myfembree"], img:"relugolix", label:"Myfembree 活性成分瑞卢戈利结构图"},
+    {id:"nurtec", keys:["Nurtec ODT","Nurtec"], img:"rimegepant", label:"Nurtec ODT 分子结构图"},
+    {id:"ohtuvayre", keys:["Ohtuvayre","ensifentrine"], img:"ensifentrine", label:"Ohtuvayre 分子结构图"},
+    {id:"ojjaara", keys:["Ojjaara","momelotinib"], img:"momelotinib", label:"Ojjaara 分子结构图"},
+    {id:"oxbryta", keys:["Oxbryta"], img:"voxelotor", label:"Oxbryta 分子结构图"},
+    {id:"palsonify", keys:["PALSONIFY","Palsonify","paltusotine"], img:"paltusotine", label:"Palsonify 分子结构图"},
+    {id:"qinlock", keys:["QINLOCK","Qinlock"], img:"ripretinib", label:"Qinlock 分子结构图"},
+    {id:"romvimza", keys:["Romvimza","vimseltinib"], img:"vimseltinib", label:"Romvimza 分子结构图"},
+    {id:"rezurock", keys:["Rezurock","belumosudil"], img:"belumosudil", label:"Rezurock 分子结构图"},
+    {id:"skyclarys", keys:["Skyclarys"], img:"omaveloxolone", label:"Skyclarys 分子结构图"},
+    {id:"tavneos", keys:["TAVNEOS","Tavneos","avacopan"], img:"avacopan", label:"Tavneos 分子结构图"},
+    {id:"tukysa", keys:["Tukysa"], img:"tucatinib", label:"Tukysa 分子结构图"},
+    {id:"veltassa", keys:["Veltassa"], img:"patiromer", label:"Veltassa 聚合物结构图"},
+    {id:"cologuard", keys:["Cologuard"], img:"cologuard", photo:true, label:"Cologuard 检测盒实物图"},
+    {id:"adcetris", keys:["Adcetris"], badge:"ADC", cls:"b-adc"},
+    {id:"padcev", keys:["Padcev"], badge:"ADC", cls:"b-adc"},
+    {id:"tivdak", keys:["Tivdak"], badge:"ADC", cls:"b-adc"},
+    {id:"tepezza", keys:["Tepezza"], badge:"mAb", cls:"b-mab"},
+    {id:"uplizna", keys:["Uplizna"], badge:"mAb", cls:"b-mab"},
+    {id:"krystexxa", keys:["Krystexxa"], badge:"Enzyme", cls:"b-enzyme"},
+    {id:"reblozyl", keys:["Reblozyl"], badge:"Fusion", cls:"b-fusion"},
+    {id:"winrevair", keys:["Winrevair","sotatercept"], badge:"Fusion", cls:"b-fusion"},
+    {id:"rivfloza", keys:["Rivfloza","nedosiran"], badge:"RNAi", cls:"b-rnai"},
+    {id:"izervay", keys:["Izervay"], badge:"Aptamer", cls:"b-aptamer"},
+    {id:"ferinject", keys:["Ferinject"], badge:"IV Iron", cls:"b-iron"},
+    {id:"definity", keys:["Definity"], badge:"Dx", cls:"b-dx"},
+    {id:"neuraceq", keys:["Neuraceq"], badge:"Dx", cls:"b-dx"},
+    {id:"pylarify", keys:["Pylarify"], badge:"Dx", cls:"b-dx"},
+    {id:"oncotype", keys:["Oncotype DX"], badge:"Dx", cls:"b-dx"},
+    {id:"impella", keys:["Impella"], badge:"Device", cls:"b-device"}
+  ];
+  function textNodes(root){
+    var out=[], w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), n;
+    while((n=w.nextNode())) out.push(n);
+    return out;
+  }
+  function annotateDrugs(cell){
+    DRUGS.forEach(function(d){
+      var nodes=textNodes(cell), done=false;
+      for(var k=0;k<d.keys.length && !done;k++){
+        var key=d.keys[k];
+        for(var i=0;i<nodes.length;i++){
+          var node=nodes[i];
+          if(!node.parentNode) continue;
+          var idx=node.nodeValue.indexOf(key);
+          if(idx<0) continue;
+          // Keep the drug name text intact: split AFTER the name and insert
+          // the image/badge beside it as an extra annotation, never as a
+          // replacement (same rule as company logos next to company names).
+          var tail=node.splitText(idx+key.length);
+          var el;
+          if(d.img){
+            el=document.createElement("img");
+            el.className="drug-img"+(d.photo?" photo":"");
+            el.src="assets/drugs/"+d.img+".png";
+            el.alt=d.label;
+          }else{
+            el=document.createElement("span");
+            el.className="mod-badge "+d.cls;
+            el.textContent=d.badge;
+          }
+          tail.parentNode.insertBefore(el, tail);
+          done=true; break;
+        }
+      }
+    });
+  }
+  document.querySelectorAll('table.deals td[data-label="核心资产与阶段"], table.deals td[data-label="标的业务"]').forEach(annotateDrugs);
+})();
+</script>
+</body>
+</html>

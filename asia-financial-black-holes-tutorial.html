@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>亚洲财务黑洞教程｜《亚洲财务黑洞：揭秘亚洲财务欺诈手法》详解</title>
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+:root{--bg:#eef1f6;--panel:#fff;--panel2:#e8edf5;--ink:#1b2334;--muted:#5a6478;--line:#ccd4e0;--navy:#1f3864;--navy2:#2f5597;--red:#9b1c2e;--red2:#c0392b;--red-soft:#fbecee;--gold:#8a6d1f;--green:#1e6b4f;--green-soft:#e3f2ea;--amber:#8a5a12;--amber-soft:#f7eeda;--shadow:0 2px 10px rgba(27,35,52,.10)}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1119;--panel:#161d2b;--panel2:#1e283c;--ink:#e9ecf3;--muted:#a3adc0;--line:#2c3648;--navy:#a9c2ef;--navy2:#8fb0e8;--red:#f093a3;--red2:#ff8a7a;--red-soft:#33202a;--gold:#d9b45c;--green:#7fc9a8;--green-soft:#1d2f28;--amber:#e0aa55;--amber-soft:#33291a;--shadow:0 2px 10px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+html{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:1.0625rem;line-height:1.75;overflow-x:hidden}
+button,input,select{font:inherit}a{color:var(--navy)}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.1rem 3rem}
+h1,h2,h3,h4{line-height:1.35;margin:0}
+h2{font-size:1.55rem;color:var(--navy);border-bottom:3px solid var(--navy);padding-bottom:.4rem;margin-bottom:1rem}
+h2 .no{color:var(--red);margin-right:.5rem}
+h3{font-size:1.2rem;margin:1.3rem 0 .5rem}h4{font-size:1.05rem;margin:.9rem 0 .3rem}
+p{margin:.55rem 0}section{margin-top:2.8rem}.small{font-size:.92rem;color:var(--muted)}
+.strong-red{color:var(--red);font-weight:700}
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s ease}
+.reveal.in.d1{transition-delay:.08s}.reveal.in.d2{transition-delay:.16s}.reveal.in.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* hero */
+header.hero{padding:2rem 0 0}
+.level-tag{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:999px;padding:.1rem .8rem;font-size:.95rem;margin-bottom:.8rem}
+h1{font-size:2.2rem;line-height:1.3}h1 .sub{display:block;font-size:1.22rem;color:var(--muted);margin-top:.45rem;font-weight:400}
+.hero-art{margin-top:1.1rem;background:var(--navy);border-radius:.7rem;padding:.6rem .8rem;box-shadow:var(--shadow)}
+.hero-art svg{width:100%;height:auto;display:block}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulseRing{0%{r:16;opacity:.9}100%{r:44;opacity:0}}
+.floaty{animation:floaty 3.6s ease-in-out infinite}
+.pulse{animation:pulseRing 2.2s ease-out infinite}
+.bookmeta{margin-top:1rem;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:.5rem;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.bookmeta table{width:100%;table-layout:fixed;border-collapse:collapse}
+.bookmeta th{text-align:left;color:var(--muted);font-weight:400;width:22%;padding:.18rem .4rem .18rem 0;vertical-align:top}
+.bookmeta td{padding:.18rem 0;overflow-wrap:break-word}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.4rem,1fr));gap:.7rem;margin-top:1rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:.5rem;padding:.75rem .6rem;text-align:center;box-shadow:var(--shadow)}
+.stat.red{border-top-color:var(--red)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--navy);line-height:1.15}
+.stat.red .v{color:var(--red)}
+.stat .k{font-size:.9rem;color:var(--muted)}
+/* contents */
+nav.contents{margin-top:1.6rem;background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:1rem 1.2rem 1.1rem;box-shadow:var(--shadow)}
+nav.contents h2{font-size:1.25rem;border-bottom:1px solid var(--line)}
+nav.contents ol{margin:.4rem 0 0;padding-left:1.6rem}nav.contents li{margin:.42rem 0}
+nav.contents a{text-decoration:none}nav.contents a:hover{text-decoration:underline}
+nav.contents .d{color:var(--muted);font-size:.95rem}
+/* generic */
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;margin:1rem 0;box-shadow:var(--shadow)}
+.fig figcaption{font-size:.92rem;color:var(--muted);margin-top:.55rem}
+.fig svg{width:100%;height:auto;display:block}
+.callout{border-radius:.5rem;padding:.85rem 1.1rem;margin:1rem 0}
+.callout.red{background:var(--red-soft);border:1.5px solid var(--red)}
+.callout.green{background:var(--green-soft);border:1.5px solid var(--green)}
+.callout.amber{background:var(--amber-soft);border:1.5px solid var(--amber)}
+.callout .t{font-weight:700}
+table.data{width:100%;table-layout:fixed;border-collapse:collapse;margin:1rem 0;background:var(--panel);box-shadow:var(--shadow)}
+table.data th,table.data td{border:1px solid var(--line);padding:.5rem .6rem;vertical-align:top;overflow-wrap:break-word}
+table.data thead th{background:var(--navy);color:#fff;text-align:left}
+@media (prefers-color-scheme:dark){table.data thead th{color:#101623}}
+table.data td.num,table.data th.num{text-align:right}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin:1rem 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem;box-shadow:var(--shadow)}
+.card .tag{display:inline-block;font-size:.85rem;border:1px solid var(--red);color:var(--red);border-radius:999px;padding:0 .6rem;margin-bottom:.35rem}
+.card h4{margin:.1rem 0 .35rem}
+ul.tight li,ol.tight li{margin:.3rem 0}
+.checklist{list-style:none;padding:0;margin:1rem 0;counter-reset:ck}
+.checklist li{background:var(--panel);border:1px solid var(--line);border-radius:.5rem;padding:.75rem 1rem .75rem 3rem;margin:.55rem 0;position:relative;box-shadow:var(--shadow)}
+.checklist li::before{counter-increment:ck;content:counter(ck);position:absolute;left:.8rem;top:.7rem;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.95rem;line-height:1.5rem;text-align:center;font-weight:700}
+@media (prefers-color-scheme:dark){.checklist li::before{color:#101623}}
+.btnrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.btnrow button{border:1.5px solid var(--navy);background:var(--panel);color:var(--ink);border-radius:999px;padding:.35rem 1rem;cursor:pointer}
+.btnrow button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.btnrow button[aria-pressed="true"]{color:#101623}}
+.btnrow button:hover{border-color:var(--red)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.2rem;box-shadow:var(--shadow)}
+.panel h3{margin-top:.2rem}
+.flaggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.8rem;margin-top:.8rem}
+.flag{border:1px solid var(--line);border-top:5px solid var(--red);border-radius:.5rem;padding:.8rem .95rem;background:var(--panel);box-shadow:var(--shadow)}
+.flag .sev{font-size:.85rem;font-weight:700}.sev.hi{color:var(--red)}.sev.mid{color:var(--amber)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem 1.2rem}
+.calc label{display:block;font-size:.95rem}
+.calc input{width:100%;padding:.35rem .5rem;border:1px solid var(--line);border-radius:.35rem;background:var(--panel);color:var(--ink);margin-top:.15rem}
+.gauge{height:1.15rem;border-radius:999px;background:linear-gradient(to right,var(--green) 0%,var(--green) 55%,var(--amber) 55%,var(--amber) 72%,var(--red) 72%,var(--red) 100%);position:relative;margin:.6rem 0 .2rem}
+.gauge .needle{position:absolute;top:-.35rem;width:4px;height:1.85rem;background:var(--ink);transition:left .5s ease}
+.glossary dt{font-weight:700;margin-top:.9rem}.glossary dd{margin:.15rem 0 0 1.2rem}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+.srcline{overflow-wrap:break-word}
+/* stepper */
+.stepper{background:var(--panel);border:2px solid var(--navy);border-radius:.7rem;padding:1rem 1.1rem;box-shadow:var(--shadow);margin:1rem 0}
+.stepper .stage svg{width:100%;height:auto;display:block}
+.stepnode{opacity:.28;transition:opacity .5s ease}
+.stepnode.on{opacity:1}
+.stepline{stroke-dasharray:6 5;opacity:.25;transition:opacity .5s ease}
+.stepline.on{opacity:1}
+.stepdots{display:flex;gap:.45rem;justify-content:center;margin:.7rem 0 .2rem;flex-wrap:wrap}
+.stepdots span{width:.85rem;height:.85rem;border-radius:50%;background:var(--line);display:inline-block}
+.stepdots span.on{background:var(--red);transform:scale(1.25)}
+.stepcap{min-height:5.2rem}
+.stepbtns{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:.6rem}
+.stepbtns button{border:1.5px solid var(--navy);background:var(--panel);color:var(--ink);border-radius:999px;padding:.35rem 1.1rem;cursor:pointer}
+.stepbtns button.primary{background:var(--red);border-color:var(--red);color:#fff}
+/* animated bars */
+.bars{margin:.6rem 0}
+.barrow{display:grid;grid-template-columns:4.6rem 1fr 3.4rem;gap:.6rem;align-items:center;margin:.45rem 0}
+.barrow .bl{font-size:.92rem;color:var(--muted)}
+.barrow .bv{font-weight:700;text-align:right}
+.track{height:1.35rem;background:var(--panel2);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.8,.3,1)}
+.fill.navy{background:var(--navy2)}.fill.red{background:var(--red2)}
+input[type="range"]{width:100%;accent-color:var(--red)}
+.lev-out{font-size:1.15rem}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:560px){.duo{grid-template-columns:1fr}.barrow{grid-template-columns:3.8rem 1fr 3rem}}
+.mini{font-size:.9rem;color:var(--muted)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.7rem;margin:1rem 0}
+.kpi .k{background:var(--panel2);border-radius:.5rem;padding:.7rem .8rem;text-align:center}
+.kpi .k b{display:block;font-size:1.5rem;color:var(--navy);line-height:1.2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="level-tag">推荐选读教材 · 初级 · 第 4 本</span>
+<h1>亚洲财务黑洞<span class="sub">《亚洲财务黑洞：揭秘亚洲财务欺诈手法》详细教程——跟着资金与科目走一遍，学会从报表里看出被藏起来的真相</span></h1>
+<div class="hero-art" aria-hidden="true">
+<svg viewBox="0 0 640 150" role="img" aria-label="">
+<rect x="18" y="22" width="130" height="106" rx="8" fill="#ffffff" opacity=".14"/>
+<text x="83" y="58" text-anchor="middle" fill="#ffffff" font-size="15">利润表</text>
+<text x="83" y="84" text-anchor="middle" fill="#ffd9de" font-size="20" font-weight="bold">利润 ↑</text>
+<text x="83" y="108" text-anchor="middle" fill="#ffffff" font-size="12" opacity=".8">好看，但没现金</text>
+<rect x="255" y="22" width="130" height="106" rx="8" fill="#ffffff" opacity=".14"/>
+<text x="320" y="58" text-anchor="middle" fill="#ffffff" font-size="15">资产负债表</text>
+<text x="320" y="84" text-anchor="middle" fill="#ffd9de" font-size="20" font-weight="bold">应收 ↑↑</text>
+<text x="320" y="108" text-anchor="middle" fill="#ffffff" font-size="12" opacity=".8">利润被「接住」在这里</text>
+<rect x="492" y="22" width="130" height="106" rx="8" fill="#ffffff" opacity=".14"/>
+<text x="557" y="58" text-anchor="middle" fill="#ffffff" font-size="15">现金流量表</text>
+<text x="557" y="84" text-anchor="middle" fill="#ffd9de" font-size="20" font-weight="bold">现金 →</text>
+<text x="557" y="108" text-anchor="middle" fill="#ffffff" font-size="12" opacity=".8">原地踏步，露出破绽</text>
+<path d="M150 75 H250" stroke="#ffb3ba" stroke-width="3" fill="none"/><path d="M388 75 H487" stroke="#ffb3ba" stroke-width="3" fill="none"/>
+<g class="floaty"><circle cx="320" cy="75" r="17" fill="none" stroke="#ffd166" stroke-width="4"/><line x1="332" y1="87" x2="348" y2="103" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/></g>
+<circle class="pulse" cx="320" cy="75" r="16" fill="none" stroke="#ffd166" stroke-width="2"/>
+</svg>
+</div>
+<div class="bookmeta reveal">
+<table>
+<tr><th scope="row">作者</th><td>陈竞辉（ChinHwee Tan，新加坡，CFA、CPA）、Thomas R. Robinson（美，CFA、CPA）；张鲁明 译</td></tr>
+<tr><th scope="row">出版社</th><td>机械工业出版社，2015 年 3 月出版（中文版）</td></tr>
+<tr><th scope="row">ISBN</th><td>978-7-111-49645-8</td></tr>
+<tr><th scope="row">定价 / 篇幅</th><td>68.00 元；正文 255 页（另有前置页 XXVI 页），含图表</td></tr>
+<tr><th scope="row">英文原版</th><td><i>Asian Financial Statement Analysis: Detecting Financial Irregularities</i>，Wiley（CFA Institute 出版系列），2014 年，ISBN 9781118486528</td></tr>
+<tr><th scope="row">中文版推荐序</th><td>巴曙松</td></tr>
+</table>
+</div>
+<div class="stats" aria-label="关键数字">
+<div class="stat reveal"><div class="v"><span data-count="7">0</span></div><div class="k">章（1 章框架 + 5 章手法 + 1 章总结）</div></div>
+<div class="stat red reveal d1"><div class="v"><span data-count="18">0</span></div><div class="k">个案例研究（每章 3 个）</div></div>
+<div class="stat reveal d2"><div class="v"><span data-count="5">0</span></div><div class="k">类典型会计把戏（第 1 章框架）</div></div>
+<div class="stat red reveal d1"><div class="v"><span data-count="3">0</span></div><div class="k">张报表互相勾稽，造假必留痕</div></div>
+<div class="stat reveal d2"><div class="v"><span data-count="255">0</span></div><div class="k">页正文，定价 68 元</div></div>
+</div>
+<p class="small">核实说明：本页的书目信息、章节目录与案例名单，依据机械工业出版社中文版公开书目信息（ISBN 978-7-111-49645-8）、高校图书馆馆藏记录与英文原版（Wiley 2014）公开目录交叉核对。中文版把多数案例公司匿名化（如「DN 公司」「JH 林业」），英文原版则用真实公司名；本页两处都标注。教程正文为原创讲解，不摘抄原书文字；涉及真实公司的公开事件只作概括，并注明出处口径。本页不构成投资建议。</p>
+</header>
+
+<nav class="contents" aria-label="目录">
+<h2>目录</h2>
+<ol>
+<li><a href="#s1">这本书是什么</a> <span class="d">——为什么专盯亚洲、两位作者的背景、它和美国造假书的区别</span></li>
+<li><a href="#s2">全书地图</a> <span class="d">——七章结构与十八个案例总览，可点按逐章查看</span></li>
+<li><a href="#s3">评估框架：造假为什么藏不住</a> <span class="d">——三表勾稽、应计与递延、五类典型把戏，含可播放的造假全过程步进演示</span></li>
+<li><a href="#s4">发现收益高估</a> <span class="d">——激进确认收入、递延费用、把非经营性项目搬进经营利润，含注水模拟器</span></li>
+<li><a href="#s5">发现财务状况被夸大</a> <span class="d">——表外安排、资产注水，含杠杆还原滑块与奥林巴斯案</span></li>
+<li><a href="#s6">发现利润操纵</a> <span class="d">——应收、递延收入、预付费用、递延税、准备金五个调节阀</span></li>
+<li><a href="#s7">发现经营现金流被高估</a> <span class="d">——利润与现金背离的动态图、现金流的分类游戏</span></li>
+<li><a href="#s8">公司治理与关联方</a> <span class="d">——报表之外的黑洞：董事会、关联交易、审计师</span></li>
+<li><a href="#s9">总结与配方</a> <span class="d">——把七章拼成一套可执行的核查流程</span></li>
+<li><a href="#s10">红旗浏览器</a> <span class="d">——按收入、资产、现金流、治理、审计五类点开警示信号</span></li>
+<li><a href="#s11">指标教学实验室</a> <span class="d">——Beneish 风格八指标与 M 分数计算器（教学示例，非原书内容）</span></li>
+<li><a href="#s12">一页核查清单</a> <span class="d">——拿到一份亚洲公司年报后的动作顺序</span></li>
+<li><a href="#s13">术语表</a> <span class="d">——应计、表外融资、关联方等核心词的中英对照解释</span></li>
+<li><a href="#s14">附录：来源与延伸阅读</a> <span class="d">——本页依据的一手书目来源链接</span></li>
+</ol>
+</nav>
+
+<section id="s1">
+<h2><span class="no">01</span>这本书是什么</h2>
+<p class="reveal">一句话概括：<strong>这是一本教人「在亚洲上市公司的财务报表里找造假痕迹」的实战手册。</strong>它不讲怎么编报表，而讲编报表的人会在哪里留下破绽——因为会计恒等式和三表勾稽决定了：一处数字被做大，另一处就必然出现不协调。作者要教的，就是顺着这些不协调找下去的方法。</p>
+<h3>为什么专盯亚洲</h3>
+<p class="reveal">本书引言专门回答了这个问题（英文原版引言标题即「Why Focus on Scandals in Asia?」）。作者的出发点是：亚洲、特别是中国相关的上市公司在 2000 年代末、2010 年代初密集爆出财务丑闻，其造假环境与欧美有系统性差异——股权高度集中、家族或创始人控制、关联方网络复杂、跨境上市（在美国、香港、新加坡上市但主要资产与经营在境内）、审计与监管的跨境落差。欧美教材里的检查清单搬到亚洲公司身上，需要针对这些特点改装。这正是本书的定位：以国际财务报告准则（IFRS）为共同语言，专门讨论亚洲语境下的违规形态。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 250" role="img" aria-label="亚洲财务造假的四个环境特征示意图">
+<rect x="230" y="88" width="180" height="74" rx="10" fill="#1f3864"/>
+<text x="320" y="120" text-anchor="middle" fill="#ffffff" font-size="17">亚洲上市公司的</text>
+<text x="320" y="145" text-anchor="middle" fill="#ffffff" font-size="17">造假高发环境</text>
+<rect x="20" y="16" width="180" height="56" rx="8" fill="#e8edf5" stroke="#9b1c2e" stroke-width="1.5"/>
+<text x="110" y="40" text-anchor="middle" font-size="14.5">股权集中</text>
+<text x="110" y="60" text-anchor="middle" font-size="12.5" fill="#5a6478">创始人 / 家族控股</text>
+<rect x="440" y="16" width="180" height="56" rx="8" fill="#e8edf5" stroke="#9b1c2e" stroke-width="1.5"/>
+<text x="530" y="40" text-anchor="middle" font-size="14.5">关联方网络复杂</text>
+<text x="530" y="60" text-anchor="middle" font-size="12.5" fill="#5a6478">体外公司与亲属企业</text>
+<rect x="20" y="180" width="180" height="56" rx="8" fill="#e8edf5" stroke="#9b1c2e" stroke-width="1.5"/>
+<text x="110" y="204" text-anchor="middle" font-size="14.5">跨境上市</text>
+<text x="110" y="224" text-anchor="middle" font-size="11.5" fill="#5a6478">境内资产 · 境外报表</text>
+<rect x="440" y="180" width="180" height="56" rx="8" fill="#e8edf5" stroke="#9b1c2e" stroke-width="1.5"/>
+<text x="530" y="204" text-anchor="middle" font-size="14.5">核查成本高</text>
+<text x="530" y="224" text-anchor="middle" font-size="12.5" fill="#5a6478">现金、存货、林木难盘点</text>
+<line x1="200" y1="60" x2="245" y2="95" stroke="#9b1c2e" stroke-width="1.5"/>
+<line x1="440" y1="60" x2="395" y2="95" stroke="#9b1c2e" stroke-width="1.5"/>
+<line x1="200" y1="190" x2="245" y2="158" stroke="#9b1c2e" stroke-width="1.5"/>
+<line x1="440" y1="190" x2="395" y2="158" stroke="#9b1c2e" stroke-width="1.5"/>
+</svg>
+<figcaption>图 1：本书聚焦亚洲的原因——造假手法本身全球相通，但滋生造假的股权、关联方与跨境结构在亚洲有鲜明特点。核查框架必须针对这些特点设计。</figcaption>
+</div>
+<h3>两位作者是谁</h3>
+<div class="cards">
+<div class="card reveal"><span class="tag">作者</span><h4>陈竞辉（ChinHwee Tan）</h4><p>新加坡人，CFA、CPA。据中文版作者简介，他曾任阿波罗全球管理公司（Apollo Global Management）亚洲区创始合伙人，毕业于南洋理工大学会计系，拥有耶鲁大学 MBA，并在高校兼职教授私募股权与法务会计课程——既做投资、又懂审计，是「买方视角看造假」的代表。</p></div>
+<div class="card reveal d1"><span class="tag">作者</span><h4>Thomas R. Robinson</h4><p>美国人，CFA、CPA。据中文版作者简介，他曾任 CFA 协会常务董事，长期负责财务报表分析领域的教材与职业标准工作，也是多本财务分析教材的作者——负责把实务经验整理成可教学、可复用的分析框架。</p></div>
+<div class="card reveal d2"><span class="tag">定位</span><h4>初级，为什么排在第 4 本</h4><p>它排在初级序列，是因为全书以案例驱动、不要求先修估值模型：先学会「怀疑什么、在哪验证」，再学估值才不会把假数字喂进模型。对尽调而言，它的顺序感是对的——<strong>先排雷，再估值</strong>。</p></div>
+</div>
+<div class="callout amber reveal"><p><span class="t">先分清三个词：</span>本书英文标题用的是 irregularities（违规/异常），范围比 fraud（欺诈）宽。书里讨论的行为分三档：① 在准则弹性内激进但合规的会计选择；② 游走在灰色地带的利润操纵；③ 虚构交易、伪造凭证的欺诈。分析师的任务不是当场定罪，而是识别「异常到需要追问」的信号，并知道下一步去哪里取证。</p></div>
+</section>
+
+<section id="s2">
+<h2><span class="no">02</span>全书地图：七章与十八个案例</h2>
+<p class="reveal">全书结构非常工整：第 1 章给框架，中间五章按「利润表 → 资产负债表 → 利润质量 → 现金流量表 → 治理」逐项拆解手法，每章末尾附 3 个案例研究；第 7 章收束为一套检查方法，再用 3 个综合案例演练。点按任意章节，查看该章的核查主题、手法清单与案例。</p>
+<div class="btnrow" id="chBtns" role="group" aria-label="章节选择"></div>
+<div class="panel reveal" id="chPanel" aria-live="polite"></div>
+<h3>案例公司一览（英文原版实名；中文版多作匿名化处理）</h3>
+<div class="reveal">
+<table class="data">
+<colgroup><col style="width:16%"/><col style="width:42%"/><col style="width:42%"/></colgroup>
+<thead><tr><th scope="col">所在章</th><th scope="col">英文原版案例</th><th scope="col">中文版目录中的写法</th></tr></thead>
+<tbody>
+<tr><td>第 2 章</td><td>Longtop Financial（东南融通）、Sino-Forest（嘉汉林业）、Oriental Century</td><td>案例 2.1 DN 公司、2.2 JH 林业、2.3 DF 公司</td></tr>
+<tr><td>第 3 章</td><td>RINO International、Olympus（奥林巴斯）、Oceanus</td><td>案例 3.1 LN 国际、3.2 奥林巴斯、3.3 OS 集团</td></tr>
+<tr><td>第 4 章</td><td>Harbin Electric（哈尔滨电气）、West China Cement（西部水泥）、China Biotics（中国生物）</td><td>案例 4.1 HT 公司、4.2 WS 公司、4.3 CS 生物</td></tr>
+<tr><td>第 5 章</td><td>Renhe Commercial Holdings（人和商业）、Duoyuan Global Water（多元环球水务）、Winsway Coking Coal（永晖焦煤）</td><td>案例 5.1 RC 商业、5.2 DG 公司、5.3 YH 公司</td></tr>
+<tr><td>第 6 章</td><td>China Valves Technology（中国阀门科技）、PUDA Coal（普大煤业）、Sino-Environment Technology</td><td>案例 6.1 CVT 公司、6.2 PD 煤业、6.3 SE 科技公司</td></tr>
+<tr><td>第 7 章</td><td>Celltrion（韩国塞尔群生物制药）、Real Gold Mining、Fibrechem Technologies</td><td>案例 7.1 韩国塞尔群生物制药公司、7.2 RG 矿业、7.3 FT 科技</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">注：上表左右两栏的对应关系，依据英文原版公开目录与中文版公开目录按章节顺序对照；中文版的匿名化缩写与英文实名的逐一对应未经出版社单独确认，阅读时请以各章内容为准。</p>
+</section>
+<section id="s3">
+<h2><span class="no">03</span>评估框架：造假为什么藏不住</h2>
+<p class="reveal">第 1 章是全书的地基，只讲三件事：报表之间如何勾稽、应计制如何制造操纵空间、典型把戏有哪五类。理解这一章，后面五章都是它的展开。</p>
+<h3>（一）三表勾稽：动一处，处处留痕</h3>
+<p class="reveal">三张报表不是三份独立文件，而是一台机器的三个仪表：利润表的净利润流进资产负债表的所有者权益；现金流量表解释资产负债表上现金的变动；资产负债表的每一项变动，几乎都能在另外两张表里找到对应。造假者可以编造一个数字，但很难同时编圆三个互相咬合的数字——这就是「勾稽关系」（articulation）给分析师的礼物。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 260" role="img" aria-label="三张报表勾稽关系示意图">
+<rect x="30" y="30" width="170" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="115" y="62" text-anchor="middle" font-size="16" font-weight="bold">利润表</text>
+<text x="115" y="86" text-anchor="middle" font-size="12.5" fill="#5a6478">收入 − 费用 = 净利润</text>
+<rect x="440" y="30" width="170" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="525" y="62" text-anchor="middle" font-size="16" font-weight="bold">资产负债表</text>
+<text x="525" y="86" text-anchor="middle" font-size="12.5" fill="#5a6478">资产 = 负债 + 所有者权益</text>
+<rect x="235" y="160" width="170" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="320" y="192" text-anchor="middle" font-size="16" font-weight="bold">现金流量表</text>
+<text x="320" y="216" text-anchor="middle" font-size="12.5" fill="#5a6478">解释现金为何增减</text>
+<line x1="200" y1="55" x2="440" y2="55" stroke="#9b1c2e" stroke-width="1.8"/>
+<text x="320" y="44" text-anchor="middle" font-size="13" fill="#9b1c2e">净利润 → 留存收益</text>
+<line x1="150" y1="110" x2="260" y2="160" stroke="#9b1c2e" stroke-width="1.8"/>
+<text x="150" y="146" text-anchor="middle" font-size="13" fill="#9b1c2e">利润 ≠ 现金，差额 = 应计</text>
+<line x1="490" y1="110" x2="380" y2="160" stroke="#9b1c2e" stroke-width="1.8"/>
+<text x="492" y="146" text-anchor="middle" font-size="13" fill="#9b1c2e">期末现金必须对上</text>
+</svg>
+<figcaption>图 2：三表勾稽。虚增利润，资产负债表上就必须多出一块资产（多半是应收账款或某个说不清的科目）来「接住」这笔利润；现金流量表则会暴露利润没有现金跟随。</figcaption>
+</div>
+
+<h3>动手演示：一笔虚构收入，是怎样穿过三张报表的</h3>
+<p class="reveal">按「播放」，一步步看一笔不存在的销售如何先做大利润、再撑大应收、最后在现金流量表上露馅。也可以用「上一步 / 下一步」自己步进——这就是全书所有案例共用的同一条造假流水线。</p>
+<div class="stepper reveal" id="schemeBox">
+<div class="stage">
+<svg viewBox="0 0 640 190" role="img" aria-label="虚构收入穿过三张报表的步进演示图">
+<g class="stepnode" data-node="0"><rect x="8" y="55" width="112" height="80" rx="9" fill="#f7eeda" stroke="#8a5a12" stroke-width="2"/><text x="64" y="88" text-anchor="middle" font-size="14" font-weight="bold">动机出现</text><text x="64" y="110" text-anchor="middle" font-size="11.5" fill="#5a6478">对赌 / 再融资</text><text x="64" y="126" text-anchor="middle" font-size="11.5" fill="#5a6478">利润必须达标</text></g>
+<line class="stepline" data-node="1" x1="122" y1="95" x2="140" y2="95" stroke="#9b1c2e" stroke-width="2.5"/>
+<g class="stepnode" data-node="1"><rect x="142" y="55" width="112" height="80" rx="9" fill="#fbecee" stroke="#9b1c2e" stroke-width="2"/><text x="198" y="88" text-anchor="middle" font-size="14" font-weight="bold">虚构销售</text><text x="198" y="110" text-anchor="middle" font-size="11.5" fill="#5a6478">假合同 + 假出库</text><text x="198" y="126" text-anchor="middle" font-size="11.5" fill="#5a6478">客户多为关联方</text></g>
+<line class="stepline" data-node="2" x1="256" y1="95" x2="274" y2="95" stroke="#9b1c2e" stroke-width="2.5"/>
+<g class="stepnode" data-node="2"><rect x="276" y="55" width="112" height="80" rx="9" fill="#fbecee" stroke="#9b1c2e" stroke-width="2"/><text x="332" y="88" text-anchor="middle" font-size="14" font-weight="bold">利润做大</text><text x="332" y="110" text-anchor="middle" font-size="11.5" fill="#5a6478">收入 +100</text><text x="332" y="126" text-anchor="middle" font-size="11.5" fill="#5a6478">净利润同步上升</text></g>
+<line class="stepline" data-node="3" x1="390" y1="95" x2="408" y2="95" stroke="#9b1c2e" stroke-width="2.5"/>
+<g class="stepnode" data-node="3"><rect x="410" y="55" width="112" height="80" rx="9" fill="#e8edf5" stroke="#1f3864" stroke-width="2"/><text x="466" y="88" text-anchor="middle" font-size="14" font-weight="bold">应收接住</text><text x="466" y="110" text-anchor="middle" font-size="11.5" fill="#5a6478">应收账款 +100</text><text x="466" y="126" text-anchor="middle" font-size="11.5" fill="#5a6478">资产被迫注水</text></g>
+<line class="stepline" data-node="4" x1="524" y1="95" x2="542" y2="95" stroke="#9b1c2e" stroke-width="2.5"/>
+<g class="stepnode" data-node="4"><rect x="544" y="55" width="90" height="80" rx="9" fill="#e3f2ea" stroke="#1e6b4f" stroke-width="2"/><text x="589" y="88" text-anchor="middle" font-size="14" font-weight="bold">现金露馅</text><text x="589" y="110" text-anchor="middle" font-size="11.5" fill="#5a6478">CFO 不动</text><text x="589" y="126" text-anchor="middle" font-size="11.5" fill="#5a6478">背离 = 红旗</text></g>
+<text x="320" y="28" text-anchor="middle" font-size="13.5" fill="#9b1c2e" font-weight="bold">一笔假收入的五步：每一步都在另一张表上留一道影子</text>
+<text x="320" y="168" text-anchor="middle" font-size="12" fill="#5a6478">分析师的工作，就是倒着走这条流水线：从背离出发，追到动机</text>
+</svg>
+</div>
+<div class="stepdots" id="stepDots" aria-hidden="true"></div>
+<div class="stepcap" aria-live="polite"><h4 id="stepTitle"></h4><p id="stepText"></p></div>
+<div class="stepbtns">
+<button type="button" id="stepPrev">‹ 上一步</button>
+<button type="button" id="stepPlay" class="primary">▶ 播放全过程</button>
+<button type="button" id="stepNext">下一步 ›</button>
+</div>
+</div>
+
+<h3>（二）应计与递延：操纵的物理空间</h3>
+<p class="reveal">权责发生制（应计制）下，确认收入和费用看的是「权利义务是否发生」，不是现金是否收付。卖货未收款 → 记收入同时记应收账款；预收客户款 → 先记负债（递延收入），履约后再转收入。这套制度本身合理，但它意味着<strong>利润里有一大部分是估计和判断</strong>：应收能收回多少、存货值多少钱、资产能用多少年——每一个估计，都是一个可以拧动的阀门。第 4 章整章都在拆这些阀门。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 170" role="img" aria-label="利润与现金之间由应计项目搭桥的示意图">
+<rect x="30" y="45" width="150" height="70" rx="8" fill="#1f3864"/><text x="105" y="76" text-anchor="middle" fill="#fff" font-size="15">报表利润</text><text x="105" y="98" text-anchor="middle" fill="#fff" font-size="12">含大量估计</text>
+<rect x="460" y="45" width="150" height="70" rx="8" fill="#1e6b4f"/><text x="535" y="76" text-anchor="middle" fill="#fff" font-size="15">真实现金</text><text x="535" y="98" text-anchor="middle" fill="#fff" font-size="12">收付为准</text>
+<rect x="225" y="30" width="190" height="100" rx="8" fill="#f7eeda" stroke="#8a5a12" stroke-width="1.5"/>
+<text x="320" y="58" text-anchor="middle" font-size="14" font-weight="bold">应计与递延（桥）</text>
+<text x="320" y="82" text-anchor="middle" font-size="12">应收 · 预付 · 递延收入</text>
+<text x="320" y="102" text-anchor="middle" font-size="12">准备金 · 递延税</text>
+<text x="320" y="152" text-anchor="middle" font-size="12.5" fill="#9b1c2e">桥越长、越宽，藏在桥上的利润就越多</text>
+<line x1="180" y1="80" x2="225" y2="80" stroke="#1f3864" stroke-width="2"/><line x1="415" y1="80" x2="460" y2="80" stroke="#1e6b4f" stroke-width="2"/>
+</svg>
+<figcaption>图 3：利润与现金之间隔着一座由应计项目搭成的桥。核查的动作，就是逐段量这座桥：哪一段异常变长，哪一段就是阀门被动过的证据。</figcaption>
+</div>
+<h3>（三）五类典型把戏：全书的分类学</h3>
+<div class="reveal">
+<table class="data">
+<colgroup><col style="width:22%"/><col style="width:42%"/><col style="width:36%"/></colgroup>
+<thead><tr><th scope="col">把戏</th><th scope="col">本质</th><th scope="col">展开章节</th></tr></thead>
+<tbody>
+<tr><td>虚增收益（利润）</td><td>把没赚到的钱记成赚到的：提前/虚构收入、递延费用、错分类</td><td>第 2 章</td></tr>
+<tr><td>夸大财务业绩（状况）</td><td>让资产负债表显得比实际更强壮：表外负债、资产注水</td><td>第 3 章</td></tr>
+<tr><td>操纵利润</td><td>不一定造假造量，而是用应计估计平滑、腾挪利润</td><td>第 4 章</td></tr>
+<tr><td>虚增经营性现金流</td><td>利润注水容易被现金流戳穿，于是连现金流也一起做</td><td>第 5 章</td></tr>
+<tr><td>公司治理问题</td><td>前四类的土壤：谁在监督管理层、关联方如何输送利益</td><td>第 6 章</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout green reveal"><p><span class="t">框架的使用方式：</span>先问「这家公司最想让市场相信什么」（高增长？高毛利？强现金流？），再到对应的章节找手法清单，最后回到报表附注逐项验证。怀疑要有方向，验证要有出处——这是全书反复示范的工作顺序。</p></div>
+</section>
+
+<section id="s4">
+<h2><span class="no">04</span>发现收益高估（第 2 章）</h2>
+<p class="reveal">收入是造假的第一现场，因为收入一动，利润、成长性、估值倍数全都跟着动。第 2 章把收益高估拆成三条通道，并各配案例。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 210" role="img" aria-label="收益高估三条通道示意图">
+<rect x="240" y="75" width="160" height="60" rx="10" fill="#9b1c2e"/>
+<text x="320" y="100" text-anchor="middle" fill="#ffffff" font-size="16">报表利润被做大</text>
+<text x="320" y="122" text-anchor="middle" fill="#ffffff" font-size="12.5">三条通道至少占其一</text>
+<rect x="15" y="20" width="180" height="52" rx="8" fill="#e8edf5" stroke="#1f3864"/>
+<text x="105" y="42" text-anchor="middle" font-size="14.5">通道一：收入端</text>
+<text x="105" y="61" text-anchor="middle" font-size="11.5" fill="#5a6478">提前 / 虚构 / 总额法</text>
+<rect x="445" y="20" width="180" height="52" rx="8" fill="#e8edf5" stroke="#1f3864"/>
+<text x="535" y="42" text-anchor="middle" font-size="14.5">通道二：费用端</text>
+<text x="535" y="61" text-anchor="middle" font-size="12" fill="#5a6478">递延费用 / 资本化开支</text>
+<rect x="230" y="152" width="180" height="46" rx="8" fill="#e8edf5" stroke="#1f3864"/>
+<text x="320" y="172" text-anchor="middle" font-size="14.5">通道三：分类端</text>
+<text x="320" y="190" text-anchor="middle" font-size="12" fill="#5a6478">非经营项目搬进经营利润</text>
+<line x1="195" y1="52" x2="255" y2="80" stroke="#1f3864" stroke-width="1.5"/>
+<line x1="445" y1="52" x2="385" y2="80" stroke="#1f3864" stroke-width="1.5"/>
+<line x1="320" y1="152" x2="320" y2="135" stroke="#1f3864" stroke-width="1.5"/>
+</svg>
+<figcaption>图 4：收益高估的三条通道。做尽调时按通道逐条排查，比对着利润表「感觉不对」有效得多。</figcaption>
+</div>
+<h3>通道一：激进的收入确认</h3>
+<ul class="tight reveal">
+<li><strong>提前确认</strong>：货未发、服务未完成、客户验收未过，先记收入。查法：收入增速与应收账款增速对比；第四季度收入异常冲高；附注中收入确认政策的措辞变化。</li>
+<li><strong>虚构收入</strong>：不存在的交易、关联方空转、资金体外循环后回流冒充销售回款。查法：前五大客户身份与关联关系；毛利率显著高于同行却解释不清；经营现金流长期跟不上收入。</li>
+<li><strong>总额法 vs 净额法</strong>：本应是代理人（只确认佣金），却把交易总额全记成收入，做大营收规模。查法：看公司在交易中是否承担存货风险、是否有定价权。</li>
+</ul>
+<h3>通道二：低估或递延费用</h3>
+<p class="reveal">把当期费用推迟：该计提的减值不计提、把日常开支资本化塞进资产、延长折旧年限。费用少了，利润自然多，代价是资产负债表上多出一堆「资产」——所以第 2 章的手法总会在第 3 章留下影子。</p>
+<h3>通道三：分类游戏</h3>
+<p class="reveal">把一次性收益（卖资产、政府补助、汇兑收益）混进经营性收入，把经营性费用踢进「非经常性损益」。总量没变，但市场最看重的「核心利润」被美化。查法：逐年看非经常性损益明细——如果一家公司年年都有大额「非经常性」收益，它就是经常性的。</p>
+
+<div class="panel reveal">
+<h3>动手试：利润注水模拟器（教学示例，虚构数字）</h3>
+<p>真实利润固定为 100。拖动两个阀门，看报表利润怎样被吹大、而 CFO 一分不动——两者之间的缺口，就是分析师要追的应计总额。</p>
+<label for="fakeRev">虚构 / 提前确认的收入：<b id="fakeRevV">30</b></label>
+<input type="range" id="fakeRev" min="0" max="80" step="5" value="30"/>
+<label for="defExp">被递延 / 资本化的费用：<b id="defExpV">20</b></label>
+<input type="range" id="defExp" min="0" max="60" step="5" value="20"/>
+<div class="bars" aria-live="polite">
+<div class="barrow"><span class="bl">真实利润</span><div class="track"><div class="fill navy" id="barReal"></div></div><span class="bv">100</span></div>
+<div class="barrow"><span class="bl">报表利润</span><div class="track"><div class="fill red" id="barRep"></div></div><span class="bv" id="repV">150</span></div>
+<div class="barrow"><span class="bl">经营现金流</span><div class="track"><div class="fill navy" id="barCfo"></div></div><span class="bv">100</span></div>
+</div>
+<p id="simVerdict"></p>
+</div>
+
+<h3>本章案例（概括，细节以原书与公开报道为准）</h3>
+<div class="cards">
+<div class="card reveal"><span class="tag">案例 2.1</span><h4>东南融通（Longtop Financial）</h4><p>曾在纽交所上市的中国金融 IT 服务商。据公开报道，2011 年其审计机构辞任并指出财务问题，随后被 SEC 调查、退市。本书用它说明：连账面现金余额都可能不可靠，「现金」也需要向银行函证级别的证据，而不是看报表数字放心。</p></div>
+<div class="card reveal d1"><span class="tag">案例 2.2</span><h4>嘉汉林业（Sino-Forest）</h4><p>在加拿大上市、林木资产在中国境内的公司。据公开报道，2011 年做空机构浑水发布报告，质疑其林木资产规模与收入真实性，公司其后申请破产保护。本书借它讨论：资产在偏远地区、权属文件复杂时，收入与资产如何互相「证明」对方存在，以及这种循环论证如何识别。</p></div>
+<div class="card reveal d2"><span class="tag">案例 2.3</span><h4>Oriental Century（中文版作 DF 公司）</h4><p>在新加坡上市的教育类公司。本书用它演示收益高估的组合形态：收入确认、现金余额与治理问题叠加出现时，单个红旗或许都有解释，叠加之后解释成本会陡增——这正是「红旗要成组看」的原因。</p></div>
+</div>
+</section>
+
+<section id="s5">
+<h2><span class="no">05</span>发现财务状况被夸大（第 3 章）</h2>
+<p class="reveal">如果说第 2 章查的是「赚了多少」，第 3 章查的是「家底有多厚」。资产负债表造假的两个方向：<strong>把负债藏到表外，把资产吹到表内</strong>。</p>
+<h3>手法一：资产和负债同时移出表外</h3>
+<p class="reveal">通过不合并的结构化主体、名义上出售实则回购的安排，让借款和对应资产一起从报表消失，杠杆看起来骤降。识别点：附注里的承诺、担保、售后回购条款；「出售」资产后公司仍在使用它、仍承担它的风险。</p>
+<h3>手法二：其他表外融资与表外负债</h3>
+<p class="reveal">经营租赁（旧准则下）、应收账款保理附追索权、供应商融资安排——债务换了名字，不再叫借款。识别点：把附注中的租赁承诺、或有负债、资产证券化安排逐项加回，自己重算一遍真实杠杆。</p>
+<h3>手法三：高估资产——价值与数量两个维度</h3>
+<div class="reveal">
+<table class="data">
+<colgroup><col style="width:24%"/><col style="width:38%"/><col style="width:38%"/></colgroup>
+<thead><tr><th scope="col">维度</th><th scope="col">常见对象</th><th scope="col">核查动作</th></tr></thead>
+<tbody>
+<tr><td>高估价值</td><td>存货不计提跌价、应收不计提坏账、生物资产公允价值、商誉不减值</td><td>对照同行计提比例；看计提政策是否突然变「乐观」</td></tr>
+<tr><td>高估数量</td><td>林木蓄积量、矿产储量、存货数量、养殖生物数量</td><td>产能与销量是否匹配；单位资产产出是否违反行业物理常识</td></tr>
+<tr><td>高估表外资产</td><td>未入账的「储备」、被高估的或有对价</td><td>管理层口头资产与报表资产分开对待，口头的不进模型</td></tr>
+</tbody>
+</table>
+</div>
+<div class="panel reveal">
+<h3>动手试：杠杆还原——把表外负债加回来（教学示例）</h3>
+<p>报表口径：资产 100、负债 60、权益 40，杠杆（负债 ÷ 权益）1.5 倍。拖动滑块，模拟你在附注里挖出的表外负债规模，看真实杠杆怎样现形；资产注水固定按 −15 还原。</p>
+<label for="offDebt">附注里挖出的表外负债：<b id="offDebtV">15</b></label>
+<input type="range" id="offDebt" min="0" max="40" step="1" value="15"/>
+<div class="bars" aria-live="polite">
+<div class="barrow"><span class="bl">报表资产</span><div class="track"><div class="fill navy" id="barA1"></div></div><span class="bv">100</span></div>
+<div class="barrow"><span class="bl">真实资产</span><div class="track"><div class="fill red" id="barA2"></div></div><span class="bv">85</span></div>
+<div class="barrow"><span class="bl">报表负债</span><div class="track"><div class="fill navy" id="barL1"></div></div><span class="bv">60</span></div>
+<div class="barrow"><span class="bl">真实负债</span><div class="track"><div class="fill red" id="barL2"></div></div><span class="bv" id="realLV">75</span></div>
+</div>
+<p class="lev-out">真实杠杆（真实负债 ÷ 真实权益 10）＝ <strong class="strong-red" id="levOut">7.5 倍</strong>，报表口径只有 1.5 倍。<span class="mini">示意数字（教学用，非真实公司）：分子分母同时动手，杠杆会被成倍扭曲。</span></p>
+</div>
+<h3>本章案例</h3>
+<div class="cards">
+<div class="card reveal"><span class="tag">案例 3.2</span><h4>奥林巴斯（Olympus）</h4><p>本书少数未匿名化的案例。据公开报道，2011 年奥林巴斯承认自上世纪 90 年代起隐瞒投资亏损（规模约 17 亿美元量级），手法包括以高价收购无关公司、用收购对价与咨询费把亏损「洗」出报表。它是「表外藏亏损 + 并购洗澡」的经典样本：亏损没有消失，只是换了科目住了十几年。</p></div>
+<div class="card reveal d1"><span class="tag">案例 3.1 / 3.3</span><h4>RINO International 与 Oceanus</h4><p>英文原版另两个案例分别涉及在美上市的中国环保设备公司与在新加坡上市的鲍鱼养殖公司 Oceanus（中文版作 OS 集团）。后者是理解<strong>生物资产</strong>的绝佳样本：活鲍鱼的数量与公允价值无法像仓库存货那样盘点，估计即空间——这也是农业、林业类公司在亚洲造假案例中高频出现的原因。</p></div>
+</div>
+</section>
+
+<section id="s6">
+<h2><span class="no">06</span>发现利润操纵（第 4 章）</h2>
+<p class="reveal">第 4 章处理最灰色、也最日常的一档：不虚构交易，而是<strong>拧动应计与递延的阀门</strong>，把利润在期间之间搬来搬去——今年多一点以完成对赌，明年少一点留作储备。它未必违法，但会系统性地误导估值。点按下面的科目，逐个看阀门怎么拧、怎么查。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 150" role="img" aria-label="五个应计阀门控制利润水位的示意图">
+<rect x="200" y="18" width="240" height="52" rx="10" fill="#1f3864"/><text x="320" y="42" text-anchor="middle" fill="#fff" font-size="15">利润水位</text><text x="320" y="62" text-anchor="middle" fill="#ffd9de" font-size="13">阀门拧动 → 水位升降</text>
+<g font-size="12.5" text-anchor="middle">
+<rect x="8" y="95" width="112" height="38" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="64" y="119">应收 / 坏账</text>
+<rect x="136" y="95" width="112" height="38" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="192" y="119">递延收入</text>
+<rect x="264" y="95" width="112" height="38" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="320" y="119">预付费用</text>
+<rect x="392" y="95" width="112" height="38" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="448" y="119">递延税</text>
+<rect x="520" y="95" width="112" height="38" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="576" y="119">准备金</text>
+</g>
+<g stroke="#9b1c2e" stroke-width="1.5"><line x1="64" y1="95" x2="240" y2="70"/><line x1="192" y1="95" x2="280" y2="70"/><line x1="320" y1="95" x2="320" y2="70"/><line x1="448" y1="95" x2="360" y2="70"/><line x1="576" y1="95" x2="400" y2="70"/></g>
+</svg>
+<figcaption>图 5：五个阀门，一个水位。任何一个阀门单独看都「在准则弹性之内」，五个阀门同向拧动，就是系统性的利润搬运。</figcaption>
+</div>
+<div class="btnrow" id="accBtns" role="group" aria-label="应计科目选择"></div>
+<div class="panel reveal" id="accPanel" aria-live="polite"></div>
+<div class="callout red reveal"><p><span class="t">本章的核心直觉：</span>应计项目是利润的「应收账款版」——凡是利润与现金之间的差额，都暂时住在这些科目里。操纵留下的指纹高度一致：<strong>某个应计科目增速持续跑赢收入增速，或者计提比例在关键年份悄悄变薄。</strong>单看一年看不出来，拉出五年趋势，阀门动过手脚一目了然。</p></div>
+<h3>本章案例</h3>
+<p class="reveal">英文原版三例：Harbin Electric（哈尔滨电气，中文版作 HT 公司）、West China Cement（西部水泥，WS 公司）、China Biotics（中国生物，CS 生物）。三家分属电机、水泥、生物制品，行业毫不相干——作者选它们正是要说明：利润操纵的科目语言是跨行业的，学会读应计项目，换个行业照样能用。其中涉及递延税与准备金的讨论，是读 A 股、港股年报时最容易被跳过、却最常藏东西的附注。</p>
+</section>
+
+<section id="s7">
+<h2><span class="no">07</span>发现经营现金流被高估（第 5 章）</h2>
+<p class="reveal">投资者的常识是「利润可以编，现金编不了」。第 5 章专门拆掉这个安慰：经营现金流（CFO）确实更难造假，但<strong>分类与时点</strong>上仍有大量腾挪空间，而且当一家公司连 CFO 都开始「管理」，往往说明利润端的压力已经很大。</p>
+<h3>先用现金流验利润：盈利质量</h3>
+<p class="reveal">健康公司的长期图景是 CFO 与净利润同向同量、围绕 1 倍上下波动。持续出现「净利润年年增长、CFO 长期低于净利润甚至为负」，意味着利润大多停留在应收账款和存货里——这正是第 2、4 章手法的必然投影。下面这组柱子会随滚动逐年升起：一家虚构公司五年间利润与 CFO 的典型背离形态。</p>
+<div class="fig reveal">
+<div class="bars" id="divBars" aria-label="虚构教学示例：净利润与经营现金流五年背离柱状图"></div>
+<figcaption>图 6：虚构教学示例（净利润 50→130，CFO 46→−10）。背离本身不是造假证据（高增长公司也可能如此），但它指明了下一步该查什么：应收、存货、预付的增速，以及附注里现金流的分类政策。</figcaption>
+</div>
+<div class="kpi reveal">
+<div class="k"><b>看比率</b>CFO ÷ 净利润<br/>五年均值显著 &lt; 1 就要追问</div>
+<div class="k"><b>看调节表</b>间接法附注<br/>利润到现金的每一项调整</div>
+<div class="k"><b>看时点</b>年末 vs 年中<br/>应付账款周转天数的异动</div>
+</div>
+<h3>现金流把戏清单</h3>
+<ul class="tight reveal">
+<li><strong>把筹资/投资性现金流装扮成经营性</strong>：附追索权的应收账款保理实质是借款，却记成销售回款；供应商融资让「付款」从经营流出消失。</li>
+<li><strong>期末时点游戏</strong>：期末突击催收、推迟付款给供应商，把 CFO 在报表日「做」得好看，年后即回落——看季度数据与应付账款周转天数的年末异动。</li>
+<li><strong>利息与税费的分类选择</strong>：不同准则下利息支付可归经营或筹资，跨国比较 CFO 时先统一口径，否则比的是会计政策不是公司。</li>
+<li><strong>并表范围游戏</strong>：把现金流差的主体移出合并范围，让集团 CFO 只留下好看的部分。</li>
+</ul>
+<h3>本章案例</h3>
+<p class="reveal">英文原版三例：Renhe Commercial Holdings（人和商业，中文版作 RC 商业）、Duoyuan Global Water（多元环球水务，DG 公司）、Winsway Coking Coal（永晖焦煤，YH 公司）。人和商业的地下商城租金模式、多元环球水务的设备销售回款，都曾是市场热议的「利润与现金对不上」样本；本书的用法不是复述丑闻，而是演示如何从现金流量表附注（尤其是间接法调节表）倒推出利润的含金量。</p>
+</section>
+<section id="s8">
+<h2><span class="no">08</span>公司治理与关联方（第 6 章）</h2>
+<p class="reveal">前五章查数字，第 6 章查人。作者的立场很明确：<strong>报表造假是结果，治理失效是原因。</strong>一家治理健康的公司，管理层想造假也难以绕过董事会、审计委员会与外部审计师三道闸；在亚洲市场，这三道闸常常形同虚设。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 200" role="img" aria-label="治理三道闸示意图">
+<rect x="20" y="60" width="150" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="95" y="95" text-anchor="middle" font-size="15" font-weight="bold">董事会</text>
+<text x="95" y="118" text-anchor="middle" font-size="12" fill="#5a6478">独董是否真独立</text>
+<rect x="245" y="60" width="150" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="320" y="95" text-anchor="middle" font-size="15" font-weight="bold">审计委员会</text>
+<text x="320" y="118" text-anchor="middle" font-size="12" fill="#5a6478">是否懂财务、敢质疑</text>
+<rect x="470" y="60" width="150" height="80" rx="8" fill="#e8edf5" stroke="#1f3864" stroke-width="1.5"/>
+<text x="545" y="95" text-anchor="middle" font-size="15" font-weight="bold">外部审计师</text>
+<text x="545" y="118" text-anchor="middle" font-size="12" fill="#5a6478">规模、任期、非审计费</text>
+<text x="320" y="36" text-anchor="middle" font-size="14" fill="#9b1c2e">三道闸同时松动 → 数字造假才有机会穿过去</text>
+<line x1="170" y1="100" x2="245" y2="100" stroke="#9b1c2e" stroke-width="1.8"/>
+<line x1="395" y1="100" x2="470" y2="100" stroke="#9b1c2e" stroke-width="1.8"/>
+</svg>
+<figcaption>图 7：治理三道闸。尽调中任何一道闸出现异常（独董与控股股东关系密切、审计委员会无财务背景成员、审计师频繁更换或收费异常低），都要提高对全部数字的怀疑等级。</figcaption>
+</div>
+<h3>本章的核查清单（按原书目录顺序）</h3>
+<div class="reveal">
+<table class="data">
+<colgroup><col style="width:26%"/><col style="width:74%"/></colgroup>
+<thead><tr><th scope="col">事项</th><th scope="col">看什么</th></tr></thead>
+<tbody>
+<tr><td>董事会与独立董事</td><td>独董与控股股东、管理层有无亲属/商业关系；出席率；是否在过多董事会兼职</td></tr>
+<tr><td>股东权利</td><td>同股不同权、反收购条款、少数股东在关联交易中的否决权</td></tr>
+<tr><td>连锁董事</td><td>同一批人在多家关联公司交叉任职，监督者与被监督者是同一伙人</td></tr>
+<tr><td>关联交易</td><td>交易对手是谁、定价公允性、有无「上市公司高价买入控股股东资产」的经典掏空形态</td></tr>
+<tr><td>超额报酬</td><td>高管薪酬与业绩脱钩、股权激励行权价异常、实控人通过薪酬与分红双通道取酬</td></tr>
+<tr><td>侵占与挪用</td><td>实控人占用上市公司资金、违规担保、体外公司截留业务机会</td></tr>
+<tr><td>透明度</td><td>披露是否含糊、业绩说明会是否回避问题、关键附注是否逐年「瘦身」</td></tr>
+<tr><td>审计机构问题</td><td>频繁换所、由小所审计大公司、审计意见异常、非审计费用畸高</td></tr>
+</tbody>
+</table>
+</div>
+<div class="fig reveal">
+<svg viewBox="0 0 640 170" role="img" aria-label="关联方资金空转示意图">
+<circle cx="320" cy="85" r="34" fill="#1f3864"/><text x="320" y="81" text-anchor="middle" fill="#fff" font-size="12.5">上市公司</text><text x="320" y="99" text-anchor="middle" fill="#fff" font-size="11">报表主体</text>
+<circle cx="90" cy="85" r="30" fill="#fbecee" stroke="#9b1c2e" stroke-width="1.5"/><text x="90" y="89" text-anchor="middle" font-size="12">体外公司 A</text>
+<circle cx="550" cy="85" r="30" fill="#fbecee" stroke="#9b1c2e" stroke-width="1.5"/><text x="550" y="89" text-anchor="middle" font-size="12">亲属企业 B</text>
+<path d="M124 68 Q220 20 282 62" fill="none" stroke="#9b1c2e" stroke-width="2"/><text x="200" y="30" text-anchor="middle" font-size="12" fill="#9b1c2e">「采购」付款流出</text>
+<path d="M358 108 Q440 150 516 102" fill="none" stroke="#9b1c2e" stroke-width="2"/><text x="440" y="158" text-anchor="middle" font-size="12" fill="#9b1c2e">绕一圈以「销售回款」流回</text>
+<path d="M516 68 Q440 20 358 62" fill="none" stroke="#5a6478" stroke-width="1.5" stroke-dasharray="5 4"/><text x="440" y="30" text-anchor="middle" font-size="12" fill="#5a6478">货物从未真实移动</text>
+</svg>
+<figcaption>图 8：关联方空转的资金闭环——钱出去转一圈再回来，收入与回款都有了，唯独没有真实生意。识别点：交易对手与实控人的关系、物流与仓单证据、毛利率异常。</figcaption>
+</div>
+<h3>本章案例</h3>
+<p class="reveal">英文原版三例：China Valves Technology（中国阀门科技，中文版作 CVT 公司）、PUDA Coal（普大煤业，PD 煤业）、Sino-Environment Technology（SE 科技公司）。据公开报道，普大煤业曾曝出公司股权被实控人转移而上市公司股东不知情的事件，是「股东权利与资产归属」一节最极端的注脚：<strong>当治理失效到一定程度，被偷走的不是利润，而是公司本身。</strong></p>
+</section>
+
+<section id="s9">
+<h2><span class="no">09</span>总结与指引（第 7 章）：识别「做过账的报表」的配方</h2>
+<p class="reveal">第 7 章把全书收成一套动作：先整体、后局部；先趋势、后时点；先问动机、后找手法。作者给出的「诀窍」可以还原为下面这条工作线——这也是本书对尽调最直接的交付物。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 120" role="img" aria-label="六步核查工作线示意图">
+<g font-size="12.5" text-anchor="middle">
+<rect x="4" y="35" width="98" height="50" rx="8" fill="#1f3864"/><text x="53" y="57" fill="#fff">1 趋势</text><text x="53" y="75" fill="#fff" font-size="11">先看五年</text>
+<rect x="110" y="35" width="98" height="50" rx="8" fill="#2f5597"/><text x="159" y="57" fill="#fff">2 动机</text><text x="159" y="75" fill="#fff" font-size="11">谁最想做大</text>
+<rect x="216" y="35" width="98" height="50" rx="8" fill="#1f3864"/><text x="265" y="57" fill="#fff">3 交叉验证</text><text x="265" y="75" fill="#fff" font-size="11">三表对表</text>
+<rect x="322" y="35" width="98" height="50" rx="8" fill="#2f5597"/><text x="371" y="57" fill="#fff">4 附注优先</text><text x="371" y="75" fill="#fff" font-size="11">正表之后</text>
+<rect x="428" y="35" width="98" height="50" rx="8" fill="#1f3864"/><text x="477" y="57" fill="#fff">5 治理打分</text><text x="477" y="75" fill="#fff" font-size="11">决定信任折扣</text>
+<rect x="534" y="35" width="102" height="50" rx="8" fill="#9b1c2e"/><text x="585" y="57" fill="#fff">6 红旗归组</text><text x="585" y="75" fill="#fff" font-size="11">叠加才行动</text>
+</g>
+</svg>
+<figcaption>图 9：六步工作线。前四步查数字，第五步查人，第六步做决定——顺序本身就是方法。</figcaption>
+</div>
+<ol class="tight reveal">
+<li><strong>先看五年趋势，不看单年报表。</strong>操纵几乎都是趋势病：应收增速 vs 收入增速、毛利率 vs 同行、CFO/净利润比率，拉长才看得见拐点。</li>
+<li><strong>先问动机。</strong>再融资、对赌、股权激励行权、避免退市、实控人股权质押平仓线——动机决定管理层最想美化哪个数字，怀疑要跟着动机走。</li>
+<li><strong>三表交叉验证。</strong>利润表说赚了，现金流量表要跟上，资产负债表要接得住；接不住的地方就是附注深挖的入口。</li>
+<li><strong>附注优先于正表。</strong>会计政策变更、关联方名单、或有负债、期后事项——造假者最希望你跳过的部分，恰恰是信息量最大的部分。</li>
+<li><strong>治理打分决定信任折扣。</strong>治理红旗越多，对管理层估计（减值、公允价值、准备金）的信任折扣越大，估值时要主动调保守。</li>
+<li><strong>红旗成组才行动。</strong>单个异常大多有合理解释；当收入、现金、治理三类红旗同时出现，解释空间会指数级收窄——这时应暂停估值，先解决真实性问题。</li>
+</ol>
+<h3>综合案例</h3>
+<p class="reveal">第 7 章用三个案例做综合演练：韩国 Celltrion（塞尔群生物制药，中文版少数实名案例之一）、Real Gold Mining（RG 矿业）、Fibrechem Technologies（FT 科技）。把生物制药公司放在压轴颇有意味：研发支出资本化、经销商收入确认、关联方销售——生物科技公司的高估值叙事与高会计弹性天然相伴，这正是读生物医药公司年报时最该带着的一章。（Celltrion 在本书中是作为分析演练案例出现，并非已被认定的造假公司；阅读时注意区分「分析练习」与「丑闻实锤」。）</p>
+<div class="callout green reveal"><p><span class="t">全书一句话：</span>不要试图证明一家公司造假——那是监管和法务的工作；分析师要做的是<strong>在定价之前，先判断这份报表配得上几分信任</strong>，并把怀疑转化为估值里的折扣、尽调里的追加问题、以及投决里的一票否决项。</p></div>
+</section>
+
+<section id="s10">
+<h2><span class="no">10</span>红旗浏览器</h2>
+<p class="reveal">把全书的手法清单改造成可点按的浏览器：按类别查看亚洲上市公司年报中最常见的警示信号、它为什么危险、以及去哪里验证。红旗是「需要追问的理由」，不是定罪证据。</p>
+<div class="fig reveal">
+<svg viewBox="0 0 640 110" role="img" aria-label="红旗成组出现时解释空间收窄的示意图">
+<g text-anchor="middle" font-size="13">
+<rect x="30" y="30" width="130" height="50" rx="8" fill="#f7eeda" stroke="#8a5a12" stroke-width="1.5"/><text x="95" y="52">单个红旗</text><text x="95" y="70" font-size="11.5" fill="#5a6478">多半有解释</text>
+<rect x="255" y="30" width="130" height="50" rx="8" fill="#fbecee" stroke="#9b1c2e" stroke-width="1.5"/><text x="320" y="52">两类叠加</text><text x="320" y="70" font-size="11.5" fill="#5a6478">解释开始变贵</text>
+<rect x="480" y="30" width="130" height="50" rx="8" fill="#9b1c2e"/><text x="545" y="52" fill="#fff">三类叠加</text><text x="545" y="70" font-size="11.5" fill="#ffd9de">暂停估值，先查真实性</text>
+</g>
+<line x1="162" y1="55" x2="252" y2="55" stroke="#9b1c2e" stroke-width="2"/><line x1="387" y1="55" x2="477" y2="55" stroke="#9b1c2e" stroke-width="2"/>
+</svg>
+<figcaption>图 10：红旗的计数逻辑——不是数数量，而是看类别：收入、现金、治理三个维度同时亮红灯时，巧合的概率已经低到不值得再赌。</figcaption>
+</div>
+<div class="btnrow" id="flagBtns" role="group" aria-label="红旗类别选择"></div>
+<div class="flaggrid" id="flagGrid" aria-live="polite"></div>
+</section>
+
+<section id="s11">
+<h2><span class="no">11</span>指标教学实验室：Beneish 风格八指标与 M 分数</h2>
+<div class="callout amber reveal"><p><span class="t">先声明口径：</span>Beneish 模型出自 Messod Beneish 1999 年的学术研究，<strong>不是本书的内容</strong>。放在这里，是因为它把本书的定性红旗（应收膨胀、毛利恶化、资产注水、费用资本化）翻译成了八个可计算的比率，是练习「红旗量化」的经典教学工具。阈值来自美国市场样本，对亚洲公司只能作教学参考，不能作结论。</p></div>
+<div class="reveal">
+<table class="data">
+<colgroup><col style="width:14%"/><col style="width:30%"/><col style="width:56%"/></colgroup>
+<thead><tr><th scope="col">指标</th><th scope="col">定义（本年 ÷ 上年或占比）</th><th scope="col">对应本书的哪类红旗</th></tr></thead>
+<tbody>
+<tr><td>DSRI</td><td>应收账款/收入 之比，同比</td><td>应收跑赢收入——第 2 章收入确认、第 4 章应计阀门</td></tr>
+<tr><td>GMI</td><td>毛利率恶化程度（上年毛利率 ÷ 本年毛利率）</td><td>毛利承压时管理层最有动机修饰报表</td></tr>
+<tr><td>AQI</td><td>「软资产」（非流动、非固定资产）占比，同比</td><td>资产注水与费用资本化——第 3 章</td></tr>
+<tr><td>SGI</td><td>收入增长率（本年 ÷ 上年）</td><td>高增长公司维持增速叙事的压力</td></tr>
+<tr><td>DEPI</td><td>折旧率下降程度，同比</td><td>延长折旧年限递延费用——第 2 章通道二</td></tr>
+<tr><td>SGAI</td><td>销管费用/收入 之比，同比</td><td>费用结构异常变化</td></tr>
+<tr><td>TATA</td><td>总应计 ÷ 总资产（可用 净利润 − CFO 近似）</td><td>利润与现金的缺口——第 5 章</td></tr>
+<tr><td>LVGI</td><td>杠杆率，同比</td><td>债务压力上升伴随报表修饰动机</td></tr>
+</tbody>
+</table>
+</div>
+<h3>M 分数计算器（教学示例）</h3>
+<p class="reveal">公式：M = −4.84 + 0.920·DSRI + 0.528·GMI + 0.404·AQI + 0.892·SGI + 0.115·DEPI − 0.172·SGAI + 4.679·TATA − 0.327·LVGI。<strong>M &gt; −1.78</strong> 在原始研究中被划为「可能存在操纵」。下面预填的是一组「应收膨胀 + 高增长 + 大额应计」的示例数值（虚构），改动任意输入即可实时重算，指针会随分数在仪表上移动。</p>
+<div class="panel reveal">
+<div class="calc" id="beneishInputs">
+<label>DSRI 应收账款指数<input type="number" step="0.01" min="0" id="inDSRI" value="1.45"/></label>
+<label>GMI 毛利率指数<input type="number" step="0.01" min="0" id="inGMI" value="1.10"/></label>
+<label>AQI 资产质量指数<input type="number" step="0.01" min="0" id="inAQI" value="1.25"/></label>
+<label>SGI 销售增长指数<input type="number" step="0.01" min="0" id="inSGI" value="1.35"/></label>
+<label>DEPI 折旧指数<input type="number" step="0.01" min="0" id="inDEPI" value="1.05"/></label>
+<label>SGAI 销管费用指数<input type="number" step="0.01" min="0" id="inSGAI" value="0.95"/></label>
+<label>TATA 总应计/总资产<input type="number" step="0.005" id="inTATA" value="0.06"/></label>
+<label>LVGI 杠杆指数<input type="number" step="0.01" min="0" id="inLVGI" value="1.12"/></label>
+</div>
+<div>
+<p>计算结果：<strong>M 分数 = <span id="mScore">—</span></strong>（警戒线 −1.78）</p>
+<div class="gauge" aria-hidden="true"><div class="needle" id="mNeedle"></div></div>
+<p id="mVerdict"></p>
+</div>
+</div>
+<p class="small">使用纪律：M 分数只能决定「先查谁」，不能决定「谁造假」。高分公司的下一步是回到本书框架逐项核对附注；低分也不是免检通行证——模型对虚构现金、体外关联方这类亚洲高发手法并不敏感，这正是它必须与本书定性框架搭配使用的原因。</p>
+</section>
+
+<section id="s12">
+<h2><span class="no">12</span>一页核查清单：拿到一份亚洲公司年报后</h2>
+<p class="reveal">把全书压缩成一张动作表。顺序即优先级：前四项不过关，后面的估值工作全部暂停。每项都标了建议用时——一整套走完，大约半天。</p>
+<div class="kpi reveal">
+<div class="k"><b>10 分钟</b>动机扫描<br/>先定怀疑方向</div>
+<div class="k"><b>30 分钟</b>五年趋势表<br/>六条线拉齐看分叉</div>
+<div class="k"><b>10 分钟</b>盈利质量<br/>CFO ÷ 净利润</div>
+<div class="k"><b>60 分钟</b>附注四件套<br/>政策·关联方·或有·期后</div>
+</div>
+<ul class="checklist">
+<li class="reveal"><strong>动机扫描（10 分钟）</strong>：公司未来 12 个月有无再融资、对赌到期、激励行权、质押平仓压力？先定怀疑方向。</li>
+<li class="reveal"><strong>五年趋势表（30 分钟）</strong>：收入、应收、存货、预付、CFO、净利润六条线拉齐，看增速分叉点出现在哪一年、对应什么事件。</li>
+<li class="reveal"><strong>盈利质量（10 分钟）</strong>：算 CFO ÷ 净利润的五年均值；显著小于 1 且无合理解释（如高速扩张的营运资本占用），进入深挖模式。</li>
+<li class="reveal"><strong>附注四件套（60 分钟）</strong>：会计政策变更、关联方与关联交易、或有负债与承诺、期后事项，逐项读完并记录与上年口径差异。</li>
+<li class="reveal"><strong>资产真实性抽查</strong>：现金是否受限、存货与生物资产的盘点方式、林木/矿权等特殊资产的权属与估值依据，对照第 3 章清单。</li>
+<li class="reveal"><strong>杠杆还原</strong>：把租赁承诺、保理、担保加回债务，重算杠杆与利息覆盖，再与报表口径对比差距。</li>
+<li class="reveal"><strong>治理打分</strong>：按第 6 章八项逐项过：独董背景、审计师资历与任期、关联交易规模、实控人资金占用记录。</li>
+<li class="reveal"><strong>红旗归组</strong>：用第 10 节浏览器归类本次发现；三类以上红旗叠加时，先解决真实性再谈估值，并在投决材料中明示信任折扣。</li>
+</ul>
+</section>
+
+<section id="s13">
+<h2><span class="no">13</span>术语表</h2>
+<div class="fig reveal">
+<svg viewBox="0 0 640 100" role="img" aria-label="术语之间的关系示意图">
+<g text-anchor="middle" font-size="13">
+<rect x="20" y="28" width="130" height="44" rx="8" fill="#e8edf5" stroke="#1f3864"/><text x="85" y="55">应计 / 递延</text>
+<rect x="255" y="28" width="130" height="44" rx="8" fill="#fbecee" stroke="#9b1c2e"/><text x="320" y="55">利润与现金的缺口</text>
+<rect x="490" y="28" width="130" height="44" rx="8" fill="#e3f2ea" stroke="#1e6b4f"/><text x="555" y="55">红旗 → 追问</text>
+</g>
+<line x1="152" y1="50" x2="252" y2="50" stroke="#1f3864" stroke-width="2"/><line x1="387" y1="50" x2="487" y2="50" stroke="#1e6b4f" stroke-width="2"/>
+</svg>
+<figcaption>图 11：本页术语的一条主线——应计制造缺口，缺口形成红旗，红旗导向追问。先记住这条线，再查下面的词条。</figcaption>
+</div>
+<dl class="glossary reveal">
+<dt>勾稽关系（Articulation）</dt><dd>三张报表之间由会计恒等式决定的内在联动：净利润流入权益、现金变动被现金流量表解释。造假留痕的根本原因。</dd>
+<dt>应计（Accrual）/ 递延（Deferral）</dt><dd>应计：现金未动先确认（如已销售未收款记应收）；递延：现金已动先挂账（如预收款记递延收入）。两者是利润与现金之间差额的住所，也是操纵的阀门。</dd>
+<dt>财务违规（Financial Irregularities）</dt><dd>本书的统称，涵盖激进会计选择、利润操纵与欺诈三档，程度不同、识别方法相通。</dd>
+<dt>表外融资（Off-Balance-Sheet Financing）</dt><dd>通过结构设计让负债（及对应资产）不出现在资产负债表上，常见载体为未并表主体、附回购的「出售」、旧准则下的经营租赁。</dd>
+<dt>生物资产（Biological Assets）</dt><dd>活的动植物资产（林木、养殖水产、牲畜），按 IAS 41 以公允价值计量；数量难盘点、价值靠模型，是亚洲农业类上市公司造假的高发科目。</dd>
+<dt>关联方交易（Related-Party Transactions）</dt><dd>与控股股东、实控人亲属、体外公司之间的交易；定价不公允时即成为利润调节与利益输送的通道。</dd>
+<dt>盈利质量（Earnings Quality）</dt><dd>利润的「含金量」：有现金跟随、可持续、少依赖估计的利润质量高；靠应计与一次性项目撑起的利润质量低。</dd>
+<dt>红旗（Red Flag）</dt><dd>提示需要追加核查的异常信号。单个红旗多有合理解释，红旗的价值在于成组出现时收窄解释空间。</dd>
+<dt>法务会计（Forensic Accounting）</dt><dd>以调查与诉讼为目的的会计分支，负责把「异常」推进到「证据」；本书的方法论与之相邻，但定位是投资分析而非取证。</dd>
+<dt>Beneish M 分数</dt><dd>以八个财务比率加权估计利润操纵概率的统计模型（Beneish, 1999）；本页第 11 节作教学工具使用，非原书内容。</dd>
+</dl>
+</section>
+
+<section id="s14">
+<h2><span class="no">14</span>附录：来源与延伸阅读</h2>
+<p class="reveal">本页书目信息与目录的核对来源（均为公开页面，访问于 2026 年 12 月）：</p>
+<ul class="tight reveal">
+<li class="srcline">中文版馆藏书目记录（ISBN、定价、页数、责任者）：西南石油大学图书馆 OPAC——<a href="https://lib.swpu.edu.cn/1857.8080/opac/book/626611" target="_blank" rel="noopener">https://lib.swpu.edu.cn/1857.8080/opac/book/626611</a></li>
+<li class="srcline">中文版内容简介与目录（得到电子书页）：<a href="https://www.dedao.cn/ebook/detail?id=z4R9BQ7pP4ZEaXYkx8KvRdljeyqo608yqbW1m2bMAO9NnDL7gBGQr5VzJqrvmEVN" target="_blank" rel="noopener">https://www.dedao.cn/ebook/detail?id=z4R9BQ7pP4ZEaXYkx8KvRdljeyqo608yqbW1m2bMAO9NnDL7gBGQr5VzJqrvmEVN</a></li>
+<li class="srcline">英文原版完整目录（Petra Christian University 图书馆目录）：<a href="https://perpus.petra.ac.id/catalog/site/detail?id=148008" target="_blank" rel="noopener">https://perpus.petra.ac.id/catalog/site/detail?id=148008</a></li>
+<li class="srcline">英文原版目录（eCampus 书目页，ISBN 9781118486528）：<a href="https://www.ecampus.com/asian-financial-statement-analysis/bk/9781118486528" target="_blank" rel="noopener">https://www.ecampus.com/asian-financial-statement-analysis/bk/9781118486528</a></li>
+<li class="srcline">英文原版前置页与目录 PDF（Schweitzer Online 托管的出版社样章）：<a href="https://content.schweitzer-online.de/static/catalog_manager/live/media_files/representation/A5145362/33274846_content_1.pdf?version=1531198682000" target="_blank" rel="noopener">出版社样章 PDF</a></li>
+</ul>
+<p class="small">延伸阅读方向（按本书参考文献的脉络）：财务报表分析与法务会计的经典教材、IAS 41（生物资产）与 IFRS 15（收入）准则原文、各上市地交易所对关联交易与持续披露的规则。读真实公司时，请回到公司年报原文与监管公告核对，本页所有案例概括都不替代一手文件。</p>
+</section>
+
+<footer><p class="small">《亚洲财务黑洞：揭秘亚洲财务欺诈手法》教程 · 推荐选读教材（初级）第 4 本 · 本页为原创讲解，书目与目录信息经公开来源核对；案例细节请以原书及公司公告、监管文件为准。本页不构成投资建议。</p></footer>
+</div>
+
+<script>
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reveal + counters */
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12}) : null;
+document.querySelectorAll('.reveal').forEach(function(el){ if(io && !reduced){ io.observe(el);} else { el.classList.add('in'); } });
+function animateCount(el){
+  var target = parseInt(el.getAttribute('data-count'),10); if(isNaN(target)) return;
+  if(reduced){ el.textContent = target; return; }
+  var t0 = null, dur = 1100;
+  function tick(ts){ if(!t0) t0 = ts; var p = Math.min(1,(ts-t0)/dur); el.textContent = Math.round(target * (1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+}
+var cio = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target);}})},{threshold:.4}) : null;
+document.querySelectorAll('[data-count]').forEach(function(el){ if(cio){ cio.observe(el);} else { el.textContent = el.getAttribute('data-count'); } });
+
+/* chapter browser */
+var CHAPTERS=[
+{n:"第 1 章",t:"财务违规行为的评估框架",theme:"全书地基：先建立「造假必留痕」的信念与分类学，再谈具体手法。",points:["财务报表之间的勾稽关系：净利润→权益、现金变动→现金流量表","应计与递延项：利润与现金的差额住在哪里","典型的会计把戏：虚增收益、夸大财务业绩、操纵利润、虚增经营性现金流","公司治理及相关问题（在框架章先行点题，第 6 章展开）"],cases:"框架章，无案例研究。"},
+{n:"第 2 章",t:"发现收益高估",theme:"利润表的第一现场：收入、费用、分类三条通道做大利润。",points:["激进的收入确认方式（提前确认、虚构、总额法）","低估或递延费用的确认","非经营性收益的划分：把一次性收益装进经营利润","非经营性费用的划分：把经营费用踢出核心利润"],cases:"案例 2.1 DN 公司 · 2.2 JH 林业 · 2.3 DF 公司（英文原版：Longtop Financial、Sino-Forest、Oriental Century）"},
+{n:"第 3 章",t:"发现财务业绩被夸大",theme:"资产负债表的美颜术：负债出表、资产注水。",points:["资产和负债被置于表外（同时移出）","其他表外融资及表外负债","高估资产：在资产负债表中高估资产价值","高估资产负债表中的资产数量"],cases:"案例 3.1 LN 国际 · 3.2 奥林巴斯（Olympus）· 3.3 OS 集团（英文原版：RINO International、Olympus、Oceanus）"},
+{n:"第 4 章",t:"发现利润操纵",theme:"不造假造量，只拧阀门：用应计与递延在期间之间搬运利润。",points:["应计及递延项调整总览","应收账款（应计收入）和坏账准备","递延（预收）收入","应计和递延（预付）费用","递延税金","或有损失和准备金账户"],cases:"案例 4.1 HT 公司 · 4.2 WS 公司 · 4.3 CS 生物（英文原版：Harbin Electric、West China Cement、China Biotics）"},
+{n:"第 5 章",t:"发现经营性现金流被高估",theme:"戳穿「现金编不了」的安慰：分类与时点同样能做文章。",points:["理解现金流量表（直接法与间接法、调节表）","利用现金流量表来评估盈利质量","现金流把戏：保理、供应商融资、期末时点游戏"],cases:"案例 5.1 RC 商业 · 5.2 DG 公司 · 5.3 YH 公司（英文原版：Renhe Commercial Holdings、Duoyuan Global Water、Winsway Coking Coal）"},
+{n:"第 6 章",t:"评估公司治理和关联方事项",theme:"数字之外看人：治理失效是前五章手法的总土壤。",points:["董事会治理和独立董事","股东的权利","连锁董事制度","关联交易","超额报酬","个人侵占或挪用公司资产","缺乏透明性","审计机构问题"],cases:"案例 6.1 CVT 公司 · 6.2 PD 煤业 · 6.3 SE 科技公司（英文原版：China Valves Technology、PUDA Coal、Sino-Environment Technology）"},
+{n:"第 7 章",t:"总结和指引",theme:"收束成配方：把框架、手法与治理拼成一套核查动作。",points:["总结：五类把戏的统一视图","发现篡改账目的诀窍（趋势、动机、交叉验证、附注优先）","综合案例演练：跨章节叠加红旗的识别"],cases:"案例 7.1 韩国塞尔群生物制药公司（Celltrion）· 7.2 RG 矿业 · 7.3 FT 科技（英文原版：Celltrion、Real Gold Mining、Fibrechem Technologies）"}];
+var chBtns=document.getElementById('chBtns'),chPanel=document.getElementById('chPanel');
+function showChapter(i){var c=CHAPTERS[i];chPanel.innerHTML='<h3>'+c.n+'　'+c.t+'</h3><p>'+c.theme+'</p><h4>本章核查清单</h4><ul class="tight">'+c.points.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul><h4>案例研究</h4><p>'+c.cases+'</p>';Array.prototype.forEach.call(chBtns.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});}
+CHAPTERS.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.textContent=c.n;b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',function(){showChapter(i)});chBtns.appendChild(b);});
+showChapter(0);
+
+/* scheme stepper */
+var STEPS=[
+{t:"第 1 步 · 动机出现",x:"一切从压力开始：对赌要到期、再融资要过会、质押线要守住。先问动机，再找手法——怀疑的方向对了，后面的核查才省力。"},
+{t:"第 2 步 · 虚构一笔销售",x:"找一家关联方或空壳客户，签假合同、做假出库单。货物从未移动，但收入确认的「证据链」在纸面上齐了。这一步查的是客户身份与物流凭证。"},
+{t:"第 3 步 · 利润被做大",x:"假收入进入利润表：收入 +100、成本几乎为零，净利润与毛利率同时变好看。市场看到的是「高增长 + 高毛利」，这正是管理层想要的画面。"},
+{t:"第 4 步 · 应收账款接住它",x:"钱没收到，会计恒等式不答应：利润多了 100，资产端必须同步多出 100——于是应收账款膨胀。指纹：应收增速持续跑赢收入增速，账龄悄悄变长。"},
+{t:"第 5 步 · 现金流量表露馅",x:"假收入没有一分钱现金跟随：CFO 原地踏步，与净利润越拉越开。背离不是定罪，但它把调查的起点钉死了——顺着应计总额往回追即可。"}];
+var stepIdx=0,stepTimer=null;
+var dotsBox=document.getElementById('stepDots');
+STEPS.forEach(function(){var s=document.createElement('span');dotsBox.appendChild(s);});
+function showStep(i){
+  stepIdx=Math.max(0,Math.min(STEPS.length-1,i));
+  document.querySelectorAll('#schemeBox .stepnode, #schemeBox .stepline').forEach(function(n){var k=parseInt(n.getAttribute('data-node'),10);n.classList.toggle('on',k<=stepIdx);});
+  Array.prototype.forEach.call(dotsBox.children,function(d,j){d.classList.toggle('on',j<=stepIdx);});
+  document.getElementById('stepTitle').textContent=STEPS[stepIdx].t;
+  document.getElementById('stepText').textContent=STEPS[stepIdx].x;
+}
+function stopPlay(){if(stepTimer){clearInterval(stepTimer);stepTimer=null;document.getElementById('stepPlay').textContent='▶ 播放全过程';}}
+document.getElementById('stepPrev').addEventListener('click',function(){stopPlay();showStep(stepIdx-1);});
+document.getElementById('stepNext').addEventListener('click',function(){stopPlay();showStep(stepIdx+1);});
+document.getElementById('stepPlay').addEventListener('click',function(){
+  if(stepTimer){stopPlay();return;}
+  if(stepIdx>=STEPS.length-1) showStep(0);
+  document.getElementById('stepPlay').textContent='⏸ 暂停';
+  stepTimer=setInterval(function(){ if(stepIdx>=STEPS.length-1){stopPlay();return;} showStep(stepIdx+1); if(stepIdx>=STEPS.length-1) stopPlay(); },2600);
+});
+showStep(0);
+
+/* profit simulator */
+function updSim(){
+  var f=parseInt(document.getElementById('fakeRev').value,10),d=parseInt(document.getElementById('defExp').value,10);
+  document.getElementById('fakeRevV').textContent=f;document.getElementById('defExpV').textContent=d;
+  var rep=100+f+d,max=260;
+  document.getElementById('barReal').style.width=(100/max*100)+'%';
+  document.getElementById('barRep').style.width=(rep/max*100)+'%';
+  document.getElementById('barCfo').style.width=(100/max*100)+'%';
+  document.getElementById('repV').textContent=rep;
+  var gap=rep-100;
+  document.getElementById('simVerdict').innerHTML= gap===0 ? '两个阀门都关上时，报表利润 = 真实利润 = 现金流，三表一致。' :
+   '报表利润比真实利润高出 <strong class="strong-red">'+gap+'</strong>，而 CFO 仍是 100。这 '+gap+' 的缺口全部住在应计项目里（应收、资本化开支）——<strong>缺口越大，需要附注解释的东西越多。</strong>';
+}
+['fakeRev','defExp'].forEach(function(id){document.getElementById(id).addEventListener('input',updSim);});
+updSim();
+
+/* leverage restorer */
+function updLev(){
+  var off=parseInt(document.getElementById('offDebt').value,10);
+  document.getElementById('offDebtV').textContent=off;
+  var realL=60+off,max=140;
+  document.getElementById('barA1').style.width=(100/max*100)+'%';
+  document.getElementById('barA2').style.width=(85/max*100)+'%';
+  document.getElementById('barL1').style.width=(60/max*100)+'%';
+  document.getElementById('barL2').style.width=(realL/max*100)+'%';
+  document.getElementById('realLV').textContent=realL;
+  document.getElementById('levOut').textContent=(realL/10).toFixed(1)+' 倍';
+}
+document.getElementById('offDebt').addEventListener('input',updLev);updLev();
+
+/* accrual browser */
+var ACCRUALS=[
+{n:"应收账款与坏账准备",how:"提前确认收入、放宽信用政策冲量，都会让应收账款膨胀；再少提坏账准备，利润与资产双双做大。",check:"应收增速 vs 收入增速；账龄结构是否恶化；坏账计提比例与同行对比；期后回款情况。"},
+{n:"递延（预收）收入",how:"预收的钱先挂负债、履约后才转收入。提前转收入可冲当期业绩；反过来把已履约收入压在递延里，是给明年留的「利润储备」。",check:"递延收入余额与收入的相对变化；大额递延长期不动的原因；收入确认政策中履约时点的措辞。"},
+{n:"应计与预付费用",how:"费用该计提时不计提（应计费用做小），或把当期开支塞进预付与其他资产慢慢摊——利润当期即变好看，资产端则留下「软资产」。",check:"预付账款与其他应收款的增速与账龄；应计费用占收入比是否异常下降；费用资本化政策的变更披露。"},
+{n:"递延税金",how:"会计利润与应税利润的暂时性差异形成递延税资产/负债。对递延税资产确认过于乐观（认定未来必有足够利润抵扣），可直接增厚净资产与利润。",check:"递延税资产规模与公司盈利前景是否匹配；估值备抵（valuation allowance）的计提是否充分；税率优惠的可持续性。"},
+{n:"或有损失与准备金",how:"诉讼、担保、产品质量等或有事项靠估计计提准备金：丰年多提（藏利润）、歉年少提或转回（放利润），是经典的「饼干罐」储备。",check:"准备金余额的年度增减与转回金额；转回时点是否总在业绩差的年份；或有事项披露与实际诉讼进展是否一致。"}];
+var accBtns=document.getElementById('accBtns'),accPanel=document.getElementById('accPanel');
+function showAccrual(i){var a=ACCRUALS[i];accPanel.innerHTML='<h3>'+a.n+'</h3><h4>阀门怎么拧</h4><p>'+a.how+'</p><h4>怎么查</h4><p>'+a.check+'</p>';Array.prototype.forEach.call(accBtns.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});}
+ACCRUALS.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.textContent=a.n;b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',function(){showAccrual(i)});accBtns.appendChild(b);});
+showAccrual(0);
+
+/* divergence bars */
+var DIV=[["第 1 年",50,46],["第 2 年",68,44],["第 3 年",88,40],["第 4 年",108,22],["第 5 年",130,-10]];
+var divBox=document.getElementById('divBars');
+DIV.forEach(function(r){
+  var np=Math.round(r[1]/140*100), cf=Math.max(3,Math.round(Math.abs(r[2])/140*100));
+  divBox.innerHTML+='<div class="barrow"><span class="bl">'+r[0]+' 利润</span><div class="track"><div class="fill navy divfill" data-w="'+np+'"></div></div><span class="bv">'+r[1]+'</span></div>'
+   +'<div class="barrow"><span class="bl">'+r[0]+' CFO</span><div class="track"><div class="fill red divfill" data-w="'+cf+'"></div></div><span class="bv">'+r[2]+'</span></div>';
+});
+var dio=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.style.width=e.target.getAttribute('data-w')+'%';dio.unobserve(e.target);}})},{threshold:.3}):null;
+document.querySelectorAll('.divfill').forEach(function(f){if(dio&&!reduced){dio.observe(f);}else{f.style.width=f.getAttribute('data-w')+'%';}});
+
+/* flag browser */
+var FLAGS={
+"收入端":[{s:"高",t:"应收账款增速连续两年跑赢收入增速",w:"收入记了、钱没回来，是提前确认或虚构收入最常见的投影。",v:"年报：应收账款附注账龄表 + 收入附注；算 DSRI。"},{s:"高",t:"第四季度收入占比异常冲高",w:"年末突击确认收入冲业绩或对赌目标的典型形态。",v:"季报/半年报拆分收入；对比同行季节性。"},{s:"中",t:"毛利率显著高于同行且无技术或品牌解释",w:"要么成本被递延/资本化，要么收入端注水。",v:"同行毛利对比；成本构成附注；产能与产量数据交叉验证。"},{s:"中",t:"前五大客户集中且身份模糊",w:"客户可能是关联方或空壳，交易真实性存疑。",v:"客户名单与关联方名单比对；工商登记信息。"}],
+"资产端":[{s:"高",t:"账面现金充裕却大额借款、利息收入远低于现金余额应得水平",w:"现金可能受限、被占用或不存在——东南融通式风险的核心信号。",v:"利息收入 ÷ 平均现金余额，与市场利率对比；受限资金附注。"},{s:"高",t:"生物资产、林木、矿权等难盘点资产占比高且估值连年上升",w:"数量与公允价值都靠估计，是亚洲造假案例的高发科目。",v:"IAS 41/估值附注；产量、销量与资产规模是否匹配。"},{s:"中",t:"其他应收款、预付账款长期挂账且对手方不清",w:"常是资金占用与费用资本化的藏身处。",v:"其他应收款前五名明细；账龄超过一年的部分。"},{s:"中",t:"商誉与并购形成的无形资产庞大且从不减值",w:"并购对价可以洗亏损（奥林巴斯式），减值回避则延续注水。",v:"收购附注的对价构成；减值测试关键假设与同行对比。"}],
+"现金流":[{s:"高",t:"净利润连年增长而 CFO 长期低于净利润",w:"利润停留在应收与存货里，盈利质量差，是多章手法的共同投影。",v:"现金流量表间接法调节表；五年 CFO ÷ 净利润。"},{s:"中",t:"CFO 靠应付账款拉长账期撑起",w:"推迟付款是时点游戏，次年必然回落。",v:"应付账款周转天数趋势；期末与年中对比。"},{s:"中",t:"大额保理、票据贴现却不附追索权披露",w:"实质借款被记成销售回款，CFO 与去杠杆双双失真。",v:"金融资产转移附注；或有负债。"},{s:"中",t:"利息、股利的分类口径与同行不一致",w:"跨公司比较 CFO 前必须先统一口径。",v:"现金流量表编制政策附注。"}],
+"治理与关联方":[{s:"高",t:"实控人高比例质押上市公司股份",w:"股价成为实控人的生命线，美化报表的动机陡增。",v:"质押公告；平仓线与股价距离。"},{s:"高",t:"关联交易规模大、定价表述含糊",w:"利润可以在集团内外搬运，少数股东利益被稀释。",v:"关联交易附注：对手、金额、定价依据逐项看。"},{s:"中",t:"独董与控股股东关系密切或身兼多职",w:"三道闸的第一道失效。",v:"独董履历、兼职数量、出席率。"},{s:"中",t:"高管薪酬与业绩脱钩、频繁更换财务负责人",w:"要么激励扭曲，要么内控知情者在撤离。",v:"薪酬附注；董监高变动公告的时间线。"}],
+"审计与披露":[{s:"高",t:"审计师辞任、被更换或出具非标准意见",w:"审计师用脚投票是所有红旗中权重最高的一类。",v:"变更公告中辞任理由原文；前后任审计师的规模对比。"},{s:"高",t:"年报延期披露或反复更正",w:"数字「难产」本身就是信息。",v:"延期公告与更正公告的时间线。"},{s:"中",t:"由小所审计大市值、跨境资产公司",w:"审计资源与核查难度不匹配，函证与盘点质量存疑。",v:"审计费用与同行对比；审计机构的跨境执业能力。"},{s:"中",t:"关键附注逐年变短、口径逐年变更",w:"披露「瘦身」常与问题科目的出现同步。",v:"逐年对比会计政策与附注篇幅。"}]};
+var flagBtns=document.getElementById('flagBtns'),flagGrid=document.getElementById('flagGrid');
+function showFlags(cat){flagGrid.innerHTML=FLAGS[cat].map(function(f){return '<div class="flag"><div class="sev '+(f.s==='高'?'hi':'mid')+'">严重度：'+f.s+'</div><h4>'+f.t+'</h4><p><strong>为什么危险：</strong>'+f.w+'</p><p><strong>去哪里验证：</strong>'+f.v+'</p></div>';}).join('');Array.prototype.forEach.call(flagBtns.children,function(b){b.setAttribute('aria-pressed',b.textContent===cat?'true':'false');});}
+Object.keys(FLAGS).forEach(function(cat,i){var b=document.createElement('button');b.type='button';b.textContent=cat;b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',function(){showFlags(cat)});flagBtns.appendChild(b);});
+showFlags('收入端');
+
+/* Beneish calculator */
+function calcM(){
+  function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+  var m=-4.84+0.920*v('inDSRI')+0.528*v('inGMI')+0.404*v('inAQI')+0.892*v('inSGI')+0.115*v('inDEPI')-0.172*v('inSGAI')+4.679*v('inTATA')-0.327*v('inLVGI');
+  document.getElementById('mScore').textContent=m.toFixed(2);
+  var pct=Math.max(0,Math.min(100,(m+4)/5*100));
+  document.getElementById('mNeedle').style.left='calc('+pct+'% - 2px)';
+  var verdict=document.getElementById('mVerdict');
+  if(m>-1.78){verdict.innerHTML='<span class="strong-red">高于警戒线 −1.78：按原始研究口径，这组比率与「存在利润操纵」的样本更接近。</span>下一步不是下结论，而是回到本书框架：逐项核对应收、毛利、资产与应计的附注。';}
+  else if(m>-2.20){verdict.textContent='处于灰区：未越过警戒线，但已接近。建议结合红旗浏览器做定性复核，尤其是模型覆盖不到的现金真实性与关联方问题。';}
+  else{verdict.textContent='低于警戒线：这组比率未显示出典型的操纵画像。但请注意——模型对虚构现金、体外关联方等手法的敏感度有限，低分不等于免检。';}
+}
+Array.prototype.forEach.call(document.querySelectorAll('#beneishInputs input'),function(inp){inp.addEventListener('input',calcM);});
+calcM();
+</script>
+</body>
+</html>

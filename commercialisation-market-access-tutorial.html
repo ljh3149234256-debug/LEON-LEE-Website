@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>商业化与市场准入教程 · 专业版</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#fffdf9; --surface2:#efece4; --ink:#1c2430; --ink2:#4a5568; --ink3:#718096;
+  --line:#ddd6c8; --accent:#0f5e5c; --accent2:#b7791f; --accent-soft:#e3efec; --danger:#9b2c2c; --danger-soft:#f9e8e8;
+  --ok:#276749; --ok-soft:#e2f0e6; --code-bg:#eef0ea;
+  --shadow:0 1px 3px rgba(28,36,48,.08),0 8px 24px rgba(28,36,48,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12161d; --surface:#1a2029; --surface2:#232b36; --ink:#e8e6df; --ink2:#b8bec9; --ink3:#8a93a3;
+    --line:#333d4b; --accent:#4fb3ae; --accent2:#d9a441; --accent-soft:#17322f; --danger:#e08a8a; --danger-soft:#3a2222;
+    --ok:#7fc79b; --ok-soft:#1d3325; --code-bg:#232b36;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;line-height:1.35;margin:0}
+p{margin:.6em 0}
+a{color:var(--accent)}
+.mono{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif}
+.num{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{border-bottom:3px double var(--line);background:var(--surface)}
+.hero-in{max-width:1180px;margin:0 auto;padding:44px 24px 36px}
+.hero .kicker{font-size:13px;letter-spacing:.18em;color:var(--accent2);font-weight:700}
+.hero h1{font-size:clamp(28px,4.6vw,44px);font-weight:900;margin:10px 0 6px}
+.hero .sub{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif}
+.hero .lede{max-width:820px;color:var(--ink2);margin-top:14px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13.5px;color:var(--ink3)}
+.hero-meta b{color:var(--ink);font-weight:600}
+.formula-strip{margin-top:22px;background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15px}
+.formula-strip .f{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:clamp(13px,2.2vw,16px);color:var(--ink);display:block;margin-top:4px}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1180px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:232px minmax(0,1fr);gap:40px}
+.toc{position:sticky;top:20px;align-self:start;padding-top:36px;font-size:13.5px}
+.toc h4{font-size:12px;letter-spacing:.14em;color:var(--ink3);font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-weight:700;margin-bottom:10px}
+.toc ol{list-style:none;margin:0;padding:0;counter-reset:toc}
+.toc li{margin:2px 0}
+.toc a{display:block;padding:6px 8px;border-radius:4px;color:var(--ink2);text-decoration:none;line-height:1.45}
+.toc a:hover{background:var(--surface2);color:var(--ink)}
+.toc details{display:none}
+main{min-width:0}
+section.part{padding:38px 0 8px;border-bottom:1px solid var(--line)}
+section.part:last-of-type{border-bottom:none}
+.part-head{margin-bottom:14px}
+.part-no{font-size:12.5px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+.part-head h2{font-size:clamp(23px,3.4vw,31px);font-weight:900;margin:4px 0 6px}
+.part-head .standfirst{color:var(--ink2);font-size:16.5px;max-width:760px}
+h3{font-size:20px;font-weight:700;margin:26px 0 8px}
+h4{font-size:16.5px;font-weight:700;margin:20px 0 6px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif}
+ul,ol{margin:.5em 0 .9em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+.small{font-size:13.5px;color:var(--ink2)}
+.caveat{font-size:13px;color:var(--ink3)}
+
+/* ---------- Components ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
+.card h4{margin-top:0}
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0;padding:12px 18px;margin:16px 0}
+.callout.warn{border-left-color:var(--danger);background:var(--danger-soft)}
+.callout.key{border-left-color:var(--accent2);background:var(--surface2)}
+.callout p:first-child{margin-top:0}.callout p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--surface2);font-weight:700}
+td.num,th.num{text-align:right}
+tr.hl td{background:var(--accent-soft);font-weight:600}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:18px 0;box-shadow:var(--shadow)}
+.fig figcaption{font-size:13px;color:var(--ink2);margin-top:10px;line-height:1.6}
+.fig figcaption b{color:var(--ink)}
+.fig svg{width:100%;height:auto;display:block}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:99px;background:var(--surface2);color:var(--ink2);vertical-align:middle}
+.tag.demo{background:var(--danger-soft);color:var(--danger)}
+.tag.src{background:var(--accent-soft);color:var(--accent)}
+.src-note{font-size:12.5px;color:var(--ink3);margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.stat .v{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:24px;font-weight:600;color:var(--accent)}
+.stat .l{font-size:13px;color:var(--ink2);margin-top:2px;line-height:1.5}
+.timeline{list-style:none;padding:0;margin:14px 0}
+.timeline li{position:relative;padding:0 0 16px 26px;margin:0;border-left:2px solid var(--line)}
+.timeline li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline li:last-child{padding-bottom:2px}
+.timeline .d{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:13px;color:var(--accent2);font-weight:600}
+.checklist{list-style:none;padding:0;margin:10px 0}
+.checklist li{padding:9px 12px 9px 38px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:6px 0;font-size:14.5px}
+.checklist li::before{content:"";position:absolute;left:12px;top:13px;width:14px;height:14px;border:2px solid var(--accent);border-radius:3px}
+details.qa{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}
+details.qa summary{cursor:pointer;padding:14px 18px;font-weight:600;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary .qn{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;color:var(--accent);font-weight:600;flex:none}
+details.qa .ans{padding:2px 18px 16px;border-top:1px dashed var(--line)}
+details.qa .ans p:first-child{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:active{transform:translateY(1px)}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.calc-grid label{font-size:13px;color:var(--ink2);display:block}
+.calc-grid input{width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;min-height:44px}
+.calc-out{background:var(--surface2);border-radius:6px;padding:14px 16px;margin-top:12px;font-size:15px}
+.calc-out .big{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:22px;font-weight:600}
+.verdict{font-weight:700}
+.verdict.pass{color:var(--ok)}.verdict.fail{color:var(--danger)}
+.scorebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+progress{width:220px;height:14px;accent-color:var(--accent)}
+.footer-note{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--ink3);font-size:13px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:0}
+  .toc{position:static;padding-top:22px}
+  .toc ol{display:none}
+  .toc details{display:block}
+  .toc details summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+  .toc details ol{display:block;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--surface)}
+  .grid2,.grid3{grid-template-columns:1fr}
+  table{font-size:13px}
+  th,td{padding:6px 7px}
+  .hero-in{padding:32px 20px 28px}
+  .layout,.footer-note{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* ---------- Vivid upgrade: motion, tooltips, steppers, bars ---------- */
+.anim .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.anim .reveal.in{opacity:1;transform:none}
+section.part .fig{border-top:3px solid var(--accent)}
+section.part:nth-of-type(even) .fig{border-top-color:var(--accent2)}
+section.part:nth-of-type(3n) .fig{border-top-color:var(--ok)}
+.chart-tip{position:fixed;z-index:60;max-width:290px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.55;padding:9px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .15s ease}
+.chart-tip.show{opacity:1}
+[data-tip]{cursor:pointer}
+svg [data-tip]{outline:none}
+svg [data-tip].hot,[data-tip].hot{filter:brightness(1.18) saturate(1.25)}
+.step-chip.hot,.hbar-row.hot{filter:none}
+.hbar-row.hot .hbar-fill{filter:brightness(1.2)}
+.hero-viz{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow)}
+.hero-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.hero-counters .hc{background:var(--surface2);border-radius:8px;padding:12px 14px;text-align:center}
+.hero-counters .hc .v{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:clamp(22px,3.6vw,32px);font-weight:600;color:var(--accent)}
+.hero-counters .hc .l{font-size:12.5px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.hbar-fig .hbar-row{display:grid;grid-template-columns:118px 1fr 86px;gap:10px;align-items:center;margin:12px 0}
+.hbar-row .hbar-lab{font-size:13.5px;font-weight:600}
+.hbar-row .hbar-track{display:block;background:var(--surface2);border-radius:99px;height:22px;overflow:hidden}
+.hbar-row .hbar-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width 1.1s cubic-bezier(.22,.8,.3,1) .15s}
+.hbar-fig.in .hbar-fill{width:var(--w)}
+.hbar-row .hbar-val{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:14px;font-weight:600;text-align:right}
+.hbar-row.c-gold .hbar-fill{background:var(--accent2)}
+.hbar-row.c-red .hbar-fill{background:var(--danger)}
+.hbar-row.c-green .hbar-fill{background:var(--ok)}
+.stepper{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow);margin:16px 0}
+.stepper .st-title{font-weight:700;font-size:15px;margin-bottom:10px}
+.step-chips{display:flex;flex-wrap:wrap;gap:8px}
+.step-chip{font-family:inherit;font-size:13.5px;font-weight:600;padding:9px 13px;min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease}
+.step-chip:hover{border-color:var(--accent);color:var(--ink)}
+.step-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.step-detail{background:var(--accent-soft);border-radius:6px;padding:12px 14px;margin-top:12px;font-size:14.5px;line-height:1.65;min-height:76px}
+.step-nav{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.step-nav .btn{min-height:44px;padding:8px 16px}
+.step-nav .step-count{font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif;font-size:13px;color:var(--ink3)}
+.step-nav button:disabled{opacity:.4;cursor:default}
+.gauge-wrap{margin-top:14px}
+.gauge-track{position:relative;height:16px;background:var(--surface2);border-radius:99px}
+.gauge-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--danger);transition:width .7s ease}
+.gauge-thresh{position:absolute;top:-4px;width:3px;height:24px;background:var(--ink);border-radius:2px}
+.gauge-labels{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink3);margin-top:6px;font-family:"Times New Roman",Times,"STKaiti","华文楷体",serif}
+.gauge-now{font-size:13.5px;margin-top:8px;font-weight:600}
+.gloss-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.gloss-tools input{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font-size:15px;min-height:44px;font-family:inherit}
+@media (max-width:900px){
+  .hero-counters{gap:8px}
+  .hero-counters .hc{padding:10px 8px}
+  .hbar-fig .hbar-row{grid-template-columns:92px 1fr 74px}
+}
+@media (prefers-reduced-motion: reduce){
+  .anim .reveal{opacity:1;transform:none;transition:none}
+  .hbar-fig .hbar-fill{width:var(--w);transition:none}
+  .gauge-fill{transition:none}
+}
+
+/* ---------- Vivid round 2: per-part colour rotation, explorers, flow visuals ---------- */
+section.part{--part-accent:var(--accent)}
+section.part:nth-of-type(3n+2){--part-accent:var(--accent2)}
+section.part:nth-of-type(3n){--part-accent:var(--ok)}
+section.part .part-no{color:var(--part-accent)}
+section.part .part-head h2{border-bottom:3px solid var(--part-accent);padding-bottom:8px}
+section.part .fig{border-top-color:var(--part-accent)}
+.explorer{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--part-accent,var(--accent));border-radius:8px;padding:18px 20px;box-shadow:var(--shadow);margin:18px 0}
+.explorer h4{margin-top:0}
+.explorer .ex-sliders{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:12px 0}
+.explorer label{font-size:13.5px;color:var(--ink2);display:block}
+.explorer label b{color:var(--ink);font-variant-numeric:tabular-nums}
+.explorer input[type=range]{width:100%;min-height:32px;accent-color:var(--accent)}
+.ex-bar-track{display:block;background:var(--surface2);border-radius:99px;height:26px;overflow:hidden;margin:10px 0 4px}
+.ex-bar-fill{display:block;height:100%;width:60%;border-radius:99px;background:var(--accent);transition:width .45s ease}
+.ex-bar-fill.gold{background:var(--accent2)}
+.ex-bar-fill.red{background:var(--danger)}
+.ex-bar-fill.green{background:var(--ok)}
+.ex-result{font-size:15px;line-height:1.65;background:var(--surface2);border-radius:6px;padding:12px 14px;margin-top:10px}
+.ex-result .big{font-size:22px;font-weight:600}
+.flow-fig .flow-arrow{font-size:20px;color:var(--ink3)}
+.bias-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
+.bias-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:14px 16px;box-shadow:var(--shadow)}
+.bias-card:nth-child(2){border-top-color:var(--accent2)}
+.bias-card:nth-child(3){border-top-color:var(--ok)}
+.bias-card .bias-ico{font-size:26px;line-height:1.2}
+.bias-card h4{margin:6px 0 4px;font-size:15.5px}
+.bias-card p{font-size:13.5px;color:var(--ink2);margin:0}
+.drop-fig .drop-row{display:grid;grid-template-columns:118px 1fr 96px;gap:10px;align-items:center;margin:12px 0}
+.drop-row .hbar-track{display:block;background:var(--surface2);border-radius:99px;height:22px;overflow:hidden}
+.drop-row .hbar-fill{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width 1.1s cubic-bezier(.22,.8,.3,1) .15s}
+.drop-fig.in .hbar-fill{width:var(--w)}
+@media (max-width:900px){
+  .explorer .ex-sliders{grid-template-columns:1fr}
+  .bias-grid{grid-template-columns:1fr}
+  .drop-fig .drop-row{grid-template-columns:92px 1fr 84px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ex-bar-fill{transition:none}
+  .drop-fig .hbar-fill{width:var(--w);transition:none}
+}
+
+/* ---------- House standard: contents card, fixed tables, no overflow ---------- */
+body{overflow-x:clip}
+.layout{grid-template-columns:minmax(0,1fr);max-width:1020px}
+.hero-in,.footer-note{max-width:1020px}
+.toc{position:static;padding:20px 22px 12px;margin-top:28px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent2);border-radius:8px;box-shadow:var(--shadow)}
+.toc h4{margin-bottom:8px}
+.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:2px 18px}
+.toc details{display:none}
+table{table-layout:fixed}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.formula-strip .f{overflow-wrap:anywhere}
+.gauge-labels{flex-wrap:wrap}
+@media (max-width:900px){
+  .toc{margin-top:22px}
+  .toc ol{display:grid}
+  .toc details{display:none}
+}
+
+/* ---------- Vivid round 3: case/topic/cluster cards, glossary chips ---------- */
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.mini-card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:13px 14px;box-shadow:var(--shadow);transition:transform .25s ease,border-color .25s ease}
+.mini-card:nth-child(4n+2){border-top-color:var(--accent2)}
+.mini-card:nth-child(4n+3){border-top-color:var(--ok)}
+.mini-card:nth-child(4n){border-top-color:var(--danger)}
+.mini-card:hover,.mini-card:focus-visible{transform:translateY(-3px);border-color:var(--part-accent,var(--accent));outline:none}
+.mini-card .mc-k{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink3)}
+.mini-card .mc-v{font-size:clamp(19px,2.6vw,25px);font-weight:700;color:var(--accent);line-height:1.3;margin:3px 0}
+.mini-card:nth-child(4n+2) .mc-v{color:var(--accent2)}
+.mini-card:nth-child(4n+3) .mc-v{color:var(--ok)}
+.mini-card:nth-child(4n) .mc-v{color:var(--danger)}
+.mini-card .mc-d{font-size:13px;color:var(--ink2);line-height:1.55}
+.topic-grid{grid-template-columns:repeat(4,1fr)}
+.gloss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.gloss-chip{font-family:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;min-height:44px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.gloss-chip:hover{border-color:var(--accent);color:var(--ink)}
+.gloss-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:900px){.mini-grid,.topic-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.mini-grid,.topic-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.mini-card{transition:none}.mini-card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="kicker">专业版教程 · MARKET ACCESS &amp; COMMERCIALISATION</div>
+    <h1>商业化与市场准入</h1>
+    <p class="sub">从"药能不能成"到"药能不能卖"——定价、HTA、四国报销与准入折进 rNPV 的完整方法论</p>
+    <p class="lede">很多管线估值错就错在一件事上：只算了科学成功率，没算商业成功率。一个 III 期成功的肿瘤药，仍可能在 NICE 被拒、在中国谈判破裂、在美国被 PBM 排除在处方集之外。本教程面向 BD、市场准入、医学事务与投资分析的专业读者：概念中英对照、数字标注来源、案例带时间线与定量细节、方法可手算复现。</p>
+    <div class="hero-meta">
+      <span><b>读者</b>：BD / 市场准入 / 医学事务 / 投资分析 / 咨询</span>
+      <span><b>结构</b>：12 个 Part + 术语表 + 来源</span>
+      <span><b>政策数字截至</b>：2026 年 11 月 24 日，引用前请核对最新版</span>
+      <span><b>标注约定</b>：标 <span class="tag demo">示意</span> 的数字仅用于讲清方法，不可引用</span>
+    </div>
+    <div class="formula-strip">
+      本教程的总公式——商业价值由三层概率相乘，任何一层为零，总价值为零：
+      <span class="f">商业价值 = 临床 PoS × 准入 PoS × 商业执行系数 × 峰值销售额</span>
+    </div>
+    <div class="hero-viz">
+      <svg viewBox="0 0 720 104" role="img" aria-label="三道关示意：临床、准入、执行，任一关为零则商业价值为零">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <rect x="10" y="22" width="200" height="60" rx="10" fill="#0f5e5c" data-tip="第一关 · 临床 PoS：肿瘤药从 II 期到获批仅 10.8%（BIO / Informa / QLS，2011–2020）"/>
+          <text x="110" y="49" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">第一关 · 临床 PoS</text>
+          <text x="110" y="71" text-anchor="middle" fill="#fff">药能不能成</text>
+          <text x="235" y="60" text-anchor="middle" font-size="20" fill="currentColor">×</text>
+          <rect x="260" y="22" width="200" height="60" rx="10" fill="#b7791f" data-tip="第二关 · 准入 PoS：定价、HTA、报销、处方、支付五关，任一关失败即归零或大打折扣"/>
+          <text x="360" y="49" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">第二关 · 准入 PoS</text>
+          <text x="360" y="71" text-anchor="middle" fill="#fff">药能不能卖</text>
+          <text x="485" y="60" text-anchor="middle" font-size="20" fill="currentColor">×</text>
+          <rect x="510" y="22" width="200" height="60" rx="10" fill="#276749" data-tip="第三关 · 执行系数：销售团队、渠道、医生教育、患者支持——执行差的药卖不到峰值的一半"/>
+          <text x="610" y="49" text-anchor="middle" fill="#fff" font-weight="700" font-size="15">第三关 · 执行系数</text>
+          <text x="610" y="71" text-anchor="middle" fill="#fff">卖不卖得到峰值</text>
+        </g>
+      </svg>
+      <div class="hero-counters">
+        <div class="hc"><div class="v"><span data-count="10.8" data-dec="1">10.8</span>%</div><div class="l">肿瘤药 II 期 → 获批的临床 PoS（BIO / Informa / QLS）</div></div>
+        <div class="hc"><div class="v">−<span data-count="79">79</span>%</div><div class="l">IRA 首批谈判最大降幅（Januvia：$527 → $113）</div></div>
+        <div class="hc"><div class="v">−<span data-count="95">95</span>%</div><div class="l">Spinraza 中国 NRDL 谈判降幅（¥699,700 → ¥33,000 / 针）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="目录">
+    <h4>目录 CONTENTS</h4>
+    <details>
+      <summary>展开全部 13 个 Part</summary>
+      <ol id="tocListM"></ol>
+    </details>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <main>
+  <!-- ================= PART 0 ================= -->
+  <section class="part" id="p0">
+    <div class="part-head">
+      <div class="part-no">PART 0 · FRAMEWORK</div>
+      <h2>框架：商业成功的三层漏斗</h2>
+      <p class="standfirst">临床成功只是入场券。准入与执行决定同一张入场券最后能换多少钱。</p>
+    </div>
+
+    <div class="grid3">
+      <div class="stat"><div class="v"><span data-count="10.8" data-dec="1">10.8</span>%</div><div class="l"><b>临床 PoS</b>：肿瘤药从 II 期到获批的成功率（BIO / Informa / QLS，2011–2020 数据）</div></div>
+      <div class="stat"><div class="v">× 准入 PoS</div><div class="l"><b>准入成功概率</b>：定价、HTA、报销、处方、支付五关，任一关失败即归零或大打折扣</div></div>
+      <div class="stat"><div class="v">× 执行系数</div><div class="l"><b>商业执行</b>：销售团队、渠道、医生教育、患者支持——执行差的药卖不到峰值的一半</div></div>
+    </div>
+
+    <h3>准入折扣链：为什么"患者数 × 价格 ≠ 收入"</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 300" role="img" aria-label="准入折扣链漏斗图：10万目标患者经五道折扣后只剩16800人实际用药">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <polygon points="60,20 660,20 620,66 100,66" fill="#0f5e5c" opacity="0.92" data-tip="目标患者 100,000 人：流行病学估算的起点，还没经过任何一道准入折扣"/>
+          <text x="360" y="48" text-anchor="middle" fill="#fff" font-weight="700">目标患者 100,000 人</text>
+          <polygon points="100,74 620,74 584,120 136,120" fill="#0f5e5c" opacity="0.78" data-tip="确诊且可及 60% → 60,000 人：诊断率与医疗可及性先砍掉四成"/>
+          <text x="360" y="102" text-anchor="middle" fill="#fff">确诊且可及 60% → 60,000</text>
+          <polygon points="136,128 584,128 550,174 170,174" fill="#0f5e5c" opacity="0.64" data-tip="医生处方 50% → 30,000 人：指南地位与处方惯性决定这一关"/>
+          <text x="360" y="156" text-anchor="middle" fill="#fff">医生处方 50% → 30,000</text>
+          <polygon points="170,182 550,182 518,228 202,228" fill="#b7791f" opacity="0.85" data-tip="支付方覆盖 70% → 21,000 人：处方集与报销决定这一关"/>
+          <text x="360" y="210" text-anchor="middle" fill="#fff">支付方覆盖 70% → 21,000</text>
+          <polygon points="202,236 518,236 486,282 234,282" fill="#9b2c2c" opacity="0.85" data-tip="负担得起且坚持 80% → 实际用药 16,800 人，仅为目标患者的 16.8%"/>
+          <text x="360" y="264" text-anchor="middle" fill="#fff" font-weight="700">负担得起且坚持 80% → 实际用药 16,800 人（16.8%）</text>
+        </g>
+      </svg>
+      <figcaption><b>图 0-1 · 准入折扣链</b>（数字为<span class="tag demo">示意</span>，结构真实）。流行病学人数要经过确诊可及、医生处方、支付覆盖、患者负担与依从四道折扣，最后落到收入的只有一小部分。任何估值模型若直接用"患者数 × 标价"算收入，等于默认四道折扣都是 100%。</figcaption>
+    </figure>
+
+    <div class="callout key">
+      <p><b>与 rNPV 的连接：</b>"峰值销售额"不是一个输入数字，而是一整套准入假设的压缩包。Part 10 会把 BNT327（pumitamig）模型的峰值销售额逐项拆解为准入链，并给出可直接用于投资委员会的准入情景框架。</p>
+    </div>
+
+    <div class="explorer" id="funnelExplorer">
+      <h4>动手试 · 三层漏斗乘法器：临床成功之后，还剩多少？</h4>
+      <p class="small">临床 PoS 固定为肿瘤药 II 期 → 获批的 10.8%（BIO / Informa / QLS）。拖动后两关的假设（<span class="tag demo">示意</span>），看三层相乘后"最终卖到峰值"的综合概率如何被迅速压小——任一关归零，综合概率归零。</p>
+      <div class="ex-sliders">
+        <label>准入 PoS（定价 / HTA / 报销 / 处方 / 支付） <b id="funnelAccessVal">60%</b><input type="range" id="funnelAccess" min="0" max="100" step="5" value="60" /></label>
+        <label>商业执行系数（团队 / 渠道 / 医生教育） <b id="funnelExecVal">70%</b><input type="range" id="funnelExec" min="0" max="100" step="5" value="70" /></label>
+      </div>
+      <span class="ex-bar-track" data-tip="绿色条 = 综合概率相对临床 PoS 上限（10.8%）的比例；后两关越弱，条越短"><span class="ex-bar-fill green" id="funnelBar"></span></span>
+      <div class="ex-result" id="funnelOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ================= PART 1 ================= -->
+  <section class="part" id="p1">
+    <div class="part-head">
+      <div class="part-no">PART 1 · PRICE ARCHITECTURE</div>
+      <h2>价格体系全解：价格不是一个数，是一个系统</h2>
+      <p class="standfirst">标价、净价、出厂价、报销价、自付价——五个价格，五个主人。看新闻先问"是标价还是净价"，看财报只看净价。</p>
+    </div>
+
+    <h3>1.1 美国价格术语表：五个价格，五个主人</h3>
+    <table>
+      <thead><tr><th>术语</th><th>全称</th><th>定义</th><th>谁用它</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">WAC</td><td>Wholesale Acquisition Cost</td><td>厂家挂牌价，不含折扣回扣</td><td>媒体报价、IRA 谈判的参照基准</td></tr>
+        <tr><td class="mono">AWP</td><td>Average Wholesale Price</td><td>历史遗留的"平均批发价"，通常约为 WAC 的 1.2 倍</td><td>旧的报销公式，现已边缘化</td></tr>
+        <tr><td class="mono">AMP</td><td>Average Manufacturer Price</td><td>厂家实际平均售价（含大部分折扣）</td><td>Medicaid 报销基准</td></tr>
+        <tr><td class="mono">ASP</td><td>Average Sales Price</td><td>厂家平均售价（含折扣，不含 340B 等）</td><td>Medicare Part B 报销基准（ASP + 6%）</td></tr>
+        <tr><td class="mono">NADAC</td><td>National Average Drug Acquisition Cost</td><td>药房实际采购价的全国平均</td><td>Medicaid 药房报销参考</td></tr>
+        <tr><td class="mono">Net price</td><td>净价</td><td>扣掉全部回扣、折扣、返点后厂家实收</td><td>厂家财报、支付方谈判的真实价格</td></tr>
+        <tr><td class="mono">OOP</td><td>Out-of-pocket</td><td>患者自付</td><td>决定依从性的唯一价格</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 Gross-to-net 瀑布：$100 的标价最后剩多少</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 326" role="img" aria-label="Gross-to-net 瀑布图：标价100美元，依次扣除回扣25、340B与Medicaid折扣8、覆盖缺口与共付卡5、分销管理费4，累计值依次为75、67、62、58，净价约58美元；柱体高度与左侧金额刻度严格对应">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <g stroke="currentColor" stroke-width="1">
+            <line x1="64" y1="32" x2="700" y2="32" opacity="0.12"/>
+            <line x1="64" y1="92" x2="700" y2="92" opacity="0.12"/>
+            <line x1="64" y1="152" x2="700" y2="152" opacity="0.12"/>
+            <line x1="64" y1="212" x2="700" y2="212" opacity="0.12"/>
+            <line x1="64" y1="272" x2="700" y2="272" opacity="0.45"/>
+          </g>
+          <g font-size="11" fill="currentColor" opacity="0.65">
+            <text x="56" y="36" text-anchor="end">$100</text>
+            <text x="56" y="96" text-anchor="end">$75</text>
+            <text x="56" y="156" text-anchor="end">$50</text>
+            <text x="56" y="216" text-anchor="end">$25</text>
+            <text x="56" y="276" text-anchor="end">$0</text>
+          </g>
+          <rect x="84" y="32" width="82" height="240" fill="#0f5e5c" data-tip="标价 $100：厂家挂牌价（WAC），是谈判的起点，不是厂家实收"/>
+          <rect x="190" y="32" width="82" height="60" fill="#b7791f" data-tip="PBM/保险回扣 −$25 → 余 $75：回扣按标价比例收取，标价越高、回扣绝对值越大"/>
+          <rect x="296" y="92" width="82" height="19.2" fill="#b7791f" opacity="0.85" data-tip="340B 与 Medicaid 折扣 −$8 → 余 $67"/>
+          <rect x="402" y="111.2" width="82" height="12" fill="#b7791f" opacity="0.7" data-tip="覆盖缺口折扣与共付卡 −$5 → 余 $62"/>
+          <rect x="508" y="123.2" width="82" height="9.6" fill="#b7791f" opacity="0.55" data-tip="分销与管理费 −$4 → 余 $58"/>
+          <rect x="614" y="132.8" width="82" height="139.2" fill="#276749" data-tip="净价 ≈ $58：扣掉全部回扣折扣后厂家实收——看财报只看这个数"/>
+          <g stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.45" fill="none">
+            <line x1="166" y1="32" x2="190" y2="32"/>
+            <line x1="272" y1="92" x2="296" y2="92"/>
+            <line x1="378" y1="111.2" x2="402" y2="111.2"/>
+            <line x1="484" y1="123.2" x2="508" y2="123.2"/>
+            <line x1="590" y1="132.8" x2="614" y2="132.8"/>
+          </g>
+          <g fill="currentColor">
+            <text x="125" y="22" text-anchor="middle" font-weight="700">$100</text>
+            <text x="231" y="22" text-anchor="middle">−$25</text>
+            <text x="337" y="82" text-anchor="middle">−$8</text>
+            <text x="443" y="101" text-anchor="middle">−$5</text>
+            <text x="549" y="113" text-anchor="middle">−$4</text>
+            <text x="655" y="122" text-anchor="middle" font-weight="700">≈$58</text>
+          </g>
+          <g font-size="11" fill="currentColor" opacity="0.7">
+            <text x="231" y="110" text-anchor="middle">余 $75</text>
+            <text x="337" y="129" text-anchor="middle">余 $67</text>
+            <text x="443" y="141" text-anchor="middle">余 $62</text>
+            <text x="549" y="151" text-anchor="middle">余 $58</text>
+          </g>
+        </g>
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12" fill="currentColor">
+          <text x="125" y="294" text-anchor="middle">标价</text>
+          <text x="231" y="294" text-anchor="middle">PBM/保险回扣</text>
+          <text x="337" y="294" text-anchor="middle">340B 与</text><text x="337" y="310" text-anchor="middle">Medicaid 折扣</text>
+          <text x="443" y="294" text-anchor="middle">覆盖缺口折扣</text><text x="443" y="310" text-anchor="middle">与共付卡</text>
+          <text x="549" y="294" text-anchor="middle">分销与</text><text x="549" y="310" text-anchor="middle">管理费</text>
+          <text x="655" y="294" text-anchor="middle" font-weight="700">净价</text>
+        </g>
+      </svg>
+      <figcaption><b>图 1-1 · Gross-to-net 瀑布</b>（数字为<span class="tag demo">示意</span>，扣除结构真实）。读法：中间四根悬空柱的<b>高度</b>就是各环节的扣减额，柱体下沿是扣减后的累计值——$100 → $75 → $67 → $62 → $58，可用左侧刻度逐项核对，虚线连接相邻累计值。美国品牌药的 gross-to-net 差额过去十年持续扩大：标价涨不等于净价涨。这是理解美国药价新闻的第一性原理。</figcaption>
+    </figure>
+
+    <div class="explorer" id="gtnExplorer">
+      <h4>动手试 · 净价探索器：拖动回扣，立刻看净价怎么变</h4>
+      <p class="small">标价固定 $100。拖动两个滑块，净价条与数字实时重算——这就是为什么“标价涨”不等于“厂家多赚钱”：回扣按标价比例涨得更快。</p>
+      <div class="ex-sliders">
+        <label>PBM / 保险回扣率 <b id="gtnRebateVal">25%</b><input type="range" id="gtnRebate" min="0" max="60" step="1" value="25" /></label>
+        <label>其他折扣合计（340B + Medicaid + 共付卡 + 费用） <b id="gtnOtherVal">17%</b><input type="range" id="gtnOther" min="0" max="40" step="1" value="17" /></label>
+      </div>
+      <span class="ex-bar-track" data-tip="净价条：长度 = 净价占标价的比例，拖动滑块实时变化"><span class="ex-bar-fill green" id="gtnBar"></span></span>
+      <div class="ex-result" id="gtnOut" aria-live="polite"></div>
+    </div>
+
+    <h3>1.3 定价理论：三种逻辑，三个主人</h3>
+    <div class="grid2">
+      <div class="card"><h4>价值定价 Value-based pricing</h4><p>价格 = 带来的健康价值 × 支付意愿。HTA 阈值就是价值定价的操作化：ICER ≤ 阈值才"值"。基因疗法 $2–4M 的定价逻辑建立于此——一次治愈 vs 终身治疗费用的现值比较。</p></div>
+      <div class="card"><h4>成本加成 Cost-plus</h4><p>价格 = 成本 + 合理利润。日本 NHI 的成本计算法、中国早期定价常用。问题：研发成本是沉没成本，与患者获益无关，无法为创新定价。</p></div>
+      <div class="card"><h4>参考定价 Reference pricing</h4><p>价格 = 同类药的价格。德国"无附加获益 → 参考价"、法国 ASMR V 级按同类定价，都是这个逻辑。它是支付方压价最有力的武器。</p></div>
+      <div class="card"><h4>Ramsey 定价 Ramsey pricing</h4><p>理论最优：价格弹性越低的市场定价越高（提价损失的销量少）。这就是为什么同一颗药美国最贵、欧洲居中、发展中国家最便宜。差别定价是其实践版，但受外部参考定价（ERP）与平行贸易侵蚀。</p></div>
+    </div>
+
+    <h3>1.4 净价动态：定价是一场持续谈判</h3>
+    <ul>
+      <li><b>价格生命周期</b>：上市定价只是起点——美国每年 1 月与 7 月的标价上调、PBM 年度回扣谈判、IRA 谈判（上市 7/11 年后）、专利悬崖后的断崖，构成一条完整的价格曲线。</li>
+      <li><b>价格–销量权衡</b>：Repatha 从 $14,000 降到 $5,850（降约 60%）换取支付方放宽限制——降价不是失败，是用价格买准入。谈判前必须算清盈亏平衡放量：降价 x% 需要放量 x / (1 − x)；降价 60% 需要放量 <span class="num">150%</span> 才能打平。</li>
+      <li><b>标价锚定效应</b>：首发定价锚定后续所有谈判（IRA 的 MFP、NICE 的 ICER、NRDL 的测算价都以标价为起点）。定高了锚定高，但也可能直接触发 HTA 拒绝；定低了谈判空间小。<b>首发定价是整个产品生命周期最重要的一次决策。</b></li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <section class="part" id="p2">
+    <div class="part-head">
+      <div class="part-no">PART 2 · UNITED STATES</div>
+      <h2>美国深解：先懂医保体系，再懂市场准入</h2>
+      <p class="standfirst">美国没有全民医保，只有一套按年龄、收入与就业切分的支付拼图。先看清"谁为什么人付钱"，再看 PBM、340B、Best Price 与 IRA 如何在这张拼图上决定一个药的命运——美国的守门人不在 FDA，在支付方。</p>
+    </div>
+
+    <h3>2.1 医保体系总览：没有"全民医保"，只有五块拼图</h3>
+    <p>美国是主要发达国家中唯一没有全民医保的：联邦政府不提供覆盖全民的单一计划，而是按<b>年龄（65 岁）</b>、<b>收入（贫困线）</b>、<b>就业（雇主）</b>、<b>军籍</b>四条线，把约 3.3 亿人切进五块互不相同的拼图。每块拼图的出资人、管理者、自付规则都不同——这正是美国药品准入如此碎片化的根源。</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 322" role="img" aria-label="美国医保覆盖构成条形图：雇主保险48.6%、Medicaid 20.4%、Medicare 14.8%、无保险8.2%、个人市场6.6%、军方1.3%，柱长按百分比等比绘制">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <rect x="120" y="16" width="545" height="26" fill="#0f5e5c" data-tip="雇主保险 48.6%：美国最大的支付方不是政府，是雇主"/><text x="673" y="34" fill="currentColor">48.6%</text>
+          <rect x="120" y="56" width="229" height="26" fill="#b7791f" data-tip="Medicaid 20.4%：联邦与州共同出资、州定规则，参保约 7,400 万人"/><text x="357" y="74" fill="currentColor">20.4%</text>
+          <rect x="120" y="96" width="166" height="26" fill="#276749" data-tip="Medicare 14.8%：按主要覆盖口径；总参保约 6,800 万人（约占人口 20%）"/><text x="294" y="114" fill="currentColor">14.8%</text>
+          <rect x="120" y="136" width="92" height="26" fill="#9b2c2c" data-tip="无保险 8.2%：约 2,700 万人没有任何保险"/><text x="220" y="154" fill="currentColor">8.2%</text>
+          <rect x="120" y="176" width="74" height="26" fill="#0f5e5c" opacity="0.55" data-tip="个人市场 6.6%：ACA 交易所与个人计划，价格最敏感的渠道"/><text x="202" y="194" fill="currentColor">6.6%</text>
+          <rect x="120" y="216" width="15" height="26" fill="#718096" data-tip="军方医保 1.3%"/><text x="143" y="234" fill="currentColor">1.3%</text>
+        </g>
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5" fill="currentColor">
+          <text x="112" y="34" text-anchor="end">雇主保险</text>
+          <text x="112" y="74" text-anchor="end">Medicaid</text>
+          <text x="112" y="114" text-anchor="end">Medicare</text>
+          <text x="112" y="154" text-anchor="end">无保险</text>
+          <text x="112" y="194" text-anchor="end">个人市场</text>
+          <text x="112" y="234" text-anchor="end">军方医保</text>
+          <text x="120" y="266">按主要覆盖来源口径（每人只计一种），合计 99.9%（四舍五入）。</text><text x="120" y="286">Medicare 的 14.8% 只计以 Medicare 为主要覆盖者；总参保约 6,800 万人（约占人口 20%），</text><text x="120" y="306">部分人同时有雇主保险或 Medicaid 作补充。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 2-1 · 美国医保覆盖构成（2024）</b>。柱长按同一比例绘制（1% ≈ 11.2px），可逐根核对。来源：KFF State Health Facts（基于美国人口普查局 ACS 数据）。读图要点：最大的支付方不是政府，是雇主；政府两大计划（Medicare + Medicaid）合计约 35%；约 2,700 万人没有任何保险。</figcaption>
+    </figure>
+
+    <ul>
+      <li><b>一个人一生在拼图之间迁移</b>：换工作丢掉雇主保险、失业落入 Medicaid、65 岁生日自动进 Medicare。覆盖不连续是美国体系的常态——药企的桥接计划（bridge program）与患者援助，就是为填补迁移断档而设计的。</li>
+      <li><b>联邦制碎片化</b>：Medicare 由联邦统办、规则全国一致；Medicaid 是 50 个州 50 套细则；商业保险受州保险法监管，但雇主自保计划被联邦 ERISA 豁免。同一款药在不同州、不同渠道的净价可以差出数倍。</li>
+      <li><b>对药企的含义</b>：美国收入预测必须按渠道拆分——Medicare（Part B / Part D）、Medicaid、商业保险是三套完全不同的净价与准入规则，不存在一个统一的"美国净价"。<b>payer mix（支付方构成）是美国商业计划的第一张表。</b></li>
+    </ul>
+
+    <h3>2.2 雇主保险（ESI）：最大的买家是雇主，不是政府</h3>
+    <p><b>起源</b>：二战时工资被管制，雇主改用医保争夺工人；1954 年税法确认雇主缴纳的保费免税，医保从此与就业绑定。这项税收优惠是美国联邦最大的单项税收支出（每年让渡的税收达数千亿美元，CBO/JCT 口径），也是美国体系最难改革的一块。</p>
+    <ul>
+      <li><b>价格</b>：2025 年雇主计划平均年保费为个人 <b>$9,325</b>、家庭 <b>$26,993</b>；雇员平均分摊 16%（个人）与 26%（家庭），其余由雇主承担（KFF 雇主健康福利调查 2025）。</li>
+      <li><b>自保 vs 全保</b>：大型雇主多为<b>自保（self-insured）</b>——雇主自担赔付风险，保险公司只收管理费提供 ASO（行政管理）服务，约六成参保员工在自保计划中。自保计划受联邦 ERISA 管辖、<b>豁免各州保险法规</b>（如州定必保项目），这是美国保险监管双轨制的关键。</li>
+      <li><b>雇主强制令</b>：ACA 要求 50 名以上全职员工的雇主提供"可负担"的保险，否则罚款；小雇主无此义务——这是小企业员工覆盖率低的结构性原因。</li>
+      <li><b>高免赔额化</b>：有一般免赔额的参保员工，平均个人免赔额达 <b>$1,886</b>（2025）。免赔额之内患者全额自付——商业渠道同样存在"有保险、吃不起药"的弃药问题（见 2.7）。</li>
+      <li><b>对药企的含义</b>：商业渠道的真实买家是"雇主 + PBM"的联盟。雇主在意总保费与员工留存，对单个药的价格并不敏感，但对 PBM 谈判的总回扣敏感——这解释了高回扣药在商业处方集中的结构性优势（见 2.6）。</li>
+    </ul>
+
+    <h3>2.3 Medicare 深解：一个计划，四个部分</h3>
+    <p>Medicare 是联邦为 65 岁以上老人（以及领取残疾保险满 24 个月者、终末期肾病与 ALS 患者）提供的医保，参保约 <b>6,800 万人</b>，是美国药品支出最大的单一支付方。它的四个部分由不同信托基金供款、自付规则完全不同——谈"Medicare 价格"之前，先问是哪一部分。</p>
+    <table>
+      <thead><tr><th>部分</th><th>覆盖什么</th><th>钱从哪来</th><th>患者付什么</th><th>与药品的关系</th></tr></thead>
+      <tbody>
+        <tr><td><b>Part A</b> 住院保险</td><td>住院、专业护理机构、临终关怀</td><td>工资税 2.9%（雇主雇员各半）注入 HI 信托基金</td><td>工作满 40 个季度者免保费；住院免赔额 $1,736/受益期（2026）</td><td>住院用药打包进 DRG 支付，不单独定价</td></tr>
+        <tr><td><b>Part B</b> 医疗保险</td><td>医生与门诊服务、医生给药的药品</td><td>保费约 25% + 联邦一般税收约 75%（SMI 信托基金）</td><td>标准保费 $202.90/月、年免赔额 $283（2026）；之后 20% 共保且<b>无上限</b>（可靠 Medigap 补充保险填补）</td><td>按 ASP + 6% 报销给药药品（见下表）</td></tr>
+        <tr><td><b>Part C</b> Medicare Advantage</td><td>私营保险打包 A + B（多含 D）及牙科、眼科等额外福利</td><td>政府按人头付费（经风险调整）给私营计划</td><td>由计划设定，有年度自付上限；2025 年 <b>54%</b> 的受益人选择 MA（约 3,410 万人）</td><td>计划自营处方集与事先授权，准入逻辑近商业保险</td></tr>
+        <tr><td><b>Part D</b> 处方药保险</td><td>门诊处方药（患者在药房取药）</td><td>保费 + 一般税收 + 州缴款，私营计划运营</td><td>2026 年标准免赔额 $615；2025 年起自付上限 <b>$2,000/年</b></td><td>IRA 谈判与 PBM 处方集的主战场（见下表与 2.9）</td></tr>
+      </tbody>
+    </table>
+    <p class="src-note">来源：CMS《2026 Medicare Parts A &amp; B Premiums and Deductibles》（2025 年 11 月 14 日发布）；KFF《Medicare Advantage in 2025》（MA 占比 54%）。</p>
+    <ul>
+      <li><b>MA 的"守门"强度</b>：2024 年 MA 保险公司作出近 <b>5,300 万次</b>事先授权决定（KFF）。选了 Part C 的患者，其药品准入面对的是商业保险式的处方集管理，而非传统 Medicare 的"医生说了算"。</li>
+      <li><b>Part D 的 2025 年重构（IRA）</b>：自付上限 $2,000/年、取消原"覆盖缺口"（donut hole）、引入厂家折扣计划（Manufacturer Discount Program），并允许患者把自付额按月分期（Medicare 处方支付计划）。对药企：Part D 的责任分层被重排，高价药在灾难期的厂家折扣义务上升，定价测算必须用新结构重算。</li>
+    </ul>
+
+    <h4>药品视角：Part B vs Part D——两个 Medicare，两种命运</h4>
+    <table>
+      <thead><tr><th>维度</th><th>Medicare Part B（医疗险）</th><th>Medicare Part D（处方药险）</th></tr></thead>
+      <tbody>
+        <tr><td>覆盖什么</td><td>医生诊所/医院给药的药（输注、注射，如肿瘤静脉药、CAR-T）</td><td>患者自己在药房取的口服药</td></tr>
+        <tr><td>支付方式</td><td>按 ASP + 6% 报销给医疗机构</td><td>通过 PBM/保险计划，按处方集报销</td></tr>
+        <tr><td>谁决定用不用</td><td>医生（医疗判断主导，支付方干预少）</td><td>PBM 处方集 + 事先授权 + 分层自付</td></tr>
+        <tr><td>IRA 谈判</td><td>2028 年起 Part B 药物进入谈判</td><td>首批 10 药 2026 年生效</td></tr>
+        <tr><td>患者自付</td><td>20% 共保（无上限，补充保险可覆盖）</td><td>2025 年起自付上限 $2,000/年</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p><b>启示：</b>同一个药，走 Part B 还是 Part D，商业命运完全不同。静脉给药的肿瘤药（Part B）准入阻力小得多；口服药（Part D）要过 PBM 的处方集关。这也是为什么很多药企会刻意选择给药途径。</p></div>
+
+    <h3>2.4 Medicaid 与 CHIP：联邦出钱、州定规则</h3>
+    <ul>
+      <li><b>结构</b>：联邦与州共同出资、由州运营。联邦匹配率（FMAP）按州人均收入在 <b>50%–77%</b> 之间倒挂分配——越穷的州，联邦出得越多；ACA 扩展人群联邦固定出 <b>90%</b>。参保约 <b>7,400 万人</b>（含 CHIP，2026 年）——按人数计是美国最大的医保计划。</li>
+      <li><b>资格</b>：传统类别（儿童、孕妇、残疾人、低收入老人）之外，ACA 允许各州把无子女低收入成人（收入 ≤ 138% 贫困线）纳入。截至 2026 年，<b>41 个州（含 DC）已扩展</b>、10 州未扩展；未扩展州中约 <b>140 万人</b>落入"覆盖缺口"——收入高于本州 Medicaid 线、又低于交易所补贴门槛，两边都够不着。</li>
+      <li><b>运营</b>：约四分之三的参保者经私营管理式医疗组织（MCO）获得服务，州政府按人头向 MCO 付费。收入高于 Medicaid 线的儿童由 CHIP 单独覆盖。</li>
+      <li><b>双重资格者（dual eligibles）</b>：约 <b>1,200 万人</b>同时符合 Medicare 与 Medicaid——Medicare 管医疗，Medicaid 补保费与自付并承担长期护理。他们人数占比不高，却是全体系人均支出最高的人群。</li>
+      <li><b>药品规则</b>：厂家参加 Medicaid 药品回扣计划（MDRP），是其产品获得联邦计划覆盖的前提：品牌药须缴回扣，金额取"AMP 的 23.1%"与"AMP − Best Price"之大者，再加通胀罚金——Medicaid 净价因此常是全美最低（与 2.8 的 Best Price 规则联动）。</li>
+      <li><b>2025 年 OBBBA 新规</b>：2027 年起，扩展人群须每 6 个月重新核定资格，并满足每月 80 小时社区参与（工作）要求。CBO 估计 OBBBA 的医保条款到 2034 年将使无保险人数增加约 <b>1,000 万</b>——做 Medicaid 渠道的患者基数假设时要相应下调。</li>
+    </ul>
+
+    <h3>2.5 ACA 交易所与个人市场：补贴决定生死</h3>
+    <ul>
+      <li><b>结构</b>：没有雇主保险的人可在 HealthCare.gov 或州交易所购买个人计划，按精算价值分四档金属层级：Bronze（60%）、Silver（70%）、Gold（80%）、Platinum（90%）。联邦以<b>保费税收抵免</b>把参保人应付的基准计划保费封顶为收入的一定比例，并对低收入者的 Silver 计划提供费用分摊减免（CSR）。</li>
+      <li><b>规模</b>：个人市场约占总人口 6.6%；交易所实际生效参保在 2026 年 2 月同比下降 12%，至约 <b>1,920 万人</b>（KFF）。</li>
+      <li><b>2026 年的补贴悬崖</b>：2021 年引入、经 IRA 延长的<b>增强保费税收抵免已于 2025 年 12 月 31 日到期</b>，且未获延期。后果在 2026 年集中显现：受补贴参保人的平均净保费约翻倍（$888 → 约 $1,904/年，KFF 估计，+114%），基准银计划保费上涨约 26%，收入高于贫困线 400% 者完全失去补贴资格——"补贴悬崖"回归。</li>
+      <li><b>无保险与"保而不足"</b>：约 <b>2,700 万人（8.2%）</b>没有任何保险，集中在未扩展 Medicaid 的州、低收入服务业与移民群体。另有大量 underinsured（保而不足）者：名义上有保险，但数千美元的免赔额使他们在免赔期内与无保险者无异。</li>
+      <li><b>对药企的含义</b>：个人市场是价格最敏感的渠道——免赔额高、补贴与收入挂钩、参保人逐年重新选计划。面向该渠道的共付卡与患者援助设计（见 2.7）直接决定弃药率。</li>
+    </ul>
+
+    <h3>2.6 PBM：美国药品市场的真正守门人</h3>
+    <p>三大 PBM（Express Scripts、CVS Caremark、OptumRx）合计控制约八成市场。理解它们的盈利模式，就理解了美国标价虚高的结构性原因：</p>
+    <ul>
+      <li><b>回扣 Rebate</b>：向药企收取，按标价的一定比例。回扣越高，PBM 越愿意把药放在优选层级——扭曲激励由此产生：<b>标价越高、回扣绝对值越大，PBM 越喜欢</b>。</li>
+      <li><b>价差定价 Spread pricing</b>：PBM 向保险计划收一个价、向药房付另一个价，赚差价（多个州已立法禁止 Medicaid 中的价差定价）。</li>
+      <li><b>处方集排除 Formulary exclusion</b>：CVS 与 Express Scripts 每年各排除上百种产品。被排除 = 该 PBM 覆盖人群基本拿不到这个药。对新药而言，进处方集谈判与 FDA 获批同等重要。</li>
+      <li><b>使用管理</b>：事先授权（Prior authorization）、阶梯治疗（Step therapy，先用便宜药）、数量限制（Quantity limits）。PCSK9 抑制剂上市初期处方被拒率极高，就是这套工具的威力。</li>
+    </ul>
+
+    <figure class="fig flow-fig">
+      <svg viewBox="0 0 720 172" role="img" aria-label="PBM 资金流：药企付回扣给PBM，PBM决定处方集层级，患者在药房取药">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <rect x="8" y="34" width="150" height="72" rx="8" fill="#0f5e5c" data-tip="药企：定标价、付回扣——回扣按标价比例计算，标价越高回扣绝对值越大"/>
+          <text x="83" y="64" text-anchor="middle" fill="#fff" font-weight="700">药企</text>
+          <text x="83" y="86" text-anchor="middle" fill="#fff">定标价 · 付回扣</text>
+          <text x="172" y="76" text-anchor="middle" fill="currentColor" class="flow-arrow">→</text>
+          <rect x="196" y="34" width="150" height="72" rx="8" fill="#b7791f" data-tip="PBM：收回扣、定处方集层级、做事先授权——三大 PBM 合计控制约八成市场"/>
+          <text x="271" y="64" text-anchor="middle" fill="#fff" font-weight="700">PBM</text>
+          <text x="271" y="86" text-anchor="middle" fill="#fff">收回扣 · 定层级</text>
+          <text x="360" y="76" text-anchor="middle" fill="currentColor" class="flow-arrow">→</text>
+          <rect x="384" y="34" width="150" height="72" rx="8" fill="#276749" data-tip="保险计划 / 雇主：付保费与赔付，雇主在意总保费与总回扣，不在意单个药的标价"/>
+          <text x="459" y="64" text-anchor="middle" fill="#fff" font-weight="700">保险 / 雇主</text>
+          <text x="459" y="86" text-anchor="middle" fill="#fff">付保费 · 担风险</text>
+          <text x="548" y="76" text-anchor="middle" fill="currentColor" class="flow-arrow">→</text>
+          <rect x="572" y="34" width="140" height="72" rx="8" fill="#9b2c2c" opacity="0.88" data-tip="患者：在药房付自付额取药——自付太高就弃药，这是整条链的最后一公里"/>
+          <text x="642" y="64" text-anchor="middle" fill="#fff" font-weight="700">患者</text>
+          <text x="642" y="86" text-anchor="middle" fill="#fff">付自付 · 取药</text>
+          <text x="8" y="132">钱从左往右流，决定权在中间：PBM 的层级决定，比 FDA 的批准</text><text x="8" y="152">更直接地决定一个药卖不卖得动。悬停任意一格看细节。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 2-2 · PBM 资金流与决定权</b>。回扣激励解释了标价虚高：对 PBM 而言，高标价 + 高回扣的药，比低标价 + 低回扣的药更“划算”——即使患者自付更高。</figcaption>
+    </figure>
+
+    <h3>2.7 患者的自付陷阱：Accumulator 与 Maximizer</h3>
+    <div class="grid2">
+      <div class="card"><h4>Copay accumulator</h4><p>药企共付卡帮患者付的自付额，<b>不计入</b>患者的年度自付上限。患者以为自己快达到上限了，实际上共付卡的钱不算数，全年自付更高。</p></div>
+      <div class="card"><h4>Copay maximizer</h4><p>保险计划把共付卡的金额按月平摊到全年，榨干共付卡的价值。两者都是支付方对冲药企共付卡的工具。</p></div>
+    </div>
+    <p class="small">另注意：<b>联邦医保（Medicare/Medicaid）患者依法不能使用药企共付卡</b>（联邦反回扣法），共付卡只能用于商业保险患者。</p>
+
+    <h3>2.8 340B 与 Medicaid Best Price：两个改变定价的规则</h3>
+    <ul>
+      <li><b>340B 计划</b>：符合条件的医院、诊所可以以大幅折扣（通常为标价的 20–50%）采购门诊药。过去十年 340B 规模增长数倍，成为美国药品定价争议的焦点——折扣本意是补贴穷人医疗，但资金流向是否真正惠及患者存在争议。</li>
+      <li><b>Medicaid Best Price 规则</b>：药企给任何商业买家的最低价，必须同步给 Medicaid。这条规则<b>抑制了药企给商业支付方深度折扣的意愿</b>——给一家降价，等于给 Medicaid 降价。这就是为什么美国净价谈判如此僵硬。</li>
+      <li><b>IRA 对 Best Price 的冲击</b>：MFP（最高公平价）不计入 Best Price 计算，否则谈判价会通过 Best Price 传导到 Medicaid，造成双重降价。</li>
+    </ul>
+
+    <h3>2.9 IRA 深解：Medicare 谈判的完整机制</h3>
+    <p><b>法律基础</b>：《通胀削减法案》（Inflation Reduction Act, 2022）第 11001–11002 条。此前法律明确禁止 Medicare 谈判药价，IRA 改写了这一点。</p>
+    <h4>谁会被选中（Eligibility）</h4>
+    <ul>
+      <li>单一来源品牌药/生物制品，无仿制药或生物类似药竞争；</li>
+      <li>小分子药获批满 <b>7 年</b>、生物制品获批满 <b>11 年</b>（2028 年选药周期：小分子须在 2019 年 2 月 1 日前获批，生物制品须在 2015 年 2 月 1 日前获批）；</li>
+      <li>排除项：单一罕见病适应症药（2025 年《大而美法案》OBBBA 扩大为：只要仅有罕见病适应症即排除，且 7/11 年时钟从首个非罕见病适应症获批才开始算——Keytruda、Opdivo 因此被推迟或移出候选）、血浆制品、符合"小生物科技例外"的药（2026–2028 年：占厂家 Part D 支出 80% 以上、占全部 Part D 支出 1% 以下）；</li>
+      <li>时间线：选药后约两年谈判价生效——小分子最早获批后约 9 年、生物制品约 13 年面临谈判价。</li>
+    </ul>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 232" role="img" aria-label="IRA 谈判时间线：小分子获批后7年可被选中、约9年谈判价生效；生物制品分别为11年与13年；圆点位置按每年40像素等比绘制">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <text x="20" y="38" font-weight="700">小分子药</text>
+          <line x1="100" y1="34" x2="660" y2="34" stroke="currentColor" stroke-width="2" opacity="0.35"/>
+          <circle cx="100" cy="34" r="7" fill="#0f5e5c"/><text x="100" y="62" text-anchor="middle">获批（第 0 年）</text>
+          <circle cx="380" cy="34" r="7" fill="#b7791f" data-tip="小分子药获批满 7 年：有资格被选中进入 Medicare 谈判"/><text x="380" y="62" text-anchor="middle">满 7 年：可被选中</text>
+          <circle cx="460" cy="34" r="7" fill="#9b2c2c" data-tip="小分子药约第 9 年：谈判价（MFP）生效，远期现金流须打折"/><text x="460" y="20" text-anchor="middle">约第 9 年：MFP 生效</text>
+          <text x="20" y="128" font-weight="700">生物制品</text>
+          <line x1="100" y1="124" x2="660" y2="124" stroke="currentColor" stroke-width="2" opacity="0.35"/>
+          <circle cx="100" cy="124" r="7" fill="#0f5e5c"/><text x="100" y="152" text-anchor="middle">获批（第 0 年）</text>
+          <circle cx="540" cy="124" r="7" fill="#b7791f" data-tip="生物制品获批满 11 年：有资格被选中进入 Medicare 谈判"/><text x="540" y="152" text-anchor="middle">满 11 年：可被选中</text>
+          <circle cx="620" cy="124" r="7" fill="#9b2c2c" data-tip="生物制品约第 13 年：谈判价（MFP）生效"/><text x="620" y="110" text-anchor="middle">约第 13 年：MFP 生效</text>
+          <text x="20" y="192" fill="currentColor" opacity="0.75">第二批 15 个药 2027 年 1 月 1 日生效；Part B 药物 2028 年起进入谈判。</text><text x="20" y="212" fill="currentColor" opacity="0.75">圆点位置按 40px/年等比绘制，间距与年份严格对应。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 2-2 · IRA 谈判时钟</b>。估值含义：美国峰值销售额假设必须扣除"谈判悬崖"——对 BNT327 这类生物制品，若 2030 年上市，谈判风险在 2040 年代初、远在专利期内，rNPV 的远期现金流必须打折。</figcaption>
+    </figure>
+
+    <h4>首批结果：2026 年 1 月 1 日生效（相对 2023 年标价）</h4>
+    <table>
+      <thead><tr><th>药物</th><th class="num">2023 年标价（30 天）</th><th class="num">谈判价 MFP</th><th class="num">降幅</th></tr></thead>
+      <tbody>
+        <tr><td>Januvia（西格列汀）</td><td class="num">$527</td><td class="num">$113</td><td class="num"><b>79%</b></td></tr>
+        <tr><td>Fiasp / NovoLog（胰岛素）</td><td class="num">$495</td><td class="num">$119</td><td class="num">76%</td></tr>
+        <tr><td>Farxiga（达格列净）</td><td class="num">$556</td><td class="num">$178.50</td><td class="num">68%</td></tr>
+        <tr><td>Enbrel（依那西普）</td><td class="num">$7,106</td><td class="num">$2,355</td><td class="num">67%</td></tr>
+        <tr><td>Jardiance（恩格列净）</td><td class="num">$573</td><td class="num">$197</td><td class="num">66%</td></tr>
+        <tr><td>Stelara（乌司奴单抗）</td><td class="num">$13,836</td><td class="num">$4,695</td><td class="num">66%</td></tr>
+        <tr><td>Xarelto（利伐沙班）</td><td class="num">$517</td><td class="num">$197</td><td class="num">62%</td></tr>
+        <tr><td>Eliquis（阿哌沙班）</td><td class="num">$521</td><td class="num">$231</td><td class="num">56%</td></tr>
+        <tr><td>Entresto（沙库巴曲缬沙坦）</td><td class="num">$628</td><td class="num">$295</td><td class="num">53%</td></tr>
+        <tr><td>Imbruvica（依鲁替尼）</td><td class="num">$14,934</td><td class="num">$9,319</td><td class="num">38%</td></tr>
+      </tbody>
+    </table>
+    <p class="src-note">来源：CMS 2024 年 8 月公布的 Maximum Fair Prices；资格规则见 CMS 指南与 Medicare Drug Price Negotiation Program 词条（2026 年更新）。</p>
+    <figure class="fig hbar-fig">
+      <div class="hbar-row c-red" data-tip="Januvia：$527 → $113，降幅 79%，首批最大"><span class="hbar-lab">Januvia</span><span class="hbar-track"><span class="hbar-fill" style="--w:79%"></span></span><span class="hbar-val">−79%</span></div>
+      <div class="hbar-row c-red" data-tip="Fiasp / NovoLog（胰岛素）：$495 → $119，降幅 76%"><span class="hbar-lab">Fiasp / NovoLog</span><span class="hbar-track"><span class="hbar-fill" style="--w:76%"></span></span><span class="hbar-val">−76%</span></div>
+      <div class="hbar-row c-gold" data-tip="Farxiga：$556 → $178.50，降幅 68%"><span class="hbar-lab">Farxiga</span><span class="hbar-track"><span class="hbar-fill" style="--w:68%"></span></span><span class="hbar-val">−68%</span></div>
+      <div class="hbar-row c-gold" data-tip="Enbrel：$7,106 → $2,355，降幅 67%"><span class="hbar-lab">Enbrel</span><span class="hbar-track"><span class="hbar-fill" style="--w:67%"></span></span><span class="hbar-val">−67%</span></div>
+      <div class="hbar-row c-gold" data-tip="Jardiance：$573 → $197，降幅 66%"><span class="hbar-lab">Jardiance</span><span class="hbar-track"><span class="hbar-fill" style="--w:66%"></span></span><span class="hbar-val">−66%</span></div>
+      <div class="hbar-row c-gold" data-tip="Stelara：$13,836 → $4,695，降幅 66%"><span class="hbar-lab">Stelara</span><span class="hbar-track"><span class="hbar-fill" style="--w:66%"></span></span><span class="hbar-val">−66%</span></div>
+      <div class="hbar-row" data-tip="Xarelto：$517 → $197，降幅 62%"><span class="hbar-lab">Xarelto</span><span class="hbar-track"><span class="hbar-fill" style="--w:62%"></span></span><span class="hbar-val">−62%</span></div>
+      <div class="hbar-row" data-tip="Eliquis：$521 → $231，降幅 56%"><span class="hbar-lab">Eliquis</span><span class="hbar-track"><span class="hbar-fill" style="--w:56%"></span></span><span class="hbar-val">−56%</span></div>
+      <div class="hbar-row" data-tip="Entresto：$628 → $295，降幅 53%"><span class="hbar-lab">Entresto</span><span class="hbar-track"><span class="hbar-fill" style="--w:53%"></span></span><span class="hbar-val">−53%</span></div>
+      <div class="hbar-row c-green" data-tip="Imbruvica：$14,934 → $9,319，降幅 38%，首批最小"><span class="hbar-lab">Imbruvica</span><span class="hbar-track"><span class="hbar-fill" style="--w:38%"></span></span><span class="hbar-val">−38%</span></div>
+      <figcaption><b>图 2-3 · IRA 首批 10 药谈判降幅</b>（相对 2023 年标价，2026 年 1 月 1 日生效；数字与上表一致）。条长即降幅百分比，滚动到此处时逐根生长；悬停任意一行看谈判前后的 30 天价格。</figcaption>
+    </figure>
+    <ul>
+      <li>CBO 估计 IRA 药品定价条款在 2022–2031 年减少联邦赤字约 <b>$2,370 亿</b>，其中谈判项目约 <b>$985 亿</b>。</li>
+      <li>诉讼仍在继续：2026 年 5 月 18 日，最高法院拒绝受理药企首批上诉，谈判项目继续执行。</li>
+      <li><b>IRA 其他条款</b>：Part D 自付上限 $2,000/年（2025 年起）；胰岛素自付 $35/月上限；Medicare 处方支付计划（允许患者分期付自付额）；药价涨幅超过通胀的厂家须向 Medicare 缴回扣。</li>
+    </ul>
+
+    <h3>2.10 DTC 广告与医生激励</h3>
+    <ul>
+      <li>美国和新西兰是全球仅有的两个允许处方药直接面向消费者广告（DTC）的国家。广告链条：广告 → 患者问医生 → 医生开药。<b>但支付方是断点：保险不报，患者吃不起。</b>这正是"药不是只靠疗效卖的"的注脚。</li>
+      <li><b>Open Payments（阳光法案）</b>：药企给医生的每一笔钱（讲课费、咨询费、餐费、差旅）都公开可查。合规推广的边界：可以教育医生，不能收买处方。</li>
+      <li><b>KOL 与指南</b>：医生按指南开药，指南由 KOL 写。拿下指南推荐等于拿下处方量——这是医学事务（Medical Affairs）团队的核心工作。</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 3 ================= -->
+  <section class="part" id="p3">
+    <div class="part-head">
+      <div class="part-no">PART 3 · EUROPE</div>
+      <h2>欧洲深解：统一审批，分裂报销</h2>
+      <p class="standfirst">EMA 一次批，27 国各报各的价。2025 年起多了一层欧盟联合临床评估（JCA）——是新增的一道关，不是替代。</p>
+    </div>
+
+    <h3>3.1 欧盟 HTA 法规：JCA 的时间表</h3>
+    <p>《欧盟 HTA 法规》（Regulation (EU) 2021/2282）2022 年 1 月生效，2025 年 1 月 12 日起实施<b>联合临床评估（Joint Clinical Assessment, JCA）</b>：</p>
+    <table>
+      <thead><tr><th>时间</th><th>范围</th></tr></thead>
+      <tbody>
+        <tr><td class="num">2025 年 1 月 12 日起</td><td>新的肿瘤药与先进疗法（ATMP，细胞/基因疗法）</td></tr>
+        <tr><td class="num">2026 年起</td><td>部分高风险医疗器械</td></tr>
+        <tr><td class="num">2028 年 1 月 13 日起</td><td>罕见病药</td></tr>
+        <tr><td class="num">2030 年 1 月 13 日起</td><td>所有集中审批新药</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn"><p><b>关键点：</b>JCA 只做<b>临床评估</b>（相对疗效，PICO 框架：人群/干预/对照/结局），<b>不设定价格、不决定报销</b>。各国 HTA 机构必须"考虑"JCA 报告，但定价报销主权仍在各国。首份 JCA 报告于 2026 年 6 月 9 日发布，对象是 tovorafenib（Ojemda，儿童低级别胶质瘤），历时 14 个月。对药企的实际影响：临床证据的审查提前了、统一了，但 27 国的报销谈判一分没少。</p></div>
+
+    <h3>3.2 德国 AMNOG 深解：欧洲定价的锚</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 150" role="img" aria-label="AMNOG 流程时间线：上市提交档案、IQWiG三个月评估、G-BA六个月决议、与医保总会谈判、谈不拢仲裁">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <line x1="30" y1="55" x2="690" y2="55" stroke="currentColor" stroke-width="2" opacity="0.35"/>
+          <circle cx="70" cy="55" r="8" fill="#0f5e5c" data-tip="上市即提交 dossier：对照疗法由 G-BA 指定"/><text x="70" y="88" text-anchor="middle">上市提交 dossier</text><text x="70" y="106" text-anchor="middle" opacity="0.7">对照 G-BA 指定的</text><text x="70" y="122" text-anchor="middle" opacity="0.7">恰当对照疗法</text>
+          <circle cx="240" cy="55" r="8" fill="#0f5e5c" data-tip="IQWiG 评估：3 个月内完成"/><text x="240" y="88" text-anchor="middle">IQWiG 评估</text><text x="240" y="106" text-anchor="middle" opacity="0.7">3 个月内</text>
+          <circle cx="400" cy="55" r="8" fill="#b7791f" data-tip="G-BA 决议：6 个月内，附加获益按亚组评级"/><text x="400" y="88" text-anchor="middle">G-BA 决议</text><text x="400" y="106" text-anchor="middle" opacity="0.7">6 个月内 · 附加获益评级（分亚组）</text>
+          <circle cx="545" cy="55" r="8" fill="#b7791f" data-tip="与 GKV-SV 谈判价格：谈判价第 7 个月起生效"/><text x="545" y="88" text-anchor="middle">与 GKV-SV 谈判价格</text><text x="545" y="106" text-anchor="middle" opacity="0.7">谈判价第 7 个月起生效</text>
+          <circle cx="660" cy="55" r="8" fill="#9b2c2c" data-tip="仲裁裁定：谈不拢时的最终价格决定"/><text x="660" y="88" text-anchor="middle">仲裁裁定</text><text x="660" y="106" text-anchor="middle" opacity="0.7">谈不拢时</text>
+          <text x="30" y="24" font-weight="700">自由定价期仅 6 个月（2022 年 GKV-FinStG 由 12 个月缩短）</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-1 · AMNOG 流程</b>。为什么德国是锚：欧洲最大市场 + 最早定价 + 多数国家的 ERP 篮子包含德国。德国谈判价一出，等于给全欧洲定了参考。时间线上的圆点可悬停查看每一步的要点。</figcaption>
+    </figure>
+
+    <div class="stepper" id="stepAmnog">
+      <div class="st-title">动手走一遍 · AMNOG 五步（悬停、点按或用上一步/下一步逐步看）</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一步</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一步 →</button></div>
+    </div>
+    <ul>
+      <li><b>2022 年 GKV-FinStG 改革</b>：自由定价期 12 → <b>6 个月</b>，谈判价从第 7 个月起生效；罕见病药自动获益的销售额门槛从 €5,000 万降至 <b>€3,000 万</b>（超过即重新全面评估；2024 年 ISPOR 数据：超 €5,000 万门槛的罕见病药 47% 获"至少显著获益"，超 €3,000 万门槛的仅 9%，63% 被评为"至多无附加获益"）；引入价格护栏与 20% 联合用药折扣。</li>
+      <li><b>2026 年再改革</b>：GKV-BStabG（2026 年 7 月）废除了价格护栏与 20% 联合折扣，代之以 5 类专利药（包括 PARP 抑制剂、PD-1/PD-L1 抑制剂）的招标返利合同。</li>
+      <li><b>评级即定价</b>：重大 / 显著 / 轻微 / 不可量化 / 无附加获益。无附加获益 = 参考价（按同类最便宜药定价）。G-BA 在 <b>74%</b> 的亚组评估中以仿制药为对照——这就是为什么 "me-too" 药在德国难拿高价。</li>
+      <li><b>罕见病特权</b>：销售额低于 €3,000 万的罕见病药自动获得"不可量化附加获益"，免于全面评估。但门槛按<b>适应症</b>算，适应症扩展会触发重新评估。</li>
+    </ul>
+
+    <h3>3.3 英国 NICE 方法学深解（Reference Case）</h3>
+    <p>NICE 的"参考案例"是 HTA 方法学的黄金标准，理解它等于理解 HTA 的语法：</p>
+    <table>
+      <thead><tr><th>要素</th><th>NICE 参考案例</th></tr></thead>
+      <tbody>
+        <tr><td>视角 Perspective</td><td>NHS + 个人社会服务（PSS）；不计生产力损失（与瑞典等国不同）</td></tr>
+        <tr><td>对照</td><td>NHS 常规治疗</td></tr>
+        <tr><td>健康产出</td><td>QALY（EQ-5D 测量效用值）</td></tr>
+        <tr><td>成本</td><td>NHS + PSS 直接成本</td></tr>
+        <tr><td>折现率</td><td>成本与健康产出均为 <b>3.5%/年</b></td></tr>
+        <tr><td>时间跨度</td><td>足够长（通常终身）</td></tr>
+        <tr><td>阈值</td><td>£20,000–30,000/QALY；<b>2026 年 4 月起 £25,000–35,000</b>（20 多年来首次上调）</td></tr>
+        <tr><td>严重程度修正</td><td>QALY 加权 ×1.2 或 ×1.7（2022 年引入）</td></tr>
+        <tr><td>高度专科技术 HST</td><td>约 £100,000/QALY（极罕见病单独通道）</td></tr>
+        <tr><td>预算影响测试</td><td>一年新增支出超 <b>£2,000 万</b>触发额外商业谈判</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 380" role="img" aria-label="成本效果平面：横轴增量效果、纵轴增量成本，四象限与阈值斜线">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <rect x="70" y="30" width="290" height="150" fill="#9b2c2c" opacity="0.10"/>
+          <rect x="360" y="30" width="290" height="150" fill="#b7791f" opacity="0.12"/>
+          <rect x="70" y="180" width="290" height="150" fill="#718096" opacity="0.10"/>
+          <rect x="360" y="180" width="290" height="150" fill="#276749" opacity="0.12"/>
+          <line x1="360" y1="30" x2="360" y2="330" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="70" y1="180" x2="650" y2="180" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="360" y1="180" x2="650" y2="52" stroke="#0f5e5c" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="508" y="46" fill="#0f5e5c" font-weight="700">阈值线 λ（£/QALY）</text>
+          <text x="215" y="60" text-anchor="middle" font-weight="700">更差、更贵</text>
+          <text x="215" y="80" text-anchor="middle">被主导 → 直接拒绝</text>
+          <text x="505" y="60" text-anchor="middle" font-weight="700">更有效、更贵</text>
+          <text x="505" y="80" text-anchor="middle">需要 ICER 判断（多数新药在此）</text>
+          <text x="215" y="310" text-anchor="middle">更差、更便宜</text>
+          <text x="215" y="292" text-anchor="middle">权衡：省的钱值不值丢的效果</text>
+          <text x="505" y="310" text-anchor="middle" font-weight="700">更有效、更便宜</text>
+          <text x="505" y="292" text-anchor="middle">主导 dominant → 直接通过</text>
+          <text x="360" y="356" text-anchor="middle">ΔE 增量效果（QALY）→</text>
+          <text x="30" y="185" text-anchor="middle" transform="rotate(-90 30 185)">ΔC 增量成本 →</text>
+          <circle cx="470" cy="120" r="6" fill="#0f5e5c" data-tip="点落在阈值线下方：ICER 低于 λ，通过"/><text x="484" y="124">线下：ICER &lt; λ，通过</text>
+          <circle cx="560" cy="80" r="6" fill="#9b2c2c" data-tip="点落在阈值线上方：ICER 高于 λ，拒绝或降价"/><text x="500" y="104">线上：ICER &gt; λ，拒绝或降价</text>
+        </g>
+      </svg>
+      <figcaption><b>图 3-2 · 成本效果平面</b>。一半的 HTA 争议其实是"这个药落在哪个象限"的证据之争。落在右上象限时，点在阈值线下方（ICER 低于阈值）才划算。</figcaption>
+    </figure>
+
+    <ul>
+      <li><b>癌症药物基金 CDF</b>：证据不充分但有潜力的抗癌药，可由 CDF 临时买单、收集真实世界数据 2 年后再评估——"先上车、后补票"的制度设计，也是药企争取时间窗口的工具。</li>
+      <li><b>阈值的经济学含义</b>：阈值理论上应等于 NHS 边际上 1 个 QALY 的机会成本。实证研究估计 NHS 平均每 QALY 成本约 <b>£12,936</b>——低于 £20,000 的阈值下限，意味着按现行阈值批的药实际上在挤占更划算的服务。这就是阈值 20 多年未调、药企与学界持续争论的原因。</li>
+    </ul>
+
+    <h3>3.4 法国、意大利与其他</h3>
+    <div class="grid2">
+      <div class="card"><h4>法国 HAS</h4><p><b>SMR</b>（医疗获益）决定报不报；<b>ASMR</b>（I–V 级，医疗获益改善）决定价格。ASMR I 级（重大改善）才能谈高价；ASMR V 级（无改善）按同类药价。报销比例 65% / 30% / 15% 三档；价格谈判由 CEPS 负责，常附价格–销量协议（超量降价）。CEESP 做成本效果评估，但不像 NICE 那样设硬阈值。</p></div>
+      <div class="card"><h4>意大利 AIFA</h4><p>创新性分级（innovative / potentially innovative / non-innovative）决定是否进医保与价格。<b>登记制度</b>：医生须在电子登记系统记录每个患者的用药与疗效，数据用于按疗效付费（MEA）——意大利是 MEA 实践最成熟的国家之一。<b>Payback 返款机制</b>：药企超预算部分要返还，医院超支也要分担——预算硬约束的极致。</p></div>
+    </div>
+    <h4>外部参考定价（ERP）与平行贸易</h4>
+    <ul>
+      <li>多数欧洲国家定价时参考一篮子他国价格。<b>降价会传染</b>：你在希腊降价，参考希腊的国家跟着降。</li>
+      <li><b>平行贸易</b>：低价国家的药被转卖到高价国家。药企的应对是供应配额与差别包装，但欧盟单一市场原则下难以根除。</li>
+      <li><b>上市顺序是战略</b>：先德国（高价、自由定价 6 个月）、英国，再南欧、东欧。顺序错了，等于主动降价。</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 4 ================= -->
+  <section class="part" id="p4">
+    <div class="part-head">
+      <div class="part-no">PART 4 · CHINA</div>
+      <h2>中国深解：单一买家的谈判艺术</h2>
+      <p class="standfirst">13 亿参保人是一个买家。NRDL 谈判不是讨价还价，是"报出一个不高于底价的价格"。</p>
+    </div>
+
+    <h3>4.1 NRDL 谈判五步法</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 192" role="img" aria-label="NRDL 谈判五步流程图：申报、专家评审、测算底价、现场谈判、公布执行">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <g>
+            <rect x="8" y="40" width="128" height="64" rx="6" fill="#0f5e5c" data-tip="① 申报：每年 7 月；2021 年 501 个申请、271 个通过初审"/>
+            <text x="72" y="68" text-anchor="middle" fill="#fff" font-weight="700">① 申报</text>
+            <text x="72" y="88" text-anchor="middle" fill="#fff">每年 7 月</text>
+            <rect x="152" y="40" width="128" height="64" rx="6" fill="#0f5e5c" opacity="0.85" data-tip="② 专家评审：临床价值 + 经济性两条线"/>
+            <text x="216" y="68" text-anchor="middle" fill="#fff" font-weight="700">② 专家评审</text>
+            <text x="216" y="88" text-anchor="middle" fill="#fff">临床价值 + 经济性</text>
+            <rect x="296" y="40" width="128" height="64" rx="6" fill="#b7791f" data-tip="③ 测算底价：企业报价超底价 15% 直接出局"/>
+            <text x="360" y="68" text-anchor="middle" fill="#fff" font-weight="700">③ 测算底价</text>
+            <text x="360" y="88" text-anchor="middle" fill="#fff">超底价 15% 出局</text>
+            <rect x="440" y="40" width="128" height="64" rx="6" fill="#b7791f" opacity="0.85" data-tip="④ 现场谈判：两次报价机会"/>
+            <text x="504" y="68" text-anchor="middle" fill="#fff" font-weight="700">④ 现场谈判</text>
+            <text x="504" y="88" text-anchor="middle" fill="#fff">两次报价机会</text>
+            <rect x="584" y="40" width="128" height="64" rx="6" fill="#276749" data-tip="⑤ 公布执行：次年 1 月 1 日执行，协议期通常 2 年"/>
+            <text x="648" y="68" text-anchor="middle" fill="#fff" font-weight="700">⑤ 公布执行</text>
+            <text x="648" y="88" text-anchor="middle" fill="#fff">次年 1 月 1 日</text>
+          </g>
+          <g fill="currentColor" font-size="16"><text x="138" y="78">→</text><text x="282" y="78">→</text><text x="426" y="78">→</text><text x="570" y="78">→</text></g>
+          <text x="8" y="136">协议期通常 2 年，到期续约再谈。2021 年：501 个申请、271 个通过初审；</text><text x="8" y="156">新增 74 个药平均降幅 61.7%。2022 年：121 个药平均降幅 60.1%。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 4-1 · NRDL 谈判流程</b>。第 ③ 步的"测算底价"（envelope price）依据药物经济学评价与基金预算，是整场谈判的锚——规则细节每年微调。降幅不是终点，进目录后放量才是目的。</figcaption>
+    </figure>
+
+    <div class="stepper" id="stepNrdl">
+      <div class="st-title">动手走一遍 · NRDL 谈判五步（悬停、点按或用上一步/下一步逐步看）</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一步</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一步 →</button></div>
+    </div>
+
+    <h3>4.2 Spinraza 案例深解：95% 降幅背后的算盘</h3>
+    <div class="grid3">
+      <div class="stat"><div class="v">¥699,700</div><div class="l">谈判前价格（/针，2019 年上市）；首年 6 针、年费用约 ¥140 万</div></div>
+      <div class="stat"><div class="v">¥33,000</div><div class="l">2021 年谈判成交价（/针），医保方开价后企业 8 轮还价，降幅约 95%</div></div>
+      <div class="stat"><div class="v">&lt;100 人</div><div class="l">谈判前能用得起的患者数（SMA 患者约 2–3 万人）——Biogen 在中国几乎零销量</div></div>
+    </div>
+    <figure class="fig drop-fig">
+      <div class="drop-row" data-tip="谈判前 ¥699,700/针：2019 年上市价，谈判前能用得起的患者不足 100 人"><span class="hbar-lab">谈判前</span><span class="hbar-track"><span class="hbar-fill" style="--w:100%"></span></span><span class="hbar-val">¥699,700</span></div>
+      <div class="drop-row" data-tip="谈判后 ¥33,000/针：仅为原价的 4.7%，降幅约 95%；按 60% 报销，患者自付约 ¥13,200/针"><span class="hbar-lab">谈判后</span><span class="hbar-track"><span class="hbar-fill" style="--w:4.7%;background:var(--danger)"></span></span><span class="hbar-val">¥33,000</span></div>
+      <div class="drop-row" data-tip="2021 年 NRDL 新增药品平均降幅 61.7%——Spinraza 的 95% 远超平均，因为竞品 Risdiplam 在门外等着"><span class="hbar-lab">当年平均降幅</span><span class="hbar-track"><span class="hbar-fill" style="--w:61.7%;background:var(--accent2)"></span></span><span class="hbar-val">−61.7%</span></div>
+      <figcaption><b>图 4-2 · Spinraza 降幅可视化</b>。前两行条长按价格等比（¥33,000 只有原价的 4.7%，所以短得几乎看不见——这正是 95% 降幅的真实比例）；第三行是当年谈判平均降幅作参照。悬停看每行的数字与背景。</figcaption>
+    </figure>
+
+    <div class="explorer" id="nrdlExplorer">
+      <h4>动手试 · 降价—放量盈亏平衡：降这么多，要多卖多少才打平？</h4>
+      <p class="small">收入打平条件：降价 x% 后，销量须达到原来的 1 ÷ (1 − x) 倍。拖动滑块，对照 Spinraza（约 95%）与当年平均（61.7%）两个位置看。</p>
+      <label>谈判降幅 <b id="nrdlCutVal">60%</b><input type="range" id="nrdlCut" min="10" max="95" step="1" value="60" style="width:100%;min-height:32px;accent-color:var(--accent)" /></label>
+      <span class="ex-bar-track" data-tip="红色条 = 降价后每针只剩的收入比例；剩得越少，需要的放量倍数越夸张"><span class="ex-bar-fill red" id="nrdlBar"></span></span>
+      <div class="ex-result" id="nrdlOut" aria-live="polite"></div>
+    </div>
+    <ul>
+      <li><b>谈判筹码</b>：医保方的牌是 13 亿参保人的市场 + 竞品 Risdiplam（罗氏，口服，2021 年 6 月在中国上市）即将进目录的竞争压力；企业的牌是"不降价就等于放弃中国市场"。</li>
+      <li><b>成交后</b>：按 60% 报销，患者自付约 ¥13,200/针，年费用约 ¥4–10 万（维持期每年 3 针），进入可负担区间。次年 Risdiplam 以约 94% 降幅进目录——两家竞品互相压价，医保方渔翁得利。</li>
+      <li><b>测算价机制</b>：医保局的"底价"基于药物经济学评价与基金承受能力测算，企业报价超底价 15% 即出局。</li>
+      <li><b>续约风险</b>：协议期 2 年。2023 年续约时 Spinraza 面临 Risdiplam 已进目录的竞争，价格压力持续。<b>进目录不是一次性胜利，是每两年一次的谈判。</b></li>
+    </ul>
+    <div class="callout key"><p><b>教训：</b>单一买家 + 同类竞品 = 定价权完全在支付方。谈判桌上，竞品的存在比任何经济学模型都值钱——Biogen 降 95% 的真正对手不是医保局，是罗氏。</p></div>
+    <p class="src-note">来源：新华社 2022 年 1 月 1 日报道；National Law Review 2022 年回顾。</p>
+
+    <h3>4.3 带量采购：专利悬崖的断崖</h3>
+    <ul>
+      <li><b>机制</b>：医院报量、最低价中标、约定采购量、丢标者基本出局。针对过专利期、仿制药充分竞争的品种。</li>
+      <li><b>幅度</b>：仿制药价格可跌 90% 以上。原研药要么跟进降价，要么退出医院市场。</li>
+      <li><b>对创新药的启示</b>：专利悬崖后没有"温和降价"，只有断崖。rNPV 模型里"专利到期后销售额每年递减 20%"的假设，在中国市场要改成"到期当年跌 70–90%"。</li>
+    </ul>
+
+    <h3>4.4 双通道与商保：目录外的第二战场</h3>
+    <ul>
+      <li><b>双通道</b>：谈判药品可通过定点医疗机构 + 定点零售药店供应，解决"进目录、进不了医院"的问题（医院有药占比考核，不愿进高价药）。</li>
+      <li><b>惠民保</b>：地方政府指导的商业补充保险，保费低（约 ¥100/年）、保额高，覆盖医保目录外的高价药。是创新药在目录外的补充支付渠道，但报销比例与持续性因地而异。</li>
+      <li><b>2024 年全链条支持创新药发展实施方案</b>（国务院）：首次从国家层面系统支持创新药——医保谈判、商保、医院准入、投融资全链条。方向是"既要降价，也要鼓励创新"，具体执行仍在演进。</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 5 ================= -->
+  <section class="part" id="p5">
+    <div class="part-head">
+      <div class="part-no">PART 5 · SINGAPORE · JAPAN · AUSTRALIA</div>
+      <h2>新加坡、日本、澳大利亚：三种小市场逻辑</h2>
+      <p class="standfirst">新加坡靠精细的 HTA 分层，日本靠价格调整而非准入否决，澳大利亚是亚太 HTA 的方法学标杆。</p>
+    </div>
+
+    <h3>5.1 新加坡：小而精的 HTA 守门人</h3>
+    <ul>
+      <li><b>ACE（Agency for Care Effectiveness，医疗效果局）</b>：评估有效性、安全性和价值，<b>并与药企谈判价格</b>，向 MOH 药物咨询委员会提建议。ACE 的评估报告公开（ace-hta.gov.sg），是写得最清晰的 HTA 范本。</li>
+    </ul>
+    <table>
+      <thead><tr><th>层级</th><th>机制</th><th>补贴/报销</th></tr></thead>
+      <tbody>
+        <tr><td><b>SDL</b> 标准药物清单</td><td>常规资助清单</td><td>补贴 50%，中低收入最高 75%</td></tr>
+        <tr><td><b>MAF</b> 药物援助基金</td><td>针对昂贵但有效的药</td><td>补贴 40–75%</td></tr>
+        <tr><td><b>CDL</b> 癌症药物清单</td><td>2022 年 9 月引入，癌症药按清单限额报销</td><td>通过 MediShield Life 报销</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><b>案例</b>：肝癌药索拉非尼进 SDL、仑伐替尼进 MAF（2022 年）。ACE 估算索拉非尼进 SDL 首年预算影响不到 100 万新元，仑伐替尼进 MAF 为 100–300 万新元。</li>
+      <li><b>小市场逻辑</b>：总盘子小，预算影响容易过关；但药企为小市场单独降价的意愿也低。新加坡的准入谈判常与区域（东南亚）打包。</li>
+    </ul>
+
+    <h3>5.2 日本：NHI 定价 + 成本效果评价</h3>
+    <ul>
+      <li><b>NHI 定价</b>：厚生劳动省（MHLW）定报销价（非出厂价），全国统一。定价方法：类似疗效比较法（参照同类药 + 创新加价）或成本计算法。</li>
+      <li><b>成本效果评价（2019 年 4 月正式实施）</b>：2016–2018 年试点 13 个产品（Opdivo 与 Kadcyla 被降价，1 个器械被涨价）。正式制度由 C2H（国立保健医疗科学院下属机构）评审，Chuikyo（中央社会保险医疗协议会）决定。</li>
+      <li><b>机制特点</b>：评价结果不决定"进不进目录"，只调整价格中"加价/利润"部分的 10–15%。据 C2H/Chuikyo 数据汇编：2019 财年以来指定 90 个产品，中位价格调整 <b>−3.93%</b>，78% 被降价、无一涨价，最大降幅 −15%（Leqembi），中位耗时约 557 天。</li>
+      <li><b>ICER 分档</b>：以 ¥500 万/QALY 为基准分档（如 &lt;¥500 万、¥750–1,000 万、≥¥1,000 万等），分档决定价格调整幅度。</li>
+      <li><b>两年一度药价改定</b>：NHI 药价每两年根据市场实际售价下调一次（药价调查），形成持续的价格下行压力。</li>
+    </ul>
+
+    <h3>5.3 澳大利亚（PBAC）简述</h3>
+    <ul>
+      <li><b>PBAC（药物福利咨询委员会）</b>：新药进 PBS（药物福利计划）须通过 PBAC 的成本效果评估，阈值隐含约 A$45,000–75,000/QALY（无官方公布，学界估计）。</li>
+      <li><b>风险共担协议</b>：PBAC 常要求价格–销量协议或按疗效付费。</li>
+      <li>澳大利亚的意义在于：它是亚太区 HTA 的标杆，ACE（新加坡）的方法学多有借鉴。</li>
+    </ul>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 252" role="img" aria-label="新加坡、日本、澳大利亚三种小市场逻辑对比图">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <g data-tip="新加坡：ACE 评估 + 谈判价格，药进 SDL、MAF、CDL 三层之一；盘子小，预算影响容易过关">
+            <rect x="6" y="10" width="228" height="196" rx="8" fill="#0f5e5c" opacity="0.08"/>
+            <text x="20" y="40" font-weight="700" font-size="14">新加坡 · 分层补贴</text>
+            <text x="20" y="66">SDL 标准药物清单</text>
+            <rect x="20" y="74" width="150" height="15" rx="4" fill="#0f5e5c"/>
+            <text x="20" y="106">补贴 50%，中低收入最高 75%</text>
+            <text x="20" y="132">MAF 药物援助基金</text>
+            <rect x="20" y="140" width="112" height="15" rx="4" fill="#0f5e5c" opacity="0.7"/>
+            <text x="20" y="172">补贴 40–75%（昂贵但有效的药）</text>
+            <text x="20" y="194">CDL 癌症药物清单 · MediShield Life 报销</text>
+          </g>
+          <g data-tip="日本：成本效果评价不否决准入、只调价格——2019 财年以来中位调整 −3.93%，78% 被降价、无一涨价">
+            <rect x="246" y="10" width="228" height="196" rx="8" fill="#b7791f" opacity="0.10"/>
+            <text x="260" y="40" font-weight="700" font-size="14">日本 · 只调价、不否决</text>
+            <text x="260" y="98" font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="32" font-weight="600" fill="#9b2c2c">−3.93%</text>
+            <text x="260" y="122">指定产品价格调整中位数</text>
+            <text x="260" y="148">78% 被降价 · 无一涨价</text>
+            <text x="260" y="172">最大降幅 −15%（Leqembi）</text>
+            <rect x="260" y="182" width="140" height="10" rx="4" fill="#9b2c2c" opacity="0.65"/>
+            <text x="260" y="194" opacity="0"></text>
+          </g>
+          <g data-tip="澳大利亚：PBAC 成本效果评估决定进不进 PBS，隐含阈值约 A$45,000–75,000/QALY，常附风险共担协议">
+            <rect x="486" y="10" width="228" height="196" rx="8" fill="#276749" opacity="0.09"/>
+            <text x="500" y="40" font-weight="700" font-size="14">澳大利亚 · PBAC 阈值</text>
+            <text x="500" y="98" font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="27" font-weight="600" fill="#276749">A$45–75k</text>
+            <text x="500" y="122">隐含阈值（/ QALY，学界估计）</text>
+            <text x="500" y="148">成本效果评估决定进不进 PBS</text>
+            <text x="500" y="172">常附价格–销量等风险共担协议</text>
+            <text x="500" y="194">亚太 HTA 的方法学标杆</text>
+          </g>
+          <text x="6" y="234">同一个药在三个小市场面对三种完全不同的问题：进哪一层、降多少价、过不过阈值。悬停任意面板看要点。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 5-1 · 三种小市场逻辑速览</b>。数字均见本 Part 正文：新加坡补贴层级（ACE）、日本价格调整（C2H / Chuikyo 数据汇编，2019 财年以来）、澳大利亚 PBAC 隐含阈值（学界估计）。</figcaption>
+    </figure>
+
+    <div class="stepper" id="stepMarkets">
+      <div class="st-title">三个小市场逐个看 · 悬停、点按或用上一步/下一步逐步看</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一个</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一个 →</button></div>
+    </div>
+
+    <div class="card">
+      <h4>四国（地区）报销逻辑速查：同一个药，四种命运</h4>
+      <table>
+        <thead><tr><th>市场</th><th>守门人</th><th>核心问题</th><th>价格后果</th></tr></thead>
+        <tbody>
+          <tr><td>美国</td><td>PBM 处方集 + CMS（IRA）</td><td>进不进处方集、第几层；7/11 年后谈判</td><td>标价高、净价靠回扣；MFP 降幅 38–79%</td></tr>
+          <tr><td>欧洲</td><td>各国 HTA（NICE / G-BA / HAS / AIFA）+ 欧盟 JCA</td><td>ICER 是否过阈值、附加获益评级</td><td>评级即定价；ERP 传染降价</td></tr>
+          <tr><td>中国</td><td>国家医保局（单一买家）</td><td>报价是否 ≤ 测算底价；有无同类竞品</td><td>平均降幅约 60%，个案可达 95%</td></tr>
+          <tr><td>新加坡</td><td>ACE → MOH 药物咨询委员会</td><td>价值评估 + 预算影响（盘子小）</td><td>进 SDL / MAF / CDL 三层之一</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= PART 6 ================= -->
+  <section class="part" id="p6">
+    <div class="part-head">
+      <div class="part-no">PART 6 · HTA METHODS</div>
+      <h2>HTA 方法学深解：评估是怎么"算"出来的</h2>
+      <p class="standfirst">ICER 不是一个数，是一整套规则的产物。先定参考案例，再选模型，再处理不确定性——顺序错了，数字毫无意义。</p>
+    </div>
+
+    <h3>6.1 Reference Case：评估的语法</h3>
+    <table>
+      <thead><tr><th>要素</th><th>常见选择</th><th>为什么重要</th></tr></thead>
+      <tbody>
+        <tr><td>视角</td><td>支付方 vs 社会</td><td>社会视角计入生产力损失，罕见病/儿童药更有利；NICE 用 NHS+PSS 视角</td></tr>
+        <tr><td>对照</td><td>常规治疗（SoC）</td><td>对照选得弱，ICER 就好看；NICE 要求用 NHS 实际在用的对照</td></tr>
+        <tr><td>时间跨度</td><td>终身（lifetime）</td><td>肿瘤药 2 年试验数据要外推 10 年以上，模型假设主导结果</td></tr>
+        <tr><td>折现率</td><td>NICE 3.5%；美国 ICER 3%；中国指南 5%</td><td>折现率越高，远期获益越不值钱，对一次性疗法（基因治疗）打击最大</td></tr>
+        <tr><td>健康产出</td><td>QALY（EQ-5D 效用值）</td><td>效用值测量方法不同，结果可差 20–30%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 三种模型：决策树、Markov、分区生存</h3>
+    <table>
+      <thead><tr><th>模型</th><th>适用</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td>决策树 Decision tree</td><td>短期、一次性事件（诊断、急性治疗）</td><td>结构简单，无时间维度</td></tr>
+        <tr><td>Markov 模型</td><td>慢性病、状态转移（糖尿病、心衰）</td><td>健康状态间按周期转移，可算终身成本效果</td></tr>
+        <tr><td>分区生存模型 PSM</td><td>肿瘤药（NICE 最常用）</td><td>直接用 PFS/OS 曲线划分人群状态；简单但依赖生存外推</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 300" role="img" aria-label="生存曲线外推示意图：2年试验数据之后用不同分布外推10年，尾巴厚度不同">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <line x1="70" y1="250" x2="680" y2="250" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="70" y1="250" x2="70" y2="30" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="230" y1="30" x2="230" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity="0.6"/>
+          <text x="230" y="272" text-anchor="middle">试验随访结束（约 2 年）</text>
+          <text x="680" y="272" text-anchor="end">时间 →</text>
+          <text x="42" y="140" text-anchor="middle" transform="rotate(-90 42 140)">生存率</text>
+          <path d="M70,60 C140,80 190,110 230,140 C300,190 420,225 560,242 L680,246" fill="none" stroke="#0f5e5c" stroke-width="2.5" data-tip="尾巴厚的外推分布：远期生存假设最乐观，QALY 最大——药企倾向"/>
+          <path d="M70,60 C140,80 190,110 230,140 C280,168 360,196 470,214 L680,232" fill="none" stroke="#b7791f" stroke-width="2.5" data-tip="中间分布：同一批试验数据，换一种分布拟合，QALY 就变一截"/>
+          <path d="M70,60 C140,80 190,110 230,140 C270,158 330,178 430,192 L680,206" fill="none" stroke="#9b2c2c" stroke-width="2.5" data-tip="保守分布：尾巴最薄，QALY 最小——HTA 审评倾向"/>
+          <text x="470" y="238" fill="#0f5e5c" font-weight="700">"尾巴厚"的分布（药企倾向）</text>
+          <text x="480" y="196" fill="#b7791f" font-weight="700">中间分布</text>
+          <text x="480" y="172" fill="#9b2c2c" font-weight="700">保守分布（NICE 倾向）</text>
+          <text x="70" y="20" font-weight="700">同一批试验数据，三种外推——QALY 可差出一倍</text>
+        </g>
+      </svg>
+      <figcaption><b>图 6-1 · 生存外推示意</b>（曲线为示意形状）。肿瘤药 HTA 的核心争议在生存外推：用 Weibull、log-normal、log-logistic 哪种分布拟合，QALY 能差出一倍。<b>审评会上吵的不是医学，是统计学。</b>对 CAR-T、基因疗法等可能治愈的疗法，还需治愈模型（cure models）——假设一部分患者被"治愈"、回归正常人群死亡率；NICE 已接受其用于部分 CAR-T 评估，但对"治愈比例"的假设极其敏感。</figcaption>
+    </figure>
+
+    <h3>6.3 效用值：QALY 的分子怎么来</h3>
+    <ul>
+      <li><b>EQ-5D</b>：5 个维度（行动、自理、日常活动、疼痛/不适、焦虑/抑郁）× 5 个水平，问卷 + 人群偏好权重换算成效用值。NICE 指定用 EQ-5D。</li>
+      <li><b>直接测量</b>：时间权衡法（TTO：愿意用多少年寿命换完全健康）、标准博弈法（SG：愿意冒多大死亡风险换完全健康）。</li>
+      <li><b>映射 Mapping</b>：没有 EQ-5D 数据时，用疾病特异量表（如 EORTC QLQ-C30）映射到 EQ-5D。映射引入额外不确定性，NICE 会打折。</li>
+      <li><b>常见陷阱</b>：试验用的生活质量量表与 HTA 要求的效用值不是一回事。III 期方案设计时没放 EQ-5D，上市后 HTA 只能靠映射或文献——证据降级，谈判吃亏。</li>
+    </ul>
+
+    <h3>6.4 间接比较：没有头对头试验时怎么办</h3>
+    <table>
+      <thead><tr><th>方法</th><th>适用条件</th><th>证据强度</th></tr></thead>
+      <tbody>
+        <tr><td>Bucher 法</td><td>有共同对照的两个 RCT</td><td>保留随机化，强度最高</td></tr>
+        <tr><td>网络 Meta 分析（NMA）</td><td>多个试验构成证据网络</td><td>依赖一致性假设</td></tr>
+        <tr><td>MAIC（匹配调整间接比较）</td><td>有个体数据 vs 只有汇总数据</td><td>依赖"所有效应修饰因子都已匹配"的强假设</td></tr>
+        <tr><td>STC（模拟治疗比较）</td><td>同 MAIC，用回归预测</td><td>同上，假设更强</td></tr>
+      </tbody>
+    </table>
+    <p><b>实务要点</b>：MAIC/STC 在 NICE 评估中被广泛使用，但 NICE 会因"未观测的效应修饰因子"下调证据等级。BNT327 这类双抗药物的 HTA 证据包，如果缺乏与 PD-1 单药的头对头数据，间接比较就是必经之路——III 期设计时就该考虑对照选择。</p>
+
+    <h3>6.5 不确定性分析：PSA、CEAC、EVPI 与 NMB</h3>
+    <ul>
+      <li><b>概率敏感性分析（PSA）</b>：所有参数同时按分布抽样，跑 1,000–10,000 次模拟，看 ICER 的分布——不是给一个 ICER，而是给 ICER 的分布。</li>
+      <li><b>成本效果可接受曲线（CEAC）</b>：横轴是阈值 λ，纵轴是"新药具有成本效果的概率"。在 £30,000 阈值下新药有 70% 概率划算——这比一个点估计的 ICER 更有信息量。</li>
+      <li><b>完全信息期望价值（EVPI）</b>："如果消除所有不确定性，值多少钱"——决定要不要等更多数据。EVPI 高 = 值得做更多研究（CDF 的逻辑）；EVPI 低 = 现在就决策。</li>
+      <li><b>净货币效益（NMB）</b>：NMB = ΔE × λ − ΔC。NMB &gt; 0 即划算。NMB 比 ICER 好用的一点：可以跨疾病、跨项目比较，还能直接算"降价多少能让 NMB 归零"。</li>
+    </ul>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 300" role="img" aria-label="CEAC 曲线示意图：阈值越高，新药具有成本效果的概率越高，曲线呈S形上升">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <line x1="80" y1="240" x2="680" y2="240" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="80" y1="240" x2="80" y2="30" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M80,232 C220,228 300,205 380,150 C450,102 540,58 680,44" fill="none" stroke="#0f5e5c" stroke-width="2.5" data-tip="CEAC 曲线：阈值 λ 越高，新药具有成本效果的概率越高"/>
+          <line x1="380" y1="40" x2="380" y2="240" stroke="#b7791f" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="80" y1="150" x2="380" y2="150" stroke="#b7791f" stroke-width="1" stroke-dasharray="5 4" opacity="0.7"/>
+          <circle cx="380" cy="150" r="6" fill="#b7791f" data-tip="λ = £30,000 时，划算概率约 70%（示意读数）"/>
+          <text x="392" y="140">λ = £30,000 时</text>
+          <text x="392" y="160">划算概率 ≈ 70%（示意读数）</text>
+          <text x="380" y="262" text-anchor="middle">阈值 λ（£/QALY）→</text>
+          <text x="46" y="140" text-anchor="middle" transform="rotate(-90 46 140)">具有成本效果的概率</text>
+          <text x="92" y="52">100%</text>
+          <text x="92" y="236">0%</text>
+        </g>
+      </svg>
+      <figcaption><b>图 6-2 · CEAC 曲线</b>（形状与读数为<span class="tag demo">示意</span>）。NICE 委员会看 CEAC 而非只看点估计 ICER：同一个药，在不同阈值下的"划算概率"一目了然。</figcaption>
+    </figure>
+
+    <div class="card" id="icerCalc">
+      <h4>手算工具 · ICER / NMB / 过阈值降价测算</h4>
+      <p class="small">输入增量成本与增量 QALY，立即得到 ICER、NMB 与"要过阈值必须降价多少"。默认值为教学示例（新药年增量成本 £60,000、增量获益 1.2 QALY、阈值 £30,000——ICER £50,000 不达标，须降价 40%）。所有计算在本页内完成。</p>
+      <div class="calc-grid">
+        <label>增量成本 ΔC（£/患者）<input type="number" id="cDC" value="60000" min="0" step="1000" /></label>
+        <label>增量效果 ΔE（QALY）<input type="number" id="cDE" value="1.2" min="0.01" step="0.1" /></label>
+        <label>阈值 λ（£/QALY）<input type="number" id="cLam" value="30000" min="0" step="1000" /></label>
+      </div>
+      <button class="btn" id="calcBtn" type="button">计算 ICER 与 NMB</button>
+      <div class="calc-out" id="calcOut" aria-live="polite">点击计算，查看这个药在当前假设下能否通过 HTA 阈值。</div>
+      <div class="gauge-wrap" id="icerGauge" hidden>
+        <div class="gauge-track"><span class="gauge-fill" id="gaugeFill"></span><span class="gauge-thresh" id="gaugeThresh"></span></div>
+        <div class="gauge-labels"><span>£0</span><span id="gaugeMid"></span><span id="gaugeMax"></span></div>
+        <div class="gauge-now" id="gaugeNow"></div>
+      </div>
+      <p class="small">改任意一个输入，ICER、NMB 与下方仪表会实时重算：填充条是当前 ICER，黑线是阈值 λ——条越过黑线就是不达标。</p>
+    </div>
+
+    <h3>6.6 价值花（ISPOR Value Flower）：QALY 之外的 12 个价值要素</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 352" role="img" aria-label="价值花图：中心为QALY与净成本，周围十片花瓣为生产力、保险价值、希望价值等要素">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+          <g fill="#0f5e5c" opacity="0.16" stroke="#0f5e5c" stroke-width="1">
+            <ellipse cx="360" cy="52" rx="86" ry="26"/><ellipse cx="505" cy="88" rx="86" ry="26" transform="rotate(36 505 88)"/>
+            <ellipse cx="560" cy="165" rx="86" ry="26" transform="rotate(72 560 165)"/><ellipse cx="505" cy="242" rx="86" ry="26" transform="rotate(108 505 242)"/>
+            <ellipse cx="360" cy="278" rx="86" ry="26"/><ellipse cx="215" cy="242" rx="86" ry="26" transform="rotate(72 215 242)"/>
+            <ellipse cx="160" cy="165" rx="86" ry="26" transform="rotate(36 160 165)"/><ellipse cx="215" cy="88" rx="86" ry="26" transform="rotate(108 215 88)"/>
+          </g>
+          <circle cx="360" cy="165" r="58" fill="#0f5e5c" data-tip="传统成本效果的核心只有 QALY 增益 + 净成本——价值花提醒你，它只捕捉了 12 个价值要素的一部分"/>
+          <text x="360" y="158" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">QALY 增益</text>
+          <text x="360" y="180" text-anchor="middle" fill="#fff">+ 净成本</text>
+          <g fill="currentColor">
+            <text x="360" y="56" text-anchor="middle">生产力</text>
+            <text x="512" y="82" text-anchor="middle">依从性改善</text>
+            <text x="566" y="169" text-anchor="middle">不确定性降低</text>
+            <text x="512" y="252" text-anchor="middle">恐惧传染降低</text>
+            <text x="360" y="282" text-anchor="middle">保险价值</text>
+            <text x="208" y="252" text-anchor="middle">疾病严重程度</text>
+            <text x="152" y="169" text-anchor="middle">希望价值</text>
+            <text x="208" y="82" text-anchor="middle">实物期权价值</text>
+          </g>
+          <text x="360" y="320" text-anchor="middle" opacity="0.75">另有：公平性（equity）、科学外溢（scientific spillovers）</text><text x="360" y="340" text-anchor="middle" opacity="0.75">共 12 个要素（ISPOR 2018）</text>
+        </g>
+      </svg>
+      <figcaption><b>图 6-3 · 价值花</b>。2018 年 ISPOR 价值评估特别工作组提出：传统 QALY 只捕捉了部分价值。基因疗法的"希望价值"与"期权价值"在传统 ICER 里是零，但对患者是真实价值。NICE 的严重程度修正、HST 通道，都是在 QALY 框架内部分吸收这些要素。<b>谈判时，药企的价值叙事（value story）必须覆盖价值花，而不只是报一个 ICER。</b></figcaption>
+    </figure>
+
+    <h3>6.7 EUnetHTA 核心模型与 AMCP Dossier</h3>
+    <ul>
+      <li><b>EUnetHTA Core Model（9 域）</b>：健康问题、技术描述、安全性、临床有效性、成本/经济评价、伦理、组织、患者/社会、法律。JCA 的 PICO 框架继承了这一结构。</li>
+      <li><b>AMCP Format for Formulary Submissions（美国）</b>：药企向 PBM/保险计划提交的标准化档案——临床证据 + 经济模型 + 预算影响。美国没有 NICE，但 AMCP Dossier 就是美国版的 HTA 申报文件。写得好的 Dossier 直接决定处方集层级。</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 7 ================= -->
+  <section class="part" id="p7">
+    <div class="part-head">
+      <div class="part-no">PART 7 · THREE DECISION-MAKERS</div>
+      <h2>三方决策与行为经济学：开药的人不付钱，付钱的人不吃药</h2>
+      <p class="standfirst">委托–代理问题是医疗市场的根本结构。三方各算各的账，药企的杠杆各不相同。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 330" role="img" aria-label="三方决策三角图：医生、患者、支付方位于三角顶点，中心为处方决策">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="13">
+          <polygon points="360,36 110,272 610,272" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.45"/>
+          <circle cx="360" cy="36" r="34" fill="#0f5e5c" data-tip="医生：按指南与习惯开药——疗效、安全性、KOL 与处方惯性决定处方"/><text x="360" y="42" text-anchor="middle" fill="#fff" font-weight="700">医生</text>
+          <circle cx="110" cy="272" r="34" fill="#b7791f" data-tip="患者：自付金额决定拿不拿药、坚不坚持——弃药率与自付直接相关"/><text x="110" y="278" text-anchor="middle" fill="#fff" font-weight="700">患者</text>
+          <circle cx="610" cy="272" r="34" fill="#276749" data-tip="支付方：预算内买最多健康——成本效果、预算影响与竞争格局决定覆盖"/><text x="610" y="278" text-anchor="middle" fill="#fff" font-weight="700">支付方</text>
+          <circle cx="360" cy="196" r="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <text x="360" y="192" text-anchor="middle" font-weight="700">处方</text>
+          <text x="360" y="212" text-anchor="middle">决策</text>
+          <text x="196" y="140">按指南与习惯开药</text>
+          <text x="428" y="140">覆盖与使用管理约束</text>
+          <text x="360" y="308" text-anchor="middle">自付金额决定患者拿不拿药、坚不坚持</text>
+        </g>
+      </svg>
+      <figcaption><b>图 7-1 · 三方决策三角</b>。开药的人（医生）不是付钱的人（支付方），也不是吃药的人（患者）——任何一方的否决都能让处方归零。</figcaption>
+    </figure>
+
+    <table>
+      <thead><tr><th>一方</th><th>目标</th><th>决策依据</th><th>药企的杠杆</th></tr></thead>
+      <tbody>
+        <tr><td><b>医生</b></td><td>治好病人 + 不惹麻烦</td><td>疗效、安全性、指南、KOL、同行习惯、处方惯性</td><td>临床数据、指南背书、医学事务、样品</td></tr>
+        <tr><td><b>患者</b></td><td>好起来 + 别太贵 + 别太麻烦</td><td>症状改善、副作用、自付金额、给药方式</td><td>患者援助、口服替代输注、患者组织</td></tr>
+        <tr><td><b>支付方</b></td><td>预算内买到最多健康</td><td>成本效果、预算影响、谈判筹码、竞争格局</td><td>HTA 证据、降价、按疗效付费</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.1 医生：循证，但也是人</h3>
+    <ul>
+      <li><b>处方惯性</b>：医生一旦习惯一个药，换药成本很高。新药要打破惯性，需要"足够大的疗效差"，而非"统计学显著"——p &lt; 0.05 不等于医生愿意换药。</li>
+      <li><b>指南的权力</b>：NCCN、ESMO、ASCO 指南的推荐等级（Category 1 / 2A / 2B）直接决定处方量与支付方态度。指南更新周期是上市规划的关键节点。</li>
+      <li><b>KOL 的双重角色</b>：既是证据的解释者，也是处方行为的塑造者。医学事务团队通过研究者发起试验（IIT）、学术会议、指南参与来建立 KOL 网络。</li>
+      <li><b>阳光法案的边界</b>：美国 Open Payments 公开药企给医生的每一笔钱。合规推广可以教育医生，不能收买处方；讲课费、咨询费必须与真实服务匹配。</li>
+    </ul>
+
+    <h3>7.2 患者：自付金额与行为经济学</h3>
+    <ul>
+      <li><b>弃药率与自付直接相关</b>：研究反复证实，自付金额越高，患者在药房取药后弃药（abandonment）的比例越高；专科药自付达数百美元时，弃药率可达两位数百分比。<b>定价时只看支付方、不看患者自付，等于漏算了最后一公里。</b></li>
+      <li><b>现时偏好 Present bias</b>：患者高估当下副作用、低估远期获益——预防性药物（他汀、降压药）依从性低的深层原因。给药便利性（口服 &gt; 注射 &gt; 输注）直接对抗现时偏好。</li>
+      <li><b>损失厌恶与框架效应</b>：同样的疗效数据，"降低 30% 复发风险"比"70% 患者仍会复发"更能促使用药。患者教育材料的措辞是准入工作的一部分。</li>
+      <li><b>患者组织在 HTA 中的角色</b>：NICE、CADTH、ACE 都接受患者组织提交"患者证据"（patient evidence）——真实生活体验、未被满足的需求。罕见病领域，患者组织的证词可以改变评估结果。</li>
+    </ul>
+
+    <div class="bias-grid" role="img" aria-label="三种行为偏差速览：现时偏好、损失厌恶、处方惯性">
+      <div class="bias-card" data-tip="现时偏好：高估当下副作用、低估远期获益——预防性药物依从性低的深层原因；给药越方便（口服优于输注），越能对抗它"><div class="bias-ico">◷</div><h4>现时偏好</h4><p>当下的针扎感是真的，十年后的获益是抽象的——患者的大脑天然给“现在”加权。</p></div>
+      <div class="bias-card" data-tip="损失厌恶：失去的痛感约为得到快乐的两倍——“降低 30% 复发风险”与“70% 仍会复发”是同一组数据，促成的用药行为完全不同"><div class="bias-ico">◐</div><h4>损失厌恶与框架效应</h4><p>同一组疗效数据，换个说法就能改变患者与医生的选择——措辞是准入工作的一部分。</p></div>
+      <div class="bias-card" data-tip="处方惯性：医生习惯一个药之后，换药需要“足够大的疗效差”，p 小于 0.05 的统计学显著不足以让人换药"><div class="bias-ico">↻</div><h4>处方惯性</h4><p>新药的对手不是“无效”，是医生抽屉里那个用了五年的老药。</p></div>
+    </div>
+
+    <div class="stepper" id="stepParties">
+      <div class="st-title">三方逐个看 · 每一方的目标、依据与药企杠杆（悬停、点按或步进）</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一方</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一方 →</button></div>
+    </div>
+
+    <h3>7.3 支付方：谈判筹码来自竞争</h3>
+    <p>支付方的三张牌：处方集（进不进、进第几层）、使用管理（事先授权、阶梯治疗、限量）、价格谈判（回扣、谈判价、按疗效付费）。<b>谈判筹码来自竞争</b>：同类有 3 个药，支付方就能说"谁便宜我用谁"。独家创新药的定价权，本质上是"没有替代品"的时间窗口——专利期 + 竞争真空期。窗口关闭之日，就是降价之时。</p>
+    <div class="callout"><p><b>回到 DTC 广告：</b>美国与新西兰是全球仅有的两个允许 DTC 的国家，但广告只能推动"患者问医生"这一步。医生愿不愿开、支付方报不报、患者付不付得起——三关都在广告之后。这就是为什么"药靠支付体系、政策和市场结构卖"，而不是靠疗效或广告单独卖。</p></div>
+  </section>
+
+  <!-- ================= PART 8 ================= -->
+  <section class="part" id="p8">
+    <div class="part-head">
+      <div class="part-no">PART 8 · INNOVATIVE PAYMENT</div>
+      <h2>创新支付模式：为"一次性治愈"定价</h2>
+      <p class="standfirst">价值定价的逻辑成立，不等于支付方的预算扛得住。分期、按疗效付费、附条件覆盖——都是在弥合"值这个价"与"付不起"之间的裂缝。</p>
+    </div>
+
+    <h3>8.1 基因疗法价格表（美国标价）</h3>
+    <figure class="fig">
+      <svg viewBox="0 0 720 352" role="img" aria-label="基因疗法价格柱状图：从Luxturna 85万美元到Lenmeldy 425万美元">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12">
+          <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12.5">
+            <rect x="150" y="18" width="110" height="26" fill="#0f5e5c" opacity="0.55" data-tip="Luxturna $850,000（2017）：遗传性视网膜疾病，与支付方签有按疗效付费协议"/><text x="268" y="36" fill="currentColor">$850,000</text>
+            <rect x="150" y="58" width="276" height="26" fill="#0f5e5c" opacity="0.65" data-tip="Zolgensma $2,125,000（2019）：SMA，提供 5 年分期付款"/><text x="434" y="76" fill="currentColor">$2,125,000</text>
+            <rect x="150" y="98" width="364" height="26" fill="#0f5e5c" opacity="0.75" data-tip="Zynteglo $2,800,000（2022）：β-地中海贫血，无效退 80%"/><text x="522" y="116" fill="currentColor">$2,800,000</text>
+            <rect x="150" y="138" width="455" height="26" fill="#0f5e5c" opacity="0.85" data-tip="Hemgenix $3,500,000（2022）：血友病 B，价格锚是终身凝血因子费用现值约 $2,000–2,500 万"/><text x="597" y="156" text-anchor="end" fill="#fff">$3,500,000</text>
+            <rect x="150" y="178" width="416" height="26" fill="#0f5e5c" opacity="0.8" data-tip="Elevidys $3,200,000（2023）：杜氏肌营养不良"/><text x="574" y="196" fill="currentColor">$3,200,000</text>
+            <rect x="150" y="218" width="286" height="26" fill="#0f5e5c" opacity="0.7" data-tip="Casgevy $2,200,000（2023）：镰状细胞病，CMS 准入模型首批覆盖病种"/><text x="444" y="236" fill="currentColor">$2,200,000</text>
+            <rect x="150" y="258" width="552" height="26" fill="#9b2c2c" opacity="0.85" data-tip="Lenmeldy $4,250,000（2024）：异染性脑白质营养不良，本图最贵"/><text x="694" y="276" text-anchor="end" fill="#fff">$4,250,000</text>
+          </g>
+          <g fill="currentColor">
+            <text x="142" y="36" text-anchor="end">Luxturna 2017</text>
+            <text x="142" y="76" text-anchor="end">Zolgensma 2019</text>
+            <text x="142" y="116" text-anchor="end">Zynteglo 2022</text>
+            <text x="142" y="156" text-anchor="end">Hemgenix 2022</text>
+            <text x="142" y="196" text-anchor="end">Elevidys 2023</text>
+            <text x="142" y="236" text-anchor="end">Casgevy 2023</text>
+            <text x="142" y="276" text-anchor="end">Lenmeldy 2024</text>
+          </g>
+          <text x="150" y="310">适应症依次为：遗传性视网膜疾病、SMA、β-地中海贫血、血友病 B、</text><text x="150" y="330">杜氏肌营养不良、镰状细胞病、异染性脑白质营养不良。</text>
+        </g>
+      </svg>
+      <figcaption><b>图 8-1 · 基因疗法美国标价</b>。七根柱按同一比例绘制（$100 万 ≈ 130px），柱长与价格逐根对应。来源：Fierce Pharma 2023 年最贵药物榜单；IntuitionLabs 基因疗法定价报告（2026 年 4 月修订版）。<b>价格锚</b>：Hemgenix $3.5M 的定价依据是血友病 B 患者终身凝血因子治疗费用现值（约 $2,000–2,500 万）的一小部分——价值定价的逻辑成立，但支付方的预算冲击是另一回事。</figcaption>
+    </figure>
+
+    <h3>8.2 支付模式分类</h3>
+    <table>
+      <thead><tr><th>模式</th><th>机制</th><th>案例</th></tr></thead>
+      <tbody>
+        <tr><td>分期付款 Annuity / installment</td><td>费用分 5 年支付，疗效消失即停付</td><td>Zolgensma（5 年分期）；Zynteglo 欧洲 5 年分期</td></tr>
+        <tr><td>按疗效付费 Pay-for-performance</td><td>达不到约定疗效里程碑即退款</td><td>Luxturna（与 Harvard Pilgrim、Express Scripts 的协议）；Zynteglo（无效退 80%）</td></tr>
+        <tr><td>附条件覆盖 CED</td><td>先覆盖、收集数据、再决定</td><td>Aduhelm（CMS）；英国 CDF</td></tr>
+        <tr><td>价格–销量协议</td><td>销量超量即降价/返款</td><td>法国 CEPS、意大利 AIFA 常规操作</td></tr>
+        <tr><td>订阅模式 Netflix model</td><td>固定年费、无限供应</td><td>路易斯安那州丙肝"订阅制"（2019 年与 Gilead 合作）</td></tr>
+      </tbody>
+    </table>
+
+    <div class="stepper" id="stepPay">
+      <div class="st-title">五种支付模式逐个看 · 悬停、点按或用上一步/下一步逐步看</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一步</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一步 →</button></div>
+    </div>
+
+    <h3>8.3 制度创新：CMS 细胞与基因疗法准入模型</h3>
+    <p>CMS 于 2025 年推出 Cell and Gene Therapy Access Model：联邦政府出资协助州 Medicaid 谈判镰状细胞病基因疗法的按疗效付费协议（首批支持金额 $950 万以上）。这是美国首次由政府出面解决"州 Medicaid 付不起基因疗法"的问题。模式若成功，将扩展到其他基因疗法。</p>
+    <p class="src-note">来源：IntuitionLabs 2026 年报告；Zolgensma 分期与 Luxturna、Zynteglo 按疗效付费协议见 Fierce Pharma 与 IntuitionLabs。</p>
+  </section>
+
+  <!-- ================= PART 9 ================= -->
+  <section class="part" id="p9">
+    <div class="part-head">
+      <div class="part-no">PART 9 · CASE STUDIES</div>
+      <h2>四大案例深解：时间线 + 数字 + 教训</h2>
+      <p class="standfirst">四个案例，四种失败（或成功）的方式：证据失败、预算失败、谈判博弈、HTA 拉锯。</p>
+    </div>
+
+    <div class="stepper" id="stepCases">
+      <div class="st-title">四大案例速览 · 先在这里建立全局图景（悬停、点按或步进），再往下读每个案例的完整时间线</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一个</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一个 →</button></div>
+    </div>
+
+    <figure class="fig">
+      <div class="mini-grid">
+        <div class="mini-card" tabindex="0" data-tip="案例 A · Aduhelm：FDA 加速批准后 9 个月销售额仅约 $300 万，预期数亿美元；降价到 $28,200/年仍无人买单，2024 年停产"><div class="mc-k">A · ADUHELM · 证据失败</div><div class="mc-v">约 $300 万</div><div class="mc-d">批准后 9 个月销售额——批了，却卖不出去</div></div>
+        <div class="mini-card" tabindex="0" data-tip="案例 B · Sovaldi：12 周 $84,000、治愈率 &gt;90%，ICER 达标；但约 300 万患者中一半治疗，总账也约 $1,200 亿"><div class="mc-k">B · SOVALDI · 预算失败</div><div class="mc-v">约 $1,200 亿</div><div class="mc-d">一半患者治疗的总账——划算，但付不起</div></div>
+        <div class="mini-card" tabindex="0" data-tip="案例 C · Spinraza：¥699,700/针 → ¥33,000/针，降幅约 95%；谈判前能用得起的患者不足 100 人"><div class="mc-k">C · SPINRAZA · 谈判博弈</div><div class="mc-v">−95%</div><div class="mc-d">中国 NRDL 谈判降幅——对手是竞品，不是医保局</div></div>
+        <div class="mini-card" tabindex="0" data-tip="案例 D · Vertex 与 NICE：2016–2019 年僵持约 3 年，2019 年 10 月达成协议；晚 3 年进 NHS、按 11% 折现，价值损失约 27%"><div class="mc-k">D · VERTEX · HTA 拉锯</div><div class="mc-v">僵持约 3 年</div><div class="mc-d">Orkambi 与 NICE 谈判——拖延本身就是成本</div></div>
+      </div>
+      <figcaption><b>图 9-1 · 四大案例的失败（或博弈）方式速览</b>。四个数字均见下方各案例正文；悬停或点按任意卡片看背景，再往下读完整时间线。</figcaption>
+    </figure>
+
+    <h3>案例 A · Aduhelm——批了，却卖不出去</h3>
+    <ol class="timeline">
+      <li><span class="d">2019 年 3 月</span> III 期 ENGAGE/EMERGE 因无效性分析（futility）提前终止。</li>
+      <li><span class="d">2019 年 10 月</span> Biogen 宣布重新分析显示高剂量组 EMERGE 阳性，重启申报。</li>
+      <li><span class="d">2020 年 11 月</span> FDA 专家委员会以 10 票反对、1 票不确定、0 票支持，认为证据不足以证明有效。</li>
+      <li><span class="d">2021 年 6 月 7 日</span> FDA 仍以加速批准（基于淀粉样蛋白清除这一替代终点）放行，定价 $56,000/年。</li>
+      <li><span class="d">2022 年 1 月</span> CMS 提出 NCD 草案，拟仅覆盖临床试验患者。</li>
+      <li><span class="d">2022 年 4 月 7 日</span> CMS 最终决定（NCD）：抗淀粉样蛋白单抗仅在 CMS 批准的试验/登记研究中覆盖；加速批准药物仅在 FDA/NIH 批准的试验中覆盖。</li>
+      <li><span class="d">2022 年 4 月 20 日</span> Biogen 撤回 EMA 上市申请。</li>
+      <li><span class="d">2022 年 12 月</span> Biogen 将售价砍半至 $28,200/年，仍无人买单；2024 年彻底停产。</li>
+    </ol>
+    <div class="callout warn"><p><b>数字：</b>FDA 批准后 9 个月，Aduhelm 销售额仅约 $300 万（预期数亿美元）。CMS 的 NCD 是美国历史上首次对整个药物类别实施 CED，且明确覆盖"未来获批的同类药"——即使后续药物拿到传统批准（如 Leqembi 2023 年 7 月获传统批准），仍须在登记研究框架下覆盖。</p></div>
+    <ol>
+      <li><b>监管 ≠ 准入</b>：FDA 的加速批准基于替代终点，CMS 的覆盖决定基于临床获益证据——两个机构的标准不同，药企必须同时满足两者。</li>
+      <li><b>证据缺口无法用定价弥补</b>：$56,000 降到 $28,200 毫无作用，因为问题不是价格，是证据。</li>
+      <li><b>类别效应</b>：CMS 的 NCD 针对整个抗淀粉样蛋白类别，一家公司的失败拖累了整个赛道的准入环境。</li>
+      <li><b>对估值的影响</b>：rNPV 模型中"获批即放量"的假设在此类药物上完全失效——加速批准药物的准入 PoS 应单独打折，且须建模 CMS 的 CED 风险。</li>
+    </ol>
+    <p class="src-note">来源：JAMA Neurology 2022 年评论；BIO 2022 年 4 月 8 日简报。</p>
+
+    <h3>案例 B · Sovaldi——成本效果好，但预算付不起</h3>
+    <p><b>背景</b>：2013 年上市，12 周疗程 $84,000（约 $1,000/片），治愈率 &gt;90%，相对旧的干扰素方案（治愈率约 50%、副作用严重）是革命性进步。</p>
+    <p><b>悖论</b>：按 ICER 算，Sovaldi 相对旧疗法是划算的——治愈避免了肝硬化、肝移植的巨额费用。但<b>预算冲击</b>是另一回事：美国丙肝患者约 300 万，即使只有一半人治疗，总账也是约 $1,200 亿。Medicaid 各州的回应是设限——只有肝纤维化 F3/F4 期患者才能用，其余"排队"。医学上能治愈所有人，支付上只能先治最重的。</p>
+    <p><b>结局</b>：竞争者 Harvoni（Gilead 自家）、Epclusa、Mavyret（AbbVie）上市后价格战开打，丙肝药净价大幅下降，限制逐步解除。Gilead 丙肝业务 2015 年峰值约 $191 亿，之后逐年下滑——<b>治愈性药物的商业模式悖论：治好一个少一个，峰值销售额是一次性的。</b></p>
+    <div class="callout key"><p><b>教训：</b>成本效果（ICER）与预算影响（BIA）是两个独立的否决权。一个药可以同时"划算"和"付不起"。估值时必须同时建模两者。</p></div>
+
+    <h3>案例 C · Spinraza 中国谈判——95% 降幅的算盘</h3>
+    <p>详见 Part 4.2。补充三点专业视角：① <b>测算价机制</b>——谈判不是讨价还价，是"报出一个不高于底价的价格"；② <b>竞品即筹码</b>——Risdiplam 是医保方最有力的杠杆；③ <b>续约风险</b>——进目录不是一次性胜利，是每两年一次的谈判。</p>
+
+    <h3>案例 D · Vertex 与 NICE——Orkambi 的多年拉锯</h3>
+    <ol class="timeline">
+      <li><span class="d">背景</span> Orkambi（lumacaftor/ivacaftor）定价约 £104,000/年/患者，囊性纤维化（CF）患者终身用药。NICE 以 ICER 远高于阈值为由多次拒绝。</li>
+      <li><span class="d">2016–2019 年</span> 谈判僵持，英国 CF 患者组织持续抗议，议会介入。Vertex 拒绝大幅降价，NICE 拒绝让步。</li>
+      <li><span class="d">2019 年 10 月</span> 达成协议：Orkambi、Symkevi、Kalydeco 一并进入 NHS（具体折扣保密，业界估计降幅约 30–40%）。随后三联疗法 Kaftrio（Trikafta）也纳入同一框架。</li>
+    </ol>
+    <div class="callout warn"><p><b>教训：</b>HTA 拒绝不是终点，是谈判的开始；但僵持的每一年都是零收入。<b>谈判拖延的成本必须计入 rNPV</b>——上市后 3 年才进 NHS，等于峰值销售额曲线整体右移 3 年，按 11% 折现，价值损失约 27%。</p></div>
+  </section>
+
+  <!-- ================= PART 10 ================= -->
+  <section class="part" id="p10">
+    <div class="part-head">
+      <div class="part-no">PART 10 · ACCESS-ADJUSTED VALUATION</div>
+      <h2>准入与估值：把准入折进 rNPV</h2>
+      <p class="standfirst">峰值销售额不是拍出来的数字。这一 Part 把 BNT327 模型的峰值逐项拆开，让每一个准入假设都暴露在阳光下。</p>
+    </div>
+
+    <h3>10.1 公式</h3>
+    <div class="formula-strip" style="margin:10px 0 4px">
+      <span class="f">Access-adjusted rNPV = Σ [ 临床 PoS × 准入 PoS_t × 现金流_t / (1 + r)^t ]</span>
+    </div>
+    <p>其中准入 PoS<sub>t</sub> 是第 t 年的准入成功概率，随谈判进展、竞品上市、政策变化而变化。实务中用情景分析代替单点概率（见 10.3）。</p>
+
+    <h3>10.2 工作示例：拆解 BNT327 的峰值销售额</h3>
+    <p>以 ES-SCLC（广泛期小细胞肺癌）为例，模型峰值 <span class="num">$2,282M</span>，2036 年达峰：</p>
+    <table>
+      <thead><tr><th>环节</th><th>假设</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>美国 ES-SCLC 年新发可治患者</td><td class="num">约 28,000</td><td>226,650 肺癌 × 14% SCLC × 82% ES × 85% 接受治疗（模型假设）</td></tr>
+        <tr><td>医生处方率（峰值份额）</td><td class="num">35%</td><td>一线联合化疗 + PD-L1 的竞争格局下，pumitamig 需证明优于 SOC</td></tr>
+        <tr><td>年净费用</td><td class="num">$150,000</td><td>标价 vs 净价：美国净价约为标价的 60–70%</td></tr>
+        <tr class="hl"><td>美国峰值销售额</td><td class="num">$1,161M</td><td>28,000 × 35% × $150,000</td></tr>
+        <tr><td>欧洲 + 日本</td><td class="num">$648M</td><td>患者数、份额、价格均为假设，需 HTA 校验</td></tr>
+        <tr><td>中国 + RoW</td><td class="num">$473M</td><td>NRDL 谈判后净价假设为美国的 30%</td></tr>
+      </tbody>
+    </table>
+    <figure class="fig hbar-fig">
+      <div class="hbar-row" data-tip="美国 $1,161M = 约 28,000 名可治患者 × 35% 峰值份额 × $150,000 年净费用（净价约为标价的 60–70%）"><span class="hbar-lab">美国</span><span class="hbar-track"><span class="hbar-fill" style="--w:100%"></span></span><span class="hbar-val">$1,161M</span></div>
+      <div class="hbar-row c-gold" data-tip="欧洲 + 日本 $648M：隐含德国 AMNOG 评级不低于显著获益、NICE 的 ICER 达标——任一落空，峰值下调 20–30%"><span class="hbar-lab">欧洲 + 日本</span><span class="hbar-track"><span class="hbar-fill" style="--w:55.8%"></span></span><span class="hbar-val">$648M</span></div>
+      <div class="hbar-row c-red" data-tip="中国 + RoW $473M：隐含 NRDL 谈判成功且降幅可控，净价假设为美国的 30%"><span class="hbar-lab">中国 + RoW</span><span class="hbar-track"><span class="hbar-fill" style="--w:40.7%"></span></span><span class="hbar-val">$473M</span></div>
+      <figcaption><b>图 10-1 · ES-SCLC 峰值销售额 $2,282M 的构成</b>（2036 年达峰，数字与上表一致）。条长按金额等比生长：悬停任意一行，看该市场背后的准入假设——峰值不是一个数字，是三组准入假设的叠加。</figcaption>
+    </figure>
+
+    <div class="callout warn"><p><b>准入校验清单（对着上表逐项问）：</b>欧洲峰值 $648M 隐含了德国 AMNOG 评级 ≥"显著获益"、NICE ICER 达标；中国 $473M 隐含了 NRDL 谈判成功且降幅 ≤70%。任一假设落空，峰值下调 20–30%——这正是模型敏感性分析中"峰值销售额 ±20% → rNPV $697M / $1,277M"的来源。回到 NSCLC 那个约 −$4M 的结果：从准入角度看，它不是算错了，而是竞争格局下份额与净价假设同时承压的必然——准入链任何一环收紧，边际适应症的 rNPV 就先转负。</p></div>
+
+    <h3>10.3 准入情景框架（用于投资委员会）</h3>
+    <table>
+      <thead><tr><th>情景</th><th class="num">概率</th><th>假设</th><th class="num">ES-SCLC rNPV</th></tr></thead>
+      <tbody>
+        <tr><td>乐观 Upside</td><td class="num">25%</td><td>美欧中同步准入，定价达预期，竞品延迟</td><td class="num">$1,296M</td></tr>
+        <tr class="hl"><td>基准 Base</td><td class="num">50%</td><td>美国顺利，欧洲谈判拖 1 年，中国降价 60%</td><td class="num">$699M</td></tr>
+        <tr><td>悲观 Downside</td><td class="num">25%</td><td>NICE 拒绝首轮，NRDL 谈判破裂，竞品先上市</td><td class="num">$201M</td></tr>
+      </tbody>
+    </table>
+    <p class="caveat">数字与 BNT327 rNPV 模型 v1 的情景分析一致；概率为<span class="tag demo">示意</span>权重。</p>
+
+    <figure class="fig hbar-fig">
+      <div class="hbar-row c-green" data-tip="乐观情景（概率 25%）：美欧中同步准入、定价达预期、竞品延迟 → ES-SCLC rNPV $1,296M"><span class="hbar-lab">乐观 25%</span><span class="hbar-track"><span class="hbar-fill" style="--w:100%"></span></span><span class="hbar-val">$1,296M</span></div>
+      <div class="hbar-row" data-tip="基准情景（概率 50%）：美国顺利、欧洲谈判拖 1 年、中国降价 60% → ES-SCLC rNPV $699M"><span class="hbar-lab">基准 50%</span><span class="hbar-track"><span class="hbar-fill" style="--w:53.9%"></span></span><span class="hbar-val">$699M</span></div>
+      <div class="hbar-row c-red" data-tip="悲观情景（概率 25%）：NICE 拒绝首轮、NRDL 谈判破裂、竞品先上市 → ES-SCLC rNPV $201M"><span class="hbar-lab">悲观 25%</span><span class="hbar-track"><span class="hbar-fill" style="--w:15.5%"></span></span><span class="hbar-val">$201M</span></div>
+      <figcaption><b>图 10-2 · 三种准入情景下的 ES-SCLC rNPV</b>。同一条管线、同一组临床数据，仅准入假设不同，价值差出 6 倍以上——这就是投资委员会要看的图。悬停看每个情景的假设。</figcaption>
+    </figure>
+
+    <div class="stepper" id="stepScenarios">
+      <div class="st-title">三种准入情景逐个看 · 含概率加权结果（悬停、点按或步进）</div>
+      <div class="step-chips"></div>
+      <div class="step-detail" aria-live="polite"></div>
+      <div class="step-nav"><button class="btn ghost step-prev" type="button">← 上一情景</button><span class="step-count"></span><button class="btn ghost step-next" type="button">下一情景 →</button></div>
+    </div>
+
+    <h3>10.4 准入风险登记表（尽调时逐项核对）</h3>
+    <ul class="checklist">
+      <li>目标市场有无 HTA？阈值多少？本药 ICER 是否达标？（附模型）</li>
+      <li>有无同类竞品？支付方谈判筹码有多强？（竞品数量、上市时间）</li>
+      <li>定价是否留了谈判空间？（标价 vs 目标净价，差距 ≥30%？）</li>
+      <li>是否需要按疗效付费或分期付款设计？（一次性疗法必答）</li>
+      <li>美国：是否在 IRA 谈判射程内？（小分子获批后 7 年、生物制品 11 年）</li>
+      <li>中国：是否计划进 NRDL？能接受多大降幅？（参考同类谈判降幅）</li>
+      <li>医生处方习惯：指南地位、KOL 态度、处方惯性？（指南更新时间表）</li>
+      <li>患者自付：copay 水平是否导致高弃药率？（共付卡策略是否合规）</li>
+      <li>上市顺序：是否考虑 ERP 传染？（先德英、后南欧东欧）</li>
+      <li>证据缺口：III 期是否包含 HTA 需要的对照、终点、EQ-5D？</li>
+    </ul>
+  </section>
+
+  <!-- ================= PART 11 ================= -->
+  <section class="part" id="p11">
+    <div class="part-head">
+      <div class="part-no">PART 11 · INTERVIEW QUESTIONS</div>
+      <h2>面试与考试：8 道题 + 参考答案要点</h2>
+      <p class="standfirst">点开每道题看答案要点。这 8 道题覆盖定价、HTA 应对、NRDL 决策、gross-to-net、IRA、AMNOG、CED 与基因疗法叙事——是准入岗位面试的高频组合。</p>
+    </div>
+
+    <figure class="fig">
+      <div class="mini-grid topic-grid">
+        <div class="mini-card" tabindex="0" data-tip="Q1 定价：先算 ICER 上限（增量 QALY × 阈值），再分市场、留谈判余地，给价格带而非单点"><div class="mc-k">Q1</div><div class="mc-v">定价</div><div class="mc-d">$200,000 肿瘤药怎么定</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q2 HTA 应对：读拒绝理由——降价/PAS、补数据进 CDF、收窄高获益亚组"><div class="mc-k">Q2</div><div class="mc-v">HTA 应对</div><div class="mc-d">NICE 拒绝了怎么办</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q3 NRDL 决策：放量倍数能否覆盖降价、竞品进不进、专利剩余年限"><div class="mc-k">Q3</div><div class="mc-v">NRDL 决策</div><div class="mc-d">降价 60% 还进不进</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q4 gross-to-net：回扣按标价比例收取，标价涨而净价可以不涨；看财报看净价"><div class="mc-k">Q4</div><div class="mc-v">Gross-to-net</div><div class="mc-d">标价涨、净价为何不涨</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q5 IRA：小分子约 9 年、生物制品约 13 年面临 MFP，首批降幅 38–79%，远期现金流须打折"><div class="mc-k">Q5</div><div class="mc-v">IRA</div><div class="mc-d">对估值的影响</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q6 AMNOG：G-BA 以仿制药为对照（74% 亚组评估），无附加获益即参考价，自由定价仅 6 个月"><div class="mc-k">Q6</div><div class="mc-v">AMNOG</div><div class="mc-d">me-too 药的德国命运</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q7 CED：附条件覆盖——Aduhelm 是失败样本，英国 CDF 是运转中的成功模式"><div class="mc-k">Q7</div><div class="mc-v">CED</div><div class="mc-d">成功与失败各一例</div></div>
+        <div class="mini-card" tabindex="0" data-tip="Q8 基因疗法叙事：终身治疗费用现值作价值锚，分期与按疗效付费管理预算冲击"><div class="mc-k">Q8</div><div class="mc-v">基因疗法</div><div class="mc-d">$3.5M 怎么向支付方解释</div></div>
+      </div>
+      <figcaption><b>图 11-1 · 8 道题的主题地图</b>。先悬停任意卡片预览答题骨架，再点开下方对应题目核对完整要点。</figcaption>
+    </figure>
+
+    <details class="qa"><summary><span class="qn">Q1</span>一个年费用 $200,000 的肿瘤药，怎么定价？</summary>
+      <div class="ans"><p>要点：① 算 ICER 上限：增量 QALY × 阈值 = 成本上限；② 看竞品与支付方替代选择；③ 分市场：美国（标价留回扣空间）、欧洲（HTA 阈值是硬约束）、中国（NRDL 降幅预期）；④ 留谈判余地：标价高于目标净价，预留按疗效付费空间；⑤ 给价格带 + 谈判策略，不只给一个数字。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q2</span>NICE 拒绝了你的药，你怎么办？</summary>
+      <div class="ans"><p>要点：① 读拒绝理由：ICER 太高（降价 / 患者援助计划 PAS）、证据不足（补数据 / 进 CDF）、人群太宽（收窄到高获益亚组）；② 商业方案：PAS 折扣、按疗效付费；③ 重新提交：亚组数据或新证据；④ 患者组织与舆论：罕见病/终末期可争取支持，但不能替代证据。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q3</span>中国医保谈判要求降价 60%，还进不进 NRDL？</summary>
+      <div class="ans"><p>要点：① 算账：进目录后放量倍数能否覆盖降价（Spinraza 逻辑：降 95% 但患者数从几十变几千）；② 看竞争：同类药进不进？不进会否被挤出医院；③ 看生命周期：专利剩余年限；④ 例外：超罕见病、无法放量的药，可考虑目录外 + 商保 + 慈善赠药。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q4</span>解释 gross-to-net，以及为什么美国标价年年涨、净价可能不涨。</summary>
+      <div class="ans"><p>要点：标价是谈判起点；PBM 回扣按标价比例收取，标价越高回扣绝对值越大，PBM 越愿意优选——结构性推高标价；净价 = 标价 − 回扣 − 340B − Medicaid − 共付卡等；看财报看净价，看新闻先问标价还是净价。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q5</span>IRA 对药企估值有什么影响？</summary>
+      <div class="ans"><p>要点：小分子获批后约 9 年、生物制品约 13 年面临 MFP；MFP 降幅 38–79%（首批）；远期现金流须打折；孤儿药排除（2025 年扩大）与小生物科技例外是结构性避风港；研发策略影响：口服小分子相对生物制品更早暴露。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q6</span>德国 AMNOG 下，一个 "me-too" 药会面临什么？</summary>
+      <div class="ans"><p>要点：G-BA 以仿制药为对照（74% 亚组评估）；无附加获益 → 参考价；2022 年后自由定价期仅 6 个月；谈判价从第 7 个月生效；me-too 药的德国定价基本等于仿制药价，欧洲锚价随之走低。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q7</span>什么是 CED？举一个成功和一个失败的例子。</summary>
+      <div class="ans"><p>要点：Coverage with Evidence Development，附条件覆盖。失败：Aduhelm（CMS NCD，Medicare 仅覆盖试验患者，Biogen 撤 EMA、停产）。成功模式：英国 CDF（临时覆盖 + 数据收集 + 再评估），如部分抗癌药通过 CDF 积累 RWE 后获正式推荐。</p></div></details>
+
+    <details class="qa"><summary><span class="qn">Q8</span>基因疗法 $3.5M 的定价怎么向支付方解释？</summary>
+      <div class="ans"><p>要点：① 价值锚：终身治疗费用现值比较（血友病 B 终身因子费用 $2,000 万+，$3.5M 是其一小部分）；② 预算冲击管理：分期付款（5 年）、按疗效付费（无效退款）；③ 制度方案：CMS CGT Access Model、州 Medicaid 风险共担；④ 承认不确定性：长期疗效数据有限，价格须与证据挂钩。</p></div></details>
+  </section>
+
+
+  <!-- ================= PART 12 (PLAN) ================= -->
+  <section class="part" id="p13">
+    <div class="part-head">
+      <div class="part-no">PART 12 · 14-DAY PLAN</div>
+      <h2>14 天进阶学习计划</h2>
+      <p class="standfirst">每天一个明确输出。第 11 天回到你自己的 BNT327 模型，第 14 天的短文可以直接用作下一篇英文分析的选题。</p>
+    </div>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 132" role="img" aria-label="14 天学习路线图：七个关键里程碑节点">
+        <g font-family="Times New Roman, Times, STKaiti, 华文楷体, serif" font-size="12">
+          <line x1="40" y1="42" x2="680" y2="42" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+          <circle cx="40" cy="42" r="11" fill="#0f5e5c" data-tip="Day 1–2 · 美国：默写医保覆盖五块拼图与 Medicare A/B/C/D 分工，默写 IRA 首批 10 药降幅表"/>
+          <circle cx="147" cy="42" r="11" fill="#b7791f" data-tip="Day 3–4 · HTA 方法学：能独立完成降价多少才能过阈值的测算，并解读 PSA"/>
+          <circle cx="253" cy="42" r="11" fill="#276749" data-tip="Day 6 · Aduhelm 案例：写 500 字分析——监管与准入的分野"/>
+          <circle cx="360" cy="42" r="11" fill="#0f5e5c" data-tip="Day 7 · 欧洲：画出德国 AMNOG 流程时间线，吃透 JCA 时间表"/>
+          <circle cx="467" cy="42" r="11" fill="#b7791f" data-tip="Day 8–9 · 中国：写 Spinraza 案例 800 字——测算价、竞品、续约风险"/>
+          <circle cx="573" cy="42" r="11" fill="#9b2c2c" data-tip="Day 11 · 回到 BNT327 模型：按 Part 10 把峰值销售额拆成准入链，重算一版"/>
+          <circle cx="680" cy="42" r="11" fill="#276749" data-tip="Day 14 · 输出：写 1,200 字短文《为什么获批不是终点》，可作英文分析选题"/>
+          <g text-anchor="middle" font-weight="700">
+            <text x="40" y="76">Day 1–2</text><text x="147" y="76">Day 3–4</text><text x="253" y="76">Day 6</text><text x="360" y="76">Day 7</text><text x="467" y="76">Day 8–9</text><text x="573" y="76">Day 11</text><text x="680" y="76">Day 14</text>
+          </g>
+          <g text-anchor="middle" opacity="0.75">
+            <text x="40" y="96">美国体系</text><text x="147" y="96">HTA 方法</text><text x="253" y="96">Aduhelm</text><text x="360" y="96">欧洲</text><text x="467" y="96">中国 NRDL</text><text x="573" y="96">BNT327</text><text x="680" y="96">短文输出</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption><b>图 12-1 · 14 天路线图（关键里程碑）</b>。悬停任意节点看当天的输出要求；逐日详细安排见下表。</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th class="num">天</th><th>内容</th><th>输出</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1–2</td><td>精读 Part 2（美国医保体系与准入）+ CMS 的 IRA 谈判价目表</td><td>默写覆盖构成五块拼图与 Medicare A/B/C/D 分工；默写首批 10 药降幅表并解释 Januvia 为什么降最多</td></tr>
+        <tr><td class="num">3–4</td><td>精读 Part 6（HTA 方法学），手算 ICER、NMB、CEAC</td><td>能独立完成"降价多少才能过阈值"与"PSA 解读"</td></tr>
+        <tr><td class="num">5</td><td>读一份 NICE 完整评估报告（任选一抗癌药）</td><td>摘要：ICER、阈值、谈判结果、委员会争议点</td></tr>
+        <tr><td class="num">6</td><td>读 CMS 的 Aduhelm NCD 决定摘要</td><td>写 500 字案例分析：监管与准入的分野</td></tr>
+        <tr><td class="num">7</td><td>精读 Part 3（欧洲），重点 AMNOG 与 JCA 时间表</td><td>画德国 AMNOG 流程时间线</td></tr>
+        <tr><td class="num">8–9</td><td>中国：读 2021 年 NRDL 谈判 Spinraza 报道 + NHSA 规则</td><td>写 Spinraza 案例 800 字：测算价、竞品、续约</td></tr>
+        <tr><td class="num">10</td><td>精读 Part 5（新加坡、日本），读 2 份 ACE 评估报告</td><td>对比 ACE 与 NICE 的方法学异同</td></tr>
+        <tr><td class="num">11</td><td>回到 BNT327 rNPV 模型</td><td>按 Part 10.2 把峰值销售额拆成准入链，重算一版</td></tr>
+        <tr><td class="num">12</td><td>模拟面试：做 Part 11 的 8 道题，录音自查</td><td>每题 3 分钟讲完</td></tr>
+        <tr><td class="num">13</td><td>复习 Part 11 面试 8 题 + 附录 A 术语表</td><td>整理一份术语与关键数字速查表，答不顺的题回正文重读</td></tr>
+        <tr><td class="num">14</td><td>复习 + 写一篇 1,200 字短文《为什么获批不是终点》</td><td>可作为英文分析 #3 选题</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= APPENDIX A ================= -->
+  <section class="part" id="pa">
+    <div class="part-head">
+      <div class="part-no">APPENDIX A · GLOSSARY</div>
+      <h2>附录 A · 术语表（中英对照）</h2>
+    </div>
+    <figure class="fig">
+      <div class="mini-grid">
+        <div class="mini-card" tabindex="0" data-tip="HTA 方法学簇：QALY、ICER、NMB、CEAC、EVPI、效用值、折现率、预算影响、价值花——Part 3 与 Part 6 的核心词汇"><div class="mc-k">簇 1</div><div class="mc-v">HTA 方法学</div><div class="mc-d">QALY · ICER · NMB · CEAC · EVPI</div></div>
+        <div class="mini-card" tabindex="0" data-tip="价格体系簇：标价/WAC、净价、ASP、AMP、外部参考定价、平行贸易——Part 1 的五个价格"><div class="mc-k">簇 2</div><div class="mc-v">价格体系</div><div class="mc-d">WAC · 净价 · ASP · AMP · ERP</div></div>
+        <div class="mini-card" tabindex="0" data-tip="美国支付簇：PBM、处方集、事先授权、阶梯治疗、MFP、CED、340B、最优价、ESI、双重资格者——Part 2 的守门人词汇"><div class="mc-k">簇 3</div><div class="mc-v">美国支付</div><div class="mc-d">PBM · MFP · CED · 340B · ESI</div></div>
+        <div class="mini-card" tabindex="0" data-tip="各国目录簇：NRDL、带量采购、双通道、SDL/MAF/CDL、ACE、SMR/ASMR、JCA、附加获益——中国、新加坡、法国、欧盟的准入词汇"><div class="mc-k">簇 4</div><div class="mc-v">各国目录</div><div class="mc-d">NRDL · SDL/MAF/CDL · JCA · ASMR</div></div>
+      </div>
+      <figcaption><b>图 A-1 · 术语表四簇速览</b>。点下方主题按钮可直接筛选对应簇的术语，也可在搜索框输入中文、英文或缩写。</figcaption>
+    </figure>
+    <div class="gloss-chips" role="group" aria-label="按主题筛选术语">
+      <button class="gloss-chip active" type="button" data-keys="">全部</button>
+      <button class="gloss-chip" type="button" data-keys="HTA|QALY|ICER|NMB|CEAC|EVPI|效用|折现|预算影响|价值花|分区生存|MAIC|附加获益|JCA">HTA 方法学</button>
+      <button class="gloss-chip" type="button" data-keys="标价|净价|ASP|AMP|外部参考|平行贸易|WAC|ERP">价格体系</button>
+      <button class="gloss-chip" type="button" data-keys="PBM|处方集|事先授权|阶梯|MFP|CED|CDF|340B|最优价|ESI|Medicare|Medigap|双重|FMAP|自保|保费税收|共付卡|DTC|阳光">美国支付</button>
+      <button class="gloss-chip" type="button" data-keys="NRDL|带量|双通道|SDL|MAF|CDL|ACE|SMR|ASMR">各国目录</button>
+    </div>
+    <div class="gloss-tools">
+      <input type="search" id="glossSearch" placeholder="筛选术语：输入中文、英文或缩写，如 ICER、谈判、QALY…" aria-label="筛选术语表" />
+      <span class="small" id="glossCount" aria-live="polite"></span>
+    </div>
+    <table>
+      <thead><tr><th>术语</th><th>英文</th><th>一句话解释</th></tr></thead>
+      <tbody>
+        <tr><td>卫生技术评估</td><td>HTA</td><td>系统评估医药技术的临床、经济、社会价值，供报销决策使用</td></tr>
+        <tr><td>质量调整生命年</td><td>QALY</td><td>1 年完全健康 = 1 QALY；带病生存按效用值打折</td></tr>
+        <tr><td>增量成本效果比</td><td>ICER</td><td>每多获得 1 QALY 要多花的钱</td></tr>
+        <tr><td>净货币效益</td><td>NMB</td><td>ΔE × 阈值 − ΔC；&gt;0 即划算</td></tr>
+        <tr><td>成本效果可接受曲线</td><td>CEAC</td><td>不同阈值下新药划算的概率曲线</td></tr>
+        <tr><td>完全信息期望价值</td><td>EVPI</td><td>消除全部不确定性的价值，决定是否值得等更多数据</td></tr>
+        <tr><td>联合临床评估</td><td>JCA</td><td>欧盟统一的临床评估，各国须考虑但不决定报销</td></tr>
+        <tr><td>附加获益</td><td>Added benefit</td><td>德国 G-BA 评级：新药相对对照疗法的额外获益</td></tr>
+        <tr><td>标价</td><td>List price / WAC</td><td>厂家挂牌价，不含折扣</td></tr>
+        <tr><td>净价</td><td>Net price</td><td>扣掉全部回扣折扣后厂家实收</td></tr>
+        <tr><td>平均售价</td><td>ASP</td><td>Medicare Part B 报销基准（ASP + 6%）</td></tr>
+        <tr><td>平均厂家价</td><td>AMP</td><td>Medicaid 报销基准</td></tr>
+        <tr><td>药品福利管理商</td><td>PBM</td><td>替保险公司谈判回扣、管理处方集的中间商</td></tr>
+        <tr><td>处方集</td><td>Formulary</td><td>保险覆盖的药品清单及分层</td></tr>
+        <tr><td>事先授权</td><td>Prior authorization</td><td>开药前须向保险公司证明必要性</td></tr>
+        <tr><td>阶梯治疗</td><td>Step therapy</td><td>先用便宜药，无效才能升级</td></tr>
+        <tr><td>最高公平价</td><td>MFP</td><td>IRA 谈判价</td></tr>
+        <tr><td>附条件覆盖</td><td>CED</td><td>先覆盖、收集数据、再决定（Aduhelm 案）</td></tr>
+        <tr><td>癌症药物基金</td><td>CDF</td><td>英国：证据不足的抗癌药临时报销、收集数据</td></tr>
+        <tr><td>按疗效付费</td><td>Outcomes-based agreement</td><td>达不到疗效即退款/停付</td></tr>
+        <tr><td>患者援助计划</td><td>PAP</td><td>为付不起的患者免费或低价供药</td></tr>
+        <tr><td>共付卡</td><td>Copay card</td><td>药企帮商业保险患者付自付部分（联邦医保患者禁用）</td></tr>
+        <tr><td>340B 计划</td><td>340B program</td><td>符合条件的医疗机构以大幅折扣采购门诊药</td></tr>
+        <tr><td>最优价规则</td><td>Best price rule</td><td>给任何商业买家的最低价须同步给 Medicaid</td></tr>
+        <tr><td>国家医保药品目录</td><td>NRDL</td><td>中国医保报销目录，年度谈判准入</td></tr>
+        <tr><td>带量采购</td><td>VBP</td><td>医院报量、最低价中标的集中采购</td></tr>
+        <tr><td>双通道</td><td>Dual-channel</td><td>谈判药经医院 + 定点药店双渠道供应</td></tr>
+        <tr><td>标准药物清单</td><td>SDL</td><td>新加坡：补贴 50% 的药物清单</td></tr>
+        <tr><td>药物援助基金</td><td>MAF</td><td>新加坡：昂贵有效药补贴 40–75%</td></tr>
+        <tr><td>癌症药物清单</td><td>CDL</td><td>新加坡：癌症药 MediShield Life 报销清单</td></tr>
+        <tr><td>医疗效果局</td><td>ACE</td><td>新加坡 HTA 机构，评估 + 谈判价格</td></tr>
+        <tr><td>医疗获益 / 改善</td><td>SMR / ASMR</td><td>法国 HAS 评级，决定报销与定价</td></tr>
+        <tr><td>分区生存模型</td><td>Partitioned survival model</td><td>肿瘤药最常用的 HTA 模型，直接用 PFS/OS 曲线分区</td></tr>
+        <tr><td>匹配调整间接比较</td><td>MAIC</td><td>有个体数据 vs 汇总数据的间接比较方法</td></tr>
+        <tr><td>效用值</td><td>Utility</td><td>健康状态的偏好权重，0 = 死亡，1 = 完全健康</td></tr>
+        <tr><td>折现率</td><td>Discount rate</td><td>未来成本与健康产出的现值折算率（NICE 3.5%）</td></tr>
+        <tr><td>预算影响分析</td><td>BIA</td><td>新药对支付方年度总支出的影响</td></tr>
+        <tr><td>价值花</td><td>Value flower</td><td>ISPOR 提出的 12 要素价值框架</td></tr>
+        <tr><td>价值档案</td><td>Global Value Dossier</td><td>供各国 HTA 谈判改编的核心证据包</td></tr>
+        <tr><td>外部参考定价</td><td>ERP</td><td>一国定价参考他国价格，降价会传染</td></tr>
+        <tr><td>平行贸易</td><td>Parallel trade</td><td>低价国药品转卖到高价国</td></tr>
+        <tr><td>直接面向消费者广告</td><td>DTC</td><td>处方药直接对患者打广告（仅美国、新西兰允许）</td></tr>
+        <tr><td>阳光法案</td><td>Sunshine Act / Open Payments</td><td>药企给医生的付款须公开</td></tr>
+        <tr><td>雇主赞助保险</td><td>ESI</td><td>美国最大的覆盖来源（48.6% 人口），保费享税收优惠，与就业绑定</td></tr>
+        <tr><td>联邦医保优势计划</td><td>Medicare Advantage (Part C)</td><td>私营保险承办的 Medicare 打包计划，2025 年占受益人 54%</td></tr>
+        <tr><td>补充保险</td><td>Medigap</td><td>填补传统 Medicare 免赔额与 20% 共保的商业补充保单</td></tr>
+        <tr><td>双重资格者</td><td>Dual eligible</td><td>同时符合 Medicare 与 Medicaid 的人，约 1,200 万</td></tr>
+        <tr><td>联邦医疗补助匹配率</td><td>FMAP</td><td>联邦为各州 Medicaid 出资的比例，50%–77%，扩展人群 90%</td></tr>
+        <tr><td>自保计划</td><td>Self-insured plan</td><td>雇主自担赔付风险、保险公司只做管理（ASO），依 ERISA 豁免州保险法规</td></tr>
+        <tr><td>保费税收抵免</td><td>Premium tax credit</td><td>ACA 交易所按收入提供的保费补贴；增强版已于 2025 年底到期</td></tr>
+        <tr><td>委托–代理问题</td><td>Principal–agent problem</td><td>开药者、付费者、用药者三方目标不一致</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= APPENDIX B ================= -->
+  <section class="part" id="pb">
+    <div class="part-head">
+      <div class="part-no">APPENDIX B · SOURCES</div>
+      <h2>附录 B · 数据来源与延伸阅读</h2>
+    </div>
+    <figure class="fig hbar-fig">
+      <div class="hbar-row" data-tip="官方与一手来源 7 条：NICE、ACE、CMS、ICER、ISPOR、EU HTA 法规、日本 C2H"><span class="hbar-lab">官方与一手</span><span class="hbar-track"><span class="hbar-fill" style="--w:63.6%"></span></span><span class="hbar-val">7 条</span></div>
+      <div class="hbar-row c-gold" data-tip="书 5 本：Drummond、Porter &amp; Teisberg、Angell、Mazzucato、Lakdawalla 等"><span class="hbar-lab">书</span><span class="hbar-track"><span class="hbar-fill" style="--w:45.5%"></span></span><span class="hbar-val">5 本</span></div>
+      <div class="hbar-row c-green" data-tip="关键数字来源 11 组：NICE 阈值、IRA、美国医保、Spinraza、Aduhelm、新加坡、JCA、AMNOG、日本、基因疗法、创新支付"><span class="hbar-lab">关键数字来源</span><span class="hbar-track"><span class="hbar-fill" style="--w:100%"></span></span><span class="hbar-val">11 组</span></div>
+      <figcaption><b>图 B-1 · 附录 B 的构成</b>。条长按条目数等比（以 11 组为满格）；悬停看每类包含什么，明细见下方清单。</figcaption>
+    </figure>
+    <h3>官方与一手来源（免费）</h3>
+    <ul>
+      <li><a href="https://www.nice.org.uk" target="_blank" rel="noopener">NICE Health Technology Evaluations manual（nice.org.uk）</a>——HTA 方法学</li>
+      <li><a href="https://www.ace-hta.gov.sg" target="_blank" rel="noopener">新加坡 ACE 评估报告（ace-hta.gov.sg）</a>——最清晰的 HTA 范本</li>
+      <li><a href="https://www.cms.gov" target="_blank" rel="noopener">CMS Medicare Drug Price Negotiation Program（cms.gov）</a>——IRA 谈判价目表与规则</li>
+      <li><a href="https://icer.org" target="_blank" rel="noopener">ICER 价值评估报告（icer.org）</a>——美国"影子 HTA"</li>
+      <li><a href="https://www.ispor.org" target="_blank" rel="noopener">ISPOR Good Practices（ispor.org）</a>——成本效果建模规范</li>
+      <li>EU HTA Regulation (EU) 2021/2282（EUR-Lex）——JCA 法律文本与时间表</li>
+      <li><a href="https://c2h.niph.go.jp" target="_blank" rel="noopener">日本 C2H 成本效果评价（c2h.niph.go.jp）</a>——日本 HTA 官方资料</li>
+    </ul>
+    <h3>书</h3>
+    <ul>
+      <li>Drummond et al., <i>Methods for the Economic Evaluation of Health Care Programmes</i>（Oxford）——HTA 方法学标准教材</li>
+      <li>Porter &amp; Teisberg, <i>Redefining Health Care</i>——价值医疗的源头</li>
+      <li>Marcia Angell, <i>The Truth About the Drug Companies</i>——药价争议的经典批判视角</li>
+      <li>Mariana Mazzucato, <i>The Entrepreneurial State</i>——公共投入与药价的辩论（与 Angell 对读）</li>
+      <li>Lakdawalla et al.（eds.), <i>Pharmaceutical Prices in the 21st Century</i>——药价经济学论文集</li>
+    </ul>
+    <h3>本教程关键数字来源</h3>
+    <ul class="small">
+      <li><b>NICE 阈值</b> £20,000–30,000/QALY，2026 年 4 月起 £25,000–35,000；严重程度修正：ABPI 2026 年基准报告；ISPOR 2025 年 NICE 阈值演变分析。</li>
+      <li><b>IRA 首批 10 药谈判价</b>（2026 年 1 月 1 日生效，降幅 38–79%）：CMS 2024 年 8 月公布的 Maximum Fair Prices；资格规则（7/11 年、孤儿药排除、OBBBA 2025 年扩大）：CMS 指南与 Wikipedia "Medicare Drug Price Negotiation Program" 词条（2026 年更新）；CBO 节省估计 $2,370 亿。</li>
+      <li><b>美国医保体系</b>：覆盖构成（雇主 48.6%、Medicaid 20.4%、Medicare 14.8%、个人市场 6.6%、军方 1.3%、无保险 8.2%）：KFF State Health Facts（基于人口普查局 ACS，2024）；雇主保费（个人 $9,325 / 家庭 $26,993、平均个人免赔额 $1,886）：KFF 2025 Employer Health Benefits Survey；Medicare 2026 年保费与免赔额（Part B $202.90/月、年免赔额 $283、Part A 住院免赔额 $1,736）：CMS 2025 年 11 月 14 日公告；MA 占比 54% 与事先授权量：KFF《Medicare Advantage in 2025》及 KFF 事先授权分析（2024 年近 5,300 万次）；Medicaid 扩展 41 州（含 DC）、覆盖缺口约 140 万人：KFF 扩展州追踪（2026 年 11 月）；OBBBA 对无保险人数的影响（2034 年约 +1,000 万）：CBO 估计；增强保费税收抵免到期（2026 年受补贴者净保费 +114%、生效参保 −12%）：KFF 2025–2026 年分析。</li>
+      <li><b>Spinraza 中国谈判</b>（¥699,700 → ¥33,000，降幅约 95%，8 轮还价；2021 年 NRDL 平均降幅 61.7%）：新华社 2022 年 1 月 1 日报道；National Law Review 2022 年回顾。</li>
+      <li><b>Aduhelm CMS CED 决定</b>（2022 年 4 月 7 日最终 NCD；专家委员会 10-1 反对）：JAMA Neurology 2022 年评论；BIO 2022 年 4 月 8 日简报。</li>
+      <li><b>新加坡 ACE/SDL/MAF/CDL</b>：ACE 官网药物指引（索拉非尼/仑伐替尼肝癌评估，2022 年）。</li>
+      <li><b>EU JCA 时间表</b>（2025 肿瘤/ATMP、2028 罕见病、2030 全部；首份报告 tovorafenib，2026 年 6 月 9 日）：Regulation (EU) 2021/2282；CASRAI 指南；Pubrica 2026 年报道。</li>
+      <li><b>德国 AMNOG</b>（自由定价 6 个月、谈判价第 7 个月生效、罕见病门槛 €3,000 万、2026 年废除价格护栏与 20% 联合折扣）：GKV-FinStG 2022；SKC Beratung ISPOR Europe 2024 海报；CRA 2025 年 6 月分析；HTA Course AMNOG 指南。</li>
+      <li><b>日本成本效果评价</b>（2019 年 4 月实施；试点 13 产品；中位价格调整 −3.93%；上限 10–15%）：Shiroiwa, Int J Technol Assess Health Care 2020；C2H/Chuikyo 数据汇编（Japan Life Sciences HTA tracker，截至 2026-11-20）。</li>
+      <li><b>基因疗法价格</b>（Luxturna $850,000；Zolgensma $2,125,000；Zynteglo $2,800,000；Hemgenix $3,500,000；Lenmeldy $4,250,000）：Fierce Pharma 2023 年最贵药物榜单；IntuitionLabs 基因疗法定价报告（2026 年 4 月修订版）。</li>
+      <li><b>创新支付</b>：Zolgensma 分期付款与按疗效付费；Luxturna 与 Harvard Pilgrim、Express Scripts 的按疗效付费协议；Zynteglo 无效退 80%：Fierce Pharma；IntuitionLabs。CMS 细胞与基因疗法准入模型（2025 年推出，首批支持 $950 万以上）：IntuitionLabs 2026 年报告。</li>
+    </ul>
+    <div class="callout">
+      <p><b>一句话收束全教程：</b>获批回答"药能不能成"，准入回答"药能不能卖"。估值时把临床 PoS、准入 PoS 与执行系数分开建模，峰值销售额逐项拆回准入链——这是专业与业余的分界线。</p>
+    </div>
+  </section>
+  </main>
+</div>
+
+<div class="footer-note">
+  <p>本教程为教学材料，不构成投资、法律或医疗建议。政策数字截至 2026 年 11 月 24 日；标注"示意"的数字仅用于讲清方法，不可引用。引用具体数字前，请核对附录 B 所列一手来源的最新版。</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- TOC ---------- */
+  var parts = [
+    ["p0","Part 0 · 三层漏斗框架"],["p1","Part 1 · 价格体系全解"],["p2","Part 2 · 美国医保体系与准入"],
+    ["p3","Part 3 · 欧洲：统一审批，分裂报销"],["p4","Part 4 · 中国：单一买家"],["p5","Part 5 · 新加坡 · 日本 · 澳大利亚"],
+
+    ["p6","Part 6 · HTA 方法学"],["p7","Part 7 · 三方决策与行为经济学"],["p8","Part 8 · 创新支付模式"],
+    ["p9","Part 9 · 四大案例深解"],["p10","Part 10 · 准入折进 rNPV"],["p11","Part 11 · 面试 8 题"],
+    ["p13","Part 12 · 14 天计划"],["pa","附录 A · 术语表"],["pb","附录 B · 来源与延伸阅读"]
+  ];
+  function fillToc(id){
+    var ol = document.getElementById(id); if(!ol) return;
+    parts.forEach(function(p){
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + p[0]; a.textContent = p[1];
+      li.appendChild(a); ol.appendChild(li);
+    });
+  }
+  fillToc("tocList"); fillToc("tocListM");
+
+  /* ---------- ICER calculator (live + gauge) ---------- */
+  function fmt(n){ return Math.round(n).toLocaleString("en-GB"); }
+  var calcBtn = document.getElementById("calcBtn");
+  function runCalc(){
+    var dC = parseFloat(document.getElementById("cDC").value);
+    var dE = parseFloat(document.getElementById("cDE").value);
+    var lam = parseFloat(document.getElementById("cLam").value);
+    var out = document.getElementById("calcOut");
+    var gauge = document.getElementById("icerGauge");
+    if(!(dC >= 0) || !(dE > 0) || !(lam > 0)){
+      out.textContent = "请检查输入：增量成本须 ≥ 0，增量效果与阈值须 > 0。";
+      if(gauge) gauge.hidden = true;
+      return;
+    }
+    var icer = dC / dE;
+    var nmb = dE * lam - dC;
+    var pass = nmb > 0;
+    var maxCost = dE * lam;
+    var cut = dC > 0 ? Math.max(0, (dC - maxCost) / dC * 100) : 0;
+    out.innerHTML =
+      "ICER = ΔC / ΔE = <span class='big'>£" + fmt(icer) + " / QALY</span>（阈值 £" + fmt(lam) + "）<br>" +
+      "NMB = ΔE × λ − ΔC = <span class='big'>£" + fmt(nmb) + "</span> → <span class='verdict " + (pass ? "pass" : "fail") + "'>" +
+      (pass ? "NMB > 0，通过阈值" : "NMB < 0，未通过阈值") + "</span><br>" +
+      (pass
+        ? "在当前获益下，增量成本上限为 £" + fmt(maxCost) + "，现有定价留有 £" + fmt(maxCost - dC) + " 的空间。"
+        : "要过阈值，增量成本须降到 £" + fmt(maxCost) + " 以内——即降价约 <b>" + cut.toFixed(1) + "%</b>（或拿出更多 QALY 证据、收窄到高获益亚组）。这就是 NICE 谈判桌上'降价多少'的算法。");
+    if(gauge){
+      gauge.hidden = false;
+      var mx = Math.max(icer, lam) * 1.25;
+      var fill = document.getElementById("gaugeFill");
+      fill.style.width = Math.min(100, icer / mx * 100) + "%";
+      fill.style.background = pass ? "var(--ok)" : "var(--danger)";
+      document.getElementById("gaugeThresh").style.left = "calc(" + (lam / mx * 100) + "% - 1px)";
+      document.getElementById("gaugeMid").textContent = "▲ 阈值 λ = £" + fmt(lam);
+      document.getElementById("gaugeMax").textContent = "£" + fmt(mx);
+      document.getElementById("gaugeNow").textContent = "当前 ICER £" + fmt(icer) + " / QALY —— " + (pass ? "落在阈值线左侧，划算" : "越过阈值线，须降价约 " + cut.toFixed(1) + "% 或补证据");
+    }
+  }
+  if(calcBtn){
+    calcBtn.addEventListener("click", runCalc);
+    ["cDC", "cDE", "cLam"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.addEventListener("input", runCalc);
+    });
+    runCalc();
+  }
+
+  /* ---------- Mouse-following tooltip ---------- */
+  document.documentElement.classList.add("anim");
+  var tipEl = document.createElement("div");
+  tipEl.className = "chart-tip";
+  document.body.appendChild(tipEl);
+  var tipTarget = null;
+  function placeTip(x, y){
+    var w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+    var nx = x + 16, ny = y + 18;
+    if(nx + w > window.innerWidth - 8) nx = x - w - 12;
+    if(ny + h > window.innerHeight - 8) ny = y - h - 12;
+    tipEl.style.left = Math.max(4, nx) + "px";
+    tipEl.style.top = Math.max(4, ny) + "px";
+  }
+  function showTip(el, x, y){
+    if(tipTarget && tipTarget !== el) tipTarget.classList.remove("hot");
+    tipTarget = el;
+    tipEl.textContent = el.getAttribute("data-tip");
+    tipEl.classList.add("show");
+    el.classList.add("hot");
+    if(x == null){ var r = el.getBoundingClientRect(); placeTip(r.left + r.width / 2, r.bottom); }
+    else placeTip(x, y);
+  }
+  function hideTip(){
+    tipEl.classList.remove("show");
+    if(tipTarget) tipTarget.classList.remove("hot");
+    tipTarget = null;
+  }
+  function tipFromEvent(e){
+    var t = e.target;
+    if(t && t.closest) return t.closest("[data-tip]");
+    return null;
+  }
+  document.addEventListener("mouseover", function(e){
+    var t = tipFromEvent(e);
+    if(t && t !== tipTarget) showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener("mousemove", function(e){ if(tipTarget) placeTip(e.clientX, e.clientY); });
+  document.addEventListener("mouseout", function(e){
+    if(tipTarget && e.relatedTarget && tipTarget.contains(e.relatedTarget)) return;
+    if(tipTarget && !tipFromEvent(e)) hideTip();
+  });
+  document.addEventListener("focusin", function(e){
+    var t = tipFromEvent(e);
+    if(t) showTip(t);
+  });
+  document.addEventListener("focusout", function(){ hideTip(); });
+  document.addEventListener("click", function(e){
+    var t = tipFromEvent(e);
+    if(t) showTip(t, e.clientX, e.clientY);
+  });
+  document.querySelectorAll("svg [data-tip]").forEach(function(el){ el.setAttribute("tabindex", "0"); });
+
+  /* ---------- Scroll reveal, animated counters, bar growth ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll(".fig, .card, .stat, .callout, details.qa, .stepper, .hero-viz");
+  revealEls.forEach(function(el){ el.classList.add("reveal"); });
+  function countUp(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    if(isNaN(target)) return;
+    if(reduceMotion || !window.requestAnimationFrame){ el.textContent = target.toFixed(dec); return; }
+    var start = null, dur = 1300;
+    function frame(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(dec);
+      if(p < 1) requestAnimationFrame(frame);
+      else el.textContent = target.toFixed(dec);
+    }
+    requestAnimationFrame(frame);
+  }
+  var counted = new WeakSet();
+  function runCounters(scope){
+    scope.querySelectorAll("[data-count]").forEach(function(c){
+      if(!counted.has(c)){ counted.add(c); countUp(c); }
+    });
+    if(scope.hasAttribute && scope.hasAttribute("data-count") && !counted.has(scope)){
+      counted.add(scope); countUp(scope);
+    }
+  }
+  if("IntersectionObserver" in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          runCounters(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      if(!el.closest(".reveal")) io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+    document.querySelectorAll("[data-count]").forEach(countUp);
+  }
+
+  /* ---------- Steppers (hover + prev/next, no autoplay) ---------- */
+  var STEP_DATA = {
+    stepNrdl: [
+      { t: "① 申报", tip: "第 1 步 · 申报：每年 7 月提交，2021 年 501 个申请、271 个通过初审", h: "① 申报 —— 每年 7 月", d: "企业在每年 7 月的申报窗口提交材料。2021 年共有 501 个申请、271 个通过初审——第一关就刷掉近一半。" },
+      { t: "② 专家评审", tip: "第 2 步 · 专家评审：临床价值 + 经济性，两条线都过才进入谈判", h: "② 专家评审 —— 临床价值 + 经济性", d: "临床专家评价值、药物经济学专家评经济性，两条线都过，才有资格进入测算与谈判环节。" },
+      { t: "③ 测算底价", tip: "第 3 步 · 测算底价：企业报价超底价 15% 直接出局", h: "③ 测算底价 —— 整场谈判的锚", d: "医保局依据药物经济学评价与基金承受能力测算出底价（envelope price），企业并不知道具体数字；报价高于底价 15% 直接出局。" },
+      { t: "④ 现场谈判", tip: "第 4 步 · 现场谈判：两次报价机会，Spinraza 经历 8 轮还价", h: "④ 现场谈判 —— 两次报价机会", d: "企业只有两次报价机会。Spinraza 谈判中，医保方开价后企业经历 8 轮还价，最终以 ¥33,000/针成交。" },
+      { t: "⑤ 公布执行", tip: "第 5 步 · 公布执行：次年 1 月 1 日执行，协议期通常 2 年", h: "⑤ 公布执行 —— 不是一劳永逸", d: "结果公布后于次年 1 月 1 日执行；协议期通常 2 年，到期续约再谈——进目录是每两年一次的考试。" }
+    ],
+    stepAmnog: [
+      { t: "① 提交 dossier", tip: "第 1 步 · 上市即提交获益评估档案，对照由 G-BA 指定", h: "① 提交 dossier", d: "新药上市即提交获益评估档案，对照疗法由 G-BA 指定——对照选谁，从第一天就决定了评级上限。" },
+      { t: "② IQWiG 评估", tip: "第 2 步 · IQWiG 在 3 个月内完成评估", h: "② IQWiG 评估 —— 3 个月", d: "IQWiG 在 3 个月内完成评估，给出附加获益的初步判断。" },
+      { t: "③ G-BA 决议", tip: "第 3 步 · G-BA 6 个月内决议，附加获益按亚组评级", h: "③ G-BA 决议 —— 6 个月 · 分亚组评级", d: "G-BA 在 6 个月内作出决议：重大 / 显著 / 轻微 / 不可量化 / 无附加获益，且按亚组分别评级。74% 的亚组评估以仿制药为对照。" },
+      { t: "④ 价格谈判", tip: "第 4 步 · 自由定价仅 6 个月，谈判价第 7 个月起生效", h: "④ 与 GKV-SV 谈判价格", d: "2022 年改革后自由定价期只剩 6 个月，谈判价从第 7 个月起生效。无附加获益 = 参考价，按同类最便宜药定价。" },
+      { t: "⑤ 仲裁", tip: "第 5 步 · 谈不拢时仲裁裁定，德国价是全欧洲的锚", h: "⑤ 仲裁裁定", d: "谈不拢时由仲裁委员会裁定价格。德国价一出，多数欧洲国家的 ERP 篮子都会引用——这一步定的是全欧洲的锚。" }
+    ],
+    stepPay: [
+      { t: "① 分期付款", tip: "分期付款：费用分 5 年支付，疗效消失即停付——Zolgensma、Zynteglo 欧洲均用此模式", h: "① 分期付款 Annuity", d: "把一次性的 $2–4M 拆成 5 年支付，疗效消失即停付。解决的是支付方的现金流问题，不是总价问题——Zolgensma 与 Zynteglo 在欧洲都采用 5 年分期。" },
+      { t: "② 按疗效付费", tip: "按疗效付费：达不到约定里程碑即退款——Zynteglo 无效退 80%", h: "② 按疗效付费 Pay-for-performance", d: "达不到约定的疗效里程碑就退款：Luxturna 与 Harvard Pilgrim、Express Scripts 签有此类协议；Zynteglo 无效退 80%。难点在里程碑定义与数据收集。" },
+      { t: "③ 附条件覆盖", tip: "附条件覆盖 CED：先覆盖、收数据、再决定——Aduhelm 是失败样本，英国 CDF 是成功模式", h: "③ 附条件覆盖 CED", d: "先覆盖、收集真实世界数据、再做最终决定。Aduhelm 的 CMS NCD 是失败样本；英国癌症药物基金 CDF 是运转中的成功模式。" },
+      { t: "④ 价格–销量协议", tip: "价格–销量协议：销量超量即降价或返款——法国 CEPS、意大利 AIFA 的常规操作", h: "④ 价格–销量协议", d: "销量超过约定量即降价或返款，是法国 CEPS 与意大利 AIFA 的常规操作——本质是把预算风险的一部分转回药企。" },
+      { t: "⑤ 订阅模式", tip: "订阅模式：固定年费、无限供应——路易斯安那州 2019 年与 Gilead 的丙肝订阅制", h: "⑤ 订阅模式 Netflix model", d: "固定年费、无限供应：路易斯安那州 2019 年与 Gilead 合作丙肝“订阅制”。适合患者池明确、边际成本低的治愈性药物。" }
+    ],
+    stepMarkets: [
+      { t: "新加坡 · 分层补贴", tip: "新加坡：ACE 评估 + 谈判价格，进 SDL / MAF / CDL 三层之一", h: "新加坡 —— 进哪一层？", d: "ACE 评估有效性、安全性和价值并与药企谈判价格，向 MOH 药物咨询委员会提建议。SDL 补贴 50%（中低收入最高 75%），MAF 补贴 40–75%，CDL 癌症药经 MediShield Life 报销。盘子小，预算影响容易过关——索拉非尼进 SDL 首年预算影响不到 100 万新元。" },
+      { t: "日本 · 只调价", tip: "日本：成本效果评价不否决准入、只调价格，中位调整 −3.93%", h: "日本 —— 降多少价？", d: "NHI 全国统一定价；2019 年 4 月起的成本效果评价不决定进不进目录，只调整价格中加价/利润部分的 10–15%。2019 财年以来指定 90 个产品，中位调整 −3.93%，78% 被降价、无一涨价，最大降幅 −15%（Leqembi）。" },
+      { t: "澳大利亚 · 过阈值", tip: "澳大利亚：PBAC 成本效果评估决定进不进 PBS，隐含阈值约 A$45,000–75,000/QALY", h: "澳大利亚 —— 过不过阈值？", d: "新药进 PBS 须通过 PBAC 的成本效果评估，隐含阈值约 A$45,000–75,000/QALY（无官方公布，学界估计），常附价格–销量等风险共担协议。它是亚太 HTA 的方法学标杆，ACE 多有借鉴。" }
+    ],
+    stepParties: [
+      { t: "医生", tip: "医生：目标是治好病人 + 不惹麻烦；依据疗效、指南、KOL 与处方惯性", h: "医生 —— 按指南与习惯开药", d: "目标：治好病人 + 不惹麻烦。依据：疗效、安全性、指南推荐等级、KOL 与处方惯性——p &lt; 0.05 不等于愿意换药。药企杠杆：临床数据、指南背书、医学事务。" },
+      { t: "患者", tip: "患者：目标是好起来 + 别太贵 + 别太麻烦；自付金额决定弃药率", h: "患者 —— 自付决定最后一公里", d: "目标：好起来 + 别太贵 + 别太麻烦。依据：症状改善、副作用、自付金额、给药方式——专科药自付达数百美元时弃药率可达两位数百分比。药企杠杆：患者援助、口服替代输注、患者组织。" },
+      { t: "支付方", tip: "支付方：预算内买最多健康；谈判筹码来自竞争——同类 3 个药就能说谁便宜用谁", h: "支付方 —— 筹码来自竞争", d: "目标：预算内买到最多健康。依据：成本效果、预算影响、竞争格局——同类有 3 个药，支付方就能说“谁便宜我用谁”。药企杠杆：HTA 证据、降价、按疗效付费。" }
+    ],
+    stepScenarios: [
+      { t: "乐观 25%", tip: "乐观情景（25%）：美欧中同步准入、定价达预期、竞品延迟 → $1,296M", h: "乐观 Upside（概率 25%）—— $1,296M", d: "美欧中同步准入，定价达预期，竞品延迟。ES-SCLC rNPV $1,296M。" },
+      { t: "基准 50%", tip: "基准情景（50%）：美国顺利、欧洲谈判拖 1 年、中国降价 60% → $699M", h: "基准 Base（概率 50%）—— $699M", d: "美国顺利，欧洲谈判拖 1 年，中国降价 60%。ES-SCLC rNPV $699M。" },
+      { t: "悲观 25%", tip: "悲观情景（25%）：NICE 拒绝首轮、NRDL 谈判破裂、竞品先上市 → $201M", h: "悲观 Downside（概率 25%）—— $201M", d: "NICE 拒绝首轮，NRDL 谈判破裂，竞品先上市。ES-SCLC rNPV $201M。" },
+      { t: "概率加权", tip: "概率加权：0.25×$1,296M + 0.50×$699M + 0.25×$201M ≈ $724M", h: "概率加权期望值 —— 约 $724M", d: "0.25 × $1,296M + 0.50 × $699M + 0.25 × $201M = $723.75M ≈ $724M。同一条管线、同一组临床数据，仅准入假设不同，价值差出 6 倍以上——加权值掩盖的正是这个跨度，所以投资委员会要看情景表而不是单点数字（概率为示意权重）。" }
+    ],
+    stepCases: [
+      { t: "A · Aduhelm", tip: "案例 A · 证据失败：FDA 批了，CMS 不买单，9 个月只卖约 $300 万", h: "案例 A · Aduhelm —— 证据失败", d: "FDA 2021 年 6 月加速批准、定价 $56,000/年；CMS 2022 年 4 月的 NCD 只覆盖试验/登记研究中的患者。批准后 9 个月销售额仅约 $300 万，降价到 $28,200 也无人买单，2024 年停产。教训：监管 ≠ 准入，证据缺口无法用降价弥补。" },
+      { t: "B · Sovaldi", tip: "案例 B · 预算失败：ICER 达标，但约 300 万患者的总账约 $1,200 亿", h: "案例 B · Sovaldi —— 预算失败", d: "12 周疗程 $84,000、治愈率 >90%，ICER 达标；但约 300 万患者意味着总账约 $1,200 亿，Medicaid 只能先限肝纤维化 F3/F4 期患者。Gilead 丙肝业务 2015 年峰值约 $191 亿后逐年下滑。教训：ICER 与预算影响是两个独立的否决权。" },
+      { t: "C · Spinraza", tip: "案例 C · 谈判博弈：降约 95%，真正的对手是竞品 Risdiplam", h: "案例 C · Spinraza —— 谈判博弈", d: "¥699,700/针降到 ¥33,000/针（降幅约 95%），谈判前能用得起的患者不足 100 人。真正的对手不是医保局，而是竞品 Risdiplam。教训：单一买家 + 同类竞品 = 定价权在支付方手里。" },
+      { t: "D · Vertex vs NICE", tip: "案例 D · HTA 拉锯：僵持 3 年，拖延成本约 27% 价值损失", h: "案例 D · Vertex 与 NICE —— HTA 拉锯", d: "Orkambi 约 £104,000/年，NICE 多次拒绝；2016–2019 年僵持后于 2019 年 10 月达成协议（业界估计降幅约 30–40%）。教训：拖延有成本——晚 3 年进 NHS、按 11% 折现，价值损失约 27%，必须计入 rNPV。" }
+    ]
+  };
+  Object.keys(STEP_DATA).forEach(function(id){
+    var root = document.getElementById(id);
+    if(!root) return;
+    var steps = STEP_DATA[id];
+    var chipsEl = root.querySelector(".step-chips");
+    var detail = root.querySelector(".step-detail");
+    var count = root.querySelector(".step-count");
+    var prev = root.querySelector(".step-prev");
+    var next = root.querySelector(".step-next");
+    var idx = 0, chips = [];
+    steps.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "step-chip";
+      b.textContent = s.t;
+      b.setAttribute("data-tip", s.tip);
+      b.addEventListener("mouseenter", function(){ select(i); });
+      b.addEventListener("focus", function(){ select(i); });
+      b.addEventListener("click", function(){ select(i); });
+      chipsEl.appendChild(b);
+      chips.push(b);
+    });
+    function select(i){
+      idx = i;
+      chips.forEach(function(c, j){ c.classList.toggle("active", j === i); });
+      detail.innerHTML = "<b>" + steps[i].h + "</b><br>" + steps[i].d;
+      count.textContent = (i + 1) + " / " + steps.length;
+      prev.disabled = i === 0;
+      next.disabled = i === steps.length - 1;
+    }
+    prev.addEventListener("click", function(){ if(idx > 0) select(idx - 1); });
+    next.addEventListener("click", function(){ if(idx < steps.length - 1) select(idx + 1); });
+    select(0);
+  });
+
+  /* ---------- Explorers: funnel + gross-to-net + NRDL breakeven ---------- */
+  (function(){
+    var acc = document.getElementById("funnelAccess"), exe = document.getElementById("funnelExec");
+    if(acc && exe){
+      var av = document.getElementById("funnelAccessVal"), ev = document.getElementById("funnelExecVal");
+      var bar = document.getElementById("funnelBar"), out = document.getElementById("funnelOut");
+      function updF(){
+        var a = parseFloat(acc.value), e = parseFloat(exe.value);
+        var combined = 10.8 * a / 100 * e / 100;
+        av.textContent = a + "%"; ev.textContent = e + "%";
+        bar.style.width = (a * e / 100) + "%";
+        out.innerHTML = "临床 PoS 10.8% × 准入 PoS " + a + "% × 执行系数 " + e + "% → 综合概率 <span class='big'>" + combined.toFixed(1) + "%</span><br>" +
+          (combined === 0 ? "任一关归零，综合概率归零——这正是总公式的含义：先补上归零的那一关，再谈峰值。" :
+           combined >= 7 ? "后两关都强：综合概率接近临床上限，峰值假设相对可信。" :
+           combined >= 3.5 ? "典型区间：临床成功只是入场券，准入与执行把综合概率压到临床 PoS 的一半以下。" :
+           "后两关偏弱：即使药做成了，最终卖到峰值的概率也只剩个位数——估值必须先折准入，再谈峰值。");
+      }
+      acc.addEventListener("input", updF); exe.addEventListener("input", updF); updF();
+    }
+  })();
+  (function(){
+    var reb = document.getElementById("gtnRebate"), oth = document.getElementById("gtnOther");
+    if(reb && oth){
+      var rv = document.getElementById("gtnRebateVal"), ov = document.getElementById("gtnOtherVal");
+      var bar = document.getElementById("gtnBar"), out = document.getElementById("gtnOut");
+      function upd(){
+        var r = parseFloat(reb.value), o = parseFloat(oth.value);
+        var net = Math.max(0, 100 - r - o);
+        rv.textContent = r + "%"; ov.textContent = o + "%";
+        bar.style.width = net + "%";
+        out.innerHTML = "标价 $100 − 回扣 $" + r + " − 其他折扣 $" + o + " → 净价 <span class='big'>$" + net + "</span>（厂家实收 " + net + "%）<br>" +
+          (net >= 70 ? "扣减较轻：定价结构健康，谈判空间充足。" : net >= 45 ? "典型美国品牌药区间：标价新闻与财报净价是两个世界，看财报只看净价。" : "扣减过半：标价再涨，净价也可能不涨——回扣的绝对值随标价一起涨。");
+      }
+      reb.addEventListener("input", upd); oth.addEventListener("input", upd); upd();
+    }
+    var cut = document.getElementById("nrdlCut");
+    if(cut){
+      var cv = document.getElementById("nrdlCutVal"), cbar = document.getElementById("nrdlBar"), cout = document.getElementById("nrdlOut");
+      function upd2(){
+        var x = parseFloat(cut.value);
+        var remain = 100 - x;
+        var mult = 1 / (1 - x / 100);
+        cv.textContent = x + "%";
+        cbar.style.width = remain + "%";
+        cout.innerHTML = "降价 " + x + "% 后，每针只剩原收入的 " + remain + "% → 销量须达到原来的 <span class='big'>" + mult.toFixed(1) + " 倍</span> 才能打平<br>" +
+          (x >= 90 ? "Spinraza 区间：只有“谈判前几乎零销量”的药才打得平——患者从不足 100 人变成数千人，放量远超 20 倍。" :
+           x >= 55 ? "NRDL 典型区间：进目录的放量通常能覆盖，但必须算上医院准入与双通道的落地速度。" :
+           "温和降价：放量压力小，重点反而在竞品是否用更低价抢份额。");
+      }
+      cut.addEventListener("input", upd2); upd2();
+    }
+  })();
+
+  /* ---------- Glossary filter ---------- */
+  var glossInput = document.getElementById("glossSearch");
+  if(glossInput){
+    var glossRows = document.querySelectorAll("#pa table tbody tr");
+    var glossCount = document.getElementById("glossCount");
+    glossInput.addEventListener("input", function(){
+      var q = glossInput.value.trim().toLowerCase();
+      var n = 0;
+      glossRows.forEach(function(r){
+        var hit = !q || r.textContent.toLowerCase().indexOf(q) >= 0;
+        r.style.display = hit ? "" : "none";
+        if(hit) n++;
+      });
+      if(glossCount) glossCount.textContent = q ? ("共 " + glossRows.length + " 条，匹配 " + n + " 条") : ("共 " + glossRows.length + " 条术语");
+    });
+    if(glossCount) glossCount.textContent = "共 " + glossRows.length + " 条术语";
+    var glossChips = document.querySelectorAll(".gloss-chip");
+    glossChips.forEach(function(chip){
+      chip.addEventListener("click", function(){
+        glossChips.forEach(function(c){ c.classList.remove("active"); });
+        chip.classList.add("active");
+        glossInput.value = "";
+        var keys = chip.getAttribute("data-keys");
+        if(!keys){
+          glossRows.forEach(function(r){ r.style.display = ""; });
+          if(glossCount) glossCount.textContent = "共 " + glossRows.length + " 条术语";
+          return;
+        }
+        var parts2 = keys.toLowerCase().split("|");
+        var n = 0;
+        glossRows.forEach(function(r){
+          var txt = r.textContent.toLowerCase();
+          var hit = parts2.some(function(k){ return txt.indexOf(k) >= 0; });
+          r.style.display = hit ? "" : "none";
+          if(hit) n++;
+        });
+        if(glossCount) glossCount.textContent = "主题筛选：共 " + glossRows.length + " 条，匹配 " + n + " 条";
+      });
+    });
+    glossInput.addEventListener("input", function(){
+      glossChips.forEach(function(c){ c.classList.remove("active"); });
+    });
+  }
+})();
+</script>
+</body>
+</html>

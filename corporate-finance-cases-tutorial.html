@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>《公司金融：案例实践》详细教程 · 书单第 7 本</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --panel:#ffffff; --panel2:#edf1f5; --ink:#17222f; --muted:#55636f;
+    --line:#d3dce4; --navy:#1f3864; --navy2:#2f5597; --teal:#0d6e6e; --amber:#9a6a12;
+    --red:#a33327; --green:#2e6b34; --chip:#e3ebf5; --shadow:0 1px 3px rgba(23,34,47,.08);
+    --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f141b; --panel:#171f29; --panel2:#1e2835; --ink:#e6ecf2; --muted:#9fb0c0;
+      --line:#2c3a49; --navy:#7fa8e0; --navy2:#9dbfec; --teal:#4fc3c3; --amber:#e0aa4e;
+      --red:#e08a7d; --green:#8fce97; --chip:#22344a; --shadow:0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+    font-size:17px; line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px 64px;}
+  h1,h2,h3,h4{font-family:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;line-height:1.35;margin:0;}
+  p{margin:.55em 0;}
+  a{color:var(--navy2);}
+  /* ---------- header ---------- */
+  header.top{padding:34px 0 8px;}
+  .seriesline{font-size:15px;color:var(--muted);letter-spacing:.02em;}
+  .seriesline b{color:var(--teal);font-weight:700;}
+  h1.title{font-size:clamp(27px,5.4vw,42px);font-weight:700;margin:10px 0 4px;color:var(--ink);}
+  .subtitle{font-size:clamp(16px,3vw,20px);color:var(--navy);font-weight:600;}
+  .engtitle{font-size:15px;color:var(--muted);font-style:italic;margin-top:2px;}
+  .factgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0 6px;}
+  .fact{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;box-shadow:var(--shadow);}
+  .fact .k{font-size:13px;color:var(--muted);}
+  .fact .v{font-size:16.5px;font-weight:700;margin-top:1px;}
+  .fact .v small{font-weight:400;color:var(--muted);font-size:13.5px;}
+  .basis-note{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--muted);margin:14px 0 0;}
+  .basis-note b{color:var(--ink);}
+  /* ---------- contents (under title, non-sticky) ---------- */
+  nav.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px 10px;margin:22px 0 8px;box-shadow:var(--shadow);}
+  nav.toc h2{font-size:19px;margin-bottom:8px;color:var(--navy);}
+  nav.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:34px;}
+  nav.toc li{margin:0 0 7px;break-inside:avoid;}
+  nav.toc a{text-decoration:none;color:var(--ink);}
+  nav.toc a:hover{color:var(--navy2);text-decoration:underline;}
+  @media (max-width:640px){nav.toc ol{columns:1;}}
+  /* ---------- sections ---------- */
+  section{margin-top:44px;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:6px;margin-bottom:14px;}
+  .sec-no{font-size:15px;font-weight:700;color:var(--teal);white-space:nowrap;}
+  .sec-head h2{font-size:clamp(21px,4vw,27px);color:var(--ink);}
+  .sec-head .tag{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap;}
+  h3.sub{font-size:19px;color:var(--navy);margin:22px 0 6px;}
+  h4.sub{font-size:16.5px;margin:16px 0 4px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);margin:14px 0;}
+  .card.tight{padding:12px 18px;}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:720px){.cols{grid-template-columns:1fr;}}
+  .callout{border:1px solid var(--line);border-left:4px solid var(--teal);background:var(--panel);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0;}
+  .callout.warn{border-left-color:var(--amber);}
+  .callout.red{border-left-color:var(--red);}
+  .callout .ct{font-weight:700;color:var(--navy);}
+  ul,ol{margin:.4em 0 .8em;padding-left:1.35em;}
+  li{margin:.28em 0;}
+  .formula{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;font-size:16.5px;text-align:center;}
+  .formula .fname{text-align:left;font-size:13.5px;color:var(--muted);margin-bottom:4px;}
+  .formula b{color:var(--navy);}
+  .small{font-size:14.5px;color:var(--muted);}
+  .fig{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 8px;margin:14px 0;box-shadow:var(--shadow);}
+  .fig svg{width:100%;height:auto;display:block;}
+  .figcap{font-size:14px;color:var(--muted);text-align:center;padding:6px 4px 8px;}
+  /* tables: fixed 100% */
+  .tblwrap{overflow:hidden;border:1px solid var(--line);border-radius:10px;margin:12px 0;background:var(--panel);box-shadow:var(--shadow);}
+  table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15.5px;}
+  th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word;overflow-wrap:anywhere;text-align:left;}
+  th{background:var(--navy);color:#fff;font-weight:700;}
+  @media (prefers-color-scheme: dark){th{background:#22344a;color:var(--ink);}}
+  tr:last-child td{border-bottom:none;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  .chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:13.5px;margin:1px 2px;color:var(--ink);}
+  /* ---------- interactive ---------- */
+  .lab{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);margin:16px 0;}
+  .lab .labtitle{font-weight:700;color:var(--navy);font-size:17.5px;margin-bottom:4px;}
+  .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0;}
+  .ctl label{display:block;font-size:14px;color:var(--muted);margin-bottom:3px;}
+  .ctl input[type="number"],.ctl select{width:100%;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;}
+  .ctl input[type="range"]{width:100%;accent-color:var(--navy2);min-height:2.25rem;}
+  .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px;}
+  .ro{background:var(--panel2);border-radius:10px;padding:9px 13px;}
+  .ro .k{font-size:13px;color:var(--muted);}
+  .ro .v{font-size:20px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .ro .v.good{color:var(--green);} .ro .v.bad{color:var(--red);}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+  button.act{font:inherit;font-size:15px;padding:7px 16px;border-radius:999px;border:1px solid var(--navy2);background:var(--panel);color:var(--navy2);cursor:pointer;}
+  button.act[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);}
+  @media (prefers-color-scheme: dark){button.act[aria-pressed="true"]{background:#2f5597;color:#fff;}}
+  button.act:hover{filter:brightness(1.05);}
+  /* chapter browser */
+  .chparts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;}
+  .chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;}
+  .chbtn{font:inherit;font-size:14.5px;padding:8px 6px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer;text-align:center;line-height:1.4;}
+  .chbtn small{display:block;font-size:12.5px;color:var(--muted);}
+  .chbtn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .chbtn[aria-pressed="true"] small{color:#cdd9ea;}
+  .chdetail{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-top:12px;background:var(--panel2);}
+  .chdetail h4{margin:0 0 4px;font-size:17.5px;color:var(--navy);}
+  /* glossary */
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;}
+  @media (max-width:720px){.gloss{grid-template-columns:1fr;}}
+  .gitem{border-bottom:1px dashed var(--line);padding:9px 2px;}
+  .gitem .gt{font-weight:700;color:var(--navy);}
+  .gitem .gt span{color:var(--muted);font-weight:400;font-size:14px;}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding-top:16px;font-size:14.5px;color:var(--muted);}
+  .srcline{font-size:14.5px;}
+  .srcline li{margin:.35em 0;word-break:break-word;overflow-wrap:anywhere;}
+  .kbd{font-variant-numeric:tabular-nums;}
+  /* ===== vivid redo: motion, counters, stepper ===== */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:none;}
+  .statstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px;}
+  @media(max-width:640px){.statstrip{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--navy);color:#fff;border-radius:12px;padding:14px 10px;text-align:center;overflow:hidden;position:relative;}
+  .stat:nth-child(2){background:var(--teal);} .stat:nth-child(3){background:var(--navy2);} .stat:nth-child(4){background:#6b4e0e;}
+  .stat .num{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;}
+  .stat .lab2{font-size:13.5px;opacity:.92;margin-top:4px;}
+  .stat::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:60%;background:rgba(255,255,255,.14);border-radius:50%;animation:statwave 3.2s ease-in-out infinite alternate;}
+  @keyframes statwave{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+  .heroflow{display:flex;gap:6px;align-items:flex-end;height:74px;margin:14px 0 2px;padding:0 2px;}
+  .heroflow i{flex:1;border-radius:6px 6px 2px 2px;background:var(--navy2);transform-origin:bottom;animation:growbar 1s cubic-bezier(.2,.8,.2,1) both;}
+  .heroflow i:nth-child(3n){background:var(--teal);} .heroflow i:nth-child(4n){background:var(--amber);}
+  @keyframes growbar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .stepper{background:var(--panel);border:2px solid var(--navy);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:var(--shadow);}
+  .step-track{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:12px 0;}
+  .step-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--navy2));width:25%;transition:width .5s ease;}
+  .step-stage{min-height:118px;}
+  .step-stage h4{font-size:19px;color:var(--navy);margin:0 0 6px;}
+  .fig svg .drawpath{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 1.4s ease .15s;}
+  .reveal.in svg .drawpath,.fig.in svg .drawpath{stroke-dashoffset:0;}
+  .mini-ill{float:right;width:118px;margin:2px 0 8px 14px;}
+  @media(max-width:520px){.mini-ill{width:92px;}}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+    .heroflow i,.stat::after{animation:none!important;}
+    .fig svg .drawpath{stroke-dashoffset:0!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="seriesline">推荐选读书单 · 中级 · 第 <b>7 / 16</b> 本 · 详细教程</div>
+  <h1 class="title">《公司金融：金融工具、财务政策和估值方法的案例实践》</h1>
+  <div class="subtitle">第 2 版 · 机械工业出版社</div>
+  <div class="engtitle">Lessons in Corporate Finance: A Case Studies Approach to Financial Tools, Financial Policies, and Valuation, 2nd Edition (Wiley)</div>
+
+  <div class="factgrid">
+    <div class="fact"><div class="k">作者</div><div class="v">Paul Asquith <small>保罗·阿斯奎思</small></div><div class="v">Lawrence A. Weiss <small>劳伦斯·A·韦斯</small></div></div>
+    <div class="fact"><div class="k">作者身份（英文版作者简介）</div><div class="v">MIT Sloan 金融学教授 <small>Asquith</small></div><div class="v">Tufts 大学国际会计学教授 <small>Weiss</small></div></div>
+    <div class="fact"><div class="k">英文原版</div><div class="v">Wiley Finance 系列</div><div class="v">第 2 版 2019 年 <small>ISBN 9781119537830</small></div></div>
+    <div class="fact"><div class="k">中文版</div><div class="v">机械工业出版社</div><div class="v">初版 2018 · 第 2 版 2021 <small>据同济大学图书馆馆藏记录</small></div></div>
+    <div class="fact"><div class="k">全书结构</div><div class="v">23 章 · 三大篇</div><div class="v">10 组核心案例 <small>见 §2 全书地图</small></div></div>
+    <div class="fact"><div class="k">定位</div><div class="v">中级 · 案例驱动</div><div class="v">问答式（苏格拉底式）<small>教学法</small></div></div>
+  </div>
+
+  <div class="basis-note"><b>核实说明：</b>本页书目信息与完整目录，依据英文第 2 版出版方书目页（Wiley Finance，ISBN 9781119537830）与多家书目库所载第 2 版目录逐章核对；中文版年份依据同济大学图书馆馆藏记录（初版 2018 年、第 2 版 2021 年，机械工业出版社）。早期书目信息载中文版译者为鲍栋、刘寅龙，<b>第 2 版译者以版权页为准，本页不作断言</b>。教程正文为原创讲解：公式与理论是公司金融的通用知识，案例事实只取公开可核的历史事件，书中具体数字习题不照搬；凡属教学示意的计算模型，均在原地标注。</div>
+</header>
+
+<div class="statstrip" aria-label="全书规模速览">
+    <div class="stat"><div class="num"><span class="countup" data-to="23">0</span></div><div class="lab2">全书章节</div></div>
+    <div class="stat"><div class="num"><span class="countup" data-to="3">0</span> 大篇</div><div class="lab2">工具 · 政策 · 估值</div></div>
+    <div class="stat"><div class="num"><span class="countup" data-to="10">0</span> 组</div><div class="lab2">核心真实案例</div></div>
+    <div class="stat"><div class="num"><span class="countup" data-to="5">0</span> 个</div><div class="lab2">可动手计算器</div></div>
+  </div>
+  <div class="heroflow" aria-hidden="true"><i style="height:38%;animation-delay:.05s"></i><i style="height:55%;animation-delay:.15s"></i><i style="height:44%;animation-delay:.25s"></i><i style="height:72%;animation-delay:.35s"></i><i style="height:62%;animation-delay:.45s"></i><i style="height:88%;animation-delay:.55s"></i><i style="height:78%;animation-delay:.65s"></i><i style="height:100%;animation-delay:.75s"></i></div>
+  <p class="small" style="text-align:center;margin:0;">柱子在长高——这正是本书的主线：先看懂现金流如何生长，再决定钱从哪来、值多少钱。</p>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#s1">这本书为什么值得读：先问问题，再给工具</a></li>
+    <li><a href="#s2">全书地图：23 章 · 三大篇 · 案例浏览器</a></li>
+    <li><a href="#s3">第一篇 财务工具：比率、预测报表与现金周期（PIPES A/B/C）</a></li>
+    <li><a href="#s4">第二篇之一 资本结构理论：从 MM 到权衡（第 6、12 章）</a></li>
+    <li><a href="#s5">交互实验室 A：资本结构探索器——杠杆、WACC 与企业价值</a></li>
+    <li><a href="#s6">第二篇之二 财务政策案例：Marriott、AT&amp;T 与 MCI</a></li>
+    <li><a href="#s7">股利与回购：Apple 案例 + 交互实验室 B（分配方式对比）</a></li>
+    <li><a href="#s8">当事情出错：Massey 的教训与 Avaya 破产重组（第 13 章）</a></li>
+    <li><a href="#s9">第三篇 估值：时间价值、NPV 与 Sungreen 的 WACC</a></li>
+    <li><a href="#s10">交互实验室 C：WACC 计算器与 NPV 速算</a></li>
+    <li><a href="#s11">估值的细微差别：β 的杠杆化、终值与实物期权（第 17 章）</a></li>
+    <li><a href="#s12">LBO 与并购：Congoleum 与 Family Dollar 竞购战</a></li>
+    <li><a href="#s13">关键数字速查</a></li>
+    <li><a href="#s14">术语表</a></li>
+    <li><a href="#s15">附录：阅读路线与一手来源</a></li>
+  </ol>
+</nav>
+
+<!-- ================= §1 ================= -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-no">§1</span><h2>这本书为什么值得读：先问问题，再给工具</h2><span class="tag">导论 · 第 1 章</span></div>
+  <p>市面上大多数公司金融教材的写法是「先讲理论，再配习题」。Asquith 与 Weiss 反过来：<strong>每一章先把读者放进一位 CFO（首席财务官）的会议室</strong>——银行家在问要不要放贷、董事会在问要不要回购、竞购对手刚刚抬价——然后用一连串由浅入深的问答（出版方称之为苏格拉底式问答）逼出背后的工具。概念先行、数字跟上，是这本书在 CFI（Corporate Finance Institute）等机构的公司金融推荐书单中长期占有一席之地的原因。</p>
+  <p>书名里的三个词，正是全书的三根支柱，也是第 1 章给出的「公司金融全图」：</p>
+  <div class="fig" role="img" aria-label="公司金融全图：产品市场与资本市场之间，企业用金融工具做融资与投资决策，最终落到财务政策与估值">
+    <svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <rect x="20" y="90" width="180" height="110" rx="10" fill="#edf1f5" stroke="#1f3864" stroke-width="1.5"/>
+      <text x="110" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#1f3864">产品市场</text>
+      <text x="110" y="160" text-anchor="middle" font-size="14" fill="#55636f">卖什么 · 卖给谁</text>
+      <text x="110" y="182" text-anchor="middle" font-size="14" fill="#55636f">经营战略决定现金流</text>
+      <rect x="390" y="60" width="180" height="170" rx="10" fill="#1f3864"/>
+      <text x="480" y="102" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">企业 / CFO</text>
+      <text x="480" y="130" text-anchor="middle" font-size="14" fill="#cdd9ea">金融工具：比率 · 预测报表</text>
+      <text x="480" y="152" text-anchor="middle" font-size="14" fill="#cdd9ea">财务政策：融资 · 股利 · 杠杆</text>
+      <text x="480" y="174" text-anchor="middle" font-size="14" fill="#cdd9ea">估值：NPV · WACC · DCF</text>
+      <text x="480" y="204" text-anchor="middle" font-size="13" fill="#9dbfec">目标：让企业价值最大化</text>
+      <rect x="760" y="90" width="180" height="110" rx="10" fill="#edf1f5" stroke="#0d6e6e" stroke-width="1.5"/>
+      <text x="850" y="132" text-anchor="middle" font-size="19" font-weight="700" fill="#0d6e6e">资本市场</text>
+      <text x="850" y="160" text-anchor="middle" font-size="14" fill="#55636f">债主与股东出钱</text>
+      <text x="850" y="182" text-anchor="middle" font-size="14" fill="#55636f">并按风险定价</text>
+      <line x1="200" y1="128" x2="384" y2="118" stroke="#1f3864" stroke-width="2" marker-end="url(#ar1)"/>
+      <text x="292" y="106" text-anchor="middle" font-size="14" fill="#1f3864">投资决策：钱投向哪里</text>
+      <line x1="384" y1="176" x2="206" y2="168" stroke="#55636f" stroke-width="1.6" marker-end="url(#ar1)"/>
+      <text x="292" y="198" text-anchor="middle" font-size="14" fill="#55636f">经营现金流回来</text>
+      <line x1="576" y1="118" x2="754" y2="128" stroke="#0d6e6e" stroke-width="2" marker-end="url(#ar1)"/>
+      <text x="665" y="106" text-anchor="middle" font-size="14" fill="#0d6e6e">融资决策：钱从哪里来</text>
+      <line x1="754" y1="168" x2="576" y2="176" stroke="#55636f" stroke-width="1.6" marker-end="url(#ar1)"/>
+      <text x="665" y="198" text-anchor="middle" font-size="14" fill="#55636f">利息 · 股利 · 回购返还</text>
+      <text x="480" y="272" text-anchor="middle" font-size="14.5" fill="#55636f">第 1 章的核心命题：财务政策不能脱离产品市场战略单独决定——这是后面 Massey、MCI 两章反复验证的一课。</text>
+      <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#55636f"/></marker></defs>
+    </svg>
+    <div class="figcap">图 1 · 公司金融全图（据第 1 章「两个市场」框架原创绘制）：企业夹在产品市场与资本市场之间，三类工具一一对应三大篇。</div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h4 class="sub">第 2 版比第 1 版多了什么</h4>
+      <ul>
+        <li><strong>新增第 13 章</strong>「重组与破产：当事情出错时（Avaya Holdings）」——第 1 版没有这一章，第 2 版全书因此由 22 章增至 23 章，后半部分章节顺延一章。</li>
+        <li><strong>新增 2017 年美国《减税与就业法案》（TCJA）的内容</strong>：联邦企业所得税率由 35% 降至 21%，直接改变债务税盾价值与 WACC，第 2 版在资本结构与估值章节中相应更新。</li>
+        <li>PIPES 案例的预测年份滚动更新（预测报表推进到 2018–2019 年），Apple 章节补入「后来发生了什么」。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="sub">这本书的读法（作者在序言中的定位）</h4>
+      <ul>
+        <li>站在 <strong>CFO 的视角</strong>：企业如何取得资本、如何配置资本，是全书的叙事主线。</li>
+        <li>掌握<strong>五种基本估值方法及其子方法</strong>（见 §9、§11），而不是只会一种 DCF。</li>
+        <li>能把工具用到<strong>杠杆收购、私募股权融资与并购</strong>的执行层面（第三篇后半）。</li>
+        <li>适合已有会计与财务基础、想把「公式」升级为「决策」的读者——这也是它在选读书单中列为<strong>中级</strong>的原因。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout"><span class="ct">先说清一个常见误会：</span>这本《公司金融》与布雷利、迈尔斯的同名经典教材《公司金融》（Principles of Corporate Finance）不是同一本书。本书作者是 Asquith 与 Weiss，英文名为 <i>Lessons in Corporate Finance</i>，特色是案例问答体，不是百科全书式的理论汇编。选书、引用时请认准作者与副标题。</div>
+</section>
+
+<!-- ================= §2 ================= -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-no">§2</span><h2>全书地图：23 章 · 三大篇 · 案例浏览器</h2><span class="tag">完整目录（第 2 版核对）</span></div>
+  <p>全书目录如下（章题与案例对象据英文第 2 版目录逐章核对，中文为译题意译）。三大篇的逻辑是递进的：<strong>第一篇先学会「看懂一家公司」</strong>（财务健康与现金流管理，第 2–4 章），<strong>第二篇学「钱从哪来、怎么分」</strong>（融资与财务政策，第 5–13 章），<strong>第三篇学「值多少钱、怎么买下来」</strong>（投资与估值，第 14–23 章）。点任意章节，下方显示该章的案例、核心问题与工具。</p>
+  <div class="fig" role="img" aria-label="三大篇结构：第一篇财务工具第2至4章，第二篇融资与财务政策第5至13章，第三篇投资与估值第14至23章">
+    <svg viewBox="0 0 960 170" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <rect x="10" y="30" width="290" height="96" rx="10" fill="#edf1f5" stroke="#1f3864" stroke-width="1.5"/>
+      <text x="155" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#1f3864">第一篇 · 金融工具</text>
+      <text x="155" y="92" text-anchor="middle" font-size="14" fill="#55636f">第 2–4 章 · PIPES 三部曲</text>
+      <text x="155" y="112" text-anchor="middle" font-size="13.5" fill="#55636f">比率 · 预测报表 · 季节性</text>
+      <rect x="335" y="30" width="290" height="96" rx="10" fill="#edf1f5" stroke="#0d6e6e" stroke-width="1.5"/>
+      <text x="480" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#0d6e6e">第二篇 · 财务政策</text>
+      <text x="480" y="92" text-anchor="middle" font-size="14" fill="#55636f">第 5–13 章 · 资本结构 / 股利 / 破产</text>
+      <text x="480" y="112" text-anchor="middle" font-size="13.5" fill="#55636f">Massey · Marriott · AT&amp;T · MCI · Apple · Avaya</text>
+      <rect x="660" y="30" width="290" height="96" rx="10" fill="#edf1f5" stroke="#9a6a12" stroke-width="1.5"/>
+      <text x="805" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#9a6a12">第三篇 · 估值</text>
+      <text x="805" y="92" text-anchor="middle" font-size="14" fill="#55636f">第 14–23 章 · NPV / DCF / LBO / 并购</text>
+      <text x="805" y="112" text-anchor="middle" font-size="13.5" fill="#55636f">Sungreen · Congoleum · Dollar Stores</text>
+      <line x1="300" y1="78" x2="330" y2="78" stroke="#55636f" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="625" y1="78" x2="655" y2="78" stroke="#55636f" stroke-width="2" marker-end="url(#ar2)"/>
+      <text x="480" y="152" text-anchor="middle" font-size="14" fill="#55636f">第 1 章导论在三篇之前；第 23 章「复习」在三篇之后收束全书，并给出作者的 Rules to Live By（处世规则）。</text>
+      <defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#55636f"/></marker></defs>
+    </svg>
+    <div class="figcap">图 2 · 全书三大篇的递进关系：先诊断，再决策，后定价。</div>
+  </div>
+
+  <div class="lab" id="chbrowser">
+    <div class="labtitle">案例浏览器 · 点选章节查看详情</div>
+    <div class="small">第 1 章与第 23 章为导论与复习；其余各章几乎都锚定一家（组）真实公司。章号、章题、案例对象均按第 2 版目录；「核心问题」与「工具」为本教程的原创提炼。</div>
+    <div class="chparts" role="group" aria-label="按篇筛选">
+      <button type="button" class="act partbtn" data-part="all" aria-pressed="true">全部 23 章</button>
+      <button type="button" class="act partbtn" data-part="p0" aria-pressed="false">导论与复习</button>
+      <button type="button" class="act partbtn" data-part="p1" aria-pressed="false">第一篇 · 工具</button>
+      <button type="button" class="act partbtn" data-part="p2" aria-pressed="false">第二篇 · 政策</button>
+      <button type="button" class="act partbtn" data-part="p3" aria-pressed="false">第三篇 · 估值</button>
+    </div>
+    <div class="chgrid" id="chgrid"></div>
+    <div class="chdetail" id="chdetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= §3 ================= -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-no">§3</span><h2>第一篇 财务工具：比率、预测报表与现金周期</h2><span class="tag">第 2–4 章 · PIPES-A / B / C</span></div>
+  <p>第一篇只用一家公司：<strong>PIPES</strong>，一家虚构化处理的管道类企业（案例公司名按原书）。三章是一条完整的信贷决策链——银行家要决定是否给 PIPES 放贷，于是先体检（A）、再预测（B）、最后发现年度报表掩盖了季节性真相（C）。作者借银行家的嘴点题：<em>「与银行家的谈话就像一场求职面试」</em>——你要在数字里证明自己值得信任。</p>
+  <h3 class="sub">3.1 体检：资金来源与运用 + 比率分析（第 2 章）</h3>
+  <p>体检的第一步不是算比率，而是看<strong>资金来源与运用表（Sources and Uses of Funds）</strong>：过去一段时间，钱从哪来（利润、折旧、借款、股东投入），又用到哪去（扩产、存货、分红、还债）。这张表把利润表与资产负债表缝在一起，回答一个比率回答不了的问题——<strong>这家公司是在「造血」还是在「失血」</strong>。在此基础上再算四类比率：</p>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:18%"><col style="width:41%"><col style="width:41%"></colgroup>
+    <thead><tr><th>比率家族</th><th>代表指标（公式）</th><th>银行家真正想知道的</th></tr></thead>
+    <tbody>
+      <tr><td><strong>盈利能力</strong></td><td>毛利率、营业利润率、ROA、ROE</td><td>产品市场里有没有真实的赚钱能力，还是靠财务杠杆撑出来的 ROE？</td></tr>
+      <tr><td><strong>流动性</strong></td><td>流动比率、速动比率</td><td>短期内能不能把资产变成现金还账？存货是不是「死钱」？</td></tr>
+      <tr><td><strong>杠杆</strong></td><td>负债/权益、利息保障倍数（EBIT ÷ 利息）</td><td>经营稍有波动，利息还付不付得起？</td></tr>
+      <tr><td><strong>效率</strong></td><td>存货周转、应收周转、应付周转</td><td>钱被客户和仓库占用了多久？——直接通向现金周期。</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">3.2 现金周期：利润 ≠ 现金</h3>
+  <p>第 2 章的落点是<strong>现金周期（Cash Cycle，又称现金转换周期 CCC）</strong>：从付钱买原料，到收回货款，中间被占用的天数。它解释了为什么一家「盈利」的公司会断粮——利润记在账上，现金却锁在存货和应收账款里。</p>
+  <div class="formula"><div class="fname">现金转换周期（Cash Conversion Cycle）</div>
+    <b>CCC = DIO + DSO − DPO</b>　存货周转天数 ＋ 应收账款回收天数 − 应付账款付款天数
+  </div>
+  <div class="lab">
+    <div class="labtitle">交互实验室 · 现金周期试算</div>
+    <div class="small">拖动三个天数，看现金周期与被占用资金如何变化。占用资金按「年销售额 3,600 万元、日均销售 10 万元」示意估算（教学示意，非书中数据）。</div>
+    <div class="controls">
+      <div class="ctl"><label for="dio">存货周转天数 DIO（天）· <span id="dioV" class="kbd">60</span></label><input type="range" id="dio" min="0" max="180" step="1" value="60"></div>
+      <div class="ctl"><label for="dso">应收回收天数 DSO（天）· <span id="dsoV" class="kbd">45</span></label><input type="range" id="dso" min="0" max="150" step="1" value="45"></div>
+      <div class="ctl"><label for="dpo">应付付款天数 DPO（天）· <span id="dpoV" class="kbd">30</span></label><input type="range" id="dpo" min="0" max="150" step="1" value="30"></div>
+    </div>
+    <div class="fig" style="margin:8px 0 0;box-shadow:none;">
+      <svg id="cccSvg" viewBox="0 0 960 120" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif" role="img" aria-label="现金周期条形图">
+        <text x="8" y="26" font-size="14" fill="#55636f">付现买原料</text>
+        <rect id="barDio" x="8" y="36" width="300" height="22" fill="#1f3864"/>
+        <text x="8" y="52" font-size="13" fill="#ffffff" id="barDioT"></text>
+        <rect id="barDso" x="308" y="36" width="225" height="22" fill="#2f5597"/>
+        <text x="308" y="52" font-size="13" fill="#ffffff" id="barDsoT"></text>
+        <rect id="barDpo" x="8" y="76" width="150" height="16" fill="#0d6e6e"/>
+        <text x="8" y="89" font-size="12.5" fill="#ffffff" id="barDpoT"></text>
+        <text x="560" y="52" font-size="14" fill="#55636f" id="cccNote"></text>
+      </svg>
+      <div class="figcap">图 3 · 现金周期构成：供应商信用（DPO）替你垫付了一段，剩下的缺口要靠自有资金或银行贷款填。</div>
+    </div>
+    <div class="readout">
+      <div class="ro"><div class="k">现金周期 CCC</div><div class="v" id="cccOut">75 天</div></div>
+      <div class="ro"><div class="k">被占用的营运资金（示意）</div><div class="v" id="wcOut">750 万元</div></div>
+      <div class="ro"><div class="k">若 CCC 缩短 10 天可释放</div><div class="v" id="freeOut">100 万元</div></div>
+    </div>
+  </div>
+  <h3 class="sub">3.3 预测报表与「循环关系」（第 3 章）</h3>
+  <p>体检过后是预测：<strong>预测财务报表（Pro Forma Forecasts）</strong>把销售假设一路推到三张报表。初学者最容易在这里卡住的是<strong>循环关系（Circular Relationships）</strong>：借款多少取决于现金缺口，利息多少取决于借款，净利润又取决于利息——公式互相咬尾，电子表格里表现为循环引用。处理办法是先用「插头数」（plug，通常是短期借款或现金）让资产负债表配平，再迭代求解。第 3 章附录还专门提醒：<strong>会计 ≠ 经济现实</strong>——折旧不是现金流出，利润也不是现金，做估值时必须把会计数字翻译回现金流（这正是第三篇的主题）。</p>
+  <h3 class="sub">3.4 季节性：年度报表会撒谎（第 4 章）</h3>
+  <p>第 4 章把预测拆到<strong>月度</strong>：同一家公司，12 月的资产负债表可能岁月静好，7 月却因备货旺季资金链紧绷。<strong>用年末时点数算比率，会系统性地错过峰值融资需求</strong>——这是给所有用「年报比率」做信贷与估值的人的一记警告：先问一句，这家公司的生意有季节性吗？峰值月份需要多少钱？</p>
+  <div class="fig" role="img" aria-label="季节性示意：年度平均融资需求远低于旺季峰值">
+    <svg viewBox="0 0 960 240" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <line x1="70" y1="200" x2="920" y2="200" stroke="#55636f" stroke-width="1.4"/>
+      <line x1="70" y1="200" x2="70" y2="24" stroke="#55636f" stroke-width="1.4"/>
+      <polyline points="70,168 140,160 210,146 280,120 350,88 420,58 490,44 560,66 630,104 700,138 770,158 840,168 910,172" fill="none" stroke="#1f3864" stroke-width="2.6"/>
+      <line x1="70" y1="128" x2="920" y2="128" stroke="#a33327" stroke-width="1.8" stroke-dasharray="7 5"/>
+      <text x="922" y="122" text-anchor="end" font-size="14" fill="#a33327">按年度报表核定的授信额度</text>
+      <circle cx="490" cy="44" r="5" fill="#a33327"/>
+      <text x="490" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#a33327">旺季峰值需求：额度不够用</text>
+      <text x="140" y="222" font-size="13.5" fill="#55636f">1月</text><text x="480" y="222" font-size="13.5" fill="#55636f">6–7月（备货旺季）</text><text x="880" y="222" font-size="13.5" fill="#55636f">12月</text>
+      <text x="76" y="40" font-size="13.5" fill="#55636f">融资需求</text>
+    </svg>
+    <div class="figcap">图 4 · 季节性与融资缺口（原创示意曲线，非书中数据）：年末时点「看起来不缺钱」，不等于年内不缺钱。</div>
+  </div>
+  <div class="callout"><span class="ct">第一篇带走的三句话：</span>①先看资金来源与运用，再看比率；②利润是观点，现金是事实，现金周期决定要借多少钱；③任何比率先问「是哪个时点的」——季节性会让年度数字失真。</div>
+</section>
+
+<!-- ================= §4 ================= -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-no">§4</span><h2>第二篇之一 资本结构理论：从 MM 到权衡</h2><span class="tag">第 6、12 章 · 理论骨架</span></div>
+  <p>第二篇先立理论，再上案例。第 6 章是「入门版」，第 12 章在读者见过 Marriott、AT&amp;T、MCI、Apple 的真实决策后「续讲」同一套理论——这种先直觉、后深化的螺旋结构，是本书最用心的编排。理论主线只有一条：<strong>负债到底能不能创造价值？</strong></p>
+  <div class="fig" role="img" aria-label="资本结构理论演进：MM无关论、含税MM、权衡理论、优序与代理信息理论">
+    <svg viewBox="0 0 960 250" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <line x1="40" y1="70" x2="920" y2="70" stroke="#55636f" stroke-width="2" marker-end="url(#ar3)"/>
+      <circle cx="90" cy="70" r="7" fill="#1f3864"/><circle cx="350" cy="70" r="7" fill="#2f5597"/><circle cx="610" cy="70" r="7" fill="#0d6e6e"/><circle cx="860" cy="70" r="7" fill="#9a6a12"/>
+      <text x="90" y="46" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f3864">MM 无关论（1958）</text>
+      <text x="90" y="98" text-anchor="middle" font-size="13.5" fill="#55636f">无税、无摩擦时</text>
+      <text x="90" y="118" text-anchor="middle" font-size="13.5" fill="#55636f">价值与杠杆无关：饼的大小</text>
+      <text x="90" y="138" text-anchor="middle" font-size="13.5" fill="#55636f">不取决于怎么切</text>
+      <text x="350" y="46" text-anchor="middle" font-size="15.5" font-weight="700" fill="#2f5597">含税 MM（1963）</text>
+      <text x="350" y="98" text-anchor="middle" font-size="13.5" fill="#55636f">利息可抵税 → 税盾</text>
+      <text x="350" y="118" text-anchor="middle" font-size="13.5" fill="#55636f">V(L) = V(U) + T×D</text>
+      <text x="350" y="138" text-anchor="middle" font-size="13.5" fill="#55636f">极端结论：全负债最优？</text>
+      <text x="610" y="46" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0d6e6e">权衡理论</text>
+      <text x="610" y="98" text-anchor="middle" font-size="13.5" fill="#55636f">税盾收益 vs 财务困境成本</text>
+      <text x="610" y="118" text-anchor="middle" font-size="13.5" fill="#55636f">存在内部最优点</text>
+      <text x="610" y="138" text-anchor="middle" font-size="13.5" fill="#55636f">WACC 呈 U 形（见 §5）</text>
+      <text x="860" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#9a6a12">信息与代理（第 12 章）</text>
+      <text x="860" y="98" text-anchor="middle" font-size="13.5" fill="#55636f">信息不对称 → 优序融资</text>
+      <text x="860" y="118" text-anchor="middle" font-size="13.5" fill="#55636f">代理成本 → 杠杆有纪律作用</text>
+      <text x="860" y="138" text-anchor="middle" font-size="13.5" fill="#55636f">也可能诱发风险转嫁</text>
+      <text x="480" y="196" text-anchor="middle" font-size="14.5" fill="#55636f">作者的立场（第 12 章「综合方法」）：不要背结论，要按「先算需要多少钱，再谈结构」的顺序逐层叠加摩擦。</text>
+      <text x="480" y="222" text-anchor="middle" font-size="14" fill="#55636f">TCJA 之后联邦税率 21%：每一元利息的税盾从 0.35 元降到 0.21 元——第 2 版据此重估了「最优杠杆」。</text>
+      <defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#55636f"/></marker></defs>
+    </svg>
+    <div class="figcap">图 5 · 资本结构理论的四级台阶：第 6 章走完前三级，第 12 章补上第四级。</div>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h4 class="sub">MM 的两个命题（无税版）</h4>
+      <ul>
+        <li><strong>命题 I：</strong>V<sub>L</sub> = V<sub>U</sub>。杠杆企业的价值等于无杠杆企业——融资方式不改变经营现金流，就不改变价值。</li>
+        <li><strong>命题 II：</strong>r<sub>E</sub> = r<sub>A</sub> + (D/E)(r<sub>A</sub> − r<sub>D</sub>)。杠杆抬高股东的风险与要求回报，所以权益成本随杠杆上升，正好抵消「便宜债务」的比例上升，WACC 不变。</li>
+        <li>MM 的价值不在结论，而在<strong>方法</strong>：它逼你说清「价值变化到底来自哪一项摩擦」——税、困境、信息还是代理。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="sub">第 12 章补上的三块摩擦</h4>
+      <ul>
+        <li><strong>财务困境成本：</strong>不只是破产的法律费用，更是客户流失、供应商收紧信用、被迫贱卖资产的间接损失——困境「预期成本」= 发生概率 × 损失额。</li>
+        <li><strong>信息不对称与优序融资：</strong>管理层比市场更懂公司，发行股票常被解读为「高估信号」，于是企业融资顺序是：内部资金 → 债务 → 股票。</li>
+        <li><strong>代理成本：</strong>杠杆能约束管理层乱花自由现金流（纪律作用），但也可能诱使股东偏好高风险项目（风险转嫁）或放弃正 NPV 项目（投资不足）。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="formula"><div class="fname">含税 MM 命题 I 与税盾</div>
+    <b>V<sub>L</sub> = V<sub>U</sub> + T<sub>c</sub> × D</b>　（债务永久维持、利息全额抵税时）　·　税率 35% → 21%，同样 1 亿元债务的税盾价值从约 3,500 万元降到约 2,100 万元
+  </div>
+</section>
+
+<!-- ================= §5 ================= -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-no">§5</span><h2>交互实验室 A：资本结构探索器</h2><span class="tag">权衡理论 · 教学模型</span></div>
+  <p>把权衡理论变成可拖动的曲线。下方模型是一个<strong>透明标注的教学示意模型</strong>（非书中数据）：无杠杆权益成本 10%；债务成本随杠杆上升（信用恶化）；税盾按所选税率计算；困境成本随杠杆非线性上升。看三件事：WACC 的 U 形谷底在哪、税率从 35% 降到 21% 后谷底如何左移、企业价值峰值如何随之下降。</p>
+  <div class="lab">
+    <div class="labtitle">杠杆、WACC 与企业价值</div>
+    <div class="controls">
+      <div class="ctl"><label for="lev">债务占企业价值比例 D/V（%）· <span id="levV" class="kbd">30</span></label><input type="range" id="lev" min="0" max="85" step="1" value="30"></div>
+      <div class="ctl"><label for="taxrate">企业所得税率（TCJA 前后对比）</label>
+        <select id="taxrate"><option value="0.35">35%（TCJA 之前）</option><option value="0.21" selected>21%（TCJA 之后 · 现行）</option><option value="0">0%（MM 无税世界）</option></select></div>
+    </div>
+    <div class="fig" style="margin:6px 0 0;box-shadow:none;">
+      <svg id="csSvg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif" role="img" aria-label="WACC随杠杆呈U形、企业价值呈倒U形的曲线图">
+        <line x1="70" y1="252" x2="920" y2="252" stroke="#55636f" stroke-width="1.4"/>
+        <line x1="70" y1="252" x2="70" y2="20" stroke="#55636f" stroke-width="1.4"/>
+        <text x="500" y="282" text-anchor="middle" font-size="14" fill="#55636f">债务比例 D/V（%）→</text>
+        <text x="74" y="16" font-size="13" fill="#55636f">纵轴：WACC（%）与企业价值指数（同一刻度映射）</text>
+        <path id="waccPath" fill="none" stroke="#1f3864" stroke-width="2.6"/>
+        <path id="valPath" fill="none" stroke="#0d6e6e" stroke-width="2.6" stroke-dasharray="6 4"/>
+        <circle id="waccDot" r="6" fill="#1f3864"/>
+        <circle id="valDot" r="6" fill="#0d6e6e"/>
+        <text id="optNote" x="500" y="42" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f3864"></text>
+        <text x="716" y="66" font-size="14" fill="#1f3864">— WACC（U 形）</text>
+        <text x="716" y="90" font-size="14" fill="#0d6e6e">- - 企业价值（倒 U 形）</text>
+      </svg>
+      <div class="figcap">图 6 · 权衡理论的图形语言：WACC 最低点 ≈ 企业价值最高点，两者是同一枚硬币的两面。</div>
+    </div>
+    <div class="readout">
+      <div class="ro"><div class="k">当前杠杆 D/V</div><div class="v" id="csLev">30%</div></div>
+      <div class="ro"><div class="k">示意 WACC</div><div class="v" id="csWacc">—</div></div>
+      <div class="ro"><div class="k">企业价值指数（无杠杆 = 100）</div><div class="v" id="csVal">—</div></div>
+      <div class="ro"><div class="k">模型最优杠杆（WACC 最低）</div><div class="v" id="csOpt">—</div></div>
+    </div>
+    <p class="small">模型设定（示意）：r<sub>D</sub> = 3.5% + 9%×(D/V)<sup>3</sup>；权益成本按含税 MM 命题 II 由无杠杆成本 10% 推出；WACC 再加上「预期困境成本率」——杠杆超过 40% 后按超出部分的平方加速上升；企业价值指数按现金流不变时价值与 WACC 成反比换算（= 100 × 10% ÷ WACC）。真实企业的谷底位置取决于现金流稳定性、资产可抵押性与成长性——这正是第 7 章 Marriott 案例要逐项核对的清单。</p>
+  </div>
+</section>
+
+<!-- ================= §6 ================= -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-no">§6</span><h2>第二篇之二 财务政策案例：Marriott、AT&amp;T 与 MCI</h2><span class="tag">第 7–10 章</span></div>
+  <p>理论之后是四家公司、四种「把结构当战略」的打法。这一组章节的共同点是：<strong>财务政策从来不是财务部的内部事务，它直接改写产品市场的竞争格局。</strong></p>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:16%"><col style="width:26%"><col style="width:29%"><col style="width:29%"></colgroup>
+    <thead><tr><th>章节</th><th>案例与情境</th><th>核心决策</th><th>带走的原理</th></tr></thead>
+    <tbody>
+      <tr><td><strong>第 7 章</strong><br>资本结构决策</td><td><strong>Marriott 万豪</strong>与财务负责人 Gary Wilson：酒店业现金流稳定、重资产，账上却有大量闲置举债能力与富余现金流</td><td>把目标杠杆定在哪里？富余现金怎么办——分红、回购还是继续扩张？</td><td>现实中企业用「利息保障倍数」等可操作指标锚定评级与杠杆；可持续增长率划定了「不靠外部融资能长多快」的边界</td></tr>
+      <tr><td><strong>第 8 章</strong><br>投资决策</td><td>仍是 <strong>Marriott</strong>：决定回购自家股票</td><td>回购的「正确价格」是多少？公开市场回购、要约收购还是荷兰式拍卖？贷款契约（covenants）允许吗？</td><td>回购本身不创造价值，<strong>以低于内在价值的价格回购</strong>才把价值从卖方股东转移给留守股东；契约条款是决策的硬约束</td></tr>
+      <tr><td><strong>第 9 章</strong><br>财务政策决策</td><td><strong>AT&amp;T</strong> 1984 年拆分前后的对照：垄断时代的「老 AT&amp;T」与竞争时代的「新 AT&amp;T」</td><td>同一家公司，管制环境一变，股利、杠杆、融资方式为何要全盘改写？</td><td>MM 在现实中的用法：先问「哪一项摩擦变了」。受管制的稳定现金流撑得起高杠杆与高分红；竞争与技术风险上升后，政策必须保守化</td></tr>
+      <tr><td><strong>第 10 章</strong><br>经营战略 × 财务政策</td><td><strong>MCI</strong>：挑战 AT&amp;T 的长途电信新贵，靠激进融资抢建网络</td><td>用可转换优先股、可转换债券还是租赁来为高增长融资？</td><td>经营战略（高风险、高增长）决定融资工具：可转债把「期权」卖给投资者，换取当期低票息——成长型企业是在用未来股权为今天打折</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig" role="img" aria-label="可持续增长率逻辑：留存收益再投资决定内生增长上限">
+    <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <rect x="30" y="55" width="200" height="70" rx="10" fill="#edf1f5" stroke="#1f3864" stroke-width="1.5"/>
+      <text x="130" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#1f3864">净利润</text>
+      <text x="130" y="108" text-anchor="middle" font-size="13.5" fill="#55636f">ROE × 期初权益</text>
+      <rect x="300" y="55" width="200" height="70" rx="10" fill="#edf1f5" stroke="#0d6e6e" stroke-width="1.5"/>
+      <text x="400" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#0d6e6e">留存部分 (1 − 派息率)</text>
+      <text x="400" y="108" text-anchor="middle" font-size="13.5" fill="#55636f">分红越多，留存越少</text>
+      <rect x="570" y="55" width="170" height="70" rx="10" fill="#edf1f5" stroke="#9a6a12" stroke-width="1.5"/>
+      <text x="655" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#9a6a12">权益内生增长</text>
+      <text x="655" y="108" text-anchor="middle" font-size="13.5" fill="#55636f">g = ROE × (1 − 派息率)</text>
+      <rect x="800" y="55" width="140" height="70" rx="10" fill="#1f3864"/>
+      <text x="870" y="84" text-anchor="middle" font-size="15.5" font-weight="700" fill="#ffffff">长得更快？</text>
+      <text x="870" y="108" text-anchor="middle" font-size="13" fill="#cdd9ea">只能：发新股 / 加杠杆 / 提 ROE</text>
+      <line x1="230" y1="90" x2="294" y2="90" stroke="#55636f" stroke-width="2" marker-end="url(#ar4)"/>
+      <line x1="500" y1="90" x2="564" y2="90" stroke="#55636f" stroke-width="2" marker-end="url(#ar4)"/>
+      <line x1="740" y1="90" x2="794" y2="90" stroke="#55636f" stroke-width="2" marker-end="url(#ar4)"/>
+      <text x="480" y="162" text-anchor="middle" font-size="14" fill="#55636f">可持续增长率（Sustainable Growth Rate）：第 5 章 Massey 与第 7 章 Marriott 共同的分析锚——增长、股利、杠杆三者只能选二，第三个被算出来。</text>
+      <defs><marker id="ar4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#55636f"/></marker></defs>
+    </svg>
+    <div class="figcap">图 7 · 可持续增长率的恒等逻辑：它把股利政策与资本结构第一次绑在同一张表上。</div>
+  </div>
+  <div class="callout warn"><span class="ct">读案例时盯住一个细节：</span>第 7–8 章的 Gary Wilson 后来主导了万豪 1992–1993 年拆分为 Marriott International（轻资产品牌运营）与 Host Marriott（持有物业）的真实交易——书中讨论的「资产结构与融资能力匹配」正是这场拆分的思想预演。案例不是故事会，是真实大交易的沙盘。</div>
+</section>
+
+<!-- ================= §7 ================= -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-no">§7</span><h2>股利与回购：Apple 案例</h2><span class="tag">第 11 章 · 分配政策</span></div>
+  <svg class="mini-ill" viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="现金分红与回购两条路径示意"><rect x="6" y="34" width="34" height="24" rx="5" fill="#1f3864"/><text x="23" y="50" text-anchor="middle" font-size="11" fill="#fff">现金</text><path d="M40 40 H78" stroke="#0d6e6e" stroke-width="2.5" marker-end="url(#ar1)"/><path d="M40 54 H78" stroke="#9a6a12" stroke-width="2.5" marker-end="url(#ar1)"/><text x="84" y="44" font-size="11" fill="#0d6e6e">股利</text><text x="84" y="58" font-size="11" fill="#9a6a12">回购</text><text x="60" y="82" text-anchor="middle" font-size="10" fill="#55636f">同一笔钱，两条路</text></svg>
+  <p>第 11 章先讲理论：股利无关论（MM 的股利版）、税收与客户群效应、信号理论，再落到全书最有名的案例——<strong>Apple 该不该分红？</strong>2012 年前后的 Apple 手握巨额现金、盈利能力惊人，却自 1995 年以来从未分红。书中把赞成与反对两边的账算给读者看：现金闲置的代理成本与「现金陷阱」（海外现金汇回的税务成本，当时美国税制下汇回需补税）对信号效应与股东构成。第 2 版补记了结局：<strong>Apple 于 2012 年宣布恢复季度股利（每股 2.65 美元，2014 年 7 拆 1 之前）并推出 100 亿美元回购计划</strong>，此后逐年加码，成为全球最大的资本返还者之一。</p>
+  <div class="lab">
+    <div class="labtitle">交互实验室 B · 同样一笔钱：发股利 vs 回购股票</div>
+    <div class="small">输入一家示意公司的数字，对比两种返还方式对每股指标的影响。理论基准是 MM：无摩擦时两者等价、股东总财富不变；差异全部来自税、信号与价格——拖完数字后读下方判读（教学示意模型）。</div>
+    <div class="controls">
+      <div class="ctl"><label for="dvCash">拟返还现金（亿元）</label><input type="number" id="dvCash" value="100" min="1" step="1"></div>
+      <div class="ctl"><label for="dvShares">在外股数（亿股）</label><input type="number" id="dvShares" value="50" min="1" step="1"></div>
+      <div class="ctl"><label for="dvPrice">当前股价（元）</label><input type="number" id="dvPrice" value="40" min="1" step="1"></div>
+      <div class="ctl"><label for="dvEarn">年净利润（亿元）</label><input type="number" id="dvEarn" value="160" min="1" step="1"></div>
+    </div>
+    <div class="tblwrap"><table>
+      <colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+      <thead><tr><th>指标</th><th>方案一：现金股利</th><th>方案二：回购注销</th></tr></thead>
+      <tbody>
+        <tr><td>每位股东当期所得 / 股数变化</td><td id="dvA1">—</td><td id="dvB1">—</td></tr>
+        <tr><td>返还后股数</td><td id="dvA2">—</td><td id="dvB2">—</td></tr>
+        <tr><td>返还后 EPS（元）</td><td id="dvA3">—</td><td id="dvB3">—</td></tr>
+        <tr><td>除权/回购后理论股价（元，MM 基准）</td><td id="dvA4">—</td><td id="dvB4">—</td></tr>
+        <tr><td>持股 1,000 股股东的总财富（元）</td><td id="dvA5">—</td><td id="dvB5">—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" id="dvNote"></p>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h4 class="sub">为什么现实中两者并不等价</h4>
+      <ul>
+        <li><strong>税：</strong>股利当年纳税；回购只有卖出者实现资本利得，未卖者递延——且可选择卖与不卖。</li>
+        <li><strong>信号：</strong>启动/提高股利是「经常性承诺」，削减股利会被市场重罚；回购授权更灵活，信号含金量较低但也不易反悔。</li>
+        <li><strong>价格：</strong>高于内在价值回购，是留守股东补贴退出股东；低于内在价值回购则相反（呼应第 8 章 Marriott）。</li>
+        <li><strong>灵活性：</strong>股利一旦形成惯例便成刚性支出；回购可随现金流年份调节——成长型公司因此偏爱回购。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 class="sub">Apple 案例的判读框架</h4>
+      <ul>
+        <li>先算<strong>「多少现金是多余的」</strong>：经营缓冲 + 战略储备之外的部分，才是可以返还的钱。</li>
+        <li>再算<strong>现金在哪里</strong>：海外现金在当时税制下汇回成本高昂，Apple 后来改用发债来支撑回购——资产负债表两边同时做文章。</li>
+        <li>最后看<strong>股东构成</strong>：机构投资者的股利客户群、指数基金的准入（股利因素）都会反过来塑造政策。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §8 ================= -->
+<section id="s8">
+  <div class="sec-head"><span class="sec-no">§8</span><h2>当事情出错：Massey 的教训与 Avaya 破产重组</h2><span class="tag">第 5、13 章</span></div>
+  <p>第二篇的首尾两章是一组对照：<strong>第 5 章 Massey Ferguson 讲「融资为什么重要」——讲的是预防；第 13 章 Avaya 讲「破产如何收场」——讲的是补救。</strong></p>
+  <h3 class="sub">8.1 Massey Ferguson：增长吃掉现金流的经典病例（第 5 章）</h3>
+  <p>Massey Ferguson 是当时的全球农机巨头之一。1970 年代它在产品市场并无致命失误，却因<strong>高增长 + 高杠杆 + 跨国政治风险（多国建厂）</strong>的组合，在利率飙升时陷入流动性危机，1980 年代初濒临破产、被迫大规模重组。作者要读者算清两笔账：其一是<strong>可持续增长率</strong>——实际增长长期超过内生增长上限，缺口必然靠债务填，杠杆被增长「自动」推高；其二是<strong>融资结构与经营风险的匹配</strong>——用短期与浮动利率债务去支撑长周期、跨币种的经营资产，等于把利率与汇率风险全揽上身。竞争对手（如 John Deere 等）的对照进一步说明：同一行业里，财务保守者在危机年份活了下来。</p>
+  <h3 class="sub">8.2 Avaya 与破产经济学（第 13 章 · 第 2 版新增）</h3>
+  <p>Avaya 是企业通信设备商，源于朗讯/AT&amp;T 体系，2007 年被私募股权杠杆收购后长期背负重债，<strong>2017 年 1 月申请美国破产法第 11 章保护，2017 年 12 月完成重组、脱离破产保护</strong>，大幅削减债务后以新资本结构重新上市运营。第 13 章借它讲清破产的三条经济学原则：</p>
+  <ul>
+    <li><strong>破产制度的核心功能是拯救「值得活」的企业：</strong>区分「经营失败」（资产应清算转移）与「只是资本结构失败」（经营现金流为正、只是债太重）——后者应通过第 11 章重组存续。</li>
+    <li><strong>何时申请：</strong>太晚申请，价值在债权人挤兑与客户流失中耗散；太早申请，又可能被用作逃避正当债务的筹码。判断锚是「持续经营价值 vs 清算价值」的比较。</li>
+    <li><strong>债权人协调问题（附录 13A）：</strong>分散的债权人各自最优的选择加总成集体灾难（都抢先抽贷 → 挤兑式清算），破产法用自动冻结（automatic stay）与多数决重组计划来破解这一协调困境。</li>
+    <li><strong>保全价值：</strong>重组期间维持经营、关键供应商与客户关系的安排（DIP 融资等），决定了「饼」在谈判桌上还剩多少可分。</li>
+  </ul>
+  <div class="fig" role="img" aria-label="困境决策树：持续经营价值大于清算价值时重组，否则清算">
+    <svg viewBox="0 0 960 230" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <rect x="360" y="14" width="240" height="48" rx="9" fill="#1f3864"/>
+      <text x="480" y="44" text-anchor="middle" font-size="16.5" font-weight="700" fill="#ffffff">企业陷入财务困境</text>
+      <line x1="480" y1="62" x2="480" y2="86" stroke="#55636f" stroke-width="2"/>
+      <rect x="330" y="86" width="300" height="46" rx="9" fill="#edf1f5" stroke="#1f3864" stroke-width="1.4"/>
+      <text x="480" y="106" text-anchor="middle" font-size="15.5" fill="#17222f">持续经营价值 ＞ 清算价值？</text>
+      <text x="480" y="124" text-anchor="middle" font-size="13" fill="#55636f">这是唯一要先回答的问题</text>
+      <line x1="330" y1="109" x2="200" y2="109" stroke="#55636f" stroke-width="2"/><line x1="200" y1="109" x2="200" y2="146" stroke="#55636f" stroke-width="2" marker-end="url(#ar5)"/>
+      <line x1="630" y1="109" x2="760" y2="109" stroke="#55636f" stroke-width="2"/><line x1="760" y1="109" x2="760" y2="146" stroke="#55636f" stroke-width="2" marker-end="url(#ar5)"/>
+      <text x="252" y="102" font-size="14" fill="#0d6e6e" font-weight="700">是 → 重组</text>
+      <text x="660" y="102" font-size="14" fill="#a33327" font-weight="700">否 → 清算</text>
+      <rect x="60" y="150" width="280" height="58" rx="9" fill="#edf1f5" stroke="#0d6e6e" stroke-width="1.5"/>
+      <text x="200" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#0d6e6e">第 11 章重组（Avaya 路径）</text>
+      <text x="200" y="196" text-anchor="middle" font-size="13" fill="#55636f">债转股 / 削债 · 经营存续 · 价值留给各方重谈</text>
+      <rect x="620" y="150" width="280" height="58" rx="9" fill="#edf1f5" stroke="#a33327" stroke-width="1.5"/>
+      <text x="760" y="174" text-anchor="middle" font-size="15" font-weight="700" fill="#a33327">第 7 章清算</text>
+      <text x="760" y="196" text-anchor="middle" font-size="13" fill="#55636f">资产出售 · 按绝对优先顺序分配回收款</text>
+      <defs><marker id="ar5" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#55636f"/></marker></defs>
+    </svg>
+    <div class="figcap">图 8 · 财务困境的决策分叉（据第 13 章框架原创绘制）：先判价值，再谈分配顺序。</div>
+  </div>
+  <div class="callout red"><span class="ct">把两章连起来读：</span>Massey 的病根在第 5 章就被诊断出来了——增长、杠杆与风险错配；Avaya 展示的是病发之后，法律与谈判如何决定残值归谁。<strong>资本结构的真正考题永远在坏年份交卷。</strong></div>
+</section>
+
+<!-- ================= §9 ================= -->
+<section id="s9">
+  <div class="sec-head"><span class="sec-no">§9</span><h2>第三篇 估值：时间价值、NPV 与 Sungreen 的 WACC</h2><span class="tag">第 14–16 章</span></div>
+  <p>第三篇换了一种教法：先用一章（第 14 章）把<strong>货币时间价值与 NPV</strong> 打牢——折现、回收期、不等寿命项目的等额年金比较、永续年金公式——再用虚构企业 <strong>Sungreen</strong> 的同一个项目连讲两章（A 与 B）：A 讲「怎么搭估值的脚手架」，B 讲「每一个参数到底从哪来」。</p>
+  <div class="formula"><div class="fname">净现值（Net Present Value）——全书唯一的投资决策总规则</div>
+    <b>NPV = Σ<sub>t</sub> CF<sub>t</sub> ÷ (1 + r)<sup>t</sup> − 初始投资</b>　·　NPV ＞ 0 才做；回收期只作流动性参考，不能代替 NPV（第 14 章）
+  </div>
+  <div class="stepper" id="dcfStepper">
+    <div class="labtitle">▶ 可播放演示 · DCF 四步走一遍（点播放自动步进，也可手动翻步）</div>
+    <div class="step-track"><div class="step-fill" id="stepFill"></div></div>
+    <div class="step-stage" id="stepStage" aria-live="polite"></div>
+    <div class="btnrow">
+      <button type="button" class="act" id="stepPrev">← 上一步</button>
+      <button type="button" class="act" id="stepPlay" aria-pressed="false">▶ 播放</button>
+      <button type="button" class="act" id="stepNext">下一步 →</button>
+      <span class="small" id="stepCount" style="align-self:center;"></span>
+    </div>
+  </div>
+  <h3 class="sub">9.1 Sungreen A：估值的四步脚手架（第 15 章）</h3>
+  <ol>
+    <li><strong>预测自由现金流：</strong>从收入出发，扣经营成本、税、资本开支与营运资金增量——不是利润，是现金（呼应第 3 章附录「会计 ≠ 经济现实」）。</li>
+    <li><strong>选折现率：</strong>项目风险决定折现率，用 WACC 作为基准（见 9.2）。</li>
+    <li><strong>算终值（Terminal Value）：</strong>预测期之外的价值通常占估值大头，方法见 §11。</li>
+    <li><strong>做战略复核：</strong>数字之外再问——这个 NPV 假设了什么竞争优势？能持续几年？（第 16 章结尾的 Strategic Analysis）</li>
+  </ol>
+  <h3 class="sub">9.2 Sungreen B：WACC 的逐件拆解（第 16 章）</h3>
+  <p>第 16 章最见功力：它用「<strong>双生公司（Twin Firms）</strong>」思想实验说明——两家经营完全相同的公司，杠杆不同，权益成本就不同；于是估一家公司时，必须把可比公司的 β 先<strong>去杠杆</strong>、再按目标公司的结构<strong>重新加杠杆</strong>（Hamada 关系，见 §11）。债务成本则要用<strong>预期收益率而非承诺收益率</strong>：债券票面利率是「不违约才付」的承诺值，估值里要用扣除违约预期后的预期回报。</p>
+  <div class="formula"><div class="fname">加权平均资本成本（Weighted Average Cost of Capital）</div>
+    <b>WACC = (E/V)·r<sub>E</sub> + (D/V)·r<sub>D</sub>·(1 − T<sub>c</sub>)</b>　·　r<sub>E</sub> 由 CAPM 给出：<b>r<sub>E</sub> = R<sub>f</sub> + β × (R<sub>m</sub> − R<sub>f</sub>)</b>
+  </div>
+  <div class="fig" role="img" aria-label="DCF估值构成示意：预测期现金流现值与终值现值的占比">
+    <svg viewBox="0 0 960 190" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <text x="10" y="34" font-size="15" fill="#55636f">企业价值 =</text>
+      <rect x="110" y="14" width="380" height="34" rx="6" fill="#1f3864"/>
+      <text x="300" y="37" text-anchor="middle" font-size="15" fill="#ffffff">预测期 FCFF 现值（示意约 40%）</text>
+      <rect x="496" y="14" width="440" height="34" rx="6" fill="#9a6a12"/>
+      <text x="716" y="37" text-anchor="middle" font-size="15" fill="#ffffff">终值现值（示意约 60%）——估值最脆弱的部分</text>
+      <line x1="110" y1="86" x2="110" y2="140" stroke="#55636f" stroke-width="1.4"/>
+      <line x1="250" y1="86" x2="250" y2="140" stroke="#55636f" stroke-width="1.4"/>
+      <line x1="390" y1="86" x2="390" y2="140" stroke="#55636f" stroke-width="1.4"/>
+      <rect x="86" y="140" width="48" height="20" fill="#2f5597"/><rect x="226" y="140" width="48" height="20" fill="#2f5597"/><rect x="366" y="140" width="48" height="20" fill="#2f5597"/>
+      <text x="110" y="176" text-anchor="middle" font-size="13" fill="#55636f">第 1 年</text><text x="250" y="176" text-anchor="middle" font-size="13" fill="#55636f">第 3 年</text><text x="390" y="176" text-anchor="middle" font-size="13" fill="#55636f">第 5 年</text>
+      <text x="716" y="112" text-anchor="middle" font-size="14" fill="#55636f">终值 = 第 n 年现金流 × (1+g) ÷ (WACC − g)，g 必须 ＜ WACC</text>
+      <text x="716" y="134" text-anchor="middle" font-size="13.5" fill="#a33327">g 每动 0.5 个百分点，估值可动 10% 以上——见 §11</text>
+    </svg>
+    <div class="figcap">图 9 · DCF 的重心在终值：占比为原创教学示意，真实项目因行业而异；这正是第 17 章用整章讲「细微差别」的原因。</div>
+  </div>
+</section>
+
+<!-- ================= §10 ================= -->
+<section id="s10">
+  <div class="sec-head"><span class="sec-no">§10</span><h2>交互实验室 C：WACC 计算器与 NPV 速算</h2><span class="tag">第 15–16 章工具</span></div>
+  <div class="lab">
+    <div class="labtitle">WACC 计算器（CAPM + Hamada 去/加杠杆）</div>
+    <div class="controls">
+      <div class="ctl"><label for="wRf">无风险利率 Rf（%）</label><input type="number" id="wRf" value="4" step="0.1"></div>
+      <div class="ctl"><label for="wErp">股权风险溢价 ERP（%）</label><input type="number" id="wErp" value="5" step="0.1"></div>
+      <div class="ctl"><label for="wBetaU">可比公司去杠杆 β<sub>U</sub></label><input type="number" id="wBetaU" value="0.8" step="0.05"></div>
+      <div class="ctl"><label for="wDE">目标结构 D/E</label><input type="number" id="wDE" value="0.5" step="0.05"></div>
+      <div class="ctl"><label for="wRd">税前债务成本（预期，%）</label><input type="number" id="wRd" value="5.5" step="0.1"></div>
+      <div class="ctl"><label for="wTax">税率 Tc（%）</label><input type="number" id="wTax" value="21" step="1"></div>
+    </div>
+    <div class="readout">
+      <div class="ro"><div class="k">加杠杆 β<sub>L</sub> = β<sub>U</sub>[1+(1−T)D/E]</div><div class="v" id="wBetaOut">—</div></div>
+      <div class="ro"><div class="k">权益成本 rE（CAPM）</div><div class="v" id="wReOut">—</div></div>
+      <div class="ro"><div class="k">税后债务成本 rD(1−T)</div><div class="v" id="wRdOut">—</div></div>
+      <div class="ro"><div class="k">WACC</div><div class="v" id="wWaccOut">—</div></div>
+    </div>
+    <p class="small">权重由 D/E 换算：D/V = (D/E) ÷ (1 + D/E)。注意第 16 章的提醒：WACC 法默认企业<strong>持续再平衡到目标杠杆</strong>；若债务是固定金额计划（如 LBO 的还债时间表），应改用 APV 法（见 §11）。</p>
+  </div>
+  <div class="lab">
+    <div class="labtitle">NPV 速算（等额年金型项目）</div>
+    <div class="controls">
+      <div class="ctl"><label for="nInv">初始投资（万元）</label><input type="number" id="nInv" value="1000" step="10"></div>
+      <div class="ctl"><label for="nCf">每年净现金流（万元）</label><input type="number" id="nCf" value="280" step="10"></div>
+      <div class="ctl"><label for="nYrs">项目年限（年）</label><input type="number" id="nYrs" value="5" step="1" min="1" max="40"></div>
+      <div class="ctl"><label for="nRate">折现率（%，可用上方 WACC）</label><input type="number" id="nRate" value="9" step="0.1"></div>
+    </div>
+    <div class="readout">
+      <div class="ro"><div class="k">现金流现值合计</div><div class="v" id="nPvOut">—</div></div>
+      <div class="ro"><div class="k">NPV</div><div class="v" id="nNpvOut">—</div></div>
+      <div class="ro"><div class="k">静态回收期</div><div class="v" id="nPbOut">—</div></div>
+      <div class="ro"><div class="k">决策（第 14 章规则）</div><div class="v" id="nDecOut">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §11 ================= -->
+<section id="s11">
+  <div class="sec-head"><span class="sec-no">§11</span><h2>估值的细微差别：β、终值与实物期权</h2><span class="tag">第 17 章 · Valuation Nuances</span></div>
+  <p>第 17 章是全书技术密度最高的一章，专治「会算 DCF 但算不对」。作者把陷阱分成三组，每组都对应真实估值事故的高发区：</p>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+    <thead><tr><th>陷阱组</th><th>典型错误</th><th>正确做法（本章要点）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>现金流口径</strong></td><td>把净利润当现金流；漏掉营运资金增量；把沉没成本计入、把机会成本漏掉；名义现金流配实际利率</td><td>统一用增量、税后、现金口径；名义配名义、实际配实际；预测期现金流与终值必须分开处理、口径一致</td></tr>
+      <tr><td><strong>资本成本口径</strong></td><td>直接套用可比公司 β；用票面利率当债务成本；权重用账面价值</td><td>β 先去杠杆再按目标结构加杠杆（Hamada）；债务成本用预期收益率；权重用市场价值与目标结构</td></tr>
+      <tr><td><strong>终值口径</strong></td><td>永续增长率 g 拍得比宏观增速还高；退出倍数与 DCF 终值互相矛盾却不自知</td><td>g ≤ 长期名义经济增速是常识上限；倍数法与 Gordon 增长法要交叉验证，差异必须能解释</td></tr>
+    </tbody>
+  </table></div>
+  <div class="formula"><div class="fname">Hamada 方程（β 的去杠杆与加杠杆）</div>
+    <b>β<sub>L</sub> = β<sub>U</sub> × [1 + (1 − T<sub>c</sub>) × D/E]</b>　·　反解得 β<sub>U</sub>；§10 的计算器已内置此式，可改 D/E 看 β 与 WACC 如何联动
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h4 class="sub">DCF 的三个变体何时用</h4>
+      <ul>
+        <li><strong>WACC 法（折 FCFF）：</strong>杠杆比例大致稳定时最顺手。</li>
+        <li><strong>APV 法（调整现值）：</strong>先按无杠杆估值，再加税盾现值——LBO、杠杆剧烈变化时更准。</li>
+        <li><strong>FTE 法（折 FCFE）：</strong>直接估股权，适合金融机构等债务即「原材料」的企业。</li>
+      </ul>
+      <p class="small">三法口径一致时答案应当收敛（第 20–21 章用 Family Dollar 把这件事算给你看）；算不收敛，必有一处口径错位。</p>
+    </div>
+    <div class="card">
+      <h4 class="sub">实物期权：NPV 之外的战略价值</h4>
+      <ul>
+        <li>传统 NPV 假设「现在全投、永不回头」；现实中的<strong>延迟、扩张、放弃、分阶段</strong>选择权都有价值。</li>
+        <li>不确定性越高、决策越可逆，期权价值越大——这解释了为何高波动行业愿意为「负 NPV 的入场券」付费。</li>
+        <li>作者的告诫：实物期权是<strong>补充解释</strong>，不是给烂项目续命的借口；先算清静态 NPV，再谈期权溢价。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= §12 ================= -->
+<section id="s12">
+  <div class="sec-head"><span class="sec-no">§12</span><h2>LBO 与并购：Congoleum 与 Family Dollar 竞购战</h2><span class="tag">第 18–22 章</span></div>
+  <h3 class="sub">12.1 Congoleum：什么公司适合被杠杆收购（第 18 章）</h3>
+  <p>Congoleum 是地板材料制造商，其 LBO 是 1980 年代的经典交易。第 18 章先立标准——好的 LBO 标的通常具备：<strong>现金流稳定可预测、资本开支需求低、负债率低（有加杠杆空间）、资产可处置、管理层愿意跟投</strong>；再逐项拆交易结构与 Lazard 出具的公平意见（附录 18B）。章末的「后来怎么样了」把 LBO 的周期性讲透：每一轮杠杆狂潮都以信贷收紧收场，工具本身中性，价格与杠杆率决定生死。</p>
+  <div class="fig" role="img" aria-label="LBO资金结构示意：少量股权加大量债务收购，经营现金流逐年还债，退出时股权放大">
+    <svg viewBox="0 0 960 170" xmlns="http://www.w3.org/2000/svg" font-family="'Times New Roman',Times,'STKaiti','华文楷体',KaiTi,serif">
+      <text x="10" y="30" font-size="15" fill="#55636f">收购资金来源（示意结构）</text>
+      <rect x="10" y="44" width="560" height="30" rx="5" fill="#a33327"/>
+      <text x="290" y="65" text-anchor="middle" font-size="14.5" fill="#ffffff">各类债务（银行贷款 + 债券，示意约 60%）</text>
+      <rect x="576" y="44" width="180" height="30" rx="5" fill="#9a6a12"/>
+      <text x="666" y="65" text-anchor="middle" font-size="14" fill="#ffffff">夹层 / 卖方票据等</text>
+      <rect x="762" y="44" width="188" height="30" rx="5" fill="#0d6e6e"/>
+      <text x="856" y="65" text-anchor="middle" font-size="14.5" fill="#ffffff">私募股权出资（示意约 25%）</text>
+      <text x="480" y="106" text-anchor="middle" font-size="14.5" fill="#55636f">杠杆的放大镜：企业价值涨 20%，股权价值可能涨近一倍；反之亦然——Avaya（§8）就是反面教材。</text>
+      <text x="480" y="132" text-anchor="middle" font-size="14" fill="#55636f">退出三路：再出售、IPO、二次 LBO；还债进度决定每条路的可行性。</text>
+    </svg>
+    <div class="figcap">图 10 · LBO 的资金拼图（比例为原创教学示意，非 Congoleum 交易实际数据）。</div>
+  </div>
+  <h3 class="sub">12.2 Dollar Stores：四章连讲一场真实竞购（第 19–22 章）</h3>
+  <p>第三篇压轴用 2014–2015 年美国一元店行业的真实并购战连讲四章，主角是三家折扣零售商——<strong>Dollar Tree、Family Dollar 与 Dollar General</strong>。公开史实是：Dollar Tree 于 2014 年 7 月宣布以约 <strong>85 亿美元</strong>（现金 + 股票）收购 Family Dollar；Dollar General 随后提出更高的全现金敌意报价（约 97 亿美元级）；Family Dollar 股东最终在 2015 年 1 月投票选择 Dollar Tree 的方案，交易于 2015 年 7 月交割。四章的分工，恰好是并购的完整生命周期：</p>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:15%"><col style="width:28%"><col style="width:57%"></colgroup>
+    <thead><tr><th>章节</th><th>主题</th><th>本章要解决的问题</th></tr></thead>
+    <tbody>
+      <tr><td><strong>第 19 章</strong></td><td>并购的战略议题</td><td>三家竞争格局如何？为什么「待售」公司要主动寻找买家（shopping a firm）？出价之前先想清协同从哪来。</td></tr>
+      <tr><td><strong>第 20 章</strong></td><td>用 FCFF 给收购定价</td><td>给 Family Dollar 做完整 DCF：预测报表 → 自由现金流 → 资本成本 → 终值，「三块拼图」（预测期价值、终值、净债务调整）合成每股出价上限。</td></tr>
+      <tr><td><strong>第 21 章</strong></td><td>理解自由现金流</td><td>FCFF 的多种等价公式为何必须给出同一答案；再过渡到 FCFE（股权自由现金流）与其折现率，钉死口径问题。</td></tr>
+      <tr><td><strong>第 22 章</strong></td><td>并购的执行</td><td>时间线、董事会裁量、激进股东（如推动出售的维权投资者）、FTC 反垄断审查（最终以剥离部分门店为条件放行）、股东诉讼与股东大会投票——估值之外的「交易能不能成」。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="formula"><div class="fname">企业自由现金流与股权自由现金流（第 20–21 章）</div>
+    <b>FCFF = EBIT × (1 − T<sub>c</sub>) + 折旧 − 资本开支 − 营运资金增量</b>（按 WACC 折现得企业价值，再减净债务得股权价值）<br>
+    <b>FCFE = FCFF − 利息 × (1 − T<sub>c</sub>) + 净借款</b>（按权益成本 r<sub>E</sub> 折现，直接得股权价值）
+  </div>
+  <div class="callout"><span class="ct">压轴四章的真正考点：</span>Dollar General 的报价更高，Family Dollar 股东却选了 Dollar Tree——因为出价不是唯一的变量：<strong>反垄断过关的确定性、对价里股票的比例、交易失败的风险</strong>都要折进「期望值」。估值算出价格，执行决定成交。</div>
+</section>
+
+<!-- ================= §13 ================= -->
+<section id="s13">
+  <div class="sec-head"><span class="sec-no">§13</span><h2>关键数字速查</h2><span class="tag">书目 · 案例 · 公式常数</span></div>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:34%"><col style="width:66%"></colgroup>
+    <thead><tr><th>条目</th><th>数字 / 事实（来源见 §15）</th></tr></thead>
+    <tbody>
+      <tr><td>英文原版</td><td><i>Lessons in Corporate Finance</i>，第 2 版，Wiley（Wiley Finance 系列），2019 年 3 月，ISBN 9781119537830</td></tr>
+      <tr><td>中文版</td><td>机械工业出版社；同济大学图书馆馆藏记录：初版 2018 年、第 2 版 2021 年（本教程对应第 2 版）</td></tr>
+      <tr><td>全书规模</td><td>23 章 · 三大篇 · 第 23 章为总复习；英文第 2 版目录末页（索引）至 503 页</td></tr>
+      <tr><td>第 2 版新增章</td><td>第 13 章「重组与破产（Avaya Holdings）」——第 1 版（22 章）没有此章</td></tr>
+      <tr><td>核心案例公司</td><td>PIPES（第 2–4 章）· Massey Ferguson（5）· Marriott（7–8）· AT&amp;T（9）· MCI（10）· Apple（11）· Avaya（13）· Sungreen（15–16）· Congoleum（18）· Dollar Stores 三家（19–22）</td></tr>
+      <tr><td>TCJA 税率变化</td><td>美国联邦企业所得税率 35% → 21%（2017 年立法，2018 年起施行）；第 2 版新增其对税盾与估值的影响</td></tr>
+      <tr><td>税盾价值（每 1 亿元永久债务）</td><td>税率 35% 时约 3,500 万元 → 税率 21% 时约 2,100 万元（V<sub>L</sub> = V<sub>U</sub> + T<sub>c</sub>D 的直接推论）</td></tr>
+      <tr><td>Apple 2012 年决定</td><td>恢复季度股利每股 2.65 美元（2014 年 7 拆 1 之前）+ 100 亿美元回购授权——第 11 章「后来发生了什么」的史实落点</td></tr>
+      <tr><td>Avaya 破产时间线</td><td>2017 年 1 月申请第 11 章保护 → 2017 年 12 月完成重组脱离保护（第 13 章案例）</td></tr>
+      <tr><td>Family Dollar 竞购</td><td>Dollar Tree 约 85 亿美元现金+股票方案（2014 年 7 月宣布）胜出更高报价的 Dollar General；股东 2015 年 1 月投票通过，2015 年 7 月交割</td></tr>
+      <tr><td>AT&amp;T 分界年</td><td>1984 年拆分（divestiture）——第 9 章以此前/后为「老/新 AT&amp;T」的对照分界</td></tr>
+      <tr><td>可持续增长率</td><td>g = ROE × (1 − 派息率)；实际增长持续高于 g，杠杆必然被动上升（第 5、7 章）</td></tr>
+      <tr><td>现金周期</td><td>CCC = DIO + DSO − DPO；CCC 每缩短 1 天，释放约 1 天销售额量级的营运资金（第 2 章）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">注：书目与案例年份类数字均来自 §15 所列公开书目与公开史实；公式推论类数字（如税盾）为恒等式计算结果。书中习题的具体财务数据未收录，本页也不杜撰。</p>
+</section>
+
+<!-- ================= §14 ================= -->
+<section id="s14">
+  <div class="sec-head"><span class="sec-no">§14</span><h2>术语表</h2><span class="tag">中英对照 · 按全书出现顺序</span></div>
+  <div class="gloss">
+    <div class="gitem"><div class="gt">资金来源与运用表 <span>Sources and Uses of Funds</span></div>追踪一期内资金从哪来、到哪去，把利润表与资产负债表缝合起来的分析表（第 2 章）。</div>
+    <div class="gitem"><div class="gt">现金周期 <span>Cash Cycle / CCC</span></div>付现采购到收回货款的净占用天数：DIO + DSO − DPO（第 2 章）。</div>
+    <div class="gitem"><div class="gt">预测财务报表 <span>Pro Forma Forecasts</span></div>基于经营假设前推的三张预测报表，是信贷评估与估值的共同起点（第 3 章）。</div>
+    <div class="gitem"><div class="gt">循环关系 <span>Circular Relationship</span></div>借款→利息→利润→现金→借款的互咬关系，建模时需用插头数配平后迭代求解（第 3 章）。</div>
+    <div class="gitem"><div class="gt">可持续增长率 <span>Sustainable Growth Rate</span></div>不发新股、不改变杠杆与股利政策时能支撑的最高增长率：ROE × 留存率（第 5、7 章）。</div>
+    <div class="gitem"><div class="gt">MM 定理 <span>Modigliani–Miller Theorem</span></div>无摩擦世界中资本结构（及股利）与企业价值无关的一组命题，价值分析的「零假设」（第 6、9、12 章）。</div>
+    <div class="gitem"><div class="gt">税盾 <span>Tax Shield</span></div>利息抵税带来的价值：年税盾 = T<sub>c</sub> × 利息；永久债务下现值约 T<sub>c</sub> × D。</div>
+    <div class="gitem"><div class="gt">财务困境成本 <span>Costs of Financial Distress</span></div>违约风险上升带来的直接（法律、重组费用）与间接（客户、供应商、人才流失）损失（第 6、12、13 章）。</div>
+    <div class="gitem"><div class="gt">权衡理论 <span>Trade-off Theory</span></div>在税盾边际收益与困境边际成本相等处存在最优杠杆，WACC 呈 U 形（第 6 章）。</div>
+    <div class="gitem"><div class="gt">优序融资 <span>Pecking Order</span></div>信息不对称下企业偏好内部资金＞债务＞股权的融资次序（第 12 章）。</div>
+    <div class="gitem"><div class="gt">代理成本 <span>Agency Costs</span></div>股东—管理层、股东—债权人之间的利益冲突成本；杠杆既能缓解（纪律）也能加剧（风险转嫁）它（第 12 章）。</div>
+    <div class="gitem"><div class="gt">贷款契约 <span>Loan Covenants</span></div>借款合同中限制分红、回购、再举债等行为的条款，是财务政策的硬约束（第 8 章）。</div>
+    <div class="gitem"><div class="gt">可转换债券/优先股 <span>Convertibles</span></div>附带转股期权的混合证券，以未来股权稀释换取当期低融资成本，成长企业常用（第 10 章）。</div>
+    <div class="gitem"><div class="gt">第 11 章重组 <span>Chapter 11</span></div>美国破产法的重组程序：自动冻结 + 经营存续 + 债权人投票通过重组计划（第 13 章）。</div>
+    <div class="gitem"><div class="gt">净现值 <span>NPV</span></div>未来现金流按风险折现后减去初始投资；＞0 才创造价值（第 14 章）。</div>
+    <div class="gitem"><div class="gt">加权平均资本成本 <span>WACC</span></div>按市场价值权重平均的债、股成本，债务取税后值；FCFF 的折现率（第 15–16 章）。</div>
+    <div class="gitem"><div class="gt">双生公司 <span>Twin Firms</span></div>经营相同、仅杠杆不同的思想实验，用于分离经营风险与财务风险、校准 β（第 16 章）。</div>
+    <div class="gitem"><div class="gt">Hamada 方程</div>β<sub>L</sub> = β<sub>U</sub>[1 + (1 − T<sub>c</sub>)D/E]，在去杠杆与加杠杆之间换算 β（第 17 章）。</div>
+    <div class="gitem"><div class="gt">终值 <span>Terminal Value</span></div>预测期之后全部价值的现值，常用 Gordon 增长法或退出倍数法，二者须交叉验证（第 15、17、20 章）。</div>
+    <div class="gitem"><div class="gt">企业自由现金流 <span>FCFF</span></div>归全体出资人的现金流：EBIT(1−T) + 折旧 − 资本开支 − 营运资金增量（第 20 章）。</div>
+    <div class="gitem"><div class="gt">股权自由现金流 <span>FCFE</span></div>归股东的现金流：FCFF − 税后利息 + 净借款，按 r<sub>E</sub> 折现（第 21 章）。</div>
+    <div class="gitem"><div class="gt">调整现值法 <span>APV</span></div>无杠杆价值 + 融资副作用现值（税盾 − 困境成本等），适合杠杆大起大落的估值（第 17 章）。</div>
+    <div class="gitem"><div class="gt">实物期权 <span>Real Options</span></div>延迟、扩张、放弃等经营选择权的价值，是静态 NPV 的补充而非替代（第 17 章）。</div>
+    <div class="gitem"><div class="gt">杠杆收购 <span>LBO</span></div>以目标公司资产与现金流为支撑、大量举债完成的收购，股权出资只占小头（第 18 章）。</div>
+    <div class="gitem"><div class="gt">公平意见 <span>Fairness Opinion</span></div>投行就交易对价「财务上是否公平」出具的意见书，是董事会决策的程序护甲（第 18 章附录）。</div>
+    <div class="gitem"><div class="gt">激进股东 <span>Activist Shareholders</span></div>买入股份并公开推动出售、拆分或换管理层的投资者，是并购执行中的关键变量（第 22 章）。</div>
+  </div>
+</section>
+
+<!-- ================= §15 ================= -->
+<section id="s15">
+  <div class="sec-head"><span class="sec-no">§15</span><h2>附录：阅读路线与一手来源</h2><span class="tag">附录</span></div>
+  <h3 class="sub">A. 三条阅读路线</h3>
+  <div class="tblwrap"><table>
+    <colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+    <thead><tr><th>读者</th><th>路线</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td><strong>做信贷/风控</strong></td><td>第 2–4 章 → 第 5 章 → 第 13 章 → 第 6、12 章</td><td>PIPES 三部曲 + Massey + Avaya 就是一套完整的「贷前—贷中—出险」训练</td></tr>
+      <tr><td><strong>做估值/投行</strong></td><td>第 14–17 章 → 第 19–22 章 → 第 18 章 → 回补第 7–8 章</td><td>先把 DCF 与口径钉死，再进竞购实战，最后看 LBO 与回购定价</td></tr>
+      <tr><td><strong>做企业财务/CFO 线</strong></td><td>第 6–12 章顺读 → 第 2–4 章补工具 → 第 23 章自检</td><td>政策章是本书的心脏；第 23 章的工具清单适合当作年度复盘目录</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">B. 一手来源（本页书目与目录的核对依据）</h3>
+  <ol class="srcline">
+    <li>英文第 2 版完整目录与作者简介（纪伊国屋书店书目页，含 23 章逐章目录与 TCJA 新增内容说明）：<a href="https://www.kinokuniya.co.jp/f/dsg-12-EY00342404" target="_blank" rel="noopener">kinokuniya.co.jp/f/dsg-12-EY00342404</a></li>
+    <li>英文第 2 版出版信息（ISBN 9781119537830、Wiley、2019 年、作者 MIT/Tufts 身份）：<a href="https://www.abbeys.com.au/book/lessons-in-corporate-finance-a-case-studies-approach-to-financial-tools-financial-policies-and-valuation-book-9781119537830.do" target="_blank" rel="noopener">abbeys.com.au 书目页</a>；另一书目镜像：<a href="https://lyon.ecampus.com/lessons-corporate-finance-case-studies/bk/9781119537830" target="_blank" rel="noopener">lyon.ecampus.com</a></li>
+    <li>英文第 1 版目录（用于对照第 2 版新增第 13 章、章节顺延）：<a href="https://www.sack.de/asquith-weiss-lessons-in-corporate-finance-a-case-studies-approach-to-financial-tools-policies/9781119207412" target="_blank" rel="noopener">sack.de 书目页（ISBN 9781119207412）</a></li>
+    <li>中文版馆藏记录（机械工业出版社，初版 2018 年、第 2 版 2021 年）：<a href="http://webpac.tongji.edu.cn/opac/openlink.php?title=%E9%87%91%E8%9E%8D%E5%B7%A5%E5%85%B7%E3%80%81%E8%B4%A2%E5%8A%A1%E6%94%BF%E7%AD%96%E5%92%8C%E4%BC%B0%E5%80%BC%E6%96%B9%E6%B3%95%E7%9A%84%E6%A1%88%E4%BE%8B%E5%AE%9E%E8%B7%B5" target="_blank" rel="noopener">同济大学图书馆书目检索</a></li>
+    <li>作者学术主页（著作版本年表：第 1 版 2016 年、第 2 版 2019 年 4 月）：<a href="https://mitsloan.mit.edu/sites/default/files/faculty-cv/2020/07/08/cv-document-8848.pdf" target="_blank" rel="noopener">Paul Asquith · MIT Sloan CV（PDF）</a></li>
+  </ol>
+  <div class="basis-note"><b>未核实项（如实标注）：</b>① 中文第 2 版的译者名单与 ISBN 未在本次检索的公开书目中完整呈现——早期书目载初版译者为鲍栋、刘寅龙，第 2 版请以版权页为准；② 英文第 2 版总页数各书目记载略有出入（目录索引至 503 页），本页只引用「索引至 503 页」这一可核点，不采用整本页数；③ 书中各案例的内部财务数字属于原书习题数据，本教程一律不转录、不杜撰，只讲方法与公开史实。</div>
+</section>
+
+<footer>
+  <p>《公司金融：金融工具、财务政策和估值方法的案例实践》第 2 版 · 详细教程 —— 推荐选读书单第 7 / 16 本（中级）。本页为原创学习教程，与原书作者及出版社无隶属关系；公式与理论为公司金融通用知识，案例事实取自公开史实，交互模型均标注为教学示意。阅读原书请支持正版。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n, d){ return n.toLocaleString("zh-CN",{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); };
+
+  /* ---------- chapter browser ---------- */
+  var CH = [
+    {n:1, part:"p0", t:"导论", en:"Introduction", c:"全书总纲", q:"公司金融到底在研究什么？产品市场与资本市场如何通过企业相遇？", tool:"两个市场框架 · 公司金融全图 · 现代金融简史"},
+    {n:2, part:"p1", t:"判断一家企业的财务健康", en:"Determining a Firm's Financial Health (PIPES-A)", c:"PIPES", q:"银行家凭什么判断这家公司值不值得放贷？", tool:"资金来源与运用表 · 四类比率分析 · 现金周期"},
+    {n:3, part:"p1", t:"预测财务报表", en:"Pro Forma Forecasts (PIPES-B)", c:"PIPES", q:"把销售假设推成三张报表，贷款申请站得住吗？", tool:"预测报表建模 · 循环关系处理 · 附录：会计 ≠ 经济现实"},
+    {n:4, part:"p1", t:"季节性对融资的影响", en:"The Impact of Seasonality on a Firm's Funding (PIPES-C)", c:"PIPES", q:"年度报表岁月静好，为什么年中会断粮？", tool:"月度预测报表 · 峰值融资需求测算"},
+    {n:5, part:"p2", t:"融资为什么重要", en:"Why Financing Matters (Massey Ferguson)", c:"Massey Ferguson", q:"产品没做错的公司，为什么会被融资压垮？", tool:"可持续增长率 · 政治风险与规模经济 · 竞争对手对照"},
+    {n:6, part:"p2", t:"资本结构理论入门", en:"An Introduction to Capital Structure Theory", c:"理论章", q:"负债到底能不能创造价值？", tool:"MM 命题 I/II · 税盾 · 财务困境成本 · 教科书式权衡图景"},
+    {n:7, part:"p2", t:"资本结构决策", en:"Capital Structure Decisions (Marriott & Gary Wilson)", c:"Marriott 万豪", q:"现金流稳定的酒店集团，目标杠杆定多少？富余现金怎么办？", tool:"利息保障倍数锚定 · 现实中的结构设定 · 可持续增长与富余现金流"},
+    {n:8, part:"p2", t:"投资决策", en:"Investment Decisions (Marriott & Gary Wilson)", c:"Marriott 万豪", q:"回购自家股票，什么价格才划算？用哪种回购方式？", tool:"回购定价 · 回购方式比较 · 贷款契约约束 · 产品市场反作用"},
+    {n:9, part:"p2", t:"财务政策决策", en:"Financial Policy Decisions (AT&T, 1984 Divestiture)", c:"AT&T", q:"1984 年拆分前后，同一家公司为何要改写全部财务政策？", tool:"MM 的现实用法 · 拆分前后预测报表对照"},
+    {n:10, part:"p2", t:"经营战略对财务政策的影响", en:"The Impact of Operating Strategy on Corporate Finance Policy (MCI)", c:"MCI", q:"高增长挑战者该用可转债、可转优先股还是租赁融资？", tool:"可转换证券 · 租赁分析 · 利率与负债率匹配"},
+    {n:11, part:"p2", t:"股利与股票回购", en:"Dividends and Stock Repurchases (Apple Inc.)", c:"Apple 苹果", q:"手握巨额现金的 Apple，该不该在 2012 年启动分红？", tool:"股利理论与实证 · 信号与客户群 · 现金在哪里（海外现金问题）"},
+    {n:12, part:"p2", t:"资本结构理论续讲", en:"A Continuation of Capital Structure Theory", c:"理论章", q:"把税盾、困境、信息与代理全部叠加，最优结构怎么定？", tool:"信息不对称与优序融资 · 代理成本（管理层 / 股东—债权人）· 综合方法：先算融资需求"},
+    {n:13, part:"p2", t:"重组与破产：当事情出错时", en:"Restructuring and Bankruptcy (Avaya Holdings)", c:"Avaya", q:"公司还值得救吗？何时申请破产保护？价值如何在重组中保全？", tool:"持续经营价值 vs 清算价值 · 破产规则 · 债权人协调问题（附录）· 第 2 版新增章"},
+    {n:14, part:"p3", t:"货币时间价值：折现与净现值", en:"The Time Value of Money: Discounting and NPV", c:"工具章", q:"一笔钱的时间坐标怎么换算？项目该不该投？", tool:"折现与 NPV · 回收期及其局限 · 不等寿命项目 · 永续年金"},
+    {n:15, part:"p3", t:"估值与现金流（上）", en:"Valuation and Cash Flows (Sungreen A)", c:"Sungreen", q:"给一个项目估值，脚手架怎么搭？", tool:"投资决策框架 · 项目估值四步 · WACC 引入 · 终值概念"},
+    {n:16, part:"p3", t:"估值（下）", en:"Valuation (Sungreen B)", c:"Sungreen", q:"WACC 的每个参数到底从哪来？", tool:"双生公司 · 权益成本（CAPM）· 债务成本（预期 vs 承诺收益率）· 战略复核"},
+    {n:17, part:"p3", t:"估值的细微差别", en:"Valuation Nuances", c:"工具章", q:"DCF 算不对，通常错在哪十个地方？", tool:"现金流/资本成本/终值三组陷阱 · β 杠杆化 · APV 等 DCF 变体 · 实物期权"},
+    {n:18, part:"p3", t:"杠杆收购与私募股权融资", en:"Leveraged Buyouts and Private Equity Financing (Congoleum)", c:"Congoleum", q:"什么样的公司是好的 LBO 标的？交易结构怎么拼？", tool:"LBO 标的筛选 · 交易结构 · 公平意见（Lazard）· LBO 周期史"},
+    {n:19, part:"p3", t:"并购：战略议题", en:"Mergers and Acquisitions: Strategic Issues (The Dollar Stores)", c:"Dollar Stores 三家", q:"竞购开场前，格局与协同先要想清什么？", tool:"行业竞争格局 · 待售公司如何寻找买家 · 协同来源"},
+    {n:20, part:"p3", t:"给收购定价：企业自由现金流", en:"Valuing an Acquisition: FCFF (The Dollar Stores)", c:"Family Dollar", q:"为 Family Dollar 出价，上限是多少？", tool:"FCFF 完整 DCF · 资本成本估计 · 终值 · 估值三块拼图"},
+    {n:21, part:"p3", t:"理解自由现金流", en:"Understanding Free Cash Flows (The Dollar Stores)", c:"Family Dollar", q:"FCFF 的几个公式为什么必须殊途同归？FCFE 又怎么折？", tool:"FCFF 公式对照 · 折现率匹配 · FCFE 及其折现"},
+    {n:22, part:"p3", t:"并购：执行", en:"Mergers and Acquisitions: Execution (The Dollar Stores)", c:"Dollar Stores 三家", q:"报价更高为什么反而输？交易落地要过哪几关？", tool:"交易时间线 · 激进股东 · FTC 反垄断审查 · 股东诉讼与投票"},
+    {n:23, part:"p0", t:"复习", en:"Review", c:"全书收束", q:"23 章的工具如何拼成一张完整的决策地图？", tool:"三篇总复习 · 工具与概念总表 · Rules to Live By · Paul 的「饼理论」"}
+  ];
+  var grid = $("chgrid"), detail = $("chdetail"), curCh = 11, curPart = "all";
+  function partName(p){ return {p0:"导论与复习", p1:"第一篇 · 金融工具", p2:"第二篇 · 财务政策", p3:"第三篇 · 估值"}[p]; }
+  function renderGrid(){
+    grid.innerHTML = "";
+    CH.forEach(function(ch){
+      if(curPart !== "all" && ch.part !== curPart) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chbtn";
+      b.setAttribute("aria-pressed", ch.n === curCh ? "true" : "false");
+      b.innerHTML = "第 " + ch.n + " 章<small>" + ch.c + "</small>";
+      b.addEventListener("click", function(){ curCh = ch.n; renderGrid(); renderDetail(); });
+      grid.appendChild(b);
+    });
+  }
+  function renderDetail(){
+    var ch = CH[curCh - 1];
+    detail.innerHTML = "<h4>第 " + ch.n + " 章 · " + ch.t + "</h4>" +
+      "<div class='small'>" + ch.en + " ｜ " + partName(ch.part) + " ｜ 案例：" + ch.c + "</div>" +
+      "<p><b>核心问题：</b>" + ch.q + "</p><p><b>工具箱：</b>" + ch.tool + "</p>";
+  }
+  document.querySelectorAll(".partbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      curPart = btn.getAttribute("data-part");
+      document.querySelectorAll(".partbtn").forEach(function(x){ x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      renderGrid();
+    });
+  });
+  renderGrid(); renderDetail();
+
+  /* ---------- cash cycle ---------- */
+  function ccc(){
+    var dio = +$("dio").value, dso = +$("dso").value, dpo = +$("dpo").value;
+    $("dioV").textContent = dio; $("dsoV").textContent = dso; $("dpoV").textContent = dpo;
+    var c = dio + dso - dpo, daily = 10; /* 万元/天，示意 */
+    $("cccOut").textContent = c + " 天";
+    $("cccOut").className = "v " + (c <= 30 ? "good" : (c >= 90 ? "bad" : ""));
+    $("wcOut").textContent = fmt(Math.max(c,0) * daily) + " 万元";
+    $("freeOut").textContent = fmt(Math.min(Math.max(c,0),10) * daily) + " 万元";
+    var scale = 880 / 330; /* px per day, max 330 days */
+    $("barDio").setAttribute("width", Math.max(dio * scale, 2));
+    $("barDso").setAttribute("x", 8 + dio * scale); $("barDso").setAttribute("width", Math.max(dso * scale, 2));
+    $("barDsoT").setAttribute("x", 12 + dio * scale);
+    $("barDpo").setAttribute("width", Math.max(dpo * scale, 2));
+    $("barDioT").textContent = dio > 18 ? "存货 " + dio + " 天" : "";
+    $("barDsoT").textContent = dso > 18 ? "应收 " + dso + " 天" : "";
+    $("barDpoT").textContent = dpo > 22 ? "应付垫付 " + dpo + " 天" : "";
+    $("cccNote").textContent = "净占用 = " + dio + " + " + dso + " − " + dpo + " = " + c + " 天";
+  }
+  ["dio","dso","dpo"].forEach(function(id){ $(id).addEventListener("input", ccc); });
+  ccc();
+
+  /* ---------- capital structure explorer ---------- */
+  function csModel(levPct, tax){
+    var dv = levPct / 100;
+    var rd = 0.035 + 0.09 * Math.pow(dv, 3);
+    var re = 0.10 + (0.10 - rd) * (dv / Math.max(1 - dv, 0.01)) * (1 - tax);
+    if(dv === 0) re = 0.10;
+    var base = (1 - dv) * re + dv * rd * (1 - tax);
+    var distressRate = 0.09 * Math.pow(Math.max(dv - 0.40, 0), 2);
+    var wacc = base + distressRate;
+    var val = 100 * (0.10 / wacc);
+    return {rd:rd, re:re, wacc:wacc, val:val};
+  }
+  function drawCS(){
+    var lev = +$("lev").value, tax = +$("taxrate").value;
+    $("levV").textContent = lev;
+    var wp = "", vp = "", best = {lev:0, wacc:1e9};
+    for(var l = 0; l <= 85; l += 1){
+      var m = csModel(l, tax);
+      if(m.wacc < best.wacc) best = {lev:l, wacc:m.wacc};
+      var x = 70 + (l / 85) * 830;
+      var yw = 252 - ((m.wacc - 0.05) / 0.07) * 210;
+      var yv = 252 - ((m.val - 85) / 35) * 210;
+      yw = Math.max(18, Math.min(252, yw)); yv = Math.max(18, Math.min(252, yv));
+      wp += (l === 0 ? "M" : "L") + x.toFixed(1) + "," + yw.toFixed(1) + " ";
+      vp += (l === 0 ? "M" : "L") + x.toFixed(1) + "," + yv.toFixed(1) + " ";
+    }
+    $("waccPath").setAttribute("d", wp); $("valPath").setAttribute("d", vp);
+    var cur = csModel(lev, tax);
+    var cx = 70 + (lev / 85) * 830;
+    $("waccDot").setAttribute("cx", cx); $("waccDot").setAttribute("cy", Math.max(18, Math.min(252, 252 - ((cur.wacc - 0.05) / 0.07) * 210)));
+    $("valDot").setAttribute("cx", cx); $("valDot").setAttribute("cy", Math.max(18, Math.min(252, 252 - ((cur.val - 85) / 35) * 210)));
+    $("csLev").textContent = lev + "%";
+    $("csWacc").textContent = (cur.wacc * 100).toFixed(2) + "%";
+    $("csVal").textContent = cur.val.toFixed(1);
+    $("csOpt").textContent = best.lev + "%（WACC " + (best.wacc * 100).toFixed(2) + "%）";
+    $("optNote").textContent = tax === 0 ? "无税世界：WACC 近乎水平——MM 无关论（模型中仅剩困境成本在高杠杆段轻微抬升）" :
+      ("税率 " + (tax * 100) + "% 时模型最优杠杆约 " + best.lev + "%" + (tax === 0.21 ? "；切换到 35% 看谷底右移、峰值抬高" : "；切换到 21% 看 TCJA 如何让谷底左移"));
+  }
+  $("lev").addEventListener("input", drawCS); $("taxrate").addEventListener("change", drawCS);
+  drawCS();
+
+  /* ---------- dividend vs buyback ---------- */
+  function dv(){
+    var cash = +$("dvCash").value || 0, sh = +$("dvShares").value || 1, px = +$("dvPrice").value || 1, earn = +$("dvEarn").value || 0;
+    var dps = cash / sh, bought = cash / px, shAfter = sh - bought;
+    var eps0 = earn / sh, epsB = shAfter > 0 ? earn / shAfter : 0;
+    $("dvA1").textContent = "每股股利 " + dps.toFixed(2) + " 元，股数不变";
+    $("dvB1").textContent = "回购注销 " + bought.toFixed(2) + " 亿股（占 " + (bought / sh * 100).toFixed(1) + "%）";
+    $("dvA2").textContent = sh.toFixed(2) + " 亿股";
+    $("dvB2").textContent = shAfter.toFixed(2) + " 亿股";
+    $("dvA3").textContent = eps0.toFixed(3) + " 元（不变）";
+    $("dvB3").textContent = epsB.toFixed(3) + " 元（股数减少，机械性上升）";
+    $("dvA4").textContent = (px - dps).toFixed(2) + " 元（除息后）";
+    $("dvB4").textContent = px.toFixed(2) + " 元（按公允价回购时不变）";
+    $("dvA5").textContent = fmt(1000 * (px - dps) + 1000 * dps) + "（含股利现金 " + fmt(1000 * dps) + "）";
+    $("dvB5").textContent = fmt(1000 * px) + "（未卖出者）";
+    $("dvNote").textContent = "判读：MM 基准下两案总财富相等（各 " + fmt(1000 * px) + " 元）——回购后 EPS 上升只是股数变少的算术效果，不等于创造价值。真实差异来自：股利的当期税负与刚性承诺、回购的价格是否低于内在价值、以及信号含义。这正是第 11 章 Apple 案例逐项权衡的清单。";
+  }
+  ["dvCash","dvShares","dvPrice","dvEarn"].forEach(function(id){ $(id).addEventListener("input", dv); });
+  dv();
+
+  /* ---------- WACC calculator ---------- */
+  function wacc(){
+    var rf = (+$("wRf").value || 0) / 100, erp = (+$("wErp").value || 0) / 100,
+        bu = +$("wBetaU").value || 0, de = +$("wDE").value || 0,
+        rd = (+$("wRd").value || 0) / 100, tc = (+$("wTax").value || 0) / 100;
+    var bl = bu * (1 + (1 - tc) * de), re = rf + bl * erp, rdAt = rd * (1 - tc);
+    var wv = (de / (1 + de)) * rdAt + (1 / (1 + de)) * re;
+    $("wBetaOut").textContent = bl.toFixed(2);
+    $("wReOut").textContent = (re * 100).toFixed(2) + "%";
+    $("wRdOut").textContent = (rdAt * 100).toFixed(2) + "%";
+    $("wWaccOut").textContent = (wv * 100).toFixed(2) + "%";
+  }
+  ["wRf","wErp","wBetaU","wDE","wRd","wTax"].forEach(function(id){ $(id).addEventListener("input", wacc); });
+  wacc();
+
+  /* ---------- NPV ---------- */
+  function npv(){
+    var inv = +$("nInv").value || 0, cf = +$("nCf").value || 0,
+        yrs = Math.max(+$("nYrs").value || 1, 1), r = (+$("nRate").value || 0) / 100;
+    var pv = r === 0 ? cf * yrs : cf * (1 - Math.pow(1 + r, -yrs)) / r;
+    var n = pv - inv;
+    $("nPvOut").textContent = fmt(pv, 1) + " 万元";
+    var el = $("nNpvOut");
+    el.textContent = (n >= 0 ? "+" : "−") + fmt(Math.abs(n), 1) + " 万元";
+    el.className = "v " + (n >= 0 ? "good" : "bad");
+    $("nPbOut").textContent = cf > 0 ? (inv / cf).toFixed(2) + " 年" : "—";
+    var d = $("nDecOut");
+    d.textContent = n >= 0 ? "NPV＞0：可做" : "NPV＜0：不做";
+    d.className = "v " + (n >= 0 ? "good" : "bad");
+  }
+  ["nInv","nCf","nYrs","nRate"].forEach(function(id){ $(id).addEventListener("input", npv); });
+  npv();
+
+  /* ---------- vivid: scroll reveal + count-ups ---------- */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = document.querySelectorAll("section, .fig, .card, .lab, .stepper, .statstrip");
+  revealEls.forEach(function(el){ el.classList.add("reveal"); });
+  function countUp(el){
+    var to = +el.getAttribute("data-to");
+    if(reduceMotion){ el.textContent = to; return; }
+    var t0 = null;
+    function tick(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0) / 1100, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  if("IntersectionObserver" in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add("in");
+          e.target.querySelectorAll(".countup").forEach(countUp);
+          if(e.target.classList.contains("statstrip")) e.target.querySelectorAll(".countup").forEach(countUp);
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+    document.querySelectorAll(".statstrip").forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+    document.querySelectorAll(".countup").forEach(countUp);
+  }
+
+  /* ---------- DCF stepper (playable / step-through) ---------- */
+  var STEPS = [
+    {h:"第 1 步 · 预测自由现金流 FCFF", b:"从收入出发，逐项扣掉经营成本、税、资本开支与营运资金增量。记住第 3 章的警告：要的是现金，不是会计利润。试着在 §10 的 NPV 速算里改一改每年现金流，看现值怎么动。"},
+    {h:"第 2 步 · 选折现率 WACC", b:"项目风险决定折现率。权益成本用 CAPM，β 要先去杠杆再按目标结构加杠杆（Hamada）；债务成本用预期收益率、取税后值。参数全在 §10 的 WACC 计算器里可调。"},
+    {h:"第 3 步 · 算终值 Terminal Value", b:"预测期之外的价值常占估值六成左右，是最脆弱的一块：终值 = 第 n 年现金流 ×(1+g)÷(WACC−g)，且 g 必须小于 WACC。g 动 0.5 个百分点，估值可动 10% 以上。"},
+    {h:"第 4 步 · 战略复核 + 得出 NPV", b:"把三年现金流现值与终值现值相加，减去初始投资与净债务，得到股权价值与 NPV。最后再问一句：这个 NPV 假设了什么竞争优势？能持续几年？NPV＞0 才做。"}
+  ];
+  var si = 0, timer = null;
+  function showStep(){
+    var s = STEPS[si];
+    $("stepStage").innerHTML = "<h4>" + s.h + "</h4><p>" + s.b + "</p>";
+    $("stepFill").style.width = ((si + 1) / STEPS.length * 100) + "%";
+    $("stepCount").textContent = "第 " + (si + 1) + " / " + STEPS.length + " 步";
+  }
+  function stopPlay(){ if(timer){ clearInterval(timer); timer = null; } $("stepPlay").textContent = "▶ 播放"; $("stepPlay").setAttribute("aria-pressed","false"); }
+  $("stepNext").addEventListener("click", function(){ stopPlay(); si = (si + 1) % STEPS.length; showStep(); });
+  $("stepPrev").addEventListener("click", function(){ stopPlay(); si = (si - 1 + STEPS.length) % STEPS.length; showStep(); });
+  $("stepPlay").addEventListener("click", function(){
+    if(timer){ stopPlay(); return; }
+    $("stepPlay").textContent = "⏸ 暂停"; $("stepPlay").setAttribute("aria-pressed","true");
+    timer = setInterval(function(){ si = (si + 1) % STEPS.length; showStep(); if(si === STEPS.length - 1) stopPlay(); }, 3400);
+  });
+  showStep();
+})();
+</script>
+</body>
+</html>

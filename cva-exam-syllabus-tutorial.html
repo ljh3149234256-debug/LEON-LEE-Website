@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CVA 注册估值师知识教程：财务分析、公司金融与企业估值</title>
+<style>
+:root{--ink:#17233e;--navy:#1d3a6e;--gold:#e8a317;--gold2:#c77f0a;--paper:#f7f2e7;--card:#fffdf6;--line:#d8cdb4;--mut:#5c6470;--teal:#0f766e}
+*{box-sizing:border-box}input,button,select,textarea{font-family:inherit}html{scroll-behavior:smooth}
+body{margin:0;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;background:var(--paper);color:#22252c;line-height:1.75}
+h1,h2,h3,.serif{font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif}
+a{color:var(--navy)}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;width:264px;flex:0 0 264px;background:var(--ink);color:#e8e4d8;padding:22px 16px 40px}
+aside .brand{font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;font-size:20px;color:var(--gold);line-height:1.4;border-bottom:2px solid var(--gold);padding-bottom:12px}
+aside .brand small{display:block;font-size:12px;color:#b9c0cf;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;margin-top:6px}
+aside nav{margin-top:14px;font-size:14px}
+aside nav a{display:block;color:#dfe3ea;text-decoration:none;padding:6px 8px;border-radius:6px;line-height:1.5}
+aside nav a:hover,aside nav a.on{background:#2a3f66;color:#fff}
+aside nav .sub{padding-left:22px;font-size:13px;color:#b9c0cf}
+main{flex:1;min-width:0;padding:0 34px 60px}
+.hero{background:linear-gradient(135deg,#17233e 0%,#1d3a6e 55%,#0f766e 130%);color:#fff;border-radius:0 0 22px 22px;padding:44px 38px 34px;margin:0 -34px 28px}
+.hero h1{font-size:34px;line-height:1.3;margin:0 0 10px}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{color:#d7dee9;max-width:760px}
+.pill{display:inline-block;background:var(--gold);color:#17233e;font-weight:700;border-radius:999px;padding:4px 14px;font-size:13px;margin:4px 6px 4px 0}
+.warn{background:#fff3d6;border:1px solid #e8c96a;border-left:6px solid var(--gold);border-radius:10px;padding:14px 18px;margin:18px 0}
+.note{background:#eef4ff;border:1px solid #b9c8e8;border-left:6px solid var(--navy);border-radius:10px;padding:14px 18px;margin:18px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin:22px 0;box-shadow:0 2px 10px rgba(23,35,62,.06)}
+h2{font-size:26px;color:var(--ink);border-bottom:3px solid var(--gold);padding-bottom:8px;margin-top:0}
+h3{font-size:20px;color:var(--navy);margin:26px 0 8px}
+h4{font-size:16px;color:#33415e;margin:18px 0 6px}
+details{border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#fff}
+details summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--ink);font-size:16px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";color:var(--gold2)}
+details[open ] summary::before{content:"▾ "}
+details .in{padding:2px 18px 16px}
+ol.pts{margin:8px 0;padding-left:22px}
+ol.pts li{margin:7px 0}
+ol.pts b{color:var(--navy);margin-right:6px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px}
+.t-know{background:#e6f2ef;color:var(--teal)}.t-under{background:#e8eefc;color:var(--navy)}.t-master{background:#fdeecd;color:#8a5a00}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0;font-size:14.5px;background:#fff}
+caption{caption-side:top;text-align:left;font-weight:700;color:var(--ink);padding:6px 0}
+th,td{border:1px solid #cfc6ad;padding:9px 10px;vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
+th{background:var(--ink);color:#fff;text-align:left}
+td.num,th.num{text-align:right}
+tr:nth-child(even) td{background:#faf6ec}
+tfoot td{font-weight:700;background:#f3ead2}
+.bar-row{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:22px;background:#ece4cd;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--navy),var(--gold));border-radius:999px;animation:grow 1.2s ease both}
+@keyframes grow{from{width:0}}
+.calc{background:#17233e;color:#eef1f6;border-radius:16px;padding:22px;margin:18px 0}
+.calc h3{color:var(--gold);margin-top:0}
+.calc label{display:block;font-size:13px;margin:10px 0 3px}
+.calc input{width:100%;padding:9px;border-radius:8px;border:1px solid #888;font-size:15px}
+.calc .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.calc .out{background:#fff;color:#17233e;border-radius:10px;padding:14px;margin-top:14px;font-size:15px}
+.calc button{background:var(--gold);border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;margin-top:12px}
+.football{margin:16px 0}
+.football .row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.football .track{position:relative;height:26px;background:#ece4cd;border-radius:6px}
+.football .seg{position:absolute;top:0;height:100%;border-radius:6px;background:linear-gradient(90deg,#1d3a6e,#0f766e)}
+.football .seg.g{background:linear-gradient(90deg,#e8a317,#c77f0a)}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(247,242,231,.96);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;font-size:15px}
+.toolbar button{border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;cursor:pointer}
+#progress{font-weight:700;color:var(--navy)}
+.formula{background:#f3ead2;border-radius:8px;padding:10px 14px;font-family:"STKaiti","Kaiti SC","KaiTi","Times New Roman",serif;font-size:16px;margin:10px 0;overflow-x:auto}
+.ex{background:#fbf7ea;border:1px dashed var(--gold2);border-radius:12px;padding:6px 18px 14px;margin:16px 0}
+.ex h4{color:var(--gold2);margin-top:12px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kv div{background:#eef4ff;border-radius:12px;padding:14px;text-align:center}
+.kv b{font-size:26px;color:var(--navy);display:block}
+footer{color:var(--mut);font-size:13.5px;margin-top:26px}
+@media(max-width:860px){.layout{flex-direction:column}aside{position:static;height:auto;width:100%;flex:none}aside nav{display:none}main{padding:0 16px 40px}.hero{margin:0 -16px 20px;padding:30px 20px}.hero h1{font-size:26px}section{padding:18px}.bar-row{grid-template-columns:110px 1fr 44px}.calc .grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="layout">
+<aside><div class="brand">CVA 注册估值师<br>知识教程<small>Certified Valuation Analyst · 按 2026 考试大纲的章节结构编排</small></div>
+<nav id="toc">
+<a href="#s0">0 · 导读：这套知识在讲什么</a>
+<a href="#s1">1 · 第一章 道德准则与国际评估准则</a>
+<a href="#s2">2 · 第二章 财务分析</a>
+<a href="#s3">3 · 第三章 公司金融</a>
+<a href="#s4">4 · 第四章 企业估值</a>
+<a href="#s5">5 · 第五章 杠杆收购、并购与 IPO</a>
+<a href="#s6">6 · 第六章 私募股权投资</a>
+<a href="#s7">7 · 第七章 财务建模实务</a>
+<a href="#source">来源与说明</a>
+</nav></aside>
+<main>
+<div class="hero"><h1>注册估值师（CVA）<br><em>知识教程</em></h1>
+<p>本教程按《注册估值师（CVA）考试大纲（2026）》的章节结构编排，讲授的是学科内容本身：从读懂财务报表，到理解资本成本与投资决策，再到企业估值、交易结构与财务建模——每一章都给出概念、公式、原理与完整算例，而不是介绍考试。</p>
+<span class="pill">财务分析</span>
+<span class="pill">公司金融</span>
+<span class="pill">企业估值</span>
+<span class="pill">杠杆收购与并购</span>
+<span class="pill">私募股权</span>
+<span class="pill">财务建模</span>
+</div>
+<div class="toolbar"><input id="q" type="search" placeholder="搜索概念，例如：杜邦、CAPM、终值、现金流瀑布…" oninput="filterPts(this.value)"><button onclick="expandAll(true)">全部展开</button><button onclick="expandAll(false)">全部折叠</button><span id="progress">已展开 0 / 0 节</span></div>
+<div class="warn"><b>阅读说明。</b>文中所有“示例公司”均为教学虚构，数字为演示计算而设，并已逐项验算；金额单位除特别说明外均为万元。公式重在理解逻辑：先弄清每个变量是什么、为什么这样算，再记形式。CVA 在本页指 Certified Valuation Analyst（注册估值师），不是信用估值调整（Credit Valuation Adjustment）。</div>
+
+<section id="s0"><h2>0 · 导读：这套知识在讲什么</h2>
+<p>估值师的工作可以浓缩成一句话：<b>判断一项资产或一家企业“值多少钱”，并把判断过程做得有依据、可复核、能辩护</b>。围绕这句话，整套知识形成一条链：</p>
+<ol class="pts">
+<li><b>先立规矩</b>（第一章）：估值结论会被用于交易定价、融资、诉讼与财务报告，所以先有道德准则与国际评估准则（IVS）——先讲清算的是哪种价值、按什么程序算、报告怎么写。</li>
+<li><b>再读懂企业</b>（第二章）：财务分析把三张报表拆成流动性、偿债、盈利、营运效率四类信号，判断企业过去赚的钱是真是假、质量如何——这是所有预测的起点。</li>
+<li><b>然后理解钱的规则</b>（第三章）：公司金融给出货币时间价值、资本结构、资本成本与资本预算——折现率从哪来、项目该不该投、钱该怎么筹、利润该怎么分。</li>
+<li><b>核心是估值方法</b>（第四章）：市场法看可比价格，收益法（DCF）看未来现金流，资产基础法看资产本身，超额收益法看无形资产的贡献——四种方法互相印证。</li>
+<li><b>再进入真实交易</b>（第五、六章）：LBO 如何用杠杆买下公司、并购如何算账与定价、IPO 如何发行定价、私募股权基金如何募投管退。</li>
+<li><b>最后落到模型</b>（第七章）：把前六章的方法在 Excel 里搭成标准、可靠、可审计的财务模型。</li>
+</ol>
+<p>建议的学习顺序就是章节顺序：第二章的比率与现金流分析是第三章预测的基础，第三章的 WACC 是第四章 DCF 的折现率，第四章的估值结论是第五章交易定价的锚，第七章则把这一切变成可操作的模型。每一章都可以独立翻查，公式与算例都自带完整数字。</p>
+</section>
+
+<section id="s1"><h2>1 · 第一章 道德准则及行为规范、国际评估准则</h2>
+<p>估值不是纯技术活：同一个标的，不同假设可以算出相差数倍的结论，而结论又直接决定交易价格与各方利益。因此这个行业先立两套规矩——<b>道德准则</b>管“估值师应当如何做人做事”，<b>国际评估准则（IVS，International Valuation Standards）</b>管“一次合格的评估应当如何完成”。本章先讲道德准则的五项基本原则，再逐条讲 IVS 一般准则 101–105 的核心内容。</p>
+
+<details open><summary>1.1 道德准则：五项基本原则</summary><div class="in">
+<p>各国估值职业组织的道德准则表述不同，但内核一致，都可以归纳为五项基本原则：</p>
+<ol class="pts">
+<li><b>诚信（Integrity）</b>：在执业中诚实、正直，不故意误导，不出具明知虚假的结论，不隐瞒对结论有重大影响的事实。</li>
+<li><b>客观与独立（Objectivity &amp; Independence）</b>：结论只服从证据与专业判断，不服从客户的期望。不得让收费、关系或个人利益影响判断；当独立性受损（如同时服务交易双方、收费与估值结果挂钩）时，应回避或充分披露。</li>
+<li><b>专业胜任能力（Competence）</b>：只承接自己具备相应知识与经验的业务；不具备时应学习、寻求专家协助或拒绝承接。对不熟悉的行业、资产类型尤其如此。</li>
+<li><b>保密（Confidentiality）</b>：客户的非公开信息不得泄露或用于私利，除非获得授权或法律要求披露。</li>
+<li><b>专业行为（Professional Behavior）</b>：遵守适用的法律法规与准则，维护职业声誉，不做损害行业公信力的事；发现同行严重违规时，按准则要求处理。</li>
+</ol>
+<p>把五项原则放进典型情景里理解最有效：客户暗示“估值做到 X 亿，下一单还找你”——违反客观与独立；收费按估值结果的百分比计且结果越高收费越高——利益冲突，准则通常禁止或要求严格披露；被要求评估自己完全不懂的资产（如某种专利药管线）却不请外部专家——违反胜任能力原则。实务中判断一件事是否违规，基本就是看它触碰了哪一项原则。</p>
+</div></details>
+
+<details><summary>1.2 IVS 的结构：一般准则 + 资产准则</summary><div class="in">
+<p>IVS 由国际评估准则理事会（IVSC）制定，是全球通用的评估执业框架。它分两层：<b>一般准则（IVS 101–105）</b>适用于所有资产类型的评估，规定任何一次评估都必须满足的程序与报告要求；<b>资产准则</b>则针对企业价值、房地产、无形资产、机器设备、金融工具等具体资产类别给出补充要求。本教程讲一般准则——它们是后面所有估值方法的“上位规则”：第四章的三大途径、价值类型等概念，源头都在这里。</p>
+</div></details>
+
+<details><summary>1.3 IVS 101 工作范围（Scope of Work）</summary><div class="in">
+<p><b>核心要求：</b>在开始评估之前，评估师必须与客户就“工作范围”达成明确约定，并贯穿整个评估过程。一次评估如果连“评估什么、为什么评、算哪种价值”都没说清，后面的计算再精细也没有意义。</p>
+<p>工作范围至少要明确以下要素：</p>
+<ol class="pts">
+<li><b>评估师与客户的身份</b>，以及报告的预期使用者（谁能依赖这份报告）；</li>
+<li><b>评估对象</b>：哪家公司、哪项资产、什么权益比例（如 100% 股权还是少数股权）；</li>
+<li><b>评估目的</b>：交易定价、财务报告、税务、诉讼……目的不同，适用的价值类型与程序不同；</li>
+<li><b>价值类型</b>（见 IVS 104）：市场价值、投资价值还是其他，必须事先约定；</li>
+<li><b>评估基准日</b>：结论对应哪个时点——估值只对该时点成立；</li>
+<li><b>工作的范围与深度</b>：做哪些调查、查哪些资料、是否实地考察；</li>
+<li><b>假设与特别假设</b>：假设是与事实一致或合理假定的前提（如“假设企业持续经营”），特别假设是与基准日事实不符的假定（如“假设规划许可将获批准”）——两者都必须在报告中披露；</li>
+<li><b>限制条件</b>：如资料由客户提供未经独立核实、报告仅供约定用途使用等。</li>
+</ol>
+<p class="note">关键原则：工作范围不是形式文件，它决定了结论的适用边界。范围受限（例如客户不让接触管理层、不提供关键合同）时，评估师必须评估这种限制对结论可靠性的影响，必要时在报告中声明，甚至拒绝出具结论。</p>
+</div></details>
+
+<details><summary>1.4 IVS 102 调查和遵循（Investigations and Compliance）</summary><div class="in">
+<p><b>核心要求：</b>评估必须建立在<b>充分调查</b>取得的证据之上，并且整个过程<b>遵循适用的准则、法律与监管要求</b>。</p>
+<ol class="pts">
+<li><b>调查要充分且适当</b>：收集的证据要足以支撑结论——财务数据、合同、市场数据、可比交易等都要核实来源与可靠性，不能只转述客户提供的数字。</li>
+<li><b>记录要留存</b>：工作底稿应保存至能让另一位有经验的评估师看懂“结论是怎么得出来的”，包括数据来源、关键判断与计算过程。</li>
+<li><b>偏离（Departure）的处理</b>：当法律法规或监管要求与 IVS 冲突时，以强制性规定为准，但偏离的事实与原因必须披露；不能以“客户要求”为由偏离准则。</li>
+<li><b>依赖他人的工作</b>：可以依赖律师、审计师、工程师等专家的结论，但评估师要评价其胜任能力与结论的合理性，并在报告中说明依赖的范围——依赖不等于免责。</li>
+</ol>
+<p>一句话概括：IVS 102 管的是“证据链”——结论必须能被追溯、被复核、被质疑时能拿出依据。这也是为什么第七章建模时如此强调假设来源标注与勾稽检查：模型就是估值师的证据链。</p>
+</div></details>
+
+<details><summary>1.5 IVS 103 报告（Valuation Reporting）</summary><div class="in">
+<p><b>核心要求：</b>评估报告必须<b>清晰、准确、不误导</b>，让预期使用者能够理解结论及其依据，并能判断结论的适用边界。</p>
+<ol class="pts">
+<li><b>报告的最低内容</b>：工作范围（IVS 101 的要素）、评估对象与基准日、价值类型、采用的途径与方法及理由、关键输入与假设、价值结论、限制条件、评估师身份与签名、报告日期。</li>
+<li><b>结论要有依据链条</b>：不能只给一个数字——要说明用了什么数据、什么方法、为什么选这个方法、关键假设是什么、假设变化对结论有多敏感。</li>
+<li><b>口头报告与限制使用</b>：口头传达的结论也要遵循同样的真实性要求，并应随后以书面确认；报告应声明仅供约定目的与使用者使用，第三方依赖的风险自担。</li>
+<li><b>重大不确定性要披露</b>：当市场剧烈波动、数据严重不足等导致结论不确定性异常高时，必须在报告中显著披露，而不是藏在脚注里。</li>
+</ol>
+</div></details>
+
+<details><summary>1.6 IVS 104 价值类型（Bases of Value）</summary><div class="in">
+<p><b>核心概念：</b>“价值”不是唯一的数字，它取决于<b>价值类型</b>——即价值定义所设定的交易情境与参与者假设。同一家公司，用不同价值类型算，结论可以完全不同；先约定价值类型，是 IVS 101 工作范围里最重要的一项。</p>
+<table><caption>表 1 · 主要价值类型对比</caption><colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup>
+<thead><tr><th>价值类型</th><th>定义要点</th><th>典型用途</th></tr></thead>
+<tbody>
+<tr><td>市场价值（Market Value）</td><td>自愿买方与自愿卖方在适当营销后，于基准日进行公平交易的估计金额；双方均明智、谨慎且无胁迫。它反映的是“市场参与者普遍认可的价格”，不包含某个特定买家的独有利益。</td><td>大多数交易定价、抵押、财务报告的参照基准</td></tr>
+<tr><td>投资价值（Investment Value）</td><td>资产对<b>某个特定投资者</b>的价值，计入该投资者独有的因素（如其税负、融资成本、协同计划）。同一资产对不同投资者的投资价值可以不同。</td><td>投资决策、内部并购测算</td></tr>
+<tr><td>公允价值（Fair Value）</td><td>会计准则下的概念：计量日市场参与者之间有序交易中出售资产可收到的价格（退出价格）。与市场价值接近，但以会计准则（如 IFRS 13）的层级与披露要求为准。</td><td>财务报表计量</td></tr>
+<tr><td>协同价值（Synergistic Value）</td><td>两个或多个资产/权益合并后产生的、超过各自单独价值之和的增量价值，只对能实现该协同的特定买方存在。</td><td>战略并购定价（解释收购溢价）</td></tr>
+<tr><td>清算价值（Liquidation Value）</td><td>资产被逐项（或分组）出售可实现的金额。分<b>有序清算</b>（有合理营销期）与<b>强制清算</b>（卖方被迫快速出售，如拍卖）两种，后者通常更低。</td><td>破产、退出、抵债资产处置</td></tr>
+</tbody></table>
+<p>与价值类型配套的还有<b>价值前提（Premise of Value）</b>：持续经营（企业继续运营、资产组合使用）还是清算（资产逐项变卖）。第四章算 DCF 用的是持续经营前提，算资产基础法并假设逐项出售时接近清算前提——前提一变，结论的性质就变了。</p>
+</div></details>
+
+<details><summary>1.7 IVS 105 评估途径和方法（Valuation Approaches and Methods）</summary><div class="in">
+<p><b>核心要求：</b>评估师应从三大途径中选择与评估对象、价值类型和可得数据相适应的途径与方法，并说明选择理由；条件允许时，应采用<b>多于一种途径/方法</b>互相印证，并对不同方法的结论差异作出解释与调节（Reconciliation），而不是简单平均。</p>
+<table><caption>表 2 · IVS 105 的三大评估途径</caption><colgroup><col style="width:16%"><col style="width:42%"><col style="width:42%"></colgroup>
+<thead><tr><th>途径</th><th>逻辑</th><th>主要方法</th></tr></thead>
+<tbody>
+<tr><td>市场途径</td><td>参照可比资产的实际交易价格或报价推断价值——“别人类似的东西卖多少钱”</td><td>可比交易法、上市公司比较法（可比公司倍数）</td></tr>
+<tr><td>收益途径</td><td>把未来经济利益（现金流、收益）按反映风险的折现率换算为现值——“未来能赚多少钱”</td><td>现金流折现法（DCF）、收益资本化法、股利折现法</td></tr>
+<tr><td>成本途径</td><td>按现行成本重新取得或重建同等效用资产的代价计量——“重新造一个要花多少钱”</td><td>重置成本法（重置成本减实体性、功能性、经济性贬值）</td></tr>
+</tbody></table>
+<p>选择途径的判断标准：有没有可靠的可比交易（有 → 市场途径可行）、未来收益是否可预测（稳定可预测 → 收益途径可行）、资产是否可复制重建（可复制 → 成本途径有意义）。一家持续经营、盈利稳定的企业通常以收益途径为主、市场途径验证；一家持有型或资产密集企业可能以成本途径（资产基础法）为主。第四章将逐一展开这三条途径的具体方法。</p>
+</div></details>
+</section>
+
+<section id="s2"><h2>2 · 第二章 财务分析</h2>
+<p>财务分析是估值的地基：估值模型里预测的收入、利润、营运资金与资本支出，全部建立在对历史报表的分析判断之上。本章按分析的实际工作顺序展开——先认识报表体系与基本方法，再系统讲四类比率（流动性与偿债、盈利、营运效率）与一套贯穿全章的示例公司算例，然后讲现金流量分析、共同比与趋势分析，最后用杜邦分解把全部比率连成一个体系，并落到资产、利润与现金流的“质量”判断。</p>
+
+<details open><summary>2.1 报表体系与分析的基本方法</summary><div class="in">
+<p>财务分析的主要依据是四张报表，它们是一个勾稽整体：<b>资产负债表</b>是时点快照（某日有多少资产、欠多少债、净资产多少），<b>利润表</b>是期间录像（一段时间内赚了多少钱），<b>现金流量表</b>追踪现金的来龙去脉，<b>所有者权益变动表</b>解释净资产为何变动。勾稽关系是检查数据真伪的第一道关口：利润表的净利润进入权益变动表；经营现金流与净利润的差异，藏在资产负债表科目的变动里；现金流量表的期末现金余额必须与资产负债表的货币资金对上。</p>
+<p>读报表之前先看<b>审计意见</b>：标准无保留意见、带强调事项段的无保留意见、保留意见、否定意见、无法表示意见，可信度依次递减——意见越差，后面所有比率的参考价值越低。再看<b>会计政策与估计</b>：收入确认时点、折旧方法、坏账计提比例一变，利润就会变，跨年比较前必须先统一口径。实务中识别造假常用<b>“红旗”标志法</b>：系统性地搜寻异常信号——收入增长而经营现金流长期背离、应收账款增速远超收入、毛利率异常高于同行、频繁更换审计师或会计政策、关联交易占比畸高、存货与资产规模不匹配等。单个红旗未必是造假，多个红旗叠加则必须警惕。</p>
+<h4>七种基本方法</h4>
+<ol class="pts">
+<li><b>比较分析法</b>：与预算比、与同行比、与历史比，看差异；</li>
+<li><b>比率分析法</b>：把相关科目相除，消除规模影响，看关系（本章主体）；</li>
+<li><b>趋势分析法</b>：多年数据连成线，看变化方向与速度（见 2.6）；</li>
+<li><b>结构分析法（共同比）</b>：每项占总额的百分比，看构成（见 2.6）；</li>
+<li><b>因素分析法</b>：把一个指标的变动拆成各驱动因素的贡献（如杜邦分解，见 2.7）；</li>
+<li><b>综合分析法</b>：把孤立指标连成体系下结论（如杜邦体系、沃尔评分法）；</li>
+<li><b>项目质量分析法</b>：不满足于算比率，追问每个报表数字背后的业务实质——资产是否真实存在、能否变现，利润是否可持续。</li>
+</ol>
+</div></details>
+
+<details><summary>2.2 四类比率（一）：流动性与偿债能力</summary><div class="in">
+<p>偿债能力分两个时间维度：<b>短期</b>看流动性——手头资产够不够还一年内到期的债；<b>长期</b>看资本结构与利息覆盖——总杠杆多高、利润够不够付息。</p>
+<table><caption>表 3 · 流动性与偿债能力比率</caption><colgroup><col style="width:20%"><col style="width:34%"><col style="width:46%"></colgroup>
+<thead><tr><th>指标</th><th>公式</th><th>含义与解读</th></tr></thead>
+<tbody>
+<tr><td>流动比率</td><td>流动资产 ÷ 流动负债</td><td>短期偿债的总缓冲。经验值约 2 较稳健，但行业差异大（零售业靠高周转可低于 1）。过高也可能是存货积压、应收账款收不回。</td></tr>
+<tr><td>速动比率</td><td>（流动资产 − 存货）÷ 流动负债</td><td>剔除变现最慢的存货后，最能快速变现的资产对流动负债的覆盖。经验值约 1。</td></tr>
+<tr><td>现金比率</td><td>货币资金（及交易性金融资产）÷ 流动负债</td><td>最保守的流动性指标，只看立刻能动用的钱。</td></tr>
+<tr><td>经营现金流比率</td><td>经营活动现金流量净额 ÷ 流动负债</td><td>用“造血”而非“存量”衡量短期偿债：一年经营赚回的现金能覆盖多少短期债务。</td></tr>
+<tr><td>资产负债率</td><td>总负债 ÷ 总资产</td><td>总杠杆。越高财务风险越大；但适度负债有税盾且能放大 ROE，不能脱离行业与现金流稳定性单看高低。</td></tr>
+<tr><td>权益乘数</td><td>总资产 ÷ 所有者权益 ＝ 1 ÷（1 − 资产负债率）</td><td>杜邦分解的杠杆因子：每一元股东资本撬动了多少元资产。</td></tr>
+<tr><td>利息保障倍数</td><td>EBIT ÷ 利息费用</td><td>利润对利息的覆盖倍数。低于 2–3 倍要警惕；周期性行业要用低谷年份的 EBIT 检验。</td></tr>
+<tr><td>净负债 / EBITDA</td><td>（有息负债 − 货币资金）÷ EBITDA</td><td>信用分析与 LBO 的核心杠杆指标：不吃不喝用多少年经营现金利润才能还清净债务。投资级企业常在 3 倍以下。</td></tr>
+</tbody></table>
+<p>影响偿债能力的还有表外因素：未决诉讼、对外担保、经营租赁承诺、回购义务等<b>表外负债</b>不在报表内却真实存在，是分析中最容易漏掉的风险；资产端变现慢、负债端到期快的<b>期限错配</b>，是流动性危机最常见的成因。</p>
+</div></details>
+
+<details><summary>2.3 四类比率（二）：盈利能力</summary><div class="in">
+<table><caption>表 4 · 盈利能力比率</caption><colgroup><col style="width:20%"><col style="width:34%"><col style="width:46%"></colgroup>
+<thead><tr><th>指标</th><th>公式</th><th>含义与解读</th></tr></thead>
+<tbody>
+<tr><td>毛利率</td><td>（营业收入 − 营业成本）÷ 营业收入</td><td>产品本身的赚钱能力与定价权。持续下滑往往意味着竞争加剧或成本失控，是利润质量恶化的先兆。</td></tr>
+<tr><td>营业利润率 / EBIT 利润率</td><td>营业利润（或 EBIT）÷ 营业收入</td><td>扣除期间费用后的主营盈利水平，跨公司比较经营效率常用。</td></tr>
+<tr><td>EBITDA 利润率</td><td>EBITDA ÷ 营业收入</td><td>再剔除折旧摊销与利息税的影响，最接近“现金经营利润率”，便于跨资本结构、跨折旧政策比较。</td></tr>
+<tr><td>净利率</td><td>净利润 ÷ 营业收入</td><td>每一元收入最终剩多少归股东，受利息、税、非经常损益影响最大。</td></tr>
+<tr><td>总资产回报率 ROA</td><td>净利润 ÷ 平均总资产</td><td>全部资产（不分来源）的赚钱效率。</td></tr>
+<tr><td>净资产收益率 ROE</td><td>净利润 ÷ 平均所有者权益</td><td>股东资本的回报率，投资者最关心的单一指标；用杜邦分解拆开看来源（见 2.7）。</td></tr>
+<tr><td>投入资本回报率 ROIC</td><td>税后净营业利润 NOPAT ÷ 投入资本（净负债 + 股东权益）</td><td>与 WACC 对比判断是否创造价值：ROIC 持续高于 WACC，才是真正的价值创造——这是估值中最重要的盈利指标。</td></tr>
+<tr><td>每股收益 EPS</td><td>归母净利润 ÷ 加权平均普通股股数</td><td>算每股价值的分母是全面稀释股数：期权按库存股票法（TSM）、可转债按假设转换法、净额结算工具按净股票结算法（NSS）计入潜在稀释。</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>2.4 四类比率（三）：营运效率（周转）</summary><div class="in">
+<p>营运效率回答“资产转得快不快”。周转率与周转天数互为倒数关系，天数更直观：钱被占用了多少天。</p>
+<table><caption>表 5 · 营运效率比率</caption><colgroup><col style="width:22%"><col style="width:36%"><col style="width:42%"></colgroup>
+<thead><tr><th>指标</th><th>公式</th><th>含义与解读</th></tr></thead>
+<tbody>
+<tr><td>应收账款周转率 / DSO</td><td>营业收入 ÷ 平均应收账款；DSO ＝ 365 ÷ 周转率</td><td>卖货后平均多少天收回钱。DSO 拉长可能是放宽信用冲收入，也可能是客户偿付能力变差。</td></tr>
+<tr><td>存货周转率 / DIH</td><td>营业成本 ÷ 平均存货；DIH ＝ 365 ÷ 周转率</td><td>存货平均压多少天。周转变慢意味着滞销与跌价风险上升。</td></tr>
+<tr><td>应付账款周转率 / DPO</td><td>营业成本 ÷ 平均应付账款；DPO ＝ 365 ÷ 周转率</td><td>平均多少天才付供应商的钱。DPO 长是无息占用上游资金，但过长可能损害供应关系或掩盖自身资金紧张。</td></tr>
+<tr><td>现金转换周期 CCC</td><td>DSO + DIH − DPO</td><td>从付出现金采购到收回现金销售净占用的天数。越短（甚至为负，如预收模式的企业）营运资金效率越高。这三组天数也是 DCF 与建模中预测营运资金的驱动变量（见 4.5、第七章）。</td></tr>
+<tr><td>总资产周转率</td><td>营业收入 ÷ 平均总资产</td><td>全部资产一年“转”出多少收入，杜邦分解的第二因子。</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>2.5 贯穿算例：一家示例公司的全套比率</summary><div class="in">
+<div class="ex"><h4>算例 · 示例公司 2025 年数据</h4>
+<p>利润表：营业收入 10,000；营业成本 6,000；EBIT 1,200；利息费用 200；所得税 200；净利润 800；折旧摊销 300（故 EBITDA ＝ 1,500）；经营活动现金流量净额 950。</p>
+<p>资产负债表（期末）：货币资金 500；应收账款 1,000；存货 1,200；流动资产合计 3,000；总资产 8,000；应付账款 800；流动负债 1,500；有息负债合计 2,500；总负债 4,000；所有者权益 4,000。为简化，本例周转类指标以期末数代替平均数。</p>
+<table><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup>
+<thead><tr><th>类别</th><th>计算</th><th class="num">结果</th></tr></thead>
+<tbody>
+<tr><td>流动比率</td><td>3,000 ÷ 1,500</td><td class="num">2.00</td></tr>
+<tr><td>速动比率</td><td>(3,000 − 1,200) ÷ 1,500</td><td class="num">1.20</td></tr>
+<tr><td>资产负债率</td><td>4,000 ÷ 8,000</td><td class="num">50%</td></tr>
+<tr><td>利息保障倍数</td><td>1,200 ÷ 200</td><td class="num">6.0 倍</td></tr>
+<tr><td>净负债 / EBITDA</td><td>(2,500 − 500) ÷ 1,500</td><td class="num">1.33 倍</td></tr>
+<tr><td>毛利率 / 净利率</td><td>4,000 ÷ 10,000；800 ÷ 10,000</td><td class="num">40% / 8%</td></tr>
+<tr><td>ROA / ROE</td><td>800 ÷ 8,000；800 ÷ 4,000</td><td class="num">10% / 20%</td></tr>
+<tr><td>DSO / DIH / DPO</td><td>365÷(10,000÷1,000)；365÷(6,000÷1,200)；365÷(6,000÷800)</td><td class="num">36.5 / 73 / 48.7 天</td></tr>
+<tr><td>现金转换周期 CCC</td><td>36.5 + 73 − 48.7</td><td class="num">60.8 天</td></tr>
+<tr><td>经营现金流 ÷ 净利润</td><td>950 ÷ 800</td><td class="num">1.19</td></tr>
+</tbody></table>
+<p><b>读这组数字：</b>流动性（2.00 / 1.20）与杠杆（净负债仅 1.33 倍 EBITDA、利息覆盖 6 倍）都健康；盈利端毛利率 40% 但净利率只有 8%，说明费用与利息吃掉了大部分毛利；营运端 CCC 约 61 天，其中存货压货 73 天最突出，是现金被占用的主要环节；经营现金流是净利润的 1.19 倍，利润有现金支撑，质量较好（差异来源见 2.6 的调节逻辑）。</p>
+</div>
+</div></details>
+
+<details><summary>2.6 现金流量分析：为什么“现金为王”</summary><div class="in">
+<p>利润是权责发生制的产物，可以通过确认时点、计提政策“算出来”；现金是真金白银——付不出工资、还不了到期债务时，利润再高企业也会倒下。这就是“现金为王”：<b>现金流检验利润的真实性，利润解释现金流的来源</b>，两者必须对照看。</p>
+<h4>经营现金流与净利润的差异调节</h4>
+<p>间接法现金流量表本质上就是一张差异调节表：从净利润出发，加回折旧摊销等非现金费用，调整非经营性损益，再加减营运资金变动，得到经营现金流。用示例公司演示：</p>
+<div class="formula">经营现金流 ＝ 净利润 800 ＋ 折旧摊销 300 − 营运资金净增加 150 ＝ 950</div>
+<p>差异分析的要点是逐项追问：折旧加回是机械的；营运资金增加意味着“利润记了账、现金还压在应收与存货里”，若某公司利润连年增长而营运资金吞噬现金的速度更快，经营现金流会长期低于净利润——这是利润质量最常见的预警信号。反之，经营现金流持续高于净利润，通常说明折旧等非现金成本大或营运资金管理出色（如预收、占用上游）。</p>
+<h4>三类现金流的结构组合</h4>
+<table><colgroup><col style="width:22%"><col style="width:26%"><col style="width:26%"><col style="width:26%"></colgroup>
+<thead><tr><th>企业阶段</th><th>经营现金流</th><th>投资现金流</th><th>筹资现金流</th></tr></thead>
+<tbody>
+<tr><td>成长期</td><td>流入（或小幅流出）</td><td>大额流出（扩产）</td><td>流入（融资补缺口）</td></tr>
+<tr><td>成熟期</td><td>稳定流入</td><td>温和流出（维持性支出）</td><td>流出（分红、还债、回购）</td></tr>
+<tr><td>衰退 / 困境期</td><td>流出或枯竭</td><td>流入（变卖资产）</td><td>流出（被抽贷）或流入（借新还旧）</td></tr>
+</tbody></table>
+<p>结构分析就是把组合与阶段对照：成长期企业靠筹资养投资是常态，但若经营现金流迟迟不能转正，模式的可持续性存疑；成熟企业若仍大额筹资扩张，则要追问投资去向。现金流质量分析还看：经营现金流的稳定性与可预测性、现金流与收入/利润的匹配度、自由现金流（经营现金流 − 资本性支出）是否为正。</p>
+</div></details>
+
+<details><summary>2.7 共同比分析与趋势分析</summary><div class="in">
+<h4>共同比（结构）分析</h4>
+<p>把利润表每项除以营业收入、资产负债表每项除以总资产，报表就变成“每一百元里各占多少”的结构图。用示例公司：利润表共同比——营业成本 60%、毛利 40%、EBIT 12%、净利润 8%；资产负债表共同比——存货 15%、应收账款 12.5%、流动资产 37.5%、负债 50%、权益 50%。共同比最适合<b>跨规模比较</b>（与不同体量的同行比结构）与<b>跨期比较</b>（看结构漂移：如销售费用率三年从 8% 爬到 13%，比看绝对额更早暴露问题）。</p>
+<h4>趋势分析</h4>
+<p>选基期把各期数据化为指数（基期 ＝ 100），或逐年算增长率，看方向与拐点。示例公司收入三年为 8,000 → 9,200 → 10,000：定基指数 100 → 115 → 125，环比增速 15% → 8.7%——<b>规模还在涨，但增速在放缓</b>，这正是趋势分析要抓的信号：绝对额看不出问题，增速拐点先出现。做趋势分析要注意三点：期间要足够长（至少 3–5 年）、口径要一致（会计政策变更、并购并表都会制造假趋势）、要把名义增长与通胀、行业增速对照看。</p>
+</div></details>
+
+<details><summary>2.8 杜邦分解：把比率连成体系</summary><div class="in">
+<p>杜邦分析用因素分析法把 ROE 拆成三个可管理的因子，回答“股东回报到底是靠赚钱能力、靠资产效率，还是靠加杠杆”：</p>
+<div class="formula">ROE ＝ 净利润 ÷ 平均权益 ＝（净利润 ÷ 收入）×（收入 ÷ 平均总资产）×（平均总资产 ÷ 平均权益）＝ 净利率 × 总资产周转率 × 权益乘数</div>
+<div class="ex"><h4>算例 · 示例公司的杜邦分解</h4>
+<p>ROE ＝ 8%（净利率）× 1.25（总资产周转率 ＝ 10,000 ÷ 8,000）× 2.0（权益乘数 ＝ 8,000 ÷ 4,000）＝ <b>20%</b>，与 800 ÷ 4,000 直接计算一致。</p>
+<p><b>解读：</b>这家公司 20% 的 ROE 里，盈利能力（8%）与周转（1.25）是经营贡献，权益乘数 2.0 把 ROA 的 10% 放大了一倍——杠杆贡献占了一半。若另一家公司 ROE 同为 20%，却是净利率 16% × 周转 1.25 × 乘数 1.0（无杠杆），两家公司的回报质量与风险完全不同：前者在利润下滑或利率上行时 ROE 会更快恶化。杜邦分解的价值正在于此——<b>同一个 ROE，先拆开再下结论</b>。</p>
+</div>
+<p>扩展的五因素杜邦再把净利率拆成税负、利息负担与营业利润率（净利润 ÷ 税前利润 × 税前利润 ÷ EBIT × EBIT ÷ 收入），可以进一步定位 ROE 变动是经营原因还是融资与税务原因。偿债、营运、获利三类能力也不是孤立的：高杠杆放大获利却削弱偿债，周转慢拖累现金流进而侵蚀获利——杜邦体系正是三者关系的标准表达。</p>
+</div></details>
+
+<details><summary>2.9 资产质量、利润质量与发展能力</summary><div class="in">
+<h4>资产质量：账面资产值不值这个数</h4>
+<p>逐项追问变现能力与真实性：货币资金看受限比例（被质押、冻结的钱不是可动用现金）；应收账款看账龄结构与坏账计提是否充分；存货看跌价准备与滞销品占比；长期股权投资看被投资单位的真实盈利；固定资产与投资性房地产看折旧政策、减值与公允价值；<b>无形资产与商誉最需警惕</b>——商誉不摊销、只做减值测试，并购标的不达预期时减值会一次性冲击利润。对药企而言，资本化的研发支出与并购商誉是资产质量分析的高频雷区。</p>
+<h4>利润质量：利润是不是真的、稳不稳</h4>
+<p>真实性看现金支撑（经营现金流 ÷ 净利润长期小于 1 要警惕）与非经常性损益占比（靠卖资产、政府补助、公允价值变动撑起的利润不可持续）；稳定性看主营构成与毛利率的可维持性。利润质量恶化的典型表现：利润增长而经营现金流不增长、非经常收益占比逐年上升、毛利率持续下滑靠压缩费用维持利润、收入确认越来越激进（如期末突击确认、放宽信用拉长 DSO）。</p>
+<h4>发展能力与分析报告</h4>
+<p>发展能力看增长的速度与可持续性：收入增长率、利润增长率、资产增长率、资本积累率等指标要放在一起看——只有收入涨而利润、现金流不涨的增长是低质量增长；预测前景时把历史增速、行业空间与公司资源约束（产能、资金、人才）结合，避免简单外推。最终产出是一份分析报告：<b>结论先行、数据支撑、风险提示、建议落地</b>——每个判断标明数据依据，结尾给出明确结论与待核实事项，而不是指标堆砌。</p>
+</div></details>
+</section>
+
+<section id="s3"><h2>3 · 第三章 公司金融</h2>
+<p>公司金融研究企业三大决策：<b>投资决策</b>（钱投到哪里）、<b>融资决策</b>（钱从哪里来）、<b>股利决策</b>（赚的钱分多少、留多少），目标是提升企业价值。本章从一切折现的起点——货币时间价值讲起，依次展开资本结构理论、资本成本（CAPM 与 WACC，含计算器）、资本预算（NPV / IRR / 回收期）、融资工具与股利政策、营运资本管理，最后以信用分析与国际公司金融收尾。这些内容是第四章估值的理论来源：DCF 的折现率来自本章的 WACC，DCF 的决策逻辑来自本章的 NPV。</p>
+
+<details open><summary>3.1 货币的时间价值：一切折现的起点</summary><div class="in">
+<p>今天的 1 元比明天的 1 元值钱，原因有三：今天的钱可以投资生息（机会成本）、未来有通胀侵蚀购买力、未来现金流有不确定性（风险）。把未来金额换算成今天的价值叫<b>折现</b>，折现率就是“机会成本 + 风险补偿”；反过来把今天的钱推到未来叫<b>复利终值</b>。</p>
+<div class="formula">终值 FV ＝ PV × (1 + r)<sup>n</sup>　·　现值 PV ＝ FV ÷ (1 + r)<sup>n</sup>　·　年金现值 ＝ C × [1 − (1 + r)<sup>−n</sup>] ÷ r　·　永续年金现值 ＝ C ÷ r　·　实际利率 ＝ (1 + 名义利率 ÷ m)<sup>m</sup> − 1（每年复利 m 次）</div>
+<div class="ex"><h4>算例 · 三组基本计算（r ＝ 8%）</h4>
+<p>① 3 年后的 10,000 元值多少：PV ＝ 10,000 ÷ 1.08<sup>3</sup> ＝ 10,000 ÷ 1.2597 ＝ <b>7,938.32 元</b>。<br>
+② 未来 5 年每年年末收到 1,000 元（普通年金）：PV ＝ 1,000 × [1 − 1.08<sup>−5</sup>] ÷ 0.08 ＝ 1,000 × 3.9927 ＝ <b>3,992.71 元</b>。<br>
+③ 从明年起每年永续收到 1,000 元：PV ＝ 1,000 ÷ 0.08 ＝ <b>12,500 元</b>。永续年金公式是第四章永续增长终值的原型（把 C 换成按 g 增长的现金流，就得到 C ÷ (r − g)）。</p>
+</div>
+<p><b>名义利率与实际利率</b>：名义利率包含通胀预期，实际利率剔除通胀（近似：实际利率 ≈ 名义利率 − 通胀率）。折现时必须口径一致：名义现金流用名义利率折现，实际现金流用实际利率折现。<b>债券估值</b>是时间价值的直接应用：债券价值 ＝ 未来票息的年金现值 + 本金的现值；市场利率高于票面利率时债券折价，低于时溢价——利率与价格反向变动是债券的第一性原理。风险与回报的关系贯穿全章：折现率越高，现值越低，高风险资产必须承诺更高预期回报才有人买。</p>
+</div></details>
+
+<details><summary>3.2 行业与公司分析：给数字找商业逻辑</summary><div class="in">
+<p>财务预测不能凭空画线，必须先回答“这家公司在什么行业、靠什么赚钱”。四个常用框架：<b>PEST</b> 从政治、经济、社会、技术四维看宏观环境；<b>波特五力</b>判断行业赚钱难易——供应商议价力、购买者议价力、潜在进入者威胁、替代品威胁、现有竞争强度，五力越强行业平均利润越薄；<b>产业生命周期</b>（导入、成长、成熟、衰退）决定增长假设的合理区间；<b>价值链</b>定位利润真正产生的环节；<b>波士顿矩阵</b>按市场增长率与相对份额把业务分为明星、现金牛、问题、瘦狗，指导资源分配；<b>SWOT</b> 则把内部优劣势与外部机会威胁合成战略选项。这些框架的产出不是 PPT，而是估值假设：行业增速决定收入预测的天花板，五力格局决定利润率能否维持，生命周期位置决定永续增长率 g 的上限。</p>
+</div></details>
+
+<details><summary>3.3 资本结构理论：负债到底影响不影响价值</summary><div class="in">
+<ol class="pts">
+<li><b>MM 理论（无税）</b>：在完美市场（无税、无破产成本、信息对称）下，企业价值与资本结构无关——怎么分蛋糕不改变蛋糕大小。它的意义是给出基准：现实中资本结构之所以重要，恰恰是因为税与摩擦存在。</li>
+<li><b>MM 理论（含税）</b>：利息税前扣除产生<b>税盾</b>，有负债企业的价值 ＝ 无负债企业价值 + 税盾现值。推到极端会得出“100% 负债最优”的荒谬结论，因为它忽略了破产成本。</li>
+<li><b>权衡理论</b>：最优结构是边际税盾收益与边际财务困境成本（破产、被抽贷、客户供应商流失、被迫低价变卖资产）相等之处。盈利稳定、资产可抵押的企业最优杠杆高；盈利波动、无形资产为主的企业最优杠杆低。</li>
+<li><b>优序融资理论</b>：信息不对称下企业融资有偏好顺序——先用内部留存（不传递信号、无发行成本），其次债务（信号中性），最后才是股权（发行新股常被市场解读为“股价高估”，公告即跌）。</li>
+<li><b>代理成本视角</b>：负债能约束管理层乱花自由现金流（债务的治理作用），但过高负债又会诱发股东冒险（资产替代）或放弃好项目（债务悬置）。</li>
+</ol>
+<p>对估值的含义：WACC 不是常数——杠杆变化会同时改变税盾、权益风险（β）与破产概率。DCF 实务中通常假设企业维持一个<b>目标资本结构</b>（取自可比公司或公司长期政策），WACC 按目标结构计算，这就是 4.5 中“确定目标资本结构”的理论依据。</p>
+</div></details>
+
+<details><summary>3.4 资本成本：CAPM 与 WACC</summary><div class="in">
+<p><b>资本成本</b>是投资者要求的必要回报率，也是企业投资项目的最低门槛收益率（Hurdle Rate）。债务成本要<b>税后化</b>（利息可抵税），权益成本最常用 CAPM 估计：</p>
+<div class="formula">CAPM：权益成本 Re ＝ Rf + β × (Rm − Rf)　·　WACC ＝ (E ÷ V) × Re + (D ÷ V) × Rd × (1 − 税率）　·　β 去杠杆 β<sub>U</sub> ＝ β<sub>L</sub> ÷ [1 + (1 − 税率） × D/E]，再杠杆反向计算</div>
+<p>三个参数的取法：<b>无风险利率 Rf</b> 常用与现金流期限匹配的长期国债收益率；<b>市场风险溢价 (Rm − Rf)</b> 用长期历史平均或隐含溢价，实务常见 5%–7% 区间（须注明来源与口径）；<b>β</b> 衡量个股相对市场的系统性风险，非上市公司没有 β，要取可比公司的 β 先<b>去杠杆</b>（剔除各可比公司自身杠杆的影响得到经营 β），再按目标公司的目标结构<b>再杠杆</b>。小公司还可在 CAPM 之上加<b>规模溢价</b>。直接套用可比公司未调整的 β，是 WACC 最常见的错误。</p>
+<div class="ex"><h4>算例 · CAPM 与 β 调整</h4>
+<p>设 Rf ＝ 3%，市场风险溢价 ＝ 6%。可比公司 β<sub>L</sub> ＝ 1.5，其 D/E ＝ 0.5，税率 25%：去杠杆 β<sub>U</sub> ＝ 1.5 ÷ [1 + 0.75 × 0.5] ＝ 1.5 ÷ 1.375 ＝ <b>1.09</b>。目标公司目标 D/E ＝ 1.0，再杠杆 β<sub>L</sub> ＝ 1.09 × [1 + 0.75 × 1.0] ＝ <b>1.91</b>。代入 CAPM：Re ＝ 3% + 1.91 × 6% ＝ <b>14.5%</b>。杠杆越高，股东承担的风险越大，要求的回报越高——这正是再杠杆的经济含义。</p>
+</div>
+<div class="calc"><h3>互动：WACC 计算器</h3><p style="color:#c8d2e4">输入资本结构与成本，算出加权平均资本成本——这就是 DCF 里的折现率。默认数值的计算结果应为 9.00%，可先手算再验证。</p><div class="grid">
+<label>股权市值 E（万元）<input id="wE" type="number" value="600"></label>
+<label>债务市值 D（万元）<input id="wD" type="number" value="400"></label>
+<label>权益成本 Re（%）<input id="wRe" type="number" value="12" step="0.1"></label>
+<label>税前债务成本 Rd（%）<input id="wRd" type="number" value="6" step="0.1"></label>
+<label>所得税率（%）<input id="wT" type="number" value="25" step="0.5"></label>
+<label>无风险利率 Rf（%，仅作参考）<input id="wRf" type="number" value="3" step="0.1"></label>
+</div><button onclick="calcWACC()">计算 WACC</button><div class="out" id="waccOut">点击计算查看结果。</div></div>
+<p><b>EVA（经济附加值）</b>是资本成本的另一应用：EVA ＝ NOPAT − 投入资本 × WACC。示例：NOPAT 900、投入资本 8,000、WACC 9% → EVA ＝ 900 − 720 ＝ <b>180 &gt; 0</b>，说明企业当年创造了超过资本成本的价值；EVA 为负的企业即使会计利润为正，也在毁灭价值。EVA 与 DCF 在数学上等价（EVA 现值 + 期初投入资本 ＝ 企业价值），常被用作检验预测合理性的交叉工具。</p>
+</div></details>
+
+<details><summary>3.5 盈利预测：估值的输入端</summary><div class="in">
+<p>预测错了，估值必然错。盈利预测的标准动作是把利润表逐项拆开驱动：<b>收入</b>用“量 × 价”或市场空间 × 份额的因果法预测，历史趋势外推只作校验；<b>成本</b>先分固定与变动——变动成本随量走，固定成本看产能与合同；<b>资本性支出与折旧必须联动</b>——今年买的设备就是未来若干年的折旧来源，折旧表要按资产类别与年限逐项排；<b>营运资金</b>用周转天数法预测（DSO、DIH、DPO 乘以收入或成本基数，见 2.4 与 4.5）。信息搜集的渠道包括年报与公告、行业数据、管理层访谈与专家网络，关键假设要标注来源。预测的纪律是：每个数字都要能回答“为什么是这个数”，且收入、成本、资本支出、营运资金四者互相勾稽。</p>
+</div></details>
+
+<details><summary>3.6 资本预算：NPV、IRR 与回收期</summary><div class="in">
+<p>资本预算回答“项目该不该投”。三种指标的地位不同：<b>NPV 是金标准</b>（直接度量创造多少价值），IRR 是直观的回报率，回收期是粗糙的风险尺。</p>
+<div class="formula">NPV ＝ Σ CF<sub>t</sub> ÷ (1 + r)<sup>t</sup> − 初始投资　·　IRR 是使 NPV ＝ 0 的折现率　·　回收期 ＝ 累计现金流由负转正所需年数（折现回收期则用折现后现金流）</div>
+<div class="ex"><h4>算例 · 一个四年的投资项目（折现率 10%）</h4>
+<p>初始投资 1,000；第 1–4 年净现金流分别为 300、350、400、450。</p>
+<table><colgroup><col style="width:16%"><col style="width:21%"><col style="width:21%"><col style="width:21%"><col style="width:21%"></colgroup>
+<thead><tr><th>年份</th><th class="num">第 1 年</th><th class="num">第 2 年</th><th class="num">第 3 年</th><th class="num">第 4 年</th></tr></thead>
+<tbody>
+<tr><td>现金流</td><td class="num">300</td><td class="num">350</td><td class="num">400</td><td class="num">450</td></tr>
+<tr><td>折现值（10%）</td><td class="num">272.7</td><td class="num">289.3</td><td class="num">300.5</td><td class="num">307.4</td></tr>
+<tr><td>累计现金流</td><td class="num">300</td><td class="num">650</td><td class="num">1,050</td><td class="num">1,500</td></tr>
+</tbody></table>
+<p><b>NPV</b> ＝ 272.7 + 289.3 + 300.5 + 307.4 − 1,000 ＝ <b>+169.9 &gt; 0</b>，项目创造价值，应接受。<br>
+<b>IRR</b>：试算 17% 时各年折现值合计约 1,002，接近初始投资，故 IRR ≈ <b>17%</b>，高于门槛 10%，结论一致。<br>
+<b>回收期</b> ＝ 2 + (1,000 − 650) ÷ 400 ＝ <b>2.88 年</b>；折现回收期 ＝ 3 + (1,000 − 862.5) ÷ 307.4 ≈ <b>3.45 年</b>。</p>
+</div>
+<p><b>各指标的局限</b>：IRR 假设中途现金流按 IRR 本身再投资（不现实），且现金流符号多次变号时会出现多重 IRR；互斥项目比较时 IRR 可能与 NPV 冲突（规模与时间分布不同），<b>冲突时以 NPV 为准</b>。回收期忽略回收之后的现金流与（未折现时）时间价值，只能作辅助。还要分清三种现金流口径：<b>自由现金流 FCFF</b> 属于全体资本提供者（债权人 + 股东），用 WACC 折现；<b>权益现金流 FCFE</b> 只属于股东，用权益成本折现；<b>股利现金流</b> 是实际分到股东手里的部分。项目 IRR 看全部资本的回报，资本金（股权）IRR 只看股东投入的回报，两者之差就是财务杠杆的放大（或拖累）——这与第五章 LBO 的回报逻辑完全一致。ESG（环境、社会与治理）因素进入决策的方式是影响长期现金流（合规成本、碳成本）、风险与折现率，而不是独立于财务分析之外的口号。</p>
+</div></details>
+
+<details><summary>3.7 融资工具与股利政策</summary><div class="in">
+<h4>融资工具谱系</h4>
+<p><b>股权类</b>：风险投资与私募股权（早期、高风险、要股权增值）、IPO（首次公开发行）、增发与配股（已上市公司的再融资）、优先股（股息固定优先、通常无表决权，介于债股之间）。<b>债权类</b>：银行贷款（关系型、可协商）、公司债券（市场化、门槛高）、融资租赁（以设备本身作担保）、并购场景的股东贷款、过桥贷款（短期过渡）与长期项目贷款。<b>混合类</b>：可转债（债 + 转股期权，进可转股退可持债，票息低于普通债）与可交换债券（换成所持其他公司股票）。选择的核心权衡是：债务便宜（可抵税、不稀释）但有刚性偿付与破产风险；股权贵但无偿付压力且能增厚信用。</p>
+<h4>股利政策</h4>
+<p>理论上有三派：<b>股利无关论</b>（MM：完美市场中分红与留存不影响价值，价值只由投资决策决定）、<b>“一鸟在手”论</b>（股东偏好确定性的当期股利）、<b>税差论</b>（股利税率高于资本利得税时应少分红、多回购），加上现实的<b>信号理论</b>（提高分红常被解读为管理层对未来有信心）与<b>代理理论</b>（分红能把闲置现金从管理层手里挤出来）。实务政策有四种形态：固定金额、固定支付率、<b>剩余股利</b>（先满足正 NPV 项目的资金需求，余者才分）、低正常股利 + 额外股利。影响实际决策的因素：盈利与现金流的稳定性、投资机会多少、债务契约限制、股东结构与偏好、公司所处生命周期——成长期公司少分红、成熟现金牛多分红或回购，正是这套逻辑。</p>
+</div></details>
+
+<details><summary>3.8 营运资本管理</summary><div class="in">
+<p>营运资本管理管的是“被日常经营占用的钱”：净营运资金 ＝（应收账款 + 存货 + 预付等经营性流动资产）−（应付账款 + 预收等经营性流动负债），其效率就是 2.4 的现金转换周期 CCC ＝ DSO + DIH − DPO。三大抓手：<b>存货</b>——在订货成本与持有成本之间求最优批量（经济订货量 EOQ ＝ √[2 × 年需求 × 每次订货成本 ÷ 单位年持有成本]；示例：年需求 10,000 件、每次订货成本 200 元、单位持有成本 4 元 → EOQ ＝ √1,000,000 ＝ 1,000 件）；<b>应收账款</b>——信用政策（信用期、现金折扣、信用标准）在“促销增收”与“坏账与占用”之间权衡，如“2/10, net 30”的折扣本质是让客户为提前付款获得年化约 37% 的回报，反推即企业放弃折扣的融资成本极高；<b>应付账款</b>——在不损害信用的前提下用满账期，等于占用无息资金。总体策略分保守（高流动资产、低风险低回报）、激进（低流动资产、高风险高回报）与适中三类，要与企业的融资能力匹配——营运资金政策与融资政策（用长期还是短期资金支持永久性流动资产）必须成对设计，否则期限错配迟早出事。</p>
+</div></details>
+
+<details><summary>3.9 信用分析与国际公司金融</summary><div class="in">
+<h4>信用分析：站在债权人一侧看同一套报表</h4>
+<p>信用分析问“这家公司还得起钱吗”，指标与 2.2 高度重叠但视角不同：债权人只关心下行。两个最常用的比率：<b>EBITDA 利息保障倍数</b> ＝ EBITDA ÷ 利息费用（付息安全垫）；<b>杠杆倍数</b> ＝ 总负债（或净负债）÷ EBITDA（还本年限感）。示例公司两值分别为 1,500 ÷ 200 ＝ 7.5 倍与 1.33 倍，信用面貌良好。信用评级机构（标普、穆迪、惠誉及国内机构）把定量比率与行业地位、治理等定性判断合成评级符号（AAA 至 D），评级下调会直接推高融资成本与债券收益率，进而抬高 WACC——信用分析与估值在这里接上了头。</p>
+<h4>国际公司金融：多付的两笔风险账</h4>
+<p>跨国经营多两类风险：<b>国别风险</b>（政治动荡、政策与汇兑管制突变、经济波动、社会不稳），应对靠投资前的国别评估、本地化合资、政治风险保险与分阶段投入；<b>汇率风险</b>分交易风险（应收应付的结算价变动）、折算风险（合并报表换算）与经济风险（长期竞争力受损）。对冲工具：货币多元化（自然对冲：收入与成本币种匹配）、远期合约（锁定未来汇率，无权利金但放弃有利变动）、货币期权（付权利金买保护、保留有利变动）。汇率长期预测的基准是<b>购买力平价（PPP）</b>：通胀高的国家货币长期趋于贬值，远期汇率 ≈ 即期汇率 × (1 + 本国通胀率） ÷ (1 + 外国通胀率）。跨境估值时，现金流币种、折现率币种与通胀假设必须一致，这是最常见的错误来源之一。</p>
+</div></details>
+</section>
+
+<section id="s4"><h2>4 · 第四章 企业估值</h2>
+<p>本章是全教程的核心。先立概念：<b>价值</b>是“按某种价值类型与前提应该值多少”，<b>价格</b>是“实际成交多少”，两者可以长期偏离，估值师的工作是给出有依据的价值判断。四条途径各回答一个问题：<b>市场法</b>看“别人卖多少钱”，<b>收益法（DCF）</b>看“未来能赚多少钱”，<b>资产基础法</b>看“东西本身值多少钱”，<b>超额收益法</b>看“超出有形资产正常回报的那部分收益值多少钱”。实务中常多法并用、互相印证，最后用足球场式图汇总成区间。</p>
+<table><caption>表 6 · 四种估值方法的对比</caption><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup>
+<thead><tr><th>维度</th><th>市场法</th><th>收益法（DCF）</th><th>资产基础法 / 超额收益法</th></tr></thead>
+<tbody>
+<tr><td>核心逻辑</td><td>用可比对象价格推算</td><td>未来自由现金流折现求和</td><td>资产逐项估值加总 / 有形资产价值 + 超额收益资本化</td></tr>
+<tr><td>最依赖什么</td><td>可比性与市场有效性</td><td>预测准确性与折现率</td><td>资产可识别定价 / 收益与资本化率的估计</td></tr>
+<tr><td>适合对象</td><td>有活跃可比公司/交易的企业</td><td>现金流可预测的持续经营企业</td><td>资产密集、清算重组中的企业；无形资产贡献大的企业（超额收益法）</td></tr>
+<tr><td>主要局限</td><td>可比对象难找、市场情绪干扰</td><td>对假设高度敏感、终值占比大</td><td>忽略协同与成长性；超额收益法对“正常回报率”假设敏感</td></tr>
+</tbody></table>
+
+<details open><summary>4.1 价值概念与企业价值桥</summary><div class="in">
+<p>开始计算前先对齐口径（价值类型的详细定义见 1.6）：市场价值是公平交易的估计值，账面价值是会计记录值，两者没有必然关系；投资价值因买家而异，公允价值是会计准则下的退出价格；持续经营价值与清算价值对应不同的价值前提；融资前价值（投前估值）与融资后价值（投后估值）之差就是本轮融资额本身。</p>
+<div class="formula">企业价值 EV ＝ 股权价值 + 有息负债 + 少数股东权益 − 现金及等价物　·　股权价值 ＝ EV − 净负债（有息负债 − 现金）− 少数股东权益</div>
+<p>这座“桥”是估值中最容易出错的地方：EV 是全体资本提供者（股东 + 债权人 + 少数股东）的价值，从 EV 到普通股股权价值，必须把债权人与少数股东的部分扣出去、把多余现金加回来。口径纪律：<b>分子与分母必须对应</b>——EV 只能配税前/全体口径的指标（EBITDA、EBIT、销售额），股权价值才能配净利润与每股指标；FCFF 配 WACC、FCFE 配权益成本（见 4.5）。算每股价值时，分母用全面稀释股数（TSM / 假设转换法 / NSS，见 2.3）。</p>
+</div></details>
+
+<details><summary>4.2 市场法（一）：可比公司分析</summary><div class="in">
+<p><b>理论基础</b>是“一价定律”：功能相同、风险相近的资产应有相近的价格。操作分五步：</p>
+<ol class="pts">
+<li><b>选可比公司</b>：行业相同或相近，再按规模、增速、盈利水平、杠杆与地域筛选——可比性优先于数量；</li>
+<li><b>统一口径</b>：① <b>日历标准化</b>——把财年截止日不同的公司调整到同一期间；② <b>LTM（最近十二个月）</b>——LTM ＝ 最近完整财年 − 去年同期 + 今年同期，用最新数据替代陈旧的年报数；③ <b>剔除非经常项目</b>——资产处置收益、重组费用、诉讼和解等一次性损益要调整掉，得到可持续的“正常化”利润；④ 重大事件（刚完成大额并购等）做最近事件调整；</li>
+<li><b>算乘数</b>（见下表）；</li>
+<li><b>基准比较</b>：把目标公司与可比组的增长、利润率、回报率并排，判断目标应享有溢价还是折价、取中位数还是偏离中位数；</li>
+<li><b>定区间并调整</b>：乘数 × 目标公司指标得到价值区间，再按 4.4 的折价/溢价调整。</li>
+</ol>
+<table><caption>表 7 · 常用估值乘数</caption><colgroup><col style="width:18%"><col style="width:30%"><col style="width:26%"><col style="width:26%"></colgroup>
+<thead><tr><th>乘数</th><th>公式</th><th>适用</th><th>局限</th></tr></thead>
+<tbody>
+<tr><td>市盈率 P/E</td><td>股价 ÷ 每股收益（或股权价值 ÷ 净利润）</td><td>盈利为正且稳定的成熟企业，最常用</td><td>亏损不可用；受会计政策与资本结构影响大；周期股在盈利高点显得“便宜”、低点显得“贵”</td></tr>
+<tr><td>市净率 P/B</td><td>股权价值 ÷ 净资产</td><td>银行、保险等净资产有意义的金融企业；重资产企业</td><td>轻资产与无形资产为主的企业失真；受折旧与减值政策影响</td></tr>
+<tr><td>市销率 P/S</td><td>股权价值 ÷ 营业收入</td><td>尚未盈利的成长企业</td><td>完全不看盈利能力，利润率差异大的公司不可比</td></tr>
+<tr><td>EV/EBITDA</td><td>企业价值 ÷ EBITDA</td><td>跨国、跨税制、跨资本结构比较；并购定价的主力乘数</td><td>忽略资本支出与营运资金需求，资本密集企业会显得便宜</td></tr>
+<tr><td>EV/EBIT</td><td>企业价值 ÷ EBIT</td><td>同上，但计入折旧摊销，更贴近真实经营成本</td><td>折旧政策差异会影响可比性</td></tr>
+<tr><td>EV/销售额</td><td>企业价值 ÷ 营业收入</td><td>高增长、利润尚未释放的企业（如早期生物科技按管线与收入）</td><td>同 P/S，不看盈利</td></tr>
+<tr><td>PEG</td><td>P/E ÷ 盈利增长率（%）</td><td>成长股之间粗略比较“增长的价格”</td><td>增长率估计主观，只作辅助</td></tr>
+</tbody></table>
+<div class="ex"><h4>算例 · 两种乘数给同一家公司定价</h4>
+<p>目标公司：净利润 500，EBITDA 1,200，净负债 1,800。可比公司组 P/E 中位数 15 倍，EV/EBITDA 中位数 9 倍。</p>
+<p>按 P/E：股权价值 ＝ 500 × 15 ＝ <b>7,500</b>。<br>
+按 EV/EBITDA：EV ＝ 1,200 × 9 ＝ 10,800；股权价值 ＝ 10,800 − 1,800（扣净负债，过桥！）＝ <b>9,000</b>。</p>
+<p><b>两个结论差 1,500，怎么办？</b>先查口径：EBITDA 不扣利息税，净利润扣——若目标公司杠杆或税率与可比组不同，两法本就会分叉；再查可比性：目标公司增速、利润率是否支持中位数乘数；最后把差异写进结论调节（见 4.8），而不是简单平均了事。这正是市场法“简单但不粗糙”的地方。</p>
+</div>
+</div></details>
+
+<details><summary>4.3 市场法（二）：可比（先例）交易分析</summary><div class="in">
+<p>可比交易看的是“别人真金白银买下来花了多少钱”，与可比公司看“市场现在挂多少钱”相对。七步：确定交易范围（行业、时间窗、规模）→ 收集交易条款 → 统一口径（对价口径、LTM 财务数据）→ 计算交易乘数 → 分析交易背景 → 基准比较 → 定区间。</p>
+<p>必须逐笔核对的背景因素：<b>交易结构</b>（现金还是股票对价、分期还是或有对价）、<b>交易动机</b>（战略收购还是财务收购、被迫出售还是竞价出售）、<b>市场环境</b>（牛市交易乘数系统性偏高）、<b>出售过程</b>（独家谈判通常低于公开竞拍，见 5.2）、<b>对赌/盈利支付（Earn-out）</b>——名义总价含与未来业绩挂钩的或有部分，不能按全额直接比，应按实现概率与折现拆开估算。关键提醒：交易价通常包含<b>控制权溢价与协同价值</b>，所以可比交易乘数往往高于可比公司乘数，直接照搬到少数股权估值会系统性高估。</p>
+</div></details>
+
+<details><summary>4.4 折价与溢价：流动性、少数股权与控制权</summary><div class="in">
+<p>乘数算出的是“可比口径下的价值”，落到具体权益还要调整：<b>流动性折价（DLOM）</b>——非上市股权没有现成市场、退出难，价值要打折，幅度取决于分红、退出前景与股东协议等；<b>少数股权折价（DLOC）</b>——少数股东不能决定经营与分配，相对控制权价值打折；<b>控制权溢价</b>——收购控股权要为“说了算”额外付费，它与少数股权折价互为镜像（控制权价值 ≈ 少数股权价值 ÷（1 − 少数股权折价率））。调整的方向与幅度必须有依据（可比交易统计、期权模型等），不能拍脑袋——这是 IVS 102“证据链”在估值末端的体现。</p>
+</div></details>
+
+<details><summary>4.5 收益法：现金流折现（DCF）全流程</summary><div class="in">
+<p>DCF 的七个步骤：① 研究企业与行业、确定关键驱动因素 → ② 预测利润表与自由现金流 → ③ 计算 WACC → ④ 计算终值 → ⑤ 折现求和得到 EV → ⑥ 过桥到股权价值与每股价值 → ⑦ 敏感性分析与结论校验。</p>
+<h4>第一步：自由现金流——FCFF 与 FCFE</h4>
+<div class="formula">FCFF ＝ EBIT × (1 − 税率） + 折旧摊销 − 资本性支出 − 营运资金净增加额　·　FCFE ＝ FCFF − 利息 × (1 − 税率） + 净借款（新借 − 偿还）　·　股利现金流 ≤ FCFE（实际派发部分）</div>
+<p>推导逻辑：从 EBIT 出发，先按“假设无负债”缴税得到 NOPAT，加回非现金的折旧摊销，再扣掉两笔真实花钱——维持与扩张资产的资本性支出、被营运资金多占用的现金——剩下的就是全体资本提供者可以自由分配的钱。FCFE 再扣掉付给债权人的税后利息、加上净借款，就是只属于股东的钱。预测各科目的方法：销售额用“量 × 价”与市场份额驱动；销售成本按毛利率或成本结构；费用分固定/变动；<b>折旧与资本支出联动</b>（折旧表逐资产排）；<b>营运资金用周转天数驱动</b>——应收 ＝ 收入 × DSO ÷ 365，存货 ＝ 成本 × DIH ÷ 365，应付 ＝ 成本 × DPO ÷ 365，NWC ＝ 经营性流动资产 − 经营性流动负债，其年度变动额进入 FCFF。<b>预测期最后一年必须已进入稳态</b>：增速、利润率、资本支出强度趋于正常水平，因为终值就是建立在这一年之上的（见下）。</p>
+<h4>第二步：折现率</h4>
+<p>FCFF 用 WACC 折现（计算见 3.4：目标资本结构 + CAPM + 税后债务成本），FCFE 用权益成本 Re 折现——<b>现金流与折现率必须同口径</b>，混用是 DCF 第一大错误。</p>
+<h4>第三步：终值——预测期之后的全部价值</h4>
+<div class="formula">永续增长法（PGM):TV ＝ FCFF<sub>n+1</sub> ÷ (WACC − g)，其中 FCFF<sub>n+1</sub> ＝ FCFF<sub>n</sub> × (1 + g)　·　退出乘数法（EMM):TV ＝ 预测期末 EBITDA × 退出乘数</div>
+<p>永续增长法假设终值后现金流以固定 g 永续增长，要求 <b>g &lt; WACC</b> 且 g 不高于长期名义经济增速（通常 2%–4%）；退出乘数法借用市场法的乘数做交叉验证，两法结论差异大时要回头查假设。折现细节：贴现因子 ＝ 1 ÷ (1 + WACC)<sup>t</sup>；<b>年末折现</b>假设现金流在年末集中发生，<b>年中折现</b>假设现金流全年均匀发生、折现期减半（贴现因子用 t − 0.5)，适用于现金流均匀的企业，会系统性地给出略高的价值——用哪种要声明并保持一致。</p>
+<div class="ex"><h4>算例 · 一次完整的 DCF（永续增长法）</h4>
+<p>某公司预测 FCFF：第 1–5 年分别为 120、140、160、175、190;WACC ＝ 10%，永续增长率 g ＝ 3%。</p>
+<table><colgroup><col style="width:14%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:18%"></colgroup>
+<thead><tr><th>项目</th><th class="num">第 1 年</th><th class="num">第 2 年</th><th class="num">第 3 年</th><th class="num">第 4 年</th><th class="num">第 5 年</th></tr></thead>
+<tbody>
+<tr><td>FCFF</td><td class="num">120</td><td class="num">140</td><td class="num">160</td><td class="num">175</td><td class="num">190</td></tr>
+<tr><td>贴现因子</td><td class="num">0.909</td><td class="num">0.826</td><td class="num">0.751</td><td class="num">0.683</td><td class="num">0.621</td></tr>
+<tr><td>FCFF 现值</td><td class="num">109.1</td><td class="num">115.7</td><td class="num">120.2</td><td class="num">119.5</td><td class="num">118.0</td></tr>
+</tbody></table>
+<p>预测期现值合计 ＝ <b>582.5</b>。终值 TV ＝ 190 × 1.03 ÷ (10% − 3%) ＝ 195.7 ÷ 0.07 ＝ <b>2,795.7</b>；终值现值 ＝ 2,795.7 × 0.621 ＝ <b>1,736.0</b>。<br>
+<b>企业价值 EV ＝ 582.5 + 1,736.0 ＝ 2,318.5</b>。公司净负债 400、总股本 1,000 万股 → 股权价值 ＝ 2,318.5 − 400 ＝ <b>1,918.5</b>，每股价值 ≈ <b>1.92 元</b>。</p>
+<p><b>两个必查项：</b>① 终值现值占 EV 的 74.9%——占比过高（经验上超过七成就要警觉），说明结论几乎由终值假设决定，必须回头检验第 5 年是否稳态、g 是否合理；② 交叉验证：若第 5 年 EBITDA 为 260、退出乘数取 8 倍，EMM 终值 ＝ 2,080，现值 1,291.5，对应 EV ≈ 1,874，明显低于 PGM 结果——差异来自乘数隐含的增长与回报假设更保守，应在报告中解释取舍，而不是只报一个数。</p>
+</div>
+<div class="calc"><h3>互动：DCF 简化计算器（终值部分）</h3><p style="color:#c8d2e4">用永续增长法算终值并折现，与上面算例对照（默认数值即算例：终值 2,795.7、现值约 1,736.0）。仅为理解公式的教学演示，不构成任何估值结论。</p><div class="grid">
+<label>预测期最后一年 FCFF（万元）<input id="dFCF" type="number" value="190"></label>
+<label>预测年数（年）<input id="dN" type="number" value="5"></label>
+<label>WACC（%）<input id="dW" type="number" value="10" step="0.1"></label>
+<label>永续增长率 g（%）<input id="dG" type="number" value="3" step="0.1"></label>
+</div><button onclick="calcDCF()">计算终值与折现值</button><div class="out" id="dcfOut">点击计算查看结果。</div></div>
+<h4>第四步：敏感性分析</h4>
+<p>DCF 对假设高度敏感，结论必须以区间呈现：<b>单因素敏感性</b>看单个变量（如 WACC ±1%）的影响；<b>双因素敏感性</b>做 WACC × g 的交叉表（Excel 数据表功能一键生成，见第七章），一眼看出结论在哪些假设组合下成立、哪些组合下翻转。报告 DCF 结论而不给敏感性区间，等于只报了点估计——不符合 IVS 103 的“不误导”要求。</p>
+<p><b>DCF 的利与弊</b>：利在逻辑自洽、不依赖市场情绪、能刻画企业个体特征；弊在预测与终值假设主导结论、可比公司法能提供的“市场锚”缺失。实务中 DCF 与市场法并用、用足球场图汇总，正是取长补短（见 4.8）。</p>
+</div></details>
+
+<details><summary>4.6 资产基础法与成本法</summary><div class="in">
+<p><b>资产基础法</b>把企业拆成一项项资产与负债逐项估值再加总：股权价值 ＝ Σ 各项资产评估值 − Σ 各项负债评估值。它是<b>成本途径</b>在企业层面的应用，单项资产常用成本法估值：</p>
+<div class="formula">单项资产评估值 ＝ 重置成本 − 实体性贬值 − 功能性贬值 − 经济性贬值</div>
+<p><b>重置成本</b>是基准日重新取得同等资产的全部成本，估算方法有重置核算法（逐项核价）、价格指数法（历史成本 × 价格指数）、功能价值类比法（按产能等功能参数类比）。三类贬值：<b>实体性贬值</b>是磨损老化（可用成新率表达）；<b>功能性贬值</b>是技术落后、功能过时或运营成本过高；<b>经济性贬值</b>是外部环境变化（行业产能过剩、政策变化）造成的贬值。</p>
+<div class="ex"><h4>算例 · 一台专用设备</h4>
+<p>重置成本 500；实体性贬值 150（已用年限与磨损）；功能性贬值 50（新一代设备效率更高）；经济性贬值 30（下游需求萎缩、开工不足）。评估值 ＝ 500 − 150 − 50 − 30 ＝ <b>270</b>。</p>
+</div>
+<p><b>适用与局限</b>：最适合资产密集、盈利不稳定、面临清算或重组的企业，以及控股型公司的逐项加总；局限是难以捕捉账面之外的价值——未入账的无形资产、组织资本、协同效应与未来成长性都不在逐项加总之内，因此对持续经营的成长型企业，资产基础法通常只作价值下限的参照。</p>
+</div></details>
+
+<details><summary>4.7 超额收益法：给“看不见的资产”定价</summary><div class="in">
+<p><b>思想</b>：企业的总收益里，一部分是它的有形资产（和已单独估值的资产）“应得”的正常回报，超出的部分——<b>超额收益</b>——只能来自那些没有单独定价的无形资产（品牌、客户关系、技术诀窍、商誉性资产）。把超额收益资本化，就得到这部分无形资产的价值。</p>
+<div class="formula">超额收益 ＝ 企业预期收益 − 有形资产公允价值 × 有形资产合理回报率　·　无形资产价值 ＝ 超额收益 ÷ 资本化率</div>
+<div class="ex"><h4>算例 · 超额收益法估企业整体价值</h4>
+<p>某企业预期年收益（正常化口径）300；有形资产公允价值 1,500，合理回报率 8% → 有形资产应得收益 ＝ 1,500 × 8% ＝ 120；超额收益 ＝ 300 − 120 ＝ <b>180</b>；无形资产资本化率 20%（高于有形资产回报率，因为无形资产风险更高）→ 无形资产价值 ＝ 180 ÷ 20% ＝ <b>900</b>；企业整体价值 ＝ 1,500 + 900 ＝ <b>2,400</b>。</p>
+</div>
+<p><b>要点与演变</b>：资本化率要反映无形资产的风险，通常高于企业 WACC；超额收益必须是可持续的正常化收益，一次性利润不能资本化。现代实务中更常用的是它的多期版本——<b>多期超额收益法（MPEEM）</b>：逐年预测归属于目标无形资产（如客户关系）的现金流，扣除其他贡献资产的“贡献性资产收费”（有形资产、营运资金、劳动力、其他无形资产各自的合理回报）后折现，是购买价格分摊（PPA）中给客户关系、订单等无形资产估值的标准方法。超额收益法对“正常回报率”与资本化率假设敏感，结论应与其他方法交叉验证。</p>
+</div></details>
+
+<details><summary>4.8 早期项目估值与分部加总（SOTP）</summary><div class="in">
+<p>早期项目没有稳定现金流，DCF 的预测基础不存在，估值逻辑要换挡：<b>阶梯估值法</b>按里程碑分段定价（每过一个里程碑价值上一个台阶——对生物医药就是完成临床前、拿到 IND、完成各期临床的节点）；<b>评分卡法</b>对团队、技术、市场、竞争等维度打分，对照可比项目的基准估值加权调整；<b>风险投资法（VC 法）</b>从退出倒推（详见 6.3 的算例）；药物等<b>开发权估值</b>可用概率加权法（按研发各阶段成功概率加权未来现金流，即风险调整 NPV/rNPV 的思路）、市场先例交易、成本加利润法与干股比例法。<b>分部加总估值（SOTP）</b>则把多元化企业拆成多个业务分部或项目，逐个用最适合的方法估值后加总、再扣总部成本与净负债——多管线药企的估值正是典型的 SOTP。</p>
+<h4>结论汇总：足球场式图</h4>
+<p>把各方法的估值区间画在同一根价值轴上，重叠越多的区域共识越强——这就是交易与投行实务中的<b>足球场式图（Football Field）</b>。下图为<b>示意结构</b>（数值仅为图示，非真实案例）：</p>
+<div class="football">
+<div class="row"><span>52 周股价</span><div class="track"><div class="seg" style="left:8%;width:22%"></div></div></div>
+<div class="row"><span>可比公司法</span><div class="track"><div class="seg" style="left:28%;width:26%"></div></div></div>
+<div class="row"><span>可比交易法</span><div class="track"><div class="seg g" style="left:38%;width:26%"></div></div></div>
+<div class="row"><span>DCF 折现法</span><div class="track"><div class="seg" style="left:32%;width:30%"></div></div></div>
+<div class="row"><span>LBO 分析</span><div class="track"><div class="seg g" style="left:22%;width:24%"></div></div></div>
+</div>
+<p>读图要点：条形越宽，不确定性越大；各方法重叠的“共识带”常被用作谈判锚；若某方法区间明显偏离其他方法，先检查它的假设与口径（IVS 105 的结论调节要求），而不是直接取平均。</p>
+</div></details>
+</section>
+
+<section id="s5"><h2>5 · 第五章 杠杆收购、并购与公开上市发行</h2>
+<p>前四章回答“值多少”，本章回答“交易怎么做成”：买方如何借钱收购（LBO）、卖方如何把公司卖出好价钱、买方并购后如何算账、公司如何上市定价。四节共用第四章的估值工具，但视角从“评估”变成“成交”。</p>
+
+<details open><summary>5.1 杠杆收购（LBO）：结构与回报测算</summary><div class="in">
+<p><b>概念</b>：LBO 是收购方（通常是 PE 基金设立的收购主体）只出小部分股权资金、借入大额债务买下目标公司，并用目标公司自身的资产作抵押、未来现金流还债。债务到期逐年偿还（去杠杆），退出时股权占企业价值的比例被动上升——这是 LBO 回报的核心引擎之一。与传统并购的区别：买方是财务投资者而非产业方，资金以债务为主，持有期有限（通常 3–7 年），回报以 IRR 与现金倍数衡量而非战略协同。</p>
+<p><b>理想标的</b>：现金流稳定可预测、资产可抵押、增长温和但成本有压缩空间、资本支出需求低、管理层可激励、非核心资产可剥离变现。现金流波动大或靠烧钱增长的企业不适合高杠杆——利息是刚性的。</p>
+<table><caption>表 8 · LBO 融资分层（按受偿优先级）</caption><colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+<thead><tr><th>层级</th><th>工具</th><th>特征</th></tr></thead>
+<tbody>
+<tr><td>最优先</td><td>周转信贷（Revolver）+ 银行定期贷款</td><td>利率最低、有抵押、按期摊还；周转信贷可循环借还，用于营运资金波动</td></tr>
+<tr><td>其次</td><td>高收益债券</td><td>无抵押或次级抵押，票息较高，通常到期一次还本</td></tr>
+<tr><td>再次</td><td>夹层融资（Mezzanine）</td><td>债股之间：次级债 + 认股权证等权益成分，回报要求更高</td></tr>
+<tr><td>过渡</td><td>过桥贷款（Bridge Loan）</td><td>短期、高息，等长期融资（如发债）到位后置换</td></tr>
+<tr><td>最后（劣后）</td><td>收购方股权资金 + 滚存股权（Rollover）</td><td>最先承担损失；原股东留任小股东的滚存部分能绑定其利益</td></tr>
+</tbody></table>
+<div class="ex"><h4>算例 · 一笔 LBO 的进入、持有与退出</h4>
+<p><b>进入</b>：目标公司 EBITDA 1,000，按 8.0 倍 EV/EBITDA 收购，企业价值 8,000。资金来源与使用（Sources &amp; Uses）——使用端：支付收购对价 8,000（实务中另加交易费用）；来源端：银行定期贷款 3,000（3.0× EBITDA）、高收益债 2,000（2.0×）、基金股权出资 3,000，合计 8,000，两边必须相等。</p>
+<p><b>退出</b>（第 5 年）：EBITDA 增长至 1,300，仍按 8.0 倍退出 → EV ＝ 10,400；5 年间用经营现金流偿还债务 1,500，剩余债务 3,500 → 退出股权价值 ＝ 10,400 − 3,500 ＝ <b>6,900</b>。</p>
+<p><b>回报</b>：现金收益倍数 MOI ＝ 6,900 ÷ 3,000 ＝ <b>2.30 倍</b>；IRR ＝ 2.30<sup>1/5</sup> − 1 ≈ <b>18.1%</b>。</p>
+<p><b>价值创造拆解</b>（股权价值增加 3,900):EBITDA 增长贡献 (1,300 − 1,000) × 8.0 ＝ 2,400；去杠杆贡献 1,500；倍数变化贡献 0（进出同为 8.0 倍）。若退出倍数升到 9.0 倍，还要再加 1,300 的倍数扩张贡献——但把回报押在倍数扩张上是最不可控的假设，尽调时要单独质疑。</p>
+</div>
+<p><b>LBO 分析的标准步骤</b>：定收购价与 S&amp;U → 搭经营预测 → 排债务偿还表（含强制摊还与现金清扫）→ 算退出价值与 IRR/MOI → 做敏感性（进入倍数、增速、退出倍数）。这正是第七章 LBO 模型的流程。成功的关键要素：买入价格纪律、现金流的确定性、退出通道预先想清、以及管理层激励与公司治理跟得上。</p>
+</div></details>
+
+<details><summary>5.2 卖方并购：把公司卖出好价钱的流程</summary><div class="in">
+<p>卖方流程的标准顺序：<b>准备</b>（梳理与正常化财务、剥离非核心资产、准备机密信息备忘录 CIM——向合格买家披露的“公司说明书”）→ <b>聘请顾问</b>（卖方投行，谈清费用结构与利益冲突）→ <b>发竞拍程序函（Process Letter）</b>（说明流程、时间表、报价格式与要求）→ <b>签保密协议（CA/NDA）后开放推介</b> → <b>第一轮竞拍</b>（买方凭 CIM 出无约束力意向价，卖方筛出短名单）→ <b>开资料室（Data Room）供尽调 + 管理层会面</b> → <b>第二轮竞拍</b>（约束性报价 + 对 SPA 草案的修改意见）→ <b>独家谈判、签约、交割</b>。</p>
+<p>竞拍方式有公开竞拍（买家多、价高，但保密与员工稳定风险大）、有限竞拍（只邀少数合格买家）与独家谈判（快而保密，但缺竞争张力）三种，优劣在价格、速度、保密与成交确定性之间权衡。卖方的<b>陈述与保证（Reps &amp; Warranties）</b>是对标的状况的承诺，交割后发现不实买方可索赔，谈判焦点是保证范围、赔偿上限与存续期限；把这部分风险转移给保险公司的安排就是<b>并购保险（W&amp;I 保险）</b>。卖方核心策略一句话：制造可信的竞争，同时控制信息泄露与流程失控的风险。</p>
+</div></details>
+
+<details><summary>5.3 买方并购：协同、商誉与增厚/稀释</summary><div class="in">
+<p><b>并购类型</b>：水平并购（同行，扩份额降成本）、垂直并购（上下游，控供应链）、混合并购（跨行业多元化）。<b>资金来源</b>在现金（自有或举债）与发股之间选择：债务便宜且不稀释，但抬高杠杆；发股分摊风险，却可能向市场传递“股价高估”信号（优序融资逻辑，见 3.3）。<b>交易结构</b>还要决定买股权还是买资产（税务、负债承继、审批难度不同），以及对价的调整机制（见下）。</p>
+<h4>购买法会计：商誉与递延所得税</h4>
+<div class="formula">商誉 ＝ 收购对价 − 被购买方可辨认净资产的公允价值　·　资产评估增值产生的递延所得税负债 DTL ＝ 增值额 × 适用税率</div>
+<p>收购对价超过净资产公允价值的部分记为商誉（为协同与超额盈利付的钱）；资产按公允价值调增后，会计折旧高于税法折旧，未来要多缴税，因此确认 DTL——DTL 又会反过来减少可辨认净资产、抬高商誉，建模时要联动计算（见第七章）。</p>
+<h4>备考 EPS 与增厚/稀释分析</h4>
+<div class="ex"><h4>算例 · 同一笔收购，现金与发股两种支付</h4>
+<p>收购方：净利润 2,000，股数 1,000 万股，EPS ＝ 2.00 元，股价 30 元（P/E 15 倍）。目标公司：净利润 400，收购价 6,000（同样 15 倍 P/E），其可辨认净资产公允价值 3,500 → 商誉 ＝ 6,000 − 3,500 ＝ <b>2,500</b>。</p>
+<p><b>全现金（债务融资，税后利率 3.75%）</b>：新增利息成本 ＝ 6,000 × 3.75% ＝ 225；备考净利润 ＝ 2,000 + 400 − 225 ＝ 2,175；股数不变 → 备考 EPS ＝ <b>2.175 元，增厚 8.75%</b>。<br>
+<b>全发股</b>：新增股数 ＝ 6,000 ÷ 30 ＝ 200 万股 → 总股数 1,200 万股；备考 EPS ＝ 2,400 ÷ 1,200 ＝ <b>2.00 元，不增厚不稀释</b>。</p>
+<p><b>规律</b>：当目标 P/E 低于收购方 P/E 时发股并购天然增厚；用低成本债务支付则几乎总能增厚——但增厚不等于创造价值，它只说明会计 EPS 上升，真正的检验是协同效应与买入价格（见下）。</p>
+</div>
+<p><b>盈亏平衡协同效应</b>：令备考 EPS 恰好不被稀释所需的最低税前协同利润，是谈判中给协同“定价上限”的工具——出价隐含要求的协同越高，交易越危险。四个时间节点必须分清：<b>估值基准日</b>（定价时点）、<b>估值报告日</b>、<b>SPA 签约日</b>、<b>股权交割日</b>；基准日到交割日之间的价值变动由两种对价调整机制处理：<b>锁箱机制（Locked Box）</b>——价格在签约时锁定，签约后利润归买方，卖方不得抽走价值（泄漏 Leakage 受严格禁止）；<b>完成账户机制（Completion Accounts）</b>——交割时按实际现金、负债与营运资金调整对价。前者确定性高，后者更精确但易生争议。买方定价时同样用足球场式图汇总 DCF、可比公司、可比交易与 LBO 可承受价（见 4.8）。</p>
+</div></details>
+
+<details><summary>5.4 公开上市发行（IPO）：流程与估值定价</summary><div class="in">
+<p><b>为什么上市</b>：融资扩张、为老股东提供流动性、提升品牌与信用、获得股票这一“并购货币”；代价是信息披露、合规成本、控制权稀释与股价波动压力。流程主线：改制与辅导 → 尽调与申报材料（招股说明书）→ 审核问询 → 发行定价与路演 → 挂牌交易。中国资本市场主要板块（主板、科创板、创业板、北交所）对盈利、研发与市值的要求各有侧重，申报前要按板块定位匹配企业阶段。</p>
+<p><b>发行定价</b>本质上是第四章方法的组合应用：以可比公司乘数与 DCF 给出价值区间，再通过询价/簿记建档让机构投资者的真实需求收窄区间、确定发行价。算例：公司预测 EPS 0.80 元，可比上市公司平均 P/E 20 倍 → 参考价 ＝ 0.80 × 20 ＝ <b>16.00 元/股</b>；若发行新股占发行后总股本 25%，募集总额与投后市值可由此推算，发行折价（相对上市后交易价）则是留给认购者的“上行空间”，定得过高会破发、过低则老股东利益受损。<b>市值管理</b>的正道不是短期拉抬股价，而是持续创造价值并有效沟通，让市值长期收敛于内在价值——与估值逻辑完全一致。</p>
+</div></details>
+</section>
+
+<section id="s6"><h2>6 · 第六章 私募股权投资</h2>
+<p>私募股权（PE）是第五章 LBO 的“资金方视角”：钱是谁的、怎么组织、怎么投、怎么退。理解基金结构，才能理解 LBO 的出价纪律从何而来。</p>
+
+<details open><summary>6.1 基金结构：LP、GP 与基金的一生</summary><div class="in">
+<p>主流组织形式是<b>有限合伙制</b>：<b>有限合伙人（LP）</b>出绝大部分资金（养老金、保险、主权基金、家族办公室、母基金等），只承担有限责任、不参与日常管理；<b>普通合伙人（GP）</b>即基金管理人，出资少量（常见为认缴额的 1%–5%），负责募投管退并承担无限责任。GP 的收入两笔：<b>管理费</b>（投资期通常按认缴规模的约 2%/年收取，退出期多改为按在投项目成本计）与<b>业绩报酬（Carried Interest）</b>（超额利润的约 20%，且通常要先达到门槛收益率）。示例：认缴规模 10 亿元的基金，投资期管理费 ≈ 10 亿 × 2% ＝ <b>2,000 万元/年</b>。</p>
+<p><b>基金的一生</b>（期限通常 10 年，可延长 1–2 年）:1–5 年<b>投资期</b>（调用资金、投项目）→ 中段<b>持有期</b>（投后管理：治理、并购整合、经营改善）→ 后段<b>退出期</b>（逐个卖出、分配回款）。基金类型按标的阶段分：风险投资（VC，早中期）、成长资本、并购基金（Buyout，LBO 的主角）、夹层基金、母基金与二手份额基金等；投资策略上分控股与少数股权、行业专注与综合等。</p>
+<h4>收益分配瀑布（Distribution Waterfall）</h4>
+<ol class="pts">
+<li><b>返还本金</b>：先把 LP 的实缴出资全额返还；</li>
+<li><b>优先收益（Preferred Return / Hurdle）</b>：LP 优先获得约 8% 的年化收益；</li>
+<li><b>GP 追赶（Catch-up）</b>：之后利润先分给 GP，直到 GP 拿到总利润的 20%;</li>
+<li><b>按比例分配</b>：剩余利润 LP : GP ＝ 80 : 20。</li>
+</ol>
+<p>这套瀑布（与第七章的现金流瀑布同名不同物：这里是基金与投资者之间的分配顺序）决定了 GP 的激励——只有先让 LP 赚到门槛收益，GP 才能分享超额部分，这也是 PE 出价时 IRR 纪律的来源。</p>
+</div></details>
+
+<details><summary>6.2 投资流程：筛选、尽调、投后与退出</summary><div class="in">
+<p><b>筛选</b>：从大量项目中按行业、阶段、规模与回报门槛初筛，看的是商业模式与团队的第一眼质量。<b>尽职调查</b>分财务（盈利质量、报表正常化——与第二章的分析完全同源）、法律（股权、合同、合规）、商业（市场空间、竞争格局——用 3.2 的框架）与管理层背景调查；尽调结论直接修正估值与交易条款（陈述保证、对赌、分期付款）。<b>投后管理</b>：派驻董事、预算与 KPI 监控、帮助并购与融资，控股型基金还会直接换管理层、推运营改善。<b>退出</b>四条路：IPO 出售、卖给战略买家（通常价格最高，因为有协同）、卖给下一家基金（S 交易）、管理层回购；退出方式要在投资时就预判——退出通道不清的项目，纸面 IRR 再高也兑现不了。估值管理上，存续期每季度按公允价值计量（常用可比乘数与最近融资价校准），向 LP 报告的 IRR 与 DPI（已分配 ÷ 已缴款）/ TVPI（总价值 ÷ 已缴款）是衡量基金业绩的标准三件套。</p>
+</div></details>
+
+<details><summary>6.3 PE 投资的估值方法</summary><div class="in">
+<p>PE 用的是第四章的同一套工具，只是加了“目标回报倒推”的视角：</p>
+<ol class="pts">
+<li><b>可比乘数与 DCF</b>：成长与并购投资的主力方法（见 4.2、4.5）；</li>
+<li><b>LBO 法</b>：并购基金的出价上限由目标 IRR 倒推——在给定的债务可得性、经营预测与退出倍数下，解出“最高能出多少钱还能赚到目标 IRR”，高于此价就不买（5.1 的算例正是这个逻辑的正算版）；</li>
+<li><b>风险投资法（VC Method）</b>：早期投资专用，从退出倒推今天的价格。</li>
+</ol>
+<div class="ex"><h4>算例 · 风险投资法</h4>
+<p>某早期项目预计 5 年后退出时股权价值 5 亿元；投资人目标 IRR 25%。投后估值 ＝ 5 ÷ 1.25<sup>5</sup> ＝ 5 ÷ 3.0518 ＝ <b>约 1.64 亿元</b>。若本轮投资 5,000 万元，则投后持股 ＝ 5,000 ÷ 16,400 ≈ <b>30.5%</b>，投前估值 ＝ 1.64 亿 − 0.5 亿 ＝ <b>1.14 亿元</b>。</p>
+<p><b>使用注意</b>：目标 IRR 里已经包含了对失败概率的补偿（早期项目目标 IRR 常在 25%–40%+)，所以 VC 法<b>不再另行做概率调整</b>，否则是重复惩罚；后续轮次融资还会稀释本轮持股，严谨的做法是在 Cap Table（股权结构表）里逐轮推演：每轮的投前/投后估值、新股发行数与各方持股比例，并预留期权池——稀释算错一格，最终持股与回报就全错。</p>
+</div>
+<p>成败经验的共性：成功的 PE 交易赢在买入价格与投后增值（运营改善是真实回报来源），失败多源于高位高价接盘、杠杆过高、或退出窗口误判——估值方法本身从不是失败的原因，纪律才是。</p>
+</div></details>
+</section>
+
+<section id="s7"><h2>7 · 第七章 财务建模实务</h2>
+<p>前六章的方法最终要落进 Excel 模型才算数。本章讲两类模型的搭建方法与步骤：<b>企业 DCF 估值模型</b>（历史数据 + 假设 → 三表预测 → 自由现金流 → 估值与敏感性）与 <b>LBO / M&amp;A 交易模型</b>（交易结构 → 备考报表 → 债务偿还 → 退出回报）。建模的格式、命名、检查等规范细节（如 CAFE 准则的要求）见配套的《财务建模规范教程》；本章聚焦方法与操作顺序。</p>
+
+<details open><summary>7.1 建模的通用方法：结构先行，假设集中</summary><div class="in">
+<ol class="pts">
+<li><b>先搭骨架再填数</b>：按“封面与说明 → 假设（Inputs）→ 利润表 → 资产负债表 → 现金流量表 → 营运资金表 → 折旧表 → 债务表 → 估值 → 敏感性/情景”的顺序建工作表，每张表只做一件事。</li>
+<li><b>假设集中管理</b>：所有输入（增长率、利润率、税率、周转天数、利率等）集中在假设区并标注来源与单位；计算区只允许公式引用假设，<b>绝不在公式里埋硬编码数字</b>——改假设就能重算全模型，是模型可用的前提。</li>
+<li><b>历史先常规化</b>：录入历史报表后先做正常化调整（剔除非经常项目、统一会计口径），预测的基数必须干净（第二章的方法在此落地）。</li>
+<li><b>期间口径一致</b>：年度模型最常见；半年度/季度模型要把折现期、折旧期间、周转天数按期间折算，不能把年度数字简单除以 2 或 4。</li>
+<li><b>每一步都留检查</b>：见 7.3 的检查清单，边建边查，而不是最后才发现表不平。</li>
+</ol>
+</div></details>
+
+<details><summary>7.2 三表勾稽：模型的力学结构</summary><div class="in">
+<p>三大报表在模型里不是三张孤表，而是一个闭环：<b>利润表</b>的净利润进入资产负债表的所有者权益（留存收益）；<b>折旧表</b>给出折旧额（进利润表）与固定资产净值（进资产负债表）；<b>营运资金表</b>给出应收/存货/应付余额（进资产负债表），其变动额进现金流量表；<b>债务表</b>给出利息（进利润表）与借款余额（进资产负债表）；<b>现金流量表</b>由利润表与资产负债表推导（间接法：净利润 + 折旧 − 营运资金增加 − 资本支出 ± 筹资活动 ＝ 现金变动额），其期末现金必须等于资产负债表的货币资金；最终<b>资产 ＝ 负债 + 所有者权益</b>分毫不差。任何一环断裂，模型输出都不可信。</p>
+<p>两个高频技术点：<b>折旧方法影响税</b>——加速折旧前期折旧多、应税所得少、税付得晚，现金流现值更高；直线折旧各期均匀，模型里切换折旧方法必须联动税与现金流。<b>循环引用</b>——利息取决于借款余额、借款余额又取决于付息后的现金（循环贷款场景），处理办法是设置“循环开关”（用一格 0/1 控制是否计入利息）或开启 Excel 迭代计算，并明确标注。</p>
+<table><caption>表 9 · 建模常用 Excel 函数与工具</caption><colgroup><col style="width:26%"><col style="width:74%"></colgroup>
+<thead><tr><th>函数 / 工具</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>NPV / XNPV</td><td>折现现金流；XNPV 按实际日期折现，处理非均匀期间</td></tr>
+<tr><td>IRR / XIRR</td><td>内部收益率；XIRR 对应不规则日期现金流（LBO 退出测算常用）</td></tr>
+<tr><td>INDEX + MATCH</td><td>按情景编号/期间取数，比 VLOOKUP 更稳健，是情景切换的标准做法</td></tr>
+<tr><td>SUMIFS / SUMPRODUCT</td><td>按条件汇总（如按资产类别汇总折旧、按债务层级汇总余额）</td></tr>
+<tr><td>EOMONTH / EDATE</td><td>生成期间序列、处理债务到期与摊还日期</td></tr>
+<tr><td>数据表（Data Table）</td><td>单/双因素敏感性分析：一键生成 WACC × g、进入倍数 × 退出倍数等交叉矩阵</td></tr>
+<tr><td>方案管理器 / 情景开关</td><td>乐观/基准/悲观三套假设一键切换（情景分析）；蒙特卡罗模拟则给关键变量设分布、随机抽样看结果分布，作进阶了解</td></tr>
+</tbody></table>
+</div></details>
+
+<details><summary>7.3 DCF 模型搭建步骤（可操作示例）</summary><div class="in">
+<p>以第四章 4.5 的算例为蓝本，一座 DCF 模型的搭建顺序如下（每步给出要产出的东西）：</p>
+<ol class="pts">
+<li><b>假设表</b>：录入收入增速路径、毛利率、费用率、税率 25%、DSO 36.5 / DIH 73 / DPO 48.7（沿用第二章算例的天数）、资本支出占收入比、WACC 10%、g 3%——每个假设注明来源。</li>
+<li><b>利润表预测</b>：收入 → 成本（毛利率驱动）→ 费用 → 折旧（链接折旧表）→ EBIT → 利息（链接债务表）→ 税 → 净利润。</li>
+<li><b>营运资金表</b>：应收 ＝ 收入 × DSO/365，存货 ＝ 成本 × DIH/365，应付 ＝ 成本 × DPO/365，逐年算 NWC 及其变动额。</li>
+<li><b>折旧表</b>：期初固定资产 + 当年资本支出 − 当年折旧 ＝ 期末固定资产，按资产类别与年限排折旧。</li>
+<li><b>现金流量表（间接法）</b>：净利润 + 折旧 − NWC 增加 − 资本支出 ± 债务变动 − 分红 ＝ 现金变动；与资产负债表货币资金勾稽。</li>
+<li><b>估值表</b>：FCFF ＝ EBIT×(1−T) + 折旧 − 资本支出 − NWC 增加（应与现金流量表交叉验证）；逐年折现 + 终值（PGM 与 EMM 并算、互验）→ EV → 减净负债 → 股权价值 → 除以全面稀释股数 → 每股价值。填入算例数字应复现 4.5 的结果：EV ≈ 2,318.5、每股 ≈ 1.92 元——<b>模型能复现手算算例，才算搭对</b>。</li>
+<li><b>敏感性与图表</b>：数据表做 WACC × g 双因素矩阵；足球场图汇总 DCF 与可比乘数区间（4.8）；龙卷风图（见 7.5）排出最敏感的假设。</li>
+</ol>
+</div></details>
+
+<details><summary>7.4 LBO / M&amp;A 模型搭建步骤</summary><div class="in">
+<ol class="pts">
+<li><b>交易结构表（Sources &amp; Uses）</b>：Uses ＝ 股权对价（上市公司按全面稀释股数 × 每股对价，非上市公司按协商股权价值）+ 被再融资的旧债 + 交易与融资费用；Sources ＝ 各层债务 + 滚存股权 + 收购方股权出资；两边必须相等。融资费用先资本化、再在贷款期内摊销（摊销是非现金费用，影响税与净利润，要单独排表）。</li>
+<li><b>备考资产负债表（Pro Forma）</b>：按购买法调整——旧股东权益注销、资产按公允价值调增、确认新商誉与可辨认无形资产、确认 DTA/DTL（账面价值与计税基础差异 × 税率）、记入新债务与新股权。备考表是后续预测的期初余额。</li>
+<li><b>经营预测</b>：同 7.3 的三表与子表，但主体是收购后的合并口径（含协同效应的收入/成本调整）。</li>
+<li><b>债务偿还表（模型的心脏）</b>：按优先级逐层排——周转信贷（不够则借、有余则还）、定期贷款（强制摊还 + <b>现金清扫 Cash Sweep</b>：超额现金按约定比例强制提前还款）、债券（到期还本）、夹层与 <b>PIK</b>（利息不付现金、滚入本金，本金逐年复利式增长）。贷款规模可用 <b>DSCR（偿债备付率 ＝ 可用于偿债的现金流 ÷ 当期还本付息额）</b>倒推：银行要求 DSCR 不低于某倍数（如 1.2×)，可借额度随之封顶。</li>
+<li><b>现金流瀑布（Cash Flow Waterfall）</b>：每期可用现金按固定顺序分配——经营必需支出 → 现金利息 → 税 → 强制摊还 → 现金清扫 → 才能留存或分配。瀑布顺序写错，债务余额与利息就全错。</li>
+<li><b>退出与回报</b>：退出年 EBITDA × 退出倍数 ＝ 退出 EV，减剩余净债务得退出股权价值，对进入股权出资算 IRR 与 MOI（函数用 XIRR/XNPV 处理真实日期）；再做进入倍数 × 退出倍数、增速 × 杠杆的敏感性矩阵。用 5.1 的算例校验：应复现 MOI 2.30 倍、IRR ≈ 18.1%。</li>
+</ol>
+</div></details>
+
+<details><summary>7.5 三种必会图与交卷前检查清单</summary><div class="in">
+<p><b>足球场式图</b>（见 4.8）：多方法估值区间的汇总图，用条形图呈现。<b>瀑布图（Waterfall Chart）</b>：拆解价值从起点到终点的变动构成——如 LBO 中“进入股权价值 → EBITDA 增长贡献 → 倍数变化贡献 → 去杠杆贡献 → 退出股权价值”，每一柱是一项贡献的增减。<b>龙卷风图（Tornado Chart）</b>：把每个关键假设单独上下浮动（如 ±10%）后的估值变化画成横条、按长度排序，最长的条就是模型最怕错的假设——它告诉读者与建模者本人：该把核查精力放在哪里。</p>
+<h4>交卷（交付）前检查清单</h4>
+<ol class="pts">
+<li>资产负债表每一期都配平（资产 − 负债 − 权益 ＝ 0）;</li>
+<li>现金流量表期末现金 ＝ 资产负债表货币资金，逐期勾稽；</li>
+<li>计算区没有硬编码数字（抽查公式，数字只能出现在假设区）;</li>
+<li>同一行公式向右复制一致（没有中途改公式的“断点”）;</li>
+<li>单位、币种、期间口径全模型统一；负数与格式规范一致；</li>
+<li>循环引用要么消除、要么有开关与标注；</li>
+<li>极端值测试：把增速改 0、利率改 0，模型不报错且结果方向合理；</li>
+<li>关键结果能与手算小算例对上（如本章 7.3、7.4 的复现要求）。</li>
+</ol>
+</div></details>
+</section>
+
+<section id="source"><h2>来源与说明</h2>
+<p>本教程的章节结构依据《注册估值师（CVA）考试大纲（2026）》（注册估值师协会）——大纲只用作目录框架，正文讲授的是财务分析、公司金融、企业估值、杠杆收购与并购、私募股权投资与财务建模的学科内容本身（概念、公式、方法与算例）。文中示例公司与交易均为教学虚构，数字为演示计算而设并已逐项验算，不对应任何真实企业；涉及准则条文处为 IVS 一般准则（101–105）核心内容的概括表述，正式执业请以准则原文与《注册估值师（CVA）道德准则及行为规范》为准。财务建模的格式与操作规范（CAFE 准则）另见配套页面《财务建模规范教程》。</p>
+<footer>教程说明：本页为学习辅助材料，示例不构成任何投资或估值意见。</footer>
+</section>
+</main></div>
+<script>
+function calcWACC(){const E=+document.getElementById('wE').value,D=+document.getElementById('wD').value,Re=+document.getElementById('wRe').value,Rd=+document.getElementById('wRd').value,T=+document.getElementById('wT').value;const V=E+D;if(!V){document.getElementById('waccOut').textContent='请填写股权与债务市值。';return}const wacc=E/V*Re+D/V*Rd*(1-T/100);document.getElementById('waccOut').innerHTML='股权权重 '+(E/V*100).toFixed(1)+'% × '+Re+'% ＋ 债务权重 '+(D/V*100).toFixed(1)+'% × '+Rd+'% × (1 − '+T+'%) = <b>WACC '+wacc.toFixed(2)+'%</b>。税后债务成本为 '+(Rd*(1-T/100)).toFixed(2)+'% 。';}
+function calcDCF(){const f=+document.getElementById('dFCF').value,n=+document.getElementById('dN').value,w=+document.getElementById('dW').value/100,g=+document.getElementById('dG').value/100;const out=document.getElementById('dcfOut');if(w<=g){out.textContent='永续增长率 g 必须小于 WACC，否则终值公式不成立。';return}const tv=f*(1+g)/(w-g);const pv=tv/Math.pow(1+w,n);out.innerHTML='终值 TV = '+f.toFixed(0)+' × (1 + '+(g*100).toFixed(1)+'%) ÷ ('+(w*100).toFixed(1)+'% − '+(g*100).toFixed(1)+'%) = <b>'+tv.toFixed(1)+' 万元</b>；折现 '+n+' 年后的现值 = TV ÷ (1 + WACC)<sup>'+n+'</sup> = <b>'+pv.toFixed(1)+' 万元</b>。注意：此处只算了终值的现值，完整企业价值还要加上预测期各年 FCFF 的折现值（算例中为 582.5，合计 EV ≈ 2,318.5）。';}
+function filterPts(q){q=q.trim().toLowerCase();document.querySelectorAll('details').forEach(d=>{if(!q){d.style.display='';return}const hit=d.textContent.toLowerCase().includes(q);d.style.display=hit?'':'none';if(hit)d.open=true;});}
+function expandAll(open){document.querySelectorAll('details').forEach(d=>d.open=open);upd();}
+function upd(){const ds=[...document.querySelectorAll('details')];document.getElementById('progress').textContent='已展开 '+ds.filter(d=>d.open).length+' / '+ds.length+' 节';}
+document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',upd));upd();
+document.querySelectorAll('#toc a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('#toc a').forEach(x=>x.classList.remove('on'));a.classList.add('on');}));
+</script></body></html>

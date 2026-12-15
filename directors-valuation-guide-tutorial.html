@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>董事高管估值知识简明指南教程</title>
+<style>
+:root{
+  --font:"Times New Roman",Times,"STKaiti","华文楷体",KaiTi,serif;
+  --bg:#f4f6f9; --surface:#ffffff; --surface2:#eef1f6; --ink:#16233c; --ink2:#43536e;
+  --line:#c9d2e0; --navy:#1f3864; --navy2:#2f5597; --gold:#c9a227; --gold-soft:#f3e9c8;
+  --good:#1e7a46; --warn:#b3541e; --bad:#b02a2a; --accent:#2f5597;
+  --shadow:0 2px 10px rgba(22,35,60,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d1320; --surface:#16203a; --surface2:#1b2947; --ink:#e8edf6; --ink2:#a9b6cc;
+    --line:#33456b; --navy:#8fb0e8; --navy2:#a9c2ef; --gold:#d9b64a; --gold-soft:#3a3319;
+    --good:#5cc98a; --warn:#e09a5f; --bad:#ef8a8a; --accent:#8fb0e8;
+    --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+}
+*,*::before,*::after{ box-sizing:border-box; font-family:var(--font); }
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation:none !important; transition:none !important; }
+}
+body{ margin:0; background:var(--bg); color:var(--ink); line-height:1.75; font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)); }
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; font-family:var(--font); }
+.wrap{ max-width:960px; margin:0 auto; padding:0 18px 64px; }
+h1{ font-size:2rem; line-height:1.3; margin:0 0 6px; color:var(--navy); }
+h2{ font-size:1.45rem; line-height:1.35; margin:0 0 12px; color:var(--navy); border-bottom:3px solid var(--gold); padding-bottom:8px; }
+h3{ font-size:1.15rem; margin:22px 0 8px; color:var(--navy2); }
+p{ margin:8px 0; }
+a{ color:var(--accent); }
+section{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:26px 24px; margin:22px 0; box-shadow:var(--shadow); }
+.hero{ background:var(--surface); border:1px solid var(--line); border-top:6px solid var(--navy); border-radius:12px; padding:28px 24px 22px; margin-top:22px; box-shadow:var(--shadow); }
+.series{ color:var(--gold); font-weight:bold; letter-spacing:.06em; font-size:.95rem; }
+.subtitle{ color:var(--ink2); font-size:1.05rem; margin:4px 0 14px; }
+.basis{ background:var(--gold-soft); border:1px solid var(--gold); border-radius:8px; padding:12px 16px; font-size:.95rem; margin:14px 0; }
+.keynums{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0 4px; }
+.kn{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.kn .v{ font-size:1.5rem; font-weight:bold; color:var(--navy); line-height:1.25; }
+.kn .k{ font-size:.88rem; color:var(--ink2); }
+.toc{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin:22px 0; box-shadow:var(--shadow); }
+.toc h2{ border-bottom-color:var(--navy); }
+.toc ol{ margin:0; padding-left:1.6em; }
+.toc li{ margin:10px 0; }
+.toc a{ font-weight:bold; text-decoration:none; }
+.toc a:hover{ text-decoration:underline; }
+.toc .d{ color:var(--ink2); font-size:.95rem; display:block; }
+table{ width:100%; table-layout:fixed; border-collapse:collapse; margin:14px 0; font-size:.97rem; }
+th,td{ border:1px solid var(--line); padding:8px 10px; vertical-align:top; overflow-wrap:break-word; }
+th{ background:var(--navy); color:#fff; text-align:left; }
+td.n,th.n{ text-align:right; font-variant-numeric:tabular-nums; }
+tr:nth-child(even) td{ background:var(--surface2); }
+.fig{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; }
+.fig .cap{ font-size:.9rem; color:var(--ink2); margin-top:8px; }
+svg{ max-width:100%; height:auto; display:block; }
+svg text{ font-family:var(--font); }
+.callout{ border:1px solid var(--line); border-left:6px solid var(--gold); background:var(--surface2); border-radius:8px; padding:12px 16px; margin:14px 0; }
+.callout.red{ border-left-color:var(--bad); }
+.callout.green{ border-left-color:var(--good); }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:640px){ .grid2{ grid-template-columns:1fr; } h1{ font-size:1.6rem; } section{ padding:20px 16px; } }
+.panel{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:16px; margin:16px 0; }
+.panel h3{ margin-top:0; }
+label{ display:block; font-size:.93rem; color:var(--ink2); margin:10px 0 4px; }
+input[type="number"],select{ width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); font-size:1rem; }
+input[type="range"]{ width:100%; min-height:2.25rem; }
+.btnrow{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+button.tab{ padding:10px 16px; border:1px solid var(--navy); border-radius:999px; background:var(--surface); color:var(--navy); cursor:pointer; font-size:1rem; }
+button.tab[aria-pressed="true"]{ background:var(--navy); color:#fff; }
+.result{ font-size:1.12rem; background:var(--surface); border:1px solid var(--gold); border-radius:8px; padding:12px 16px; margin-top:12px; }
+.result b{ color:var(--navy); font-size:1.3rem; }
+.bars{ margin-top:12px; }
+.bar-row{ display:flex; align-items:center; gap:10px; margin:6px 0; }
+.bar-row .bl{ flex:0 0 108px; font-size:.9rem; color:var(--ink2); text-align:right; }
+.bar-row .bt{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:6px; height:22px; position:relative; overflow:hidden; }
+.bar-row .bf{ display:block; height:100%; background:var(--navy2); transition:width .4s ease; }
+.bar-row .bv{ flex:0 0 92px; font-variant-numeric:tabular-nums; }
+ul.q{ list-style:none; padding:0; margin:10px 0; }
+ul.q li{ padding:10px 14px 10px 42px; position:relative; background:var(--surface2); border:1px solid var(--line); border-radius:8px; margin:8px 0; }
+ul.q li::before{ content:"问"; position:absolute; left:12px; top:10px; width:22px; height:22px; border-radius:50%; background:var(--gold); color:#16233c; font-weight:bold; text-align:center; line-height:22px; font-size:.85rem; }
+.gloss dt{ font-weight:bold; color:var(--navy); margin-top:14px; }
+.gloss dd{ margin:2px 0 0 0; color:var(--ink); }
+.src{ font-size:.95rem; }
+.src li{ margin:8px 0; overflow-wrap:break-word; }
+footer{ color:var(--ink2); font-size:.9rem; text-align:center; margin-top:30px; }
+.tag{ display:inline-block; background:var(--navy); color:#fff; border-radius:999px; padding:2px 12px; font-size:.85rem; margin-right:6px; }
+.formula{ background:var(--surface2); border:1px dashed var(--navy2); border-radius:8px; padding:12px 16px; text-align:center; font-size:1.08rem; margin:14px 0; overflow-x:auto; }
+/* ===== 生动化重做：滚动显现 / 数字滚动 / 插图 / 步进演示 ===== */
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.in{ opacity:1; transform:none; }
+@keyframes dashmove{ to{ stroke-dashoffset:-26; } }
+.flowline{ stroke-dasharray:7 6; animation:dashmove 1.1s linear infinite; }
+@keyframes pulseGold{ 0%,100%{ filter:brightness(1); } 50%{ filter:brightness(1.22); } }
+.pulse{ animation:pulseGold 2.4s ease-in-out infinite; }
+@keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+.bob{ animation:bob 3s ease-in-out infinite; }
+.counters{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:16px 0 4px; }
+.counter{ background:var(--navy); border-radius:10px; padding:14px 12px; text-align:center; }
+.counter .cv{ font-size:2.1rem; font-weight:bold; color:var(--gold); line-height:1.2; font-variant-numeric:tabular-nums; }
+.counter .ck{ font-size:.88rem; color:#fff; opacity:.94; }
+.illus-strip{ display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+.chip-art{ flex:1 1 150px; background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:14px 12px; text-align:center; }
+.chip-art svg{ margin:0 auto 6px; }
+.chip-art .t{ font-weight:bold; color:var(--navy); display:block; }
+.chip-art .d{ font-size:.88rem; color:var(--ink2); display:block; }
+.stepper-stage{ background:var(--surface2); border:1px solid var(--line); border-radius:10px; padding:18px; margin:14px 0; }
+.stepper-stage h3{ margin-top:0; font-size:1.25rem; }
+.sbar-row{ display:flex; align-items:center; gap:10px; margin:8px 0; }
+.sbar-row .sl{ flex:0 0 128px; font-size:.9rem; color:var(--ink2); text-align:right; }
+.sbar-row .st{ flex:1; background:var(--surface); border:1px solid var(--line); border-radius:6px; height:24px; overflow:hidden; }
+.sbar-row .sf{ display:block; height:100%; background:var(--navy2); transition:width .8s ease; }
+.sbar-row .sf.gold{ background:var(--gold); }
+.sbar-row .sf.red{ background:var(--bad); }
+.sbar-row .sv{ flex:0 0 96px; font-variant-numeric:tabular-nums; }
+.progress{ height:12px; background:var(--surface); border:1px solid var(--line); border-radius:999px; overflow:hidden; margin:12px 0; }
+.progress i{ display:block; height:100%; width:0; background:var(--gold); transition:width .5s ease; }
+.stepdots{ display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+.stepdots button{ width:2.25rem; height:2.25rem; border-radius:50%; border:1px solid var(--navy); background:var(--surface); color:var(--navy); cursor:pointer; font-size:.95rem; padding:0; }
+.stepdots button[aria-pressed="true"]{ background:var(--navy); color:#fff; }
+.playbtn{ padding:10px 22px; border:1px solid var(--navy); border-radius:999px; background:var(--gold); color:#16233c; font-weight:bold; cursor:pointer; font-size:1rem; }
+.navbtn{ padding:10px 18px; border:1px solid var(--navy); border-radius:999px; background:var(--surface); color:var(--navy); cursor:pointer; font-size:1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="series">推荐选读教材 · 初级 · 第 2 本 / 共 16 本</div>
+  <h1>《董事高管估值知识简明指南》详细教程</h1>
+  <p class="subtitle">刘振山 著 · 机械工业出版社 · 一本写给董事会而不是写给分析师的估值书：不教你建模，教你判断一个价格该不该签字。</p>
+
+  <div class="fig" role="img" aria-label="董事会审问估值示意：董事席、估值报告与价格标签">
+    <svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="150" width="560" height="26" rx="6" fill="#1f3864"/>
+      <g>
+        <circle cx="130" cy="102" r="24" fill="#2f5597"/><rect x="100" y="126" width="60" height="30" rx="10" fill="#2f5597"/>
+        <circle cx="300" cy="96" r="27" fill="#c9a227" class="pulse"/><rect x="266" y="123" width="68" height="33" rx="10" fill="#c9a227"/>
+        <circle cx="470" cy="102" r="24" fill="#2f5597"/><rect x="440" y="126" width="60" height="30" rx="10" fill="#2f5597"/>
+      </g>
+      <text x="300" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f3864">董事席：签字之前，先审问</text>
+      <g class="bob">
+        <rect x="640" y="38" width="150" height="104" rx="8" fill="#ffffff" stroke="#c9a227" stroke-width="3"/>
+        <text x="715" y="70" text-anchor="middle" font-size="14" fill="#43536e">估值报告</text>
+        <text x="715" y="102" text-anchor="middle" font-size="24" font-weight="bold" fill="#b02a2a">¥ 880?</text>
+        <line x1="660" y1="120" x2="770" y2="120" stroke="#c9d2e0" stroke-width="4"/>
+      </g>
+      <path class="flowline" d="M596 96 H632" stroke="#b3541e" stroke-width="3" fill="none"/>
+      <text x="715" y="176" text-anchor="middle" font-size="12.5" fill="#b3541e">多少资产 · 多少预测 · 多少希望？</text>
+      <text x="310" y="205" text-anchor="middle" font-size="13" fill="#43536e">管理层提交估值 → 董事会逐项追问假设 → 才谈签不签</text>
+    </svg>
+    <div class="cap">本页主线：董事会不生产数字，董事会<strong>审问</strong>数字。下面先用四个会动的数字建立直觉，再进入可播放的审问全程演示。</div>
+  </div>
+
+  <div class="counters" aria-label="四个关键比例（滚动进入时数字动画）">
+    <div class="counter"><div class="cv"><span data-count="80">0</span>%</div><div class="ck">DCF 终值占 EV 常见上限——大半个估值来自预测期之外</div></div>
+    <div class="counter"><div class="cv"><span data-count="40">0</span>%</div><div class="ck">先例交易控制权溢价常见上限——不能直接套少数股权</div></div>
+    <div class="counter"><div class="cv"><span data-count="30">0</span>%</div><div class="ck">隐含 ROIC 警戒线——长期高于此且无护城河即高估信号</div></div>
+    <div class="counter"><div class="cv"><span data-count="20">0</span> 问</div><div class="ck">第 8 章董事会必问问题——上会前逐项过一遍</div></div>
+  </div>
+
+  <div class="keynums" aria-label="关键数字">
+    <div class="kn"><div class="v">刘振山</div><div class="k">作者 · 港科大 MBA、CFA、CVA，20 余年海外并购估值与财务模型经验</div></div>
+    <div class="kn"><div class="v">2023-02-16</div><div class="k">出版日期 · 机械工业出版社 · 平装</div></div>
+    <div class="kn"><div class="v">978-7-111-72178-9</div><div class="k">ISBN</div></div>
+    <div class="kn"><div class="v">初级 · 第 2 本</div><div class="k">在中国注册估值分析师协会（CVA）推荐选读教材清单中的位置</div></div>
+    <div class="kn"><div class="v">1 个</div><div class="k">贯穿全书的海外项目并购实例</div></div>
+    <div class="kn"><div class="v">80%</div><div class="k">原书主张：估值约 80% 的应用内容可在短时间内掌握</div></div>
+    <div class="kn"><div class="v">2 + 2</div><div class="k">两大估值方法（市场法、收益法 DCF）+ 两种定价机制（锁箱、完成账户）</div></div>
+    <div class="kn"><div class="v">¥46</div><div class="k">当当云阅读电子书标价（核查时点）</div></div>
+  </div>
+
+  <div class="basis"><strong>核实依据与本页口径（请先读）：</strong>本书的作者、出版社、出版日期、ISBN 与内容范围，已按机械工业出版社电子书平台（掌阅 iReader）、当当云阅读、三民网络书店书目与高校图书馆新书通报交叉核实（链接见附录 B）。公开渠道<strong>未披露本书完整目录</strong>，因此本教程的章节是按出版社内容简介核实的主题——董事会决策定位、价值驱动因素、市场法、收益法现金流折现、锁箱机制、完成账户调整、协同效应、商誉减值——重新组织的<strong>原创讲解</strong>，不是原书目录，也不摘抄原书文字。文中所有数字案例均为教学自设（金额单位除注明外为人民币百万元），不是原书案例数据。</div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <h2>目录</h2>
+  <ol>
+    <li><a href="#play">▶ 可播放演示：董事会估值审问全程（六步）</a><span class="d">先看一遍完整的审问流程：从分清价格、盯驱动因素、双法校准，到定价机制与签字清单——可播放、可步进。</span></li>
+    <li><a href="#s1">这本书解决什么问题：董事会的最后一关</a><span class="d">总经理办公会之后、签字之前——为什么董事必须自己懂一点估值，以及不懂估值的董事会怎样被一份漂亮的模型牵着走。</span></li>
+    <li><a href="#s2">估值的坐标系：先分清在估什么价</a><span class="d">企业价值、股权价值、交易价格是三个不同的数；价值类型（市场价值、投资价值、清算价值）选错，后面全错。</span></li>
+    <li><a href="#s3">价值驱动因素：董事会真正该盯的变量</a><span class="d">收入增长、利润率、资本投入、营运资本、资本成本——五个驱动因素如何传导到价值，以及每个因素该追问什么。</span></li>
+    <li><a href="#s4">市场法：用别人的成交价校准自己的判断</a><span class="d">可比公司与可比交易、EV/EBITDA 等乘数的选法与陷阱，附可交互的乘数估值器。</span></li>
+    <li><a href="#s5">收益法：现金流折现（DCF）全拆解</a><span class="d">自由现金流、WACC、终值三件套，附可交互的 DCF 计算器与敏感性图——看清终值占比与折现率如何主宰结论。</span></li>
+    <li><a href="#s6">从估值到成交价：锁箱机制 vs 完成账户</a><span class="d">估值给出价值区间，合同机制决定最终掏多少钱：两种机制的风险分配、漏损（leakage）与调整项，附交互对照器。</span></li>
+    <li><a href="#s7">协同效应与商誉减值：买贵了的代价何时显形</a><span class="d">协同效应是买方唯一可以多付钱的理由，也是最容易被高估的一项；商誉减值则是事后记分牌。</span></li>
+    <li><a href="#s8">董事会实战：公平意见与二十个必问问题</a><span class="d">公平意见（fairness opinion）到底证明了什么、没证明什么，附交互式公平意见拆解器与董事会提问清单。</span></li>
+    <li><a href="#appA">附录 A · 术语表</a><span class="d">全书核心术语的中英对照与一句话解释。</span></li>
+    <li><a href="#appB">附录 B · 核实来源</a><span class="d">本书书目信息与内容范围的一手与书目来源链接。</span></li>
+  </ol>
+</nav>
+
+<section id="play">
+  <h2>▶ 可播放演示：董事会估值审问全程（六步）</h2>
+  <p>把全书压缩成一次董事会审问：点<strong>播放</strong>自动走完六步，或用步进按钮自己控制节奏。每一步下方条形图同步变化——注意看数字怎样在审问中被“拆开”。演示数字为教学自设（单位：百万元），与后续各章同一套口径。</p>
+  <div class="stepper-stage">
+    <h3 id="stepTitle">第 1 步</h3>
+    <p id="stepBody"></p>
+    <div id="stepBars"></div>
+    <div class="progress" aria-hidden="true"><i id="stepProg"></i></div>
+    <div class="btnrow">
+      <button type="button" class="playbtn" id="stepPlay">▶ 播放</button>
+      <button type="button" class="navbtn" id="stepPrev">← 上一步</button>
+      <button type="button" class="navbtn" id="stepNext">下一步 →</button>
+      <span id="stepCount" style="align-self:center;color:var(--ink2)"></span>
+    </div>
+    <div class="stepdots" id="stepDots" role="group" aria-label="跳到某一步"></div>
+  </div>
+  <p style="font-size:.93rem;color:var(--ink2)">六步与章节对应：①分清价格→第 2 章；②盯驱动因素→第 3 章；③市场法校准→第 4 章；④DCF 拆终值→第 5 章；⑤定价机制→第 6 章；⑥协同、商誉与签字→第 7–8 章。</p>
+</section>
+
+<section id="s1">
+  <h2>1 · 这本书解决什么问题：董事会的最后一关</h2>
+  <p><span class="tag">定位</span>出版社对本书的定位非常明确：不论央企还是民营企业，重大投资项目先经总经理办公会决策，再由董事会作<strong>最终决策</strong>。管理层负责把项目“做出来”，董事会负责判断这个项目“值不值得、以什么价格做”。估值知识，就是董事会履行这一职责的最低配置——董事不需要会建模，但必须能<strong>审问</strong>模型。</p>
+  <div class="fig" role="img" aria-label="投资决策链示意图">
+    <svg viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="45" width="180" height="60" rx="10" fill="#2f5597"/>
+      <text x="100" y="72" text-anchor="middle" fill="#fff" font-size="16">管理层 / 投行</text>
+      <text x="100" y="94" text-anchor="middle" fill="#fff" font-size="13">提出项目 · 提交估值</text>
+      <rect x="240" y="45" width="180" height="60" rx="10" fill="#2f5597"/>
+      <text x="330" y="72" text-anchor="middle" fill="#fff" font-size="16">总经理办公会</text>
+      <text x="330" y="94" text-anchor="middle" fill="#fff" font-size="13">经营层面决策</text>
+      <rect x="470" y="38" width="190" height="74" rx="10" fill="#c9a227"/>
+      <text x="565" y="70" text-anchor="middle" fill="#16233c" font-size="17" font-weight="bold">董事会（本书读者）</text>
+      <text x="565" y="93" text-anchor="middle" fill="#16233c" font-size="13">最终决策 · 对成败负责</text>
+      <rect x="710" y="45" width="140" height="60" rx="10" fill="#1f3864"/>
+      <text x="780" y="72" text-anchor="middle" fill="#fff" font-size="16">交割与整合</text>
+      <text x="780" y="94" text-anchor="middle" fill="#fff" font-size="13">价格落定 · 商誉入账</text>
+      <path class="flowline" d="M192 75 H236 M422 75 H466 M662 75 H706" stroke="#43536e" stroke-width="3" marker-end="url(#arr)"/>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#43536e"/></marker></defs>
+    </svg>
+    <div class="cap">图 1 · 重大投资的决策链。估值报告在链条前端生成，董事会在后端签字——信息与责任并不对称，这正是本书要补的缺口。</div>
+  </div>
+  <h3>为什么“看不懂估值”的董事会很危险</h3>
+  <p>估值模型有一个结构性特点：<strong>结论对假设极度敏感，而假设藏在模型的深处</strong>。收入增长率每年高 1 个百分点、折现率低 0.5 个百分点、终值增长率高 0.5 个百分点，三个“小调整”叠加，可以把企业价值抬高三成以上（第 5 章的计算器可以亲手验证）。提交项目的一方天然有把项目做成的动机，假设便容易系统性偏乐观。董事会若只能看结论页的那个数字，实质上是在为别人的假设背书。</p>
+  <div class="callout red"><strong>董事的真实风险：</strong>交易完成后若发生大额商誉减值或项目失败，复盘时第一个问题永远是“董事会当时依据什么判断价格合理”。会议记录里若只有“听取汇报、同意上报”，而没有对关键假设的质询记录，董事的勤勉尽责就很难自证。估值知识的另一半价值，是让质询<strong>留痕</strong>。</div>
+  <h3>本书的方法论：一个案例贯穿 + 先抓 80%</h3>
+  <p>原书用一个<strong>海外项目并购实例</strong>贯穿始终：同一家标的，先用市场法看“别人怎么定价”，再用收益法算“自己值多少”，然后进入交易结构——锁箱还是完成账户、协同效应值多少钱、商誉将来会不会减值。对董事高管而言，这种“跟着一笔交易走完全程”的组织方式，比按教科书罗列方法更贴近真实议程：董事会面对的从来不是一道估值题，而是一笔要签字的交易。</p>
+  <p>原书还提出一个对高管很友好的判断：估值技术本身简单易懂，约 <strong>80% 的应用内容可以在短时间内掌握</strong>。剩下的 20%——复杂的资本结构调整、期权定价、跨境税务结构等——本就是该留给专业顾问的。本教程即按这 80% 组织：五章方法与机制、两章交易后果、一章董事会实战。</p>
+</section>
+
+<section id="s2">
+  <h2>2 · 估值的坐标系：先分清在估什么价</h2>
+  <p><span class="tag">地基</span>董事会材料里最常见的混乱，是把三个不同的数当成一个数：<strong>企业价值（Enterprise Value, EV）</strong>是整个经营资产值多少钱；<strong>股权价值（Equity Value）</strong>是股东的那一份值多少钱；<strong>交易价格（Consideration）</strong>是合同上最终要付的钱。三者之间隔着净债务、类债务项目、少数股东权益，以及第 6 章的定价机制调整。</p>
+  <div class="formula">股权价值 ＝ 企业价值 − 有息债务 − 类债务项目 ＋ 现金及类现金项目 − 少数股东权益</div>
+  <div class="fig" role="img" aria-label="企业价值到股权价值桥图">
+    <svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+      <rect x="30" y="60" width="120" height="120" fill="#2f5597"/><text x="90" y="112" text-anchor="middle" fill="#fff" font-size="15">企业价值</text><text x="90" y="138" text-anchor="middle" fill="#fff" font-size="16">1,000</text>
+      <rect x="190" y="95" width="110" height="85" fill="#b02a2a"/><text x="245" y="130" text-anchor="middle" fill="#fff" font-size="14">有息债务</text><text x="245" y="154" text-anchor="middle" fill="#fff" font-size="15">−260</text>
+      <rect x="340" y="115" width="110" height="65" fill="#b3541e"/><text x="395" y="142" text-anchor="middle" fill="#fff" font-size="14">类债务项目</text><text x="395" y="164" text-anchor="middle" fill="#fff" font-size="15">−60</text>
+      <rect x="490" y="40" width="110" height="140" fill="#1e7a46"/><text x="545" y="104" text-anchor="middle" fill="#fff" font-size="14">现金</text><text x="545" y="128" text-anchor="middle" fill="#fff" font-size="15">＋180</text>
+      <rect x="640" y="105" width="110" height="75" fill="#b02a2a"/><text x="695" y="136" text-anchor="middle" fill="#fff" font-size="14">少数股东权益</text><text x="695" y="160" text-anchor="middle" fill="#fff" font-size="15">−40</text>
+      <line x1="20" y1="180" x2="840" y2="180" stroke="#43536e" stroke-width="2"/>
+      <rect x="770" y="88" width="80" height="92" fill="#c9a227"/><text x="810" y="128" text-anchor="middle" fill="#16233c" font-size="14" font-weight="bold">股权</text><text x="810" y="152" text-anchor="middle" fill="#16233c" font-size="15" font-weight="bold">820</text>
+    </svg>
+    <div class="cap">图 2 · 价值桥（教学自设数字，单位：百万元）：1,000 − 260 − 60 ＋ 180 − 40 ＝ 820。董事会看到“估值 10 亿”时，先问一句：这是 EV 还是股权价值？中间这座桥的每一项谁核实过？</div>
+  </div>
+  <h3>类债务项目：桥上最容易藏东西的地方</h3>
+  <table>
+    <colgroup><col style="width:26%"/><col style="width:44%"/><col style="width:30%"/></colgroup>
+    <thead><tr><th>项目</th><th>为什么算“类债务”</th><th class="n">常见量级（占 EV）</th></tr></thead>
+    <tbody>
+      <tr><td>应付股利 / 已宣告未付利润分配</td><td>已属于卖方股东、买方接手即须付出的现金义务</td><td class="n">0% – 3%</td></tr>
+      <tr><td>欠缴税款与递延对价</td><td>经济实质是融资或既定义务，不随经营消失</td><td class="n">0% – 5%</td></tr>
+      <tr><td>养老金 / 员工福利缺口</td><td>海外标的常见，需长期现金补缴</td><td class="n">1% – 8%</td></tr>
+      <tr><td>经营租赁负债（视口径）</td><td>若 EBITDA 未扣租金，须在桥上扣回，避免双算</td><td class="n">2% – 15%</td></tr>
+      <tr><td>或有负债与对外担保</td><td>按期望值或谈判金额计入，尽调重点</td><td class="n">视个案</td></tr>
+    </tbody>
+  </table>
+  <p>口诀是<strong>口径一致</strong>：分子（现金流或 EBITDA）里没有扣掉的成本，分母一侧（桥）就必须扣；已经扣过的不能再扣第二次。海外并购中养老金缺口、租赁口径、税项准备是最常见的三处双算或漏算。</p>
+  <h3>价值类型：同一家公司，四种“正确”价格</h3>
+  <table>
+    <colgroup><col style="width:20%"/><col style="width:42%"/><col style="width:38%"/></colgroup>
+    <thead><tr><th>价值类型</th><th>定义要点</th><th>董事会何时用</th></tr></thead>
+    <tbody>
+      <tr><td>市场价值</td><td>自愿买卖双方在公开市场、知情且无强迫下的最可能成交价</td><td>评估机构出具报告的默认前提；判断“市场行情”</td></tr>
+      <tr><td>投资价值</td><td>对特定买方（含其独有协同）的价值</td><td>判断“我方最多能出多少”的上限</td></tr>
+      <tr><td>清算价值</td><td>资产拆分变现、扣除清算成本后的净回收</td><td>下行保护测算、困境标的底线</td></tr>
+      <tr><td>账面价值</td><td>会计报表净资产</td><td>仅作参照；与价值的关系取决于资产质量与商誉</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>董事会纪律：</strong>出价上限应锚定<strong>投资价值</strong>（含经得起检验的协同），谈判锚点参考<strong>市场价值</strong>，下行底线看<strong>清算价值</strong>。若一份报告只给一个数、先问它是哪种价值类型——答不上来，报告退回。</div>
+</section>
+
+<section id="s3">
+  <h2>3 · 价值驱动因素：董事会真正该盯的变量</h2>
+  <p><span class="tag">抓手</span>原书强调“梳理估值关键驱动因素”——这是董事与分析师的分工线：分析师负责把驱动因素变成预测数字，董事负责判断<strong>这些数字背后的经营故事是否成立</strong>。企业价值最终只由五件事决定：</p>
+  <div class="fig" role="img" aria-label="价值驱动因素树">
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+      <rect x="330" y="8" width="200" height="48" rx="8" fill="#1f3864"/><text x="430" y="38" text-anchor="middle" fill="#fff" font-size="17">企业价值 EV</text>
+      <path d="M430 56 V84 M180 84 H680 M180 84 V108 M305 84 V108 M430 84 V108 M555 84 V108 M680 84 V108" stroke="#43536e" stroke-width="2" fill="none"/>
+      <g font-size="14">
+        <rect x="95" y="108" width="170" height="64" rx="8" fill="#2f5597"/><text x="180" y="134" text-anchor="middle" fill="#fff">收入增长 g</text><text x="180" y="156" text-anchor="middle" fill="#fff" font-size="12">量 × 价 × 市占率</text>
+        <rect x="220" y="108" width="170" height="64" rx="8" fill="#2f5597"/><text x="305" y="134" text-anchor="middle" fill="#fff">经营利润率</text><text x="305" y="156" text-anchor="middle" fill="#fff" font-size="12">定价权与成本结构</text>
+        <rect x="345" y="108" width="170" height="64" rx="8" fill="#2f5597"/><text x="430" y="134" text-anchor="middle" fill="#fff">资本投入强度</text><text x="430" y="156" text-anchor="middle" fill="#fff" font-size="12">资本开支 / 收入</text>
+        <rect x="470" y="108" width="170" height="64" rx="8" fill="#2f5597"/><text x="555" y="134" text-anchor="middle" fill="#fff">营运资本占用</text><text x="555" y="156" text-anchor="middle" fill="#fff" font-size="12">应收 + 存货 − 应付</text>
+        <rect x="595" y="108" width="170" height="64" rx="8" fill="#b3541e"/><text x="680" y="134" text-anchor="middle" fill="#fff">资本成本 WACC</text><text x="680" y="156" text-anchor="middle" fill="#fff" font-size="12">风险定价（分母）</text>
+      </g>
+      <text x="430" y="205" text-anchor="middle" font-size="14" fill="#43536e">前四项决定分子（自由现金流），WACC 决定分母（折现率）</text>
+      <text x="430" y="232" text-anchor="middle" font-size="14" fill="#43536e">自由现金流 ＝ 税后经营利润 − 资本开支 − 营运资本增加</text>
+    </svg>
+    <div class="cap">图 3 · 价值驱动树。董事会审问的顺序应与这棵树一致：先问分子（经营假设），最后才问分母（折现率）——顺序反过来，讨论会被技术细节带偏。</div>
+  </div>
+  <table>
+    <colgroup><col style="width:20%"/><col style="width:40%"/><col style="width:40%"/></colgroup>
+    <thead><tr><th>驱动因素</th><th>乐观假设长什么样</th><th>董事会的追问</th></tr></thead>
+    <tbody>
+      <tr><td>收入增长</td><td>预测期年增 15%+，远超行业增速与标的历史</td><td>增量来自量、价还是并购？市占率提升的对手是谁？与行业第三方预测对得上吗？</td></tr>
+      <tr><td>利润率</td><td>利润率逐年爬升至行业最高分位</td><td>靠涨价还是降本？原材料与人工按什么价格假设？历史上有没有达到过这个水平？</td></tr>
+      <tr><td>资本开支</td><td>收入翻倍但资本开支强度逐年下降</td><td>产能从哪来？维持性资本开支是否被低估（低于折旧是大红旗）？</td></tr>
+      <tr><td>营运资本</td><td>应收账期缩短、存货周转加快同时发生</td><td>对下游的话语权真有这么强？标的历史上营运资本占收入比是升是降？</td></tr>
+      <tr><td>WACC</td><td>折现率低于同类上市公司隐含水平</td><td>无风险利率、β、国家风险溢价（海外项目！）各取多少？与市场法结果交叉验证了吗？</td></tr>
+    </tbody>
+  </table>
+  <div class="callout green"><strong>一个好用的交叉检验：ROIC。</strong>把预测倒推成投入资本回报率（ROIC ＝ 税后经营利润 ÷ 投入资本）。若预测隐含 ROIC 长期高于 25%–30% 且没有专利、牌照、网络效应等护城河支撑，按竞争规律它终将被拉回行业均值——终值假设里必须体现这种收敛，否则价值被系统性高估。</div>
+</section>
+
+<section id="s4">
+  <h2>4 · 市场法：用别人的成交价校准自己的判断</h2>
+  <p><span class="tag">方法一</span>市场法的逻辑最朴素：<strong>相似的资产，价格应该相似</strong>。它有两条腿——可比上市公司（看市场现在给同行几倍）和可比先例交易（看控制权交易历史上成交几倍）。对董事会的价值不在精确，而在<strong>独立</strong>：它不依赖管理层自己的预测，是制衡 DCF 乐观假设的第一道外部锚。</p>
+  <div class="formula">企业价值 ＝ 标的财务指标 × 可比乘数（如 EV ＝ EBITDA × EV/EBITDA）</div>
+  <div class="fig" role="img" aria-label="市场法天平：可比公司乘数与标的指标两端称量">
+    <svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="430" y1="30" x2="430" y2="150" stroke="#1f3864" stroke-width="6"/>
+      <line x1="180" y1="52" x2="680" y2="52" stroke="#1f3864" stroke-width="5"/>
+      <path class="flowline" d="M180 52 L120 118 M180 52 L240 118" stroke="#43536e" stroke-width="2" fill="none"/>
+      <path d="M80 118 H280" stroke="#2f5597" stroke-width="7"/>
+      <rect x="105" y="86" width="150" height="32" rx="6" fill="#2f5597"/><text x="180" y="108" text-anchor="middle" fill="#fff" font-size="14">可比乘数 9.0×</text>
+      <path class="flowline" d="M680 52 L620 118 M680 52 L740 118" stroke="#43536e" stroke-width="2" fill="none"/>
+      <path d="M580 118 H780" stroke="#c9a227" stroke-width="7"/>
+      <rect x="605" y="86" width="150" height="32" rx="6" fill="#c9a227"/><text x="680" y="108" text-anchor="middle" fill="#16233c" font-size="14">标的 EBITDA 120</text>
+      <rect x="370" y="150" width="120" height="30" fill="#1f3864"/><text x="430" y="171" text-anchor="middle" fill="#fff" font-size="14">EV ≈ 1,080</text>
+      <text x="430" y="205" text-anchor="middle" font-size="13" fill="#43536e">天平两端都可被“做手脚”：左边挑樱桃选可比，右边美化分母口径——董事会两端都要查</text>
+    </svg>
+    <div class="cap">图 · 市场法的天平。乘数与分母任何一端被动手脚，称出来的 EV 都会漂移；下方估值器可以亲手试出漂移幅度。</div>
+  </div>
+  <h3>主要乘数与适用场景</h3>
+  <table>
+    <colgroup><col style="width:18%"/><col style="width:30%"/><col style="width:27%"/><col style="width:25%"/></colgroup>
+    <thead><tr><th>乘数</th><th>适用</th><th>优点</th><th>典型误用</th></tr></thead>
+    <tbody>
+      <tr><td>EV/EBITDA</td><td>资本结构差异大的同行比较</td><td>剔除折旧政策与杠杆影响</td><td>拿重资产公司与轻资产公司直接比</td></tr>
+      <tr><td>EV/EBIT</td><td>资本开支强度相近的成熟行业</td><td>把维持性投入计入成本</td><td>标的折旧远低于真实维护需求时失真</td></tr>
+      <tr><td>P/E</td><td>盈利稳定、杠杆相近的上市公司</td><td>直观、数据易得</td><td>用一次性损益年份的利润做分母</td></tr>
+      <tr><td>EV/Sales</td><td>未盈利或利润率未正常化标的</td><td>收入难以“调节”</td><td>忽略利润率差异——收入质量天差地别</td></tr>
+      <tr><td>P/B</td><td>金融、重资产行业</td><td>锚定净资产</td><td>商誉与无形资产占比高时参考性弱</td></tr>
+    </tbody>
+  </table>
+  <div class="panel">
+    <h3>交互 · 乘数估值器（教学自设数字）</h3>
+    <p>拖动滑块，观察同一家标的在不同乘数口径下的估值漂移——这正是董事会在材料里应该看到的<strong>区间</strong>，而不是单点。</p>
+    <label for="mEbitda">标的 EBITDA（百万元）：<span id="mEbitdaVal">120</span></label>
+    <input type="range" id="mEbitda" min="40" max="300" step="5" value="120" />
+    <label for="mMult">选取 EV/EBITDA 乘数（倍）：<span id="mMultVal">9.0</span></label>
+    <input type="range" id="mMult" min="4" max="20" step="0.5" value="9" />
+    <label for="mMetric">财务指标口径</label>
+    <select id="mMetric">
+      <option value="rep">报表 EBITDA（未调整）</option>
+      <option value="adj" selected>调整后 EBITDA（剔除一次性损益）</option>
+      <option value="fwd">预测下一年 EBITDA（管理层口径）</option>
+    </select>
+    <div class="result" id="mResult" aria-live="polite"></div>
+    <div class="bars" id="mBars"></div>
+    <p style="font-size:.93rem;color:var(--ink2)">口径提示：调整后 EBITDA 通常低于报表值（剔除一次性收益后）；预测口径则把“希望”计入分母。乘数每差 1 倍，本例估值就差 1.2 亿元量级——所以董事会要问的不是“几倍”，而是“可比公司凭什么是这几家、指标凭什么是这个口径”。</p>
+  </div>
+  <h3>市场法的四个经典陷阱</h3>
+  <p><strong>挑樱桃式选可比：</strong>只选高乘数公司入组。<strong>时点错位：</strong>用牛市高点的交易乘数套到今天。<strong>控制权溢价混淆：</strong>先例交易含控制权溢价（常为 20%–40%），不能直接套到少数股权估值上，反之亦然。<strong>分母游戏：</strong>“调整后 EBITDA”里加回的项目年年都有、年年都叫“一次性”。四条里任何一条成立，市场法的“外部锚”就失效了。</p>
+</section>
+
+<section id="s5">
+  <h2>5 · 收益法：现金流折现（DCF）全拆解</h2>
+  <p><span class="tag">方法二</span>收益法的立场与市场法相反：不看别人出多少，只看这项资产<strong>自己能产生多少现金</strong>。企业价值等于未来自由现金流按资本成本折现的现值之和。它是原书海外并购案例的主力方法，也是董事会材料里最常见、最需要被拆开看的方法。</p>
+  <div class="formula">EV ＝ Σ FCF<sub>t</sub> ÷ (1＋WACC)<sup>t</sup> ＋ 终值 ÷ (1＋WACC)<sup>n</sup> ；&nbsp; 终值 ＝ FCF<sub>n+1</sub> ÷ (WACC − g)</div>
+  <div class="illus-strip" aria-label="DCF 三件套图示">
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><rect x="4" y="22" width="10" height="14" fill="#2f5597"/><rect x="20" y="14" width="10" height="22" fill="#2f5597"/><rect x="36" y="6" width="10" height="30" fill="#c9a227"/></svg><span class="t">自由现金流 FCF</span><span class="d">分子：经营真正剩下的现金</span></div>
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><circle cx="26" cy="20" r="15" fill="none" stroke="#b3541e" stroke-width="4"/><text x="26" y="26" text-anchor="middle" font-size="13" fill="#b3541e">%</text></svg><span class="t">WACC</span><span class="d">分母：风险的价格，寸土必争</span></div>
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><rect x="4" y="10" width="18" height="22" fill="#2f5597"/><rect x="24" y="10" width="24" height="22" fill="#b02a2a" class="pulse"/></svg><span class="t">终值</span><span class="d">占 EV 60%–80%，最脆弱的一块</span></div>
+  </div>
+  <h3>三件套逐个说清</h3>
+  <p><strong>自由现金流（FCF）：</strong>税后经营利润，加回折旧摊销，减资本开支，减营运资本增加。它是“经营真正剩下、可以分给全部资本提供者”的现金——注意不是净利润，更不是 EBITDA。<strong>WACC（加权平均资本成本）：</strong>股权成本（常用 CAPM：无风险利率 ＋ β × 市场风险溢价，海外项目再加国家风险溢价）与税后债务成本按市值权重加权。<strong>终值：</strong>预测期（通常 5 年）之后全部现金流的打包价，通常占 EV 的 <strong>60%–80%</strong>——这是 DCF 最脆弱的地方：大半个估值来自“预测期之外永续增长”的假设。</p>
+  <div class="panel">
+    <h3>交互 · DCF 计算器（教学自设模型）</h3>
+    <div class="grid2">
+      <div>
+        <label for="dFcf">第 1 年自由现金流（百万元）</label>
+        <input type="number" id="dFcf" value="100" min="1" step="5" />
+        <label for="dG">预测期年增长率（%）</label>
+        <input type="number" id="dG" value="8" step="0.5" />
+        <label for="dYears">预测期年数</label>
+        <input type="number" id="dYears" value="5" min="3" max="10" step="1" />
+      </div>
+      <div>
+        <label for="dWacc">WACC（%）</label>
+        <input type="number" id="dWacc" value="10" step="0.25" />
+        <label for="dTg">永续增长率 g（%）</label>
+        <input type="number" id="dTg" value="2.5" step="0.25" />
+        <label for="dNet">净债务（百万元，正数＝净负债）</label>
+        <input type="number" id="dNet" value="200" step="10" />
+      </div>
+    </div>
+    <div class="result" id="dResult" aria-live="polite"></div>
+    <div class="bars" id="dBars"></div>
+    <p style="font-size:.93rem;color:var(--ink2)">动手试三件事：① 把 WACC 从 10% 改到 9%，看 EV 跳多少；② 把永续增长率从 2.5% 改到 3.5%；③ 两项同时改——你会亲手复现第 1 章说的“三个小调整、价值涨三成”。这就是为什么董事会必须盯假设，而不是盯结论。</p>
+  </div>
+  <h3>敏感性：把不确定性画在明处</h3>
+  <div class="fig">
+    <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EV 对 WACC 与永续增长率的敏感性示意">
+      <line x1="90" y1="20" x2="90" y2="255" stroke="#43536e" stroke-width="2"/>
+      <line x1="90" y1="255" x2="830" y2="255" stroke="#43536e" stroke-width="2"/>
+      <text x="40" y="140" font-size="14" fill="#43536e" transform="rotate(-90 40 140)" text-anchor="middle">企业价值 EV</text>
+      <text x="460" y="285" text-anchor="middle" font-size="14" fill="#43536e">WACC 由低到高 →</text>
+      <g id="sensBars"></g>
+    </svg>
+    <div class="cap">图 4 · 敏感性示意（由上方计算器参数实时生成的同源数据，见计算器结果区）：WACC 每上升 1 个百分点，EV 大致下降一成以上；这正是谈判桌上“折现率之争”寸土必争的原因。</div>
+  </div>
+  <div class="callout red"><strong>DCF 红旗清单：</strong>终值占比 &gt; 85%；永续增长率高于长期名义 GDP 增速；预测期利润率超过历史最佳年份且无结构性解释；资本开支长期低于折旧；WACC 低于标的所在国同类上市公司水平却无说明。出现任意两条，要求重做压力情景再上会。</div>
+</section>
+
+<section id="s6">
+  <h2>6 · 从估值到成交价：锁箱机制 vs 完成账户</h2>
+  <p><span class="tag">交易机制</span>这是原书最具董事会价值的一章主题。估值回答“值多少”，但<strong>签约到交割往往隔着数月</strong>，这期间标的还在卖方手里经营、还在产生和流出现金。最终买方实际付多少钱，取决于合同选哪种定价机制——这是许多董事第一次在海外并购里“丢钱”的地方。</p>
+  <div class="grid2">
+    <div class="panel">
+      <h3>锁箱机制（Locked Box）</h3>
+      <p>以某个<strong>已审计的历史时点（锁箱日）</strong>的资产负债表定死价格，签约与交割都不再调价。作为交换，卖方承诺锁箱日之后不得从公司抽走价值（分红、异常薪酬、资产转移等统称<strong>漏损 leakage</strong>），并按约定利率给买方一笔“利息”（ticker）补偿资金占用。买方承担锁箱日之后的经营风险与收益。</p>
+      <p><strong>适合：</strong>财务规范、报表可信、卖方希望确定性强的拍卖交易（欧洲并购市场主流）。</p>
+    </div>
+    <div class="panel">
+      <h3>完成账户机制（Completion Accounts）</h3>
+      <p>签约时只定<strong>初步价格＋调整公式</strong>；交割后按交割日实际的现金、债务、营运资本编制完成账户，再与“目标值”比较，多退少补。买方只为交割那一刻真实交付的净资产付钱，但要承担编制争议与审计拉锯。</p>
+      <p><strong>适合：</strong>营运资本波动大、报表口径存疑、买卖双方信任基础较弱的交易。</p>
+    </div>
+  </div>
+  <div class="fig" role="img" aria-label="两种机制时间线对照">
+    <svg viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+      <text x="10" y="30" font-size="15" font-weight="bold" fill="#1f3864">锁箱</text>
+      <line x1="90" y1="26" x2="840" y2="26" stroke="#2f5597" stroke-width="3"/>
+      <circle cx="180" cy="26" r="7" fill="#c9a227"/><text x="180" y="58" text-anchor="middle" font-size="13">锁箱日（定价）</text>
+      <circle cx="470" cy="26" r="7" fill="#2f5597"/><text x="470" y="58" text-anchor="middle" font-size="13">签约</text>
+      <circle cx="760" cy="26" r="7" fill="#1f3864"/><text x="760" y="58" text-anchor="middle" font-size="13">交割（按定价付款）</text>
+      <text x="465" y="86" text-anchor="middle" font-size="13" fill="#b02a2a">期间风险归买方 · 卖方禁漏损 · 价格不再动</text>
+      <text x="10" y="130" font-size="15" font-weight="bold" fill="#1f3864">完成账户</text>
+      <line x1="90" y1="126" x2="840" y2="126" stroke="#b3541e" stroke-width="3"/>
+      <circle cx="300" cy="126" r="7" fill="#b3541e"/><text x="300" y="158" text-anchor="middle" font-size="13">签约（初步价）</text>
+      <circle cx="560" cy="126" r="7" fill="#b3541e"/><text x="560" y="158" text-anchor="middle" font-size="13">交割</text>
+      <circle cx="790" cy="126" r="7" fill="#1f3864"/><text x="790" y="158" text-anchor="middle" font-size="13">完成账户定案（调价）</text>
+      <text x="465" y="190" text-anchor="middle" font-size="13" fill="#1e7a46">期间风险大体归卖方 · 按实际交付调价 · 易生争议</text>
+    </svg>
+    <div class="cap">图 5 · 两种机制的风险分配正好镜像：锁箱把“期间经营风险”提前转给买方，完成账户则把“计量与争议风险”留到交割后。</div>
+  </div>
+  <div class="panel">
+    <h3>交互 · 机制对照器：同一笔交易，两种结局</h3>
+    <div class="btnrow" role="group" aria-label="选择机制">
+      <button type="button" class="tab" id="btnLB" aria-pressed="true">锁箱机制</button>
+      <button type="button" class="tab" id="btnCA" aria-pressed="false">完成账户机制</button>
+    </div>
+    <label for="cBase">签约基准股权价格（百万元）</label>
+    <input type="number" id="cBase" value="820" step="10" />
+    <label for="cNwc">交割时营运资本较目标值变动（百万元，负数＝减少）</label>
+    <input type="number" id="cNwc" value="-45" step="5" />
+    <label for="cLeak">期间漏损：卖方抽走的分红与异常支出（百万元）</label>
+    <input type="number" id="cLeak" value="30" step="5" />
+    <label for="cTick">锁箱利息 ticker（百万元，仅锁箱机制）</label>
+    <input type="number" id="cTick" value="12" step="1" />
+    <div class="result" id="cResult" aria-live="polite"></div>
+    <p style="font-size:.93rem;color:var(--ink2)">读法：锁箱下营运资本下滑由买方默默承担、漏损要靠合同条款事后追讨；完成账户下营运资本差额自动进价格，但漏损若已混入现金/债务口径须防重复扣减。董事会要问的是：选哪种机制、漏损定义清单是否完整、营运资本“目标值”按哪几个月平均。</p>
+  </div>
+  <table>
+    <colgroup><col style="width:22%"/><col style="width:39%"/><col style="width:39%"/></colgroup>
+    <thead><tr><th>比较项</th><th>锁箱机制</th><th>完成账户机制</th></tr></thead>
+    <tbody>
+      <tr><td>定价基准日</td><td>过去某个已审计时点</td><td>交割日</td></tr>
+      <tr><td>价格确定性</td><td>签约即锁定（除漏损追偿）</td><td>交割后数月才最终确定</td></tr>
+      <tr><td>期间经营风险</td><td>买方</td><td>大体卖方（经调整公式传导）</td></tr>
+      <tr><td>对卖方约束</td><td>漏损清单＋承诺条款</td><td>正常经营承诺＋调整公式</td></tr>
+      <tr><td>主要争议点</td><td>何为“许可漏损”的边界</td><td>会计政策口径、准备计提、存货估值</td></tr>
+      <tr><td>对买方尽调要求</td><td>极高（定价后无回头路）</td><td>高，但交割后仍有调价救济</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="s7">
+  <h2>7 · 协同效应与商誉减值：买贵了的代价何时显形</h2>
+  <p><span class="tag">交易后果</span>并购出价高于市场价值的部分，必须有人买单——唯一的正当理由是<strong>协同效应</strong>：合并后多出来的现金流（收入协同、成本协同、税盾与融资协同）。原书把协同与商誉减值放在同一视野里，逻辑是闭环的：<strong>今天为协同付的溢价，明天变成资产负债表上的商誉；协同若没兑现，后天就变成利润表上的减值损失。</strong></p>
+  <div class="fig">
+    <svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="成交价构成与商誉形成示意">
+      <rect x="60" y="90" width="220" height="90" fill="#2f5597"/><text x="170" y="128" text-anchor="middle" fill="#fff" font-size="15">标的独立价值</text><text x="170" y="154" text-anchor="middle" fill="#fff" font-size="16">700</text>
+      <rect x="280" y="90" width="150" height="90" fill="#c9a227"/><text x="355" y="128" text-anchor="middle" fill="#16233c" font-size="15">协同（买方付）</text><text x="355" y="154" text-anchor="middle" fill="#16233c" font-size="16">120</text>
+      <rect x="430" y="90" width="110" height="90" fill="#b02a2a"/><text x="485" y="128" text-anchor="middle" fill="#fff" font-size="15">控制权溢价等</text><text x="485" y="154" text-anchor="middle" fill="#fff" font-size="16">60</text>
+      <text x="600" y="128" font-size="20" fill="#43536e">＝</text>
+      <rect x="640" y="90" width="170" height="90" fill="#1f3864"/><text x="725" y="128" text-anchor="middle" fill="#fff" font-size="15">成交价</text><text x="725" y="154" text-anchor="middle" fill="#fff" font-size="16">880</text>
+      <path d="M355 180 V215 H725 V184" stroke="#b3541e" stroke-width="2" fill="none"/>
+      <text x="540" y="238" text-anchor="middle" font-size="14" fill="#b3541e">成交价 − 可辨认净资产公允价值 → 商誉（示意约 230，含上两项溢价）</text>
+    </svg>
+    <div class="cap">图 6 · 成交价的构成（教学自设数字）。董事会纪律：协同的价值<strong>大部分应留给买方股东</strong>，若谈判把协同几乎全数让给卖方（出价≈独立价值＋全部协同现值），这笔交易对买方股东的期望收益从签字那天起就接近于零。</div>
+  </div>
+  <div class="illus-strip" aria-label="协同三条铁律图示">
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><path d="M8 32 L26 8 L44 32 Z" fill="none" stroke="#1e7a46" stroke-width="4"/><line x1="26" y1="18" x2="26" y2="26" stroke="#1e7a46" stroke-width="4"/></svg><span class="t">铁律一 · 只算净额</span><span class="d">增量现金流必须扣实现成本</span></div>
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><path d="M6 34 Q26 4 46 34" fill="none" stroke="#b3541e" stroke-width="4"/><circle cx="26" cy="14" r="4" fill="#b3541e"/></svg><span class="t">铁律二 · 高折现</span><span class="d">协同风险高于主业，不进终值永续化</span></div>
+    <div class="chip-art"><svg width="52" height="40" viewBox="0 0 52 40"><rect x="6" y="8" width="40" height="26" rx="4" fill="none" stroke="#2f5597" stroke-width="3"/><line x1="6" y1="17" x2="46" y2="17" stroke="#2f5597" stroke-width="3"/><circle cx="16" cy="25" r="3" fill="#c9a227"/><circle cx="26" cy="25" r="3" fill="#c9a227"/><circle cx="36" cy="25" r="3" fill="#c9a227"/></svg><span class="t">铁律三 · 设时间表</span><span class="d">逐年兑现额＋负责人，写入投后考核</span></div>
+  </div>
+  <h3>协同效应估值的三条铁律</h3>
+  <p><strong>第一，只算增量现金流并扣实现成本：</strong>裁员补偿、系统整合、客户流失都是协同的“负半边”，材料里只报毛协同是常见手法。<strong>第二，协同要用高于 WACC 的折现率：</strong>协同是预测中最不确定的现金流，风险高于主业，不能按主业资本成本折现，更不能进终值永续化。<strong>第三，给协同设兑现时间表并写入投后考核：</strong>第 1 年兑现多少、第 2 年多少、负责人是谁——没有时间表的协同只是修辞。</p>
+  <h3>商誉减值：事后记分牌如何运作</h3>
+  <p>商誉不摊销，但每年（或出现减值迹象时）要做<strong>减值测试</strong>：把商誉分摊到资产组（组合），比较其账面价值与可收回金额（公允价值减处置费用与未来现金流现值孰高）。测试用的现金流预测，正是当年收购估值的“续集”——当年假设多乐观，续集就多难圆。减值一旦确认<strong>不得转回</strong>，且直接冲击利润与净资产。</p>
+  <table>
+    <colgroup><col style="width:28%"/><col style="width:36%"/><col style="width:36%"/></colgroup>
+    <thead><tr><th>减值预警信号</th><th>含义</th><th>董事会在年报季的追问</th></tr></thead>
+    <tbody>
+      <tr><td>标的业绩连续两年低于收购预测</td><td>协同与增长假设大概率落空</td><td>减值测试用的预测与收购时预测差多少？谁解释差异？</td></tr>
+      <tr><td>核心团队离职、客户流失</td><td>买来的“软资产”正在蒸发</td><td>留任安排与竞业条款还剩多久？</td></tr>
+      <tr><td>行业乘数大幅下行</td><td>市场法口径的可收回金额同步缩水</td><td>测试同时用了市场法交叉验证吗？</td></tr>
+      <tr><td>管理层频繁更换测试假设</td><td>可能在为推迟减值腾挪空间</td><td>折现率与增长率较上年变动的理由逐项列示</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><strong>把第 5 章和本章连起来看：</strong>收购时 DCF 的终值假设有多激进，减值测试时就有多被动。董事会在收购会上多问的那三句“为什么”，就是在给几年后的自己留余地。</div>
+</section>
+
+<section id="s8">
+  <h2>8 · 董事会实战：公平意见与二十个必问问题</h2>
+  <div class="fig" role="img" aria-label="公平意见边界示意：意见只覆盖价格区间，不覆盖商业判断">
+    <svg viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg">
+      <rect x="40" y="40" width="330" height="100" rx="10" fill="#1e7a46"/>
+      <text x="205" y="80" text-anchor="middle" fill="#fff" font-size="16">公平意见覆盖</text>
+      <text x="205" y="108" text-anchor="middle" fill="#fff" font-size="14">对价是否落在可辩护的价格区间内</text>
+      <rect x="490" y="40" width="330" height="100" rx="10" fill="#b02a2a"/>
+      <text x="655" y="80" text-anchor="middle" fill="#fff" font-size="16">公平意见不覆盖</text>
+      <text x="655" y="108" text-anchor="middle" fill="#fff" font-size="14">该不该做 · 未来业绩 · 非财务条款</text>
+      <path class="flowline" d="M374 90 H486" stroke="#43536e" stroke-width="3" fill="none"/>
+      <text x="430" y="168" text-anchor="middle" font-size="13" fill="#43536e">中间这道界线，就是董事自己必须作出并留痕的商业判断</text>
+    </svg>
+    <div class="cap">图 · 公平意见的边界：左边是顾问能证明的，右边永远是董事自己的责任。</div>
+  </div>
+  <p><span class="tag">收官</span>重大交易上董事会前，常有一份由独立财务顾问出具的<strong>公平意见（Fairness Opinion）</strong>：意见认为交易对价对公司（或少数股东）而言“在财务上是公平的”。董事必须清楚它的边界——它评估的是<strong>价格落在不在一个可辩护的区间内</strong>，不是“这笔交易该不该做”，更不是对未来业绩的保证。</p>
+  <div class="panel">
+    <h3>交互 · 公平意见拆解器</h3>
+    <p>切换页签，看一份公平意见通常由什么支撑、以及每一块的软肋在哪里。</p>
+    <div class="btnrow" role="group" aria-label="公平意见组成部分">
+      <button type="button" class="tab fo-tab" data-fo="0" aria-pressed="true">估值区间</button>
+      <button type="button" class="tab fo-tab" data-fo="1" aria-pressed="false">依据材料</button>
+      <button type="button" class="tab fo-tab" data-fo="2" aria-pressed="false">顾问独立性</button>
+      <button type="button" class="tab fo-tab" data-fo="3" aria-pressed="false">意见边界</button>
+    </div>
+    <div class="result" id="foResult" aria-live="polite"></div>
+  </div>
+  <h3>董事会二十问（上会前逐项过）</h3>
+  <ul class="q">
+    <li>这份报告给的是哪种价值类型？EV 还是股权价值？价值桥每一项谁核实过？</li>
+    <li>市场法与收益法两个结论差多少？差异用什么解释？最终定价靠拢哪一边，为什么？</li>
+    <li>可比公司名单是谁定的？剔除过谁、为什么？乘数用的是哪一年口径？</li>
+    <li>“调整后 EBITDA”加回了哪些项目？这些项目过去三年是不是年年发生？</li>
+    <li>DCF 终值占 EV 的百分比是多少？超过 80% 的理由是什么？</li>
+    <li>永续增长率与标的所在国长期通胀、名义 GDP 增速相比处于什么位置？</li>
+    <li>WACC 的每个参数（无风险利率、β、市场风险溢价、国家风险溢价）分别取多少、依据什么？</li>
+    <li>预测利润率超过标的历史最佳水平了吗？结构性理由是什么？</li>
+    <li>资本开支与折旧的比例是多少？收入增长所需的产能投入算够了吗？</li>
+    <li>悲观情景下（收入 −20%、利润率 −3 个百分点）价值还剩多少？价格还覆盖得住吗？</li>
+    <li>出价中包含多少协同价值？协同的净额（扣实现成本）与兑现时间表是什么？</li>
+    <li>协同若只兑现一半，交易的回报率还达标吗？</li>
+    <li>定价机制选锁箱还是完成账户？漏损清单由谁拟定、是否封顶？</li>
+    <li>营运资本目标值按什么口径、哪几个月计算？季节性怎么处理？</li>
+    <li>交割先决条件与 MAC（重大不利变化）条款覆盖哪些情形？</li>
+    <li>商誉将确认多少？占我方净资产与年利润的比例是多少？减值压力测试做过吗？</li>
+    <li>公平意见顾问的收费结构是什么？是否含成功费？与交易对手有无历史业务关系？</li>
+    <li>管理层及关联方在这笔交易中有无个人利益（留任、奖金、期权加速归属）？</li>
+    <li>若今天必须用自有现金全额支付（不考虑融资），我们还愿意做这笔交易吗？</li>
+    <li>投后整合负责人是谁？第 100 天、第 1 年的里程碑与复盘安排是什么？</li>
+  </ul>
+  <div class="callout green"><strong>收束全书的一句话：</strong>估值不是求出一个“正确的价格”，而是让董事会清楚地知道——这个价格里，有多少是资产本身，有多少是预测，有多少是希望。把三者分开，签字才有分量。这正是这本“简明指南”对董事高管的全部意义。</div>
+</section>
+
+<section id="appA">
+  <h2>附录 A · 术语表</h2>
+  <div class="illus-strip" aria-label="术语地图">
+    <div class="chip-art"><span class="t">价格层</span><span class="d">EV · 股权价值 · 成交价——先分清在说哪个数</span></div>
+    <div class="chip-art"><span class="t">方法层</span><span class="d">市场法 · DCF · WACC · 终值——数字怎样算出来</span></div>
+    <div class="chip-art"><span class="t">机制层</span><span class="d">锁箱 · 完成账户 · 漏损——合同决定最终掏多少</span></div>
+    <div class="chip-art"><span class="t">后果层</span><span class="d">协同 · 商誉 · 公平意见——签字之后如何记分</span></div>
+  </div>
+  <dl class="gloss">
+    <dt>企业价值 Enterprise Value（EV）</dt><dd>全部经营性资产对所有资本提供者的价值；估值的主要产出，再经价值桥调整为股权价值。</dd>
+    <dt>股权价值 Equity Value</dt><dd>EV 扣除净债务、类债务项目与少数股东权益、加回现金后的股东价值。</dd>
+    <dt>类债务项目 Debt-like Items</dt><dd>经济实质为债务但不在有息负债科目中的义务，如养老金缺口、已宣告未付股利、欠缴税款。</dd>
+    <dt>市场法 Market Approach</dt><dd>以可比公司或可比交易的市场乘数推导价值的方法。</dd>
+    <dt>收益法 / 现金流折现 Income Approach / DCF</dt><dd>以标的自身未来自由现金流的现值推导价值的方法。</dd>
+    <dt>自由现金流 Free Cash Flow（FCF）</dt><dd>税后经营利润 ＋ 折旧摊销 − 资本开支 − 营运资本增加额。</dd>
+    <dt>加权平均资本成本 WACC</dt><dd>股权成本与税后债务成本按市值权重加权的折现率。</dd>
+    <dt>终值 Terminal Value</dt><dd>明确预测期之后全部现金流的现值打包，常以永续增长公式 FCF÷(WACC−g) 计算。</dd>
+    <dt>锁箱机制 Locked Box</dt><dd>以历史锁箱日报表锁定价格、期间禁止漏损、买方承担期间经营风险的定价机制。</dd>
+    <dt>漏损 Leakage</dt><dd>锁箱日后卖方从标的抽走价值的行为，如异常分红、资产低价转移；合同通常逐项列举并约定追偿。</dd>
+    <dt>锁箱利息 Ticker</dt><dd>锁箱机制下卖方就锁箱日至交割日资金占用向买方收取（或价格中包含）的利息性补偿。</dd>
+    <dt>完成账户 Completion Accounts</dt><dd>交割后按交割日实际现金、债务与营运资本编制报表并据以调价的定价机制。</dd>
+    <dt>协同效应 Synergy</dt><dd>合并后超出双方独立经营之和的增量现金流，分收入、成本、财务等类型，须扣实现成本并按高风险折现。</dd>
+    <dt>商誉 Goodwill</dt><dd>成交价超过可辨认净资产公允价值的部分；不摊销、每年减值测试、减值不得转回。</dd>
+    <dt>公平意见 Fairness Opinion</dt><dd>独立财务顾问就交易对价“财务上是否公平”出具的意见，只覆盖价格区间，不替代商业判断。</dd>
+    <dt>投入资本回报率 ROIC</dt><dd>税后经营利润 ÷ 投入资本；检验预测是否隐含不可持续的超额回报。</dd>
+    <dt>控制权溢价 Control Premium</dt><dd>收购控制权的价格高于少数股权市场价值的部分，先例交易乘数通常包含它。</dd>
+  </dl>
+</section>
+
+<section id="appB">
+  <h2>附录 B · 核实来源</h2>
+  <ul class="src">
+    <li>中国注册估值分析师协会（CVA）《2023 考试大纲》附录二“推荐选读教材”——本书列初级第 2 本，出版社为机械工业出版社：<a href="https://cncva.cn/public/uploads/files/20240202/20240202103410_2815.pdf" target="_blank" rel="noopener">cncva.cn 官方 PDF</a></li>
+    <li>机械工业出版社电子书平台（掌阅 iReader）本书条目——作者刘振山与出版社内容简介（海外并购实例贯穿、市场法、DCF、锁箱、完成账户、协同、商誉减值、80% 表述）：<a href="https://ireader.com.cn/index.php?ca=booksort.index&amp;cid=448&amp;order=update&amp;pca=Sns_Topic.Comment&amp;pid=92&amp;rgt=7&amp;status=4" target="_blank" rel="noopener">ireader.com.cn</a></li>
+    <li>三民网络书店作者页——出版日期 2023-02-16、机械工业出版社、平装：<a href="https://www.Sanmin.com.tw/search?au=%E5%8A%89%E6%8C%AF%E5%B1%B1" target="_blank" rel="noopener">sanmin.com.tw</a></li>
+    <li>高校图书馆新书通报（2023-08）——ISBN 978-7-111-72178-9 与索书号记录：<a href="https://lib.whxy.edu.cn/newbook/202308-01.pdf" target="_blank" rel="noopener">lib.whxy.edu.cn（PDF）</a></li>
+    <li>当当云阅读书目——作者刘振山、电子书标价 ¥46：<a href="https://e.dangdang.com/list-GL-newest-0-4.html" target="_blank" rel="noopener">e.dangdang.com</a></li>
+    <li>作者资历旁证（刘振山：香港科技大学 MBA、CVA、CFA、20 余年海外并购估值经验）见达莫达兰《估值：难点、解决方案及相关案例（原书第 3 版）》审校者简介：<a href="https://onlinetoolsland.com/books/34786953" target="_blank" rel="noopener">onlinetoolsland.com 书目页</a></li>
+  </ul>
+  <p>说明：公开渠道未见本书完整目录，本教程未引用或虚构原书章节；所有案例数字为教学自设，方法表述为通用估值实务的原创讲解。估值结论不构成投资建议。</p>
+</section>
+
+<footer>《董事高管估值知识简明指南》教程 · 推荐选读教材系列（初级）第 2 本 · 内容依据公开书目与出版社简介核实，讲解为原创</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function fmt(n){ return Math.round(n).toLocaleString("zh-CN"); }
+  // ---- Multiples explorer ----
+  var mE=document.getElementById("mEbitda"), mM=document.getElementById("mMult"),
+      mS=document.getElementById("mMetric"), mR=document.getElementById("mResult"),
+      mB=document.getElementById("mBars");
+  function metricFactor(){ return mS.value==="rep"?1:(mS.value==="adj"?0.92:1.15); }
+  function updM(){
+    document.getElementById("mEbitdaVal").textContent=mE.value;
+    document.getElementById("mMultVal").textContent=Number(mM.value).toFixed(1);
+    var base=Number(mE.value), mult=Number(mM.value), f=metricFactor();
+    var ev=base*f*mult;
+    var cases=[["保守（乘数 −2 倍）",base*f*Math.max(mult-2,1)],["当前选择",ev],["乐观（乘数 ＋2 倍）",base*f*(mult+2)]];
+    var max=cases[2][1];
+    mR.innerHTML="企业价值 EV ≈ <b>"+fmt(ev)+"</b> 百万元（指标口径系数 ×"+f.toFixed(2)+"）";
+    mB.innerHTML=cases.map(function(c){
+      var w=Math.max(4,c[1]/max*100);
+      return '<div class="bar-row"><span class="bl">'+c[0]+'</span><span class="bt"><span class="bf" style="width:'+w+'%"></span></span><span class="bv">'+fmt(c[1])+'</span></div>';
+    }).join("");
+  }
+  [mE,mM,mS].forEach(function(el){ el.addEventListener("input",updM); el.addEventListener("change",updM); });
+  updM();
+  // ---- DCF calculator ----
+  var ids=["dFcf","dG","dYears","dWacc","dTg","dNet"];
+  var els={}; ids.forEach(function(i){ els[i]=document.getElementById(i); });
+  var dR=document.getElementById("dResult"), dB=document.getElementById("dBars");
+  function dcf(fcf1,g,yrs,wacc,tg){
+    var pv=0, rows=[];
+    for(var t=1;t<=yrs;t++){
+      var f=fcf1*Math.pow(1+g,t-1);
+      var p=f/Math.pow(1+wacc,t);
+      pv+=p; rows.push(["第 "+t+" 年 FCF 现值",p]);
+    }
+    var fN=fcf1*Math.pow(1+g,yrs);
+    var tv=(wacc>tg)? fN/(wacc-tg) : 0;
+    var pvTv=tv/Math.pow(1+wacc,yrs);
+    return {pv:pv, pvTv:pvTv, ev:pv+pvTv, tvShare:(pv+pvTv)>0? pvTv/(pv+pvTv)*100:0, rows:rows};
+  }
+  function updD(){
+    var fcf=Number(els.dFcf.value)||0, g=(Number(els.dG.value)||0)/100,
+        yrs=Math.min(10,Math.max(3,Number(els.dYears.value)||5)),
+        w=(Number(els.dWacc.value)||0)/100, tg=(Number(els.dTg.value)||0)/100,
+        net=Number(els.dNet.value)||0;
+    if(w<=tg){ dR.innerHTML="⚠ WACC 必须大于永续增长率 g，否则终值公式发散——这本身就是一份估值报告最常见的硬伤。"; dB.innerHTML=""; drawSens(fcf,g,yrs,w,tg); return; }
+    var r=dcf(fcf,g,yrs,w,tg), eq=r.ev-net;
+    dR.innerHTML="企业价值 EV ≈ <b>"+fmt(r.ev)+"</b> 百万元 · 股权价值 ≈ <b>"+fmt(eq)+"</b> 百万元 · 终值占 EV <b>"+r.tvShare.toFixed(1)+"%</b>"+(r.tvShare>80?"（&gt;80%，触发第 5 章红旗）":"");
+    var all=r.rows.concat([["终值现值",r.pvTv]]);
+    var max=0; all.forEach(function(x){ if(x[1]>max) max=x[1]; });
+    dB.innerHTML=all.map(function(x){
+      var wd=Math.max(3,x[1]/max*100);
+      return '<div class="bar-row"><span class="bl">'+x[0]+'</span><span class="bt"><span class="bf" style="width:'+wd+'%"></span></span><span class="bv">'+fmt(x[1])+'</span></div>';
+    }).join("");
+    drawSens(fcf,g,yrs,w,tg);
+  }
+  function drawSens(fcf,g,yrs,w,tg){
+    var host=document.getElementById("sensBars"); if(!host) return;
+    var waccs=[w-0.02,w-0.01,w,w+0.01,w+0.02], evs=[], max=0, i, r;
+    for(i=0;i<waccs.length;i++){ if(waccs[i]<=tg){ evs.push(0); continue; } r=dcf(fcf,g,yrs,waccs[i],tg); evs.push(r.ev); if(r.ev>max) max=r.ev; }
+    var out="";
+    for(i=0;i<waccs.length;i++){
+      var bw=max>0? evs[i]/max*560:0, x=110, y=36+i*44;
+      out+='<rect x="'+x+'" y="'+y+'" width="'+Math.max(bw,2)+'" height="26" fill="'+(i===2?"#c9a227":"#2f5597")+'"/>';
+      out+='<text x="'+(x-8)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" fill="currentColor">'+(waccs[i]*100).toFixed(2)+'%</text>';
+      out+='<text x="'+(x+Math.max(bw,2)+10)+'" y="'+(y+18)+'" font-size="13" fill="currentColor">'+fmt(evs[i])+'</text>';
+    }
+    host.innerHTML=out;
+  }
+  ids.forEach(function(i){ els[i].addEventListener("input",updD); els[i].addEventListener("change",updD); });
+  updD();
+  // ---- Lock-box vs completion accounts ----
+  var mech="LB";
+  var bLB=document.getElementById("btnLB"), bCA=document.getElementById("btnCA");
+  var cIds=["cBase","cNwc","cLeak","cTick"]; var cEls={};
+  cIds.forEach(function(i){ cEls[i]=document.getElementById(i); });
+  var cR=document.getElementById("cResult");
+  function updC(){
+    var base=Number(cEls.cBase.value)||0, nwc=Number(cEls.cNwc.value)||0,
+        leak=Number(cEls.cLeak.value)||0, tick=Number(cEls.cTick.value)||0;
+    bLB.setAttribute("aria-pressed", mech==="LB"?"true":"false");
+    bCA.setAttribute("aria-pressed", mech==="CA"?"true":"false");
+    if(mech==="LB"){
+      cR.innerHTML="锁箱机制：买方实付 ≈ <b>"+fmt(base+tick)+"</b> 百万元（基准价 ＋ ticker）。营运资本变动 "+fmt(nwc)+" 由买方承担、不调价；漏损 "+fmt(leak)+" 只能依据合同漏损清单另行追偿，追不回即为买方损失。";
+    }else{
+      cR.innerHTML="完成账户机制：买方实付 ≈ <b>"+fmt(base+nwc)+"</b> 百万元（基准价 ＋ 营运资本差额 "+fmt(nwc)+"，现金/债务差额另计）。价格随实际交付调整；漏损若已反映在现金减少中，避免与营运资本调整重复扣减。";
+    }
+  }
+  bLB.addEventListener("click",function(){ mech="LB"; updC(); });
+  bCA.addEventListener("click",function(){ mech="CA"; updC(); });
+  cIds.forEach(function(i){ cEls[i].addEventListener("input",updC); cEls[i].addEventListener("change",updC); });
+  updC();
+  // ---- Fairness opinion explorer ----
+  var foData=[
+    "<strong>估值区间：</strong>顾问通常并列市场法与 DCF 两组区间，证明成交价落在区间之内（最好在中值附近）。<br><strong>软肋：</strong>区间宽到 ±30% 时，几乎任何价格都能“落入区间”——董事会要问区间宽度与中值位置。",
+    "<strong>依据材料：</strong>管理层预测、历史报表、行业数据与交易文件草案。顾问一般<strong>不独立审计</strong>这些材料，而是“假设其真实完整”。<br><strong>软肋：</strong>预测若是管理层为促成交易而编制，意见的根基就是循环论证——要问预测与公司正式预算是否一致。",
+    "<strong>顾问独立性：</strong>看收费结构（固定费 vs 成功费）、与买卖双方的历史业务、是否同时担任交易顾问。<br><strong>软肋：</strong>成功费与成交挂钩时，“公平”的门槛会不自觉地降低——披露文件里要逐项核对。",
+    "<strong>意见边界：</strong>意见只说“对价在财务上公平”，不评价交易战略必要性、不保证未来股价或业绩、不覆盖非财务条款（对赌、留任、竞业）。<br><strong>软肋：</strong>把公平意见当作“交易背书”是董事会最常见的误读——商业判断仍须董事自己作出并留痕。"
+  ];
+  var foR=document.getElementById("foResult");
+  var foTabs=document.querySelectorAll(".fo-tab");
+  function setFo(i){
+    foTabs.forEach(function(t,j){ t.setAttribute("aria-pressed", i===j?"true":"false"); });
+    foR.innerHTML=foData[i];
+  }
+  foTabs.forEach(function(t){ t.addEventListener("click",function(){ setFo(Number(t.getAttribute("data-fo"))); }); });
+  setFo(0);
+  // ---- Scroll reveal + count-ups ----
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls=document.querySelectorAll("section");
+  revealEls.forEach(function(el){ el.classList.add("reveal"); });
+  function countUp(el){
+    var target=Number(el.getAttribute("data-count"))||0;
+    if(reduced){ el.textContent=target; return; }
+    var t0=null;
+    function tick(ts){
+      if(!t0) t0=ts;
+      var p=Math.min((ts-t0)/1200,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if(reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+    document.querySelectorAll("[data-count]").forEach(countUp);
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          en.target.querySelectorAll("[data-count]").forEach(countUp);
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting){ countUp(en.target); cio.unobserve(en.target); } });
+    },{threshold:0.4});
+    document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+  }
+  // ---- Step-through: board valuation review ----
+  var steps=[
+    {t:"第 1 步 · 先分清在估什么价", b:"材料说“估值 10 亿”——先追问：这是企业价值 EV，还是股东真正拿到的股权价值？把价值桥逐项拆开：扣有息债务、类债务，加回现金，再扣少数股东权益。桥上每一项谁核实过，决定了后面所有讨论的起点。", bars:[["企业价值 EV",1000,""],["有息债务",-260,"red"],["类债务项目",-60,"red"],["现金",180,"gold"],["少数股东权益",-40,"red"],["股权价值",820,"gold"]]},
+    {t:"第 2 步 · 盯住五个价值驱动因素", b:"价值只由五件事决定：收入增长、利润率、资本投入、营运资本占用决定分子（自由现金流），WACC 决定分母。审问顺序先分子后分母——先问经营故事是否成立，最后才纠缠折现率的技术细节。", bars:[["收入增长",85,""],["经营利润率",80,""],["资本投入强度",65,""],["营运资本占用",55,""],["WACC（分母）",75,"red"]]},
+    {t:"第 3 步 · 市场法：用别人的成交价校准", b:"可比公司给出一条外部区间：同一家标的，乘数口径不同，估值可以从 850 漂到 1,150。市场法不依赖管理层自己的预测，是制衡 DCF 乐观假设的第一道锚——但要防挑樱桃选可比与分母口径游戏。", bars:[["保守口径",850,""],["当前选择",994,"gold"],["乐观口径",1150,""],["拟成交价",880,"red"]]},
+    {t:"第 4 步 · DCF：把终值拆开看", b:"收益法算出 EV 约 1,300，但其中约七成来自终值——也就是预测期之后的永续假设。WACC 低 1 个百分点、永续增长率高 1 个百分点，价值就能涨出三成。董事会盯的不是结论页的总数，而是终值占比与红旗清单。", bars:[["预测期现金流现值",390,""],["终值现值",910,"red"],["EV 合计",1300,"gold"],["终值占比",70,"red"]]},
+    {t:"第 5 步 · 从估值到成交价：机制决定实付", b:"签约到交割隔着数月，最终掏多少钱由合同机制决定。同一笔交易：锁箱下实付约 832（基准价＋ticker，期间波动归买方）；完成账户下约 775（按交割日实际营运资本调价）。选哪种机制、漏损清单是否完整，必须在会上问清。", bars:[["基准股权价",820,""],["锁箱实付（＋ticker）",832,"gold"],["完成账户实付（调价后）",775,""],["期间漏损（待追偿）",30,"red"]]},
+    {t:"第 6 步 · 协同、商誉与签字", b:"成交价 880 ＝ 独立价值 700 ＋ 为协同付的 120 ＋ 控制权溢价等 60。纪律是：协同的大部分价值应留给买方股东；今天为协同付的溢价，明天变成商誉，后天可能变成减值。过完第 8 章二十问、质询留痕，才签字。", bars:[["标的独立价值",700,""],["协同（买方付）",120,"gold"],["控制权溢价等",60,"red"],["成交价",880,"gold"],["将确认商誉（示意）",230,"red"]]}
+  ];
+  var sIdx=0, sTimer=null;
+  var sT=document.getElementById("stepTitle"), sB=document.getElementById("stepBody"),
+      sBars=document.getElementById("stepBars"), sProg=document.getElementById("stepProg"),
+      sCount=document.getElementById("stepCount"), sDots=document.getElementById("stepDots"),
+      sPlay=document.getElementById("stepPlay");
+  steps.forEach(function(_,i){
+    var d=document.createElement("button");
+    d.type="button"; d.textContent=(i+1); d.setAttribute("aria-label","跳到第 "+(i+1)+" 步");
+    d.addEventListener("click",function(){ stopPlay(); showStep(i); });
+    sDots.appendChild(d);
+  });
+  function showStep(i){
+    sIdx=(i+steps.length)%steps.length;
+    var s=steps[sIdx];
+    sT.textContent=s.t; sB.textContent=s.b;
+    var max=0; s.bars.forEach(function(x){ if(Math.abs(x[1])>max) max=Math.abs(x[1]); });
+    sBars.innerHTML=s.bars.map(function(x){
+      var w=Math.max(3,Math.abs(x[1])/max*100);
+      return '<div class="sbar-row"><span class="sl">'+x[0]+'</span><span class="st"><span class="sf '+x[2]+'" data-w="'+w+'" style="width:0%"></span></span><span class="sv">'+(x[1]<0?"−":"")+fmt(Math.abs(x[1]))+'</span></div>';
+    }).join("");
+    var applyW=function(){ sBars.querySelectorAll(".sf").forEach(function(f){ f.style.width=f.getAttribute("data-w")+"%"; }); };
+    void sBars.offsetWidth; /* 先强制回流，让 0% 起始宽度生效，宽度过渡动画才有起点 */
+    requestAnimationFrame(function(){ requestAnimationFrame(applyW); });
+    setTimeout(applyW, 80); /* rAF 被节流（后台标签页/截图）时的兜底，确保填充最终到达目标宽度 */
+    sProg.style.width=((sIdx+1)/steps.length*100)+"%";
+    sCount.textContent="第 "+(sIdx+1)+" / "+steps.length+" 步";
+    Array.prototype.forEach.call(sDots.children,function(d,j){ d.setAttribute("aria-pressed", j===sIdx?"true":"false"); });
+  }
+  function stopPlay(){
+    if(sTimer){ clearInterval(sTimer); sTimer=null; sPlay.textContent="▶ 播放"; }
+  }
+  sPlay.addEventListener("click",function(){
+    if(sTimer){ stopPlay(); return; }
+    sPlay.textContent="⏸ 暂停";
+    sTimer=setInterval(function(){
+      if(sIdx>=steps.length-1){ stopPlay(); return; }
+      showStep(sIdx+1);
+    }, 3200);
+  });
+  document.getElementById("stepPrev").addEventListener("click",function(){ stopPlay(); showStep(sIdx-1); });
+  document.getElementById("stepNext").addEventListener("click",function(){ stopPlay(); showStep(sIdx+1); });
+  showStep(0);
+})();
+</script>
+</body>
+</html>
