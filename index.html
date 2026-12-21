@@ -2031,6 +2031,42 @@ body::after{background:
 .cover .art-plate.logo-plate .art-word{display:none}
 .cover .art-plate.logo-plate .art-sub{max-width:44%;margin-left:auto}
 .pullquote2{display:none!important}
+
+/* ===== 2026-12-21 entry layout fix (Leon screenshot): balanced picture/text,
+   single readable left-aligned column, no blank well under short intros ===== */
+.flow{align-items:start}
+.story{align-self:start;padding:20px 22px 22px}
+.story .body{text-align:left;columns:1!important;column-rule:none;
+ font-size:15.5px;line-height:1.68;margin-top:12px;hyphens:none}
+.t-lead .body::first-letter,.t-sec .body::first-letter,
+.t-feat .body::first-letter,.t-featwide .body::first-letter{
+ font-size:2.15em;line-height:.9;padding:4px 9px 0 0}
+.fig{margin-top:12px}
+.fig figcaption{font-size:12px;line-height:1.45;padding-top:6px;margin-top:7px}
+/* Lead entry: title block compact, picture ~46% / text ~54%, vertically centred
+   so neither side leaves a blank well; intro one wide column, never justified. */
+.story.t-lead{padding:20px 2px 24px}
+.lead-head{padding:0 clamp(0px,4vw,48px)}
+.t-lead h3{font-size:clamp(34px,4.4vw,50px)}
+.t-lead .deckline{font-size:clamp(16px,1.8vw,19px);margin-top:8px}
+.byline{margin-top:12px;padding:5px 4px}
+.lead-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+ gap:clamp(24px,3vw,40px);margin-top:20px;align-items:center}
+.lead-grid .fig{margin-top:0}
+.lead-text{display:flex;flex-direction:column;justify-content:center;
+ border-left:1px dashed #c9bb98;padding-left:clamp(20px,2.6vw,34px);min-height:0}
+.t-lead .body{font-size:17.5px;line-height:1.72;margin-top:0;max-width:34em}
+/* Wide entries: shallower plates so picture height matches short intro */
+.t-featwide .cover{aspect-ratio:21/8}
+.t-feat .cover{aspect-ratio:21/10}
+.t-sec .cover{aspect-ratio:21/10}
+.t-feat .body,.t-featwide .body,.t-sec .body{font-size:16px;max-width:52em}
+@media(max-width:900px){
+ .lead-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .lead-text{border-left:none;padding-left:0}
+ .t-lead .body{font-size:16.5px;max-width:none}
+}
+@media(max-width:640px){.story{padding:16px 2px 18px}.story.t-lead{padding:16px 2px 20px}}
 </style>
 </head>
 <body>
