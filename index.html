@@ -1998,6 +1998,14 @@ body::after{background:
 .lion-float{position:relative;z-index:3}
 .lion-float .lion-img{aspect-ratio:960/601;opacity:1;visibility:visible}
 
+/* Front six plates carry a real logo baked into the bottom-left of the artwork.
+   Anchor the crop to the bottom edge (wide lead/small covers otherwise centre-crop
+   the logo away) and keep the footer gradient off the logo side, so the logo stays
+   fully visible on desktop and mobile; the right-hand caption keeps its cream wash. */
+.cover .art-plate.new6 img.art{object-position:center bottom;transform-origin:center bottom}
+.cover .art-plate.new6 .art-foot{background:linear-gradient(90deg,rgba(253,250,240,0) 0,rgba(253,250,240,0) 54%,rgba(253,250,240,.88) 82%,rgba(253,250,240,.96) 100%)}
+.cover .art-plate.new6 .art-sub{text-shadow:0 1px 0 rgba(253,246,227,.9)}
+
 </style>
 </head>
 <body>
@@ -2261,7 +2269,7 @@ function coverHTML(p,i,pi){
  if(c[0]&&LOGOS[c[0]]) left='<img class="art-logo" loading="lazy" decoding="async" src="'+LOGOS[c[0]]+'" alt="'+esc(c[3])+' LOGO">'
    +(c[1]?'<span class="art-name">'+esc(c[1])+'</span>':"");
  else left='<span class="art-word">'+esc(c[1])+'</span>';
- return '<span class="art-plate">'
+ return '<span class="art-plate'+(i<6?' new6':'')+'">'
   +'<img class="art" '+(pi===0?(i===0?'fetchpriority="high"':'loading="eager"'):'loading="lazy"')+' decoding="async" width="512" height="320" src="'+ART[i]+'" alt="Editorial engraving illustration: '+esc(c[4])+'">'
   +'<span class="art-top"><span>◆ '+esc(catEn(p.c))+'</span><span>'+p.y+'</span></span>'
   +'<span class="art-foot">'+left+'<span class="art-sub">'+esc(c[2])+'</span></span></span>';
